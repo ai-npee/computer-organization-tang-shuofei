@@ -1,0 +1,26 @@
+\tangleaf{058}{47}
+\begin{tangEarlyTable}{tang-p058-t31}{3.1}{几种流行的微型计算机总线性能}
+\footnotesize\renewcommand{\arraystretch}{1.76}\setlength{\tabcolsep}{2.0pt}
+\begin{tabularx}{\linewidth}{*{6}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline
+名称 & \shortstack{ISA\\（PC-AT）} & EISA & STD & \shortstack{VESA\\（VL-BUS）} & MCA & PCI\\\hline
+\shortstack{适用\\机型} & \shortstack{80286、386、\\486系列机} & \shortstack{386、486、\\586 IBM系列机} & \shortstack{Z-80、V20、\\V40\\IBM PC\\系列机} & \shortstack{i486、\\PC-AT兼容机} & \shortstack{IBM个人机\\与工作站} & \shortstack{P5个人机、\\PowerPC、\\Alpha工作站}\\\hline
+\shortstack{最大\\传输率} & 15 MBps & 33 MBps & 2 MBps & 266 MBps& 40 MBps & \shortstack{133 MBps\\或266 MBps}\\\hline
+总线宽度 & 16位 & 32位 & 8位 & 32位 & 32位 & 32位\\\hline
+\shortstack{总线工作\\频率} & 8 MHz & 8.33 MHz & 2 MHz & 66 MHz & 10 MHz & \shortstack{33 MHz\\66 MHz}\\\hline
+同步方式 & 同步 & & & 异步 & 同步 & \\\hline
+仲裁方式 & 集中 & 集中 & 集中 & 集中 & & \\\hline
+地址宽度 & 24 & 32 & 20 & & & 32/64\\\hline
+负载能力 & 8 & 6 & 无限制 & 6 & 无限制 & 3\\\hline
+信号线数 & & 143 & & 90 & 109 & 49\\\hline
+64位扩展 & 不可 & 无规定 & 不可 & 可 & 可 & 可\\\hline
+并发工作 & & & & 可 & & 可\\\hline
+引脚使用 & 非多路复用 & 非多路复用 & 非多路复用 & 非多路复用 & & 多路复用\\\hline
+\end{tabularx}\par
+\smallskip\noindent\hfill\makebox[\linewidth][l]{\hspace{2em}表中缺项待查。}
+\end{tangEarlyTable}
+\tangheading{2}{3.3.3}{tang-p058-standards}{总线标准}
+\begin{tangparagraphs}
+总线是在计算机系统模块化的发展过程中产生的，随着计算机应用领域的不断扩大，计算机系统中各类模块（特别是I/O设备所带的各类接口模块）品种极其繁杂，往往一种模块要配一种总线，很难在总线上更换、组合各类模块或设备。20世纪70年代末，为了使系统设计简化，模块生产批量化，确保其性能稳定、质量可靠，实现可移化，便于维护等，人们开始研究如何使总线建立标准，在总线的统一标准下，完成系统设计、模块制作。这样，系统、模块、设备与总线之间不适应、不通用及不匹配的问题就迎刃而解了。
+
+所谓总线标准，可视为系统与各模块、模块与模块之间的一个互连的标准界面。这个界面对它两端的模块都是透明的，即界面的任一方只需根据总线标准的要求完成自身一方接口的功能要求，而无须了解对方接口与总线的连接要求。因此，按总线标准设计的接口可视为通用接口。
+\end{tangparagraphs}

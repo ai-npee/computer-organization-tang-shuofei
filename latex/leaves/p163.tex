@@ -1,0 +1,68 @@
+% Source physical leaf 163, printed folio 152.
+\RecoveryTangPage{152}
+\noindent\begin{minipage}[t]{.65\linewidth}
+\begin{sourceprose}\noindent 示）。\end{sourceprose}
+\begin{recoveryquestion}{4.24}
+一个 4 体低位交叉的存储器，假设存取周期为 $T$，CPU 每隔 $1/4$ 存取周期启动一个存储体，试问依次访问 64 个字需多少个存取周期？
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.25}
+什么是程序访问的局部性？存储系统中哪一级采用了程序访问的局部性原理？
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.26}
+计算机中设置 Cache 的作用是什么？能不能把 Cache 的容量扩大，最后取代主存，为什么？
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.27}
+Cache 制作在 CPU 芯片内有什么好处？将指令 Cache 和数据 Cache 分开又有什么好处？
+\end{recoveryquestion}
+\end{minipage}\hfill\begin{minipage}[t]{.32\linewidth}
+\vspace{2mm}\centering
+\begin{tikzpicture}[x=.77cm,y=.77cm,font=\small]
+\draw (0,0)rectangle(2.1,1.35);\node at(1.05,.67){RAM};
+\draw (.48,1.35)--(.48,1.89) (1.59,1.35)--(1.59,1.89) (.48,0)--(.48,-.54) (1.59,0)--(1.59,-.54);
+\node[above]at(.48,1.89){$A_i$};\node[above]at(1.59,1.89){$A_0$};\node at(1.03,1.68){$\cdots$};
+\node[below]at(.48,-.54){$D_n$};\node[below]at(1.59,-.54){$D_0$};\node at(1.03,-.34){$\cdots$};
+\draw(-.69,.37)--(-.18,.37) (-.09,.37)circle(.09) (2.19,.98)circle(.09) (2.19,.37)circle(.09) (2.28,.98)--(2.79,.98) (2.28,.37)--(2.79,.37);
+\node[right]at(0,.37){$\overline{\rm OE}$};\node[left]at(2.1,.98){$\overline{\rm CE}$};\node[left]at(2.1,.37){$\overline{\rm WE}$};
+\node[right,align=left,inner sep=1pt]at(3.03,.97){$\overline{\rm OE}$ 允许读\\[.65ex]$\overline{\rm WE}$ 允许写\\[.65ex]$\overline{\rm CE}$ 片选};
+\end{tikzpicture}
+\end{minipage}
+\begin{recoveryquestion}{4.28}
+设主存容量为 256 K 字，Cache 容量为 2 K 字，块长为 4。
+\begin{sourcelist}[(\arabic*)]
+\item 设计 Cache 地址格式，Cache 中可装入多少块数据？
+\item 在直接映射方式下，设计主存地址格式。
+\item 在四路组相联映射方式下，设计主存地址格式。
+\item 在全相联映射方式下，设计主存地址格式。
+\item 若存储字长为 32 位，存储器按字节寻址，写出上述三种映射方式下主存的地址格式。
+\end{sourcelist}
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.29}
+假设 CPU 执行某段程序时共访问 Cache 命中 4\,800 次，访问主存 200 次，已知 Cache 的存取周期是 30 ns，主存的存取周期是 150 ns，求 Cache 的命中率以及 Cache－主存系统的平均访问时间和效率，试问该系统的性能提高了多少？
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.30}
+一个组相联映射的 Cache 由 64 块组成，每组内包含 4 块。主存包含 4\,096 块，每块由 128 字组成，访存地址为字地址。试问主存和 Cache 的地址各为几位？画出主存的地址格式。
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.31}
+设主存容量为 1 MB，采用直接映射方式的 Cache 容量为 16 KB，块长为 4，每字 32 位。试问主存地址为 ABCDEH 的存储单元在 Cache 中的什么位置？
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.32}
+设某机主存容量为 4 MB，Cache 容量为 16 KB，每字块有 8 个字，每字 32 位，设计一个四路组相联映射（即 Cache 每组内共有 4 个字块）的 Cache 组织。
+\begin{sourcelist}[(\arabic*)]
+\item 画出主存地址字段中各段的位数。
+\item 设 Cache 的初态为空，CPU 依次从主存第 $0,1,2,\ldots,89$ 号单元读出 90 个字（主存一次读出一个字），并重复按此次序读 8 次，问命中率是多少？
+\item 若 Cache 的速度是主存的 6 倍，试问有 Cache 和无 Cache 相比，速度约提高多少倍？
+\end{sourcelist}
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.33}简要说明提高访存速度可采取的措施。\end{recoveryquestion}
+\begin{recoveryquestion}{4.34}反映主存和外存的速度指标有何不同？\end{recoveryquestion}
+\begin{recoveryquestion}{4.35}画出 RZ、NRZ、NRZ1、PE、FM 写入数字串 1011001 的写电流波形图。\end{recoveryquestion}
+\begin{recoveryquestion}{4.36}以写入 10010110 为例，比较调频制和改进调频制的写电流波形图。\end{recoveryquestion}
+\begin{recoveryquestion}{4.37}画出调相制记录 01100010 的驱动电流、记录磁通、感应电势、同步脉冲及读出代码等几种波形。\end{recoveryquestion}
+\begin{recoveryquestion}{4.38}
+磁盘组有 6 片磁盘，最外两侧盘面可以记录，存储区域内径 22 cm，外径 33 cm，道密度为 40 道/cm，内层密度为 400 位/cm，转速 3\,600 转/分。
+\begin{sourcelist}[(\arabic*)]
+\item 共有多少存储面可用？
+\item 共有多少柱面？
+\item 盘组总存储容量是多少？
+\end{sourcelist}
+\end{recoveryquestion}

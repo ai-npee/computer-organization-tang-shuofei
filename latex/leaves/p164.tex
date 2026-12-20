@@ -1,0 +1,57 @@
+\RecoveryTangPage{153}
+\begin{sourcelist}[(\arabic*)]
+\item[(4)] 数据传输率是多少？
+\end{sourcelist}
+\begin{recoveryquestion}{4.39}
+某磁盘存储器转速为 3\,000 转/分，共有 4 个记录盘面，每毫米 5 道，每道记录信息 12\,288 字节，最小磁道直径为 230 mm，共有 275 道，求：
+\begin{sourcelist}[(\arabic*)]
+\item 磁盘存储器的存储容量。
+\item 最高位密度（最小磁道的位密度）和最低位密度。
+\item 磁盘数据传输率。
+\item 平均等待时间。
+\end{sourcelist}
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.40}
+采用定长数据块记录格式的磁盘存储器，直接寻址的最小单位是什么？寻址命令中如何表示磁盘地址？
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.41}
+设有效信息为 110，试用生成多项式 $G(x)=11011$ 将其编成循环冗余校验码。
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.42}
+有一个 $(7,4)$ 码，生成多项式 $G(x)=x^3+x+1$，写出代码 1001 的循环冗余校验码。
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.43}
+磁表面存储器和光盘存储器记录信息的原理有何不同？
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.44}
+试从存储容量、存取速度、使用寿命和应用场合方面比较磁盘、磁带和光盘存储器。
+\end{recoveryquestion}
+\section*{附录 4A\quad 相联存储器}
+\phantomsection\label{tang-p164-appendix4a}\addcontentsline{toc}{section}{附录 4A\quad 相联存储器}
+\begin{sourceprose}
+相联存储器既可按地址寻址，又可按内容（通常是某些字段）寻址，为与传统存储器区别，又称为按内容寻址的存储器。
+
+相联存储器的每个字由若干字段组成，每个字段描述了一个对象的属性，也称一个内容。例如，在存储学生信息的相联存储器中，可分为学号、姓名、年龄、班号、成绩等字段（参见\FigRef{tang_f_4_82}）。
+
+相联存储器的基本组成如\FigRef{tang_f_4_81} 所示。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_4_81}{相联存储器基本组成框图}
+\begin{tikzpicture}[x=.67cm,y=.65cm,font=\small,>=Latex]
+\newcommand\CamRow[2]{\draw(0,#1)rectangle(8.5,#1+.58);\foreach \x in {.71,1.42,2.13,2.84,3.55,4.26,4.97,7.08,7.79}{\draw(\x,#1)--(\x,#1+.58);}#2}
+\CamRow{7.7}{\foreach \x in {.355,1.065,1.775,2.485,3.195,3.905,4.615,7.435,8.145}{\node at(\x,7.99){$\times$};}\node at(6.02,7.99){$\cdots$};}
+\CamRow{6.68}{\foreach \x in {.355,1.065,1.775,2.485,3.195,3.905}{\node at(\x,6.97){1};}\foreach \x in {4.615,7.435,8.145}{\node at(\x,6.97){0};}\node at(6.02,6.97){$\cdots$};}
+\node[right]at(8.52,7.99){CR};\node[right]at(8.52,6.97){MR};
+\draw(0,5.54)rectangle(8.5,6.1);\node at(4.25,5.82){比较线路};
+\foreach \x in {.355,1.065,1.775,2.485,3.195,3.905,4.615,7.435,8.145}{\draw[->](\x,6.68)--(\x,6.1);\draw[->](\x,4.98)--(\x,5.54);}
+\draw(0,.8)rectangle(8.5,4.98);\foreach \y in {1.24,2.33,2.84,3.34,3.87,4.4}{\draw(0,\y)--(8.5,\y);}
+\foreach \a/\b in {.8/1.24,2.33/2.84,3.34/4.98}{\foreach \x in {.71,1.42,2.13,2.84,3.55,4.26,4.97,7.08,7.79}{\draw(\x,\a)--(\x,\b);}}
+\foreach \y in {1.02,2.58,3.6,4.14,4.69}{\node at(6.02,\y){$\cdots$};}
+\node at(4.2,3.09){存储体};\node[left]at(0,4.69){字 0};\node[left]at(0,4.14){1};\node[left]at(0,3.6){2};\node[left]at(0,2.58){$i$};\node[left]at(0,1.02){$w-1$};
+\foreach \x/\i in {.355/1,1.065/2,1.775/3,2.485/4,8.145/n}{\node[below]at(\x,.81){\i};}\node[below]at(6.02,.81){$\cdots$};
+\draw(0,-.33)rectangle(8.5,.22);\node at(4.25,-.055){代码寄存器};
+\foreach \x/\lab in {8.98/RR,10.22/WSR}{\draw(\x,.8)rectangle(\x+.72,4.98);\foreach \y in {1.32,2.33,2.84,3.34,3.87,4.4}{\draw(\x,\y)--(\x+.72,\y);}\node[below]at(\x+.36,.8){\lab};}
+\draw(-2.76,.82)rectangle(-1.9,4.92);\node[align=center]at(-2.33,2.84){译\\码\\选\\择\\电\\路};
+\draw[dashed,->](8.51,5.84)--(9.34,5.84)--(9.34,4.98);
+\draw[dashed,->](9.34,.8)--(9.34,-.76)--(-2.33,-.76)--(-2.33,.82);
+\end{tikzpicture}
+\end{recoverytangfigure}

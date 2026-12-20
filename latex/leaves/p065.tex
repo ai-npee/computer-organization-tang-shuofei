@@ -1,0 +1,44 @@
+\tangleaf{065}{54}
+\begin{tangEarlyFigure}{tang-p065-f39}{3.9}{三总线结构的又一形式}
+\begin{tikzpicture}[tg,tgdouble,tgdevice,x=.92cm,y=.78cm]
+\node[tgport] (c) at (1.45,0){CPU};\node[tgport] (ca) at (5.82,0){Cache};
+\draw[tgbi] (c.east)--node[above]{局部总线}(ca.west);
+\node[tgport] (m) at (1.45,-.98){主存};\node[tgport] (io) at (3.65,-.98){局部I/O控制器};
+\draw (3.65,-.04)--(io.north);
+\draw[tgbi] (-.56,-1.88)--(8.47,-1.88) node[above,pos=.48]{系统总线};
+\draw (m.south)--(1.45,-1.85);\draw (ca.south)--(5.82,-1.85);
+\foreach \x/\name in {0/局域网,1.75/SCSI,3.65/扩展总线接口,5.66/Modem,7.43/串行接口} {
+\node[tgport] at (\x,-3.14){\name};
+\draw (\x,-3.46)--(\x,-4.35);}
+\draw (3.65,-1.91)--(3.65,-2.83);
+\draw[tgbi] (-.82,-4.37)--(8.57,-4.37) node[above,pos=.57]{扩展总线};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangcontinuation}
+接口等都连接起来，并且通过这些接口又可与各类I/O设备相连，因此它可支持相当多的I/O设备。与此同时，扩展总线又通过扩展总线接口与系统总线相连，由此便可实现这两种总线之间的信息传递，可见其系统的工作效率明显提高。
+\end{tangcontinuation}
+\begin{tangparagraphs}
+为了进一步提高I/O设备的性能，使其更快地响应命令，又出现了四总线结构，如\tangEarlyXref{tang-p065-f310}{图 3.10}所示。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p065-f310}{3.10}{四总线结构}
+\begin{tikzpicture}[tg,tgdouble,tgdevice,x=.93cm,y=.78cm]
+\node[tgport] (c) at (0,0){CPU};\node[tgport] (ca) at (3.42,0){Cache/桥};
+\node[tgport] (m) at (7.08,1.27){主存};
+\draw[tgbi] (c.east)--node[below]{局部总线}(ca.west);
+\draw[tgbi] (ca.east)--(8.80,0) node[below,pos=.56]{系统总线};
+\draw (m.south)--(7.08,.03);
+\foreach \x/\name in {0/SCSI,2.36/图形,4.65/多媒体,7.11/局域网} {
+\node[tgport] at (\x,-1.45){\name};
+\draw (\x,-1.77)--(\x,-2.49);}
+\draw (ca.south)--(3.42,-2.49);
+\draw[tgbi] (-1.66,-2.51)--(8.83,-2.51) node[below,pos=.55]{高速总线};
+\foreach \x/\name in {0/FAX,2.36/扩展总线接口,4.85/Modem,7.13/串行接口} {
+\node[tgport] at (\x,-3.84){\name};
+\draw (\x,-4.17)--(\x,-4.84);}
+\draw (2.36,-2.55)--(2.36,-3.53);
+\draw[tgbi] (-1.66,-4.86)--(8.83,-4.86) node[below,pos=.55]{扩展总线};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+在这里又增加了一条与计算机系统紧密相连的高速总线。在高速总线上挂接了一些高速I/O设备，如高速局域网、图形工作站、多媒体、SCSI等。它们通过Cache控制机构中的高速总线桥或高速缓冲器与系统总线和局部总线相连，使得这些高速设备与CPU更密切。而一些较低速
+\end{tangparagraphs}

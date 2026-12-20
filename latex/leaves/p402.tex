@@ -1,0 +1,67 @@
+\TRLeaf{402}{391}
+\par\noindent\begin{minipage}[t]{.645\linewidth}
+\TRCirc{1}\ \TRMicro{A_{15}\sim A_8}（出）：16\,位地址的高\,8\,位。
+
+\TRCirc{2}\ \TRMicro{AD_7\sim AD_0}（入/出）：16\,位地址的低\,8\,位或\,8\,位数据，它们共用相同的引脚。
+
+\TRCirc{3}\ SID（入）：串行输入。
+
+\TRCirc{4}\ SOD（出）：串行输出。
+\begin{TRItems}[2]
+\item \textbf{定时和控制信号}
+
+\TRCirc{1}\ CLK（出）：系统时钟，每周期代表一个 $T$ 状态。
+
+\TRCirc{2}\ $X_1$、$X_2$（入）：来自外部晶体或其他设备，以驱动内部的时钟发生器。
+
+\TRCirc{3}\ ALE（出）：地址暂存使能信号，在机器周期的第一个时钟周期产生，使外围芯片保存地址。
+
+\TRCirc{4}\ $S_0$、$S_1$（出）：用于标识读/写操作是否发生。
+
+\TRCirc{5}\ \TRMicro{IO/\overline M}（出）：使 I/O 接口或存储器读/写操作使能。
+
+\TRCirc{6}\ \TRMicro{\overline{RD}}（出）：表示被选中的存储器或 I/O 接口将所读出的数据送至数据总线上。
+
+\TRCirc{7}\ \TRMicro{\overline{WR}}（出）：表示数据总线上的数据将写入被选中的存储器或 I/O 接口中。
+\item \textbf{存储器和 I/O 的初始化信号}
+
+\TRCirc{1}\ HOLD（入）：请求 CPU 放弃系统总线的控制和使用，总
+\end{TRItems}
+\end{minipage}\hfill\begin{minipage}[t]{.34\linewidth}\vspace{0pt}
+\begin{TRFigure}{tang-p402-fig913}{9.13}{Intel 8085 外部引脚图}
+\begin{tikzpicture}[x=.66cm,y=.52cm,font=\scriptsize]
+\draw (0,.34) rectangle (1.79,-8.81);
+\foreach[count=\i from 0] \l/\r in {{X_1}/{V_{CC}},{X_2}/HOLD,{Reset\ out}/HLDA,SOD/{CLK(out)},SID/{\overline{Reset\ in}},Trap/Ready,RST7.5/{IO/\overline M},RST6.5/{S_1},RST5.5/{\overline{RD}},{\overline{INTR}}/{\overline{WR}},INTA/ALE,{AD_0}/{S_0},{AD_1}/{A_{15}},{AD_2}/{A_{14}},{AD_3}/{A_{13}},{AD_4}/{A_{12}},{AD_5}/{A_{11}},{AD_6}/{A_{10}},{AD_7}/{A_{9}},{V_{SS}}/{A_{8}}}{
+ \pgfmathtruncatemacro{\ln}{\i+1}\pgfmathtruncatemacro{\rn}{40-\i}
+ \draw (-.29,-.44*\i)--(0,-.44*\i)node[right,inner sep=1pt]{\ln};
+ \node[left,inner sep=1pt] at (-.29,-.44*\i){\TRMicro{\l}};
+ \draw (1.79,-.44*\i)node[left,inner sep=1pt]{\rn}--(2.08,-.44*\i)node[right,inner sep=1pt]{\TRMicro{\r}};
+}
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\par\noindent
+线将用于 DMA 操作。
+
+\TRCirc{2}\ HLDA（出）：总线响应信号，表示总线可被外部占用。
+
+\TRCirc{3}\ Ready（入）：用于 CPU 与较慢的存储器或设备同步。当某一设备准备就绪后，向 CPU 发 Ready 信号，此时 CPU 可进行输入或输出。
+\begin{TRItems}[4]
+\item \textbf{与中断有关的信号}
+
+\TRCirc{1}\ TRAP（出）：重新启动中断（RST7.5、RST6.5、RST5.5）。
+
+\TRCirc{2}\ \TRMicro{\overline{INTR}}（入）：中断请求信号。
+
+\TRCirc{3}\ INTA（出）：中断响应信号。
+\item \textbf{CPU 初始化}
+
+\TRCirc{1}\ \TRMicro{\overline{Reset\ in}}（入）：PC 清“0”，假设 CPU 从\,0\,地址开始执行。
+
+\TRCirc{2}\ Reset out（出）：对 CPU 的置“0”做出响应，该信号能用于重置系统的剩余部分。
+\item \textbf{电源和地}
+
+\TRCirc{1}\ $V_{\mathrm{CC}}$：+5\,V 电源。
+
+\TRCirc{2}\ $V_{\mathrm{SS}}$：地。
+\end{TRItems}
+\TRUnit{3.\ 机器周期和节拍（状态）与控制信号的关系}

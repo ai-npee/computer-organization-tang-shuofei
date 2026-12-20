@@ -1,0 +1,59 @@
+\TRLeaf{409}{398}
+\begin{TRTickOps}
+$T_0$ & \\
+$T_1$ & \\
+$T_2$ & \TRMicro{A_0\cdot Ad(IR)+\overline A_0\cdot(PC)\to PC}\\
+\end{TRTickOps}
+\TRUnit{4.\ 中断周期微操作的节拍安排}
+在执行周期的最后时刻，CPU 要向所有中断源发中断查询信号，若检测到某个中断源有请求，并且未被屏蔽又被排队选中，则在允许中断的条件下，CPU 进入中断周期，此时 CPU 由中断隐指令完成下列操作（假设程序断点存入主存\,0\,号地址单元内）：
+\begin{TRTickOps}
+$T_0$ & \TRMicro{0\to MAR},\,\TRMicro{1\to W}\\
+$T_1$ & \TRMicro{PC\to MDR}\\
+$T_2$ & \TRMicro{MDR\to M(MAR)}，向量地址\TRMicro{\to PC}\\
+\end{TRTickOps}
+此外，由\TRRef{tang-p375-fig830}{图\,8.30} 可知，CPU 进入中断周期，由硬件置“0”允许中断触发器 EINT，即关中断。
+\begin{TRExample}{tang-p409-ex101}{10.1}
+设 CPU 中各部件及其相互连接关系如\TRRef{tang-p409-fig102}{图\,10.2} 所示。图中 W 是写控制标志，R 是读控制标志，$R_1$ 和 $R_2$ 是暂存器。
+\begin{TRFigure}{tang-p409-fig102}{10.2}{例\,10.1\,CPU 内部结构框图}
+\begin{tikzpicture}[x=.77cm,y=.65cm,font=\scriptsize]
+\draw[dash dot] (1.45,-.18) rectangle (10.26,5.07);
+\draw (0,-.18) rectangle (1.24,5.07) node[midway]{存储器};
+\node at (8.85,4.20){CPU};
+\TRField{3.15}{3.79}{5.12}{.75}{微操作命令形成部件}
+\foreach \x/\n in {1.78/MAR,3.73/IR,6.29/PC}\TRField{\x}{2.32}{1.17}{.50}{\n}
+\foreach \x/\n in {1.86/MDR,3.49/ACC,5.22/{$R_1$},8.56/{$R_2$}}\TRField{\x}{.65}{1.17}{.50}{\n}
+\TRField{1.76}{4.13}{.64}{.48}{W}
+\TRField{1.76}{3.33}{.64}{.48}{R}
+\draw[ar] (1.76,4.37)--(1.24,4.37);
+\draw[ar] (1.76,3.57)--(1.24,3.57);
+\draw[ar] (1.78,2.57)--(1.24,2.57);
+\draw[<->] (1.24,.90)--(1.86,.90);
+\draw (1.88,1.79)--(10.01,1.79)node[pos=.97,above left,inner sep=.6pt]{内部总线 Bus};
+\draw[ar] (2.365,1.79)--(2.365,2.32);
+\draw[<->] (4.315,1.79)--(4.315,2.32);
+\draw[ar] (4.35,2.82)--(4.35,3.79);
+\draw[ar] (4.57,2.82)--(4.57,3.25)--(5.36,3.25)--(5.36,1.79);
+\draw[ar] (6.88,2.32)--(6.88,1.79);
+\draw[ar] (5.73,1.79)--(5.73,3.25)--(6.88,3.25)--(6.88,2.82);
+\foreach \x in {2.44,4.08,5.81,9.14}\draw[ar] (\x,1.79)--(\x,1.15);
+\foreach \x/\dx in {2.44/.85,4.08/.83}
+ \draw[ar] (\x,.65)--(\x,.21)--(\x+\dx,.21)--(\x+\dx,1.79);
+\draw[ar] (5.81,.65)--(5.81,.21)--(6.60,.21)--(6.60,1.53)--(7.13,1.53)--(7.13,1.12);
+\draw[ar] (7.90,1.79)--(7.90,1.12);
+\draw (6.93,1.18)--(7.30,1.18)--(7.46,.99)--(7.63,1.18)--(7.98,1.18)--(7.75,.65)--(7.16,.65)--cycle;
+\node at (7.46,.84){ALU};
+\draw[ar] (7.46,.65)--(7.46,.23)--(9.14,.23)--(9.14,.65);
+\end{tikzpicture}
+\end{TRFigure}
+\begin{TRItems}
+\item 假设要求在取指周期由 ALU 完成 \TRMicro{(PC)+1\to PC} 的操作（即 ALU 可以对它的一个源操作数完成加\,1\,的运算）。要求以最少的节拍写出取指周期全部微操作命令及节拍安排。
+\item 写出指令 ADD \#\,$\alpha$（\#为立即寻址特征，隐含的操作数在 ACC 中）在执行阶段所需的微操作命令及节拍安排。
+\end{TRItems}
+\textbf{解：}（1）由于 \TRMicro{(PC)+1\to PC} 需由 ALU 完成，因此 PC 的值可作为 ALU 的一个源操作数，靠控制 ALU 做加\,1\,运算得到 \TRMicro{(PC)+1}，结果送至与 ALU 输出端相连的 $R_2$，然后再送至 PC。
+
+此题的关键是要考虑总线冲突的问题，故取指周期的微操作命令及节拍安排如下：
+\begin{TRMicroList}
+$T_0$ \TRMicro{PC\to Bus\to MAR}, \TRMicro{1\to R} & ；PC 通过总线送 MAR\\
+$T_1$ \TRMicro{M(MAR)\to MDR}， &
+\end{TRMicroList}
+\end{TRExample}

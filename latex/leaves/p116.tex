@@ -1,0 +1,27 @@
+\Tleaf{116}
+\InputIfFileExists{figures/memory/p115-interleave.tex}{}{}\relax
+\begin{Tbody}{10.27}{16.2}
+\begin{Tfigure}{4.43}{tang-p116-fig4-43}{低位交叉编址的多体存储器}
+\Tinterleave{1}
+\end{Tfigure}
+多体模块结构的存储器采用交叉编址后，可以在不改变每个模块存取周期的前提下，提高存储器的带宽。图 \Tref{tang-p116-fig4-44}{4.44} 示意了 CPU 交叉访问 4 个存储体的时间关系，负脉冲为启动每个体的工作信号。虽然对每个体而言，存取周期均未缩短，但由于 CPU 交叉访问各体，使 4 个存储体的读/写过程重叠进行，最终在一个存取周期的时间内，存储器实际上向 CPU 提供了 4 个存储字。如果每个模块存储字长为 32 位，则在一个存取周期内（除第一个存取周期外），存储器向 CPU 提供了 \(32\times4=128\) 位二进制代码，大大增加了存储器的带宽。
+\begin{Tfigure}{4.44}{tang-p116-fig4-44}{4 个存储体交叉访问的时间关系}
+\begin{tikzpicture}[x=.48cm,y=.49cm,font=\small,semithick]
+\foreach \x in {0,...,8}{\draw[dashed] (\x,5.1)--(\x,-.2);}
+\foreach \x in {0,4}{
+\draw[Tb] (\x,5.4)--++(4,0) node[midway,above]{单体访存周期};}
+\foreach \x in {0,4,8}{\draw (\x,5.11)--(\x,5.68);}
+\node[anchor=east] at (-1.05,5){时间};
+\foreach \y/\i in {4.45/0,3.36/1,2.27/2,1.18/3}{
+\node[anchor=east,inner sep=1pt] at (-.4,\y){启动存储体 \i};
+\draw (-.35,\y)--(\i,\y)--(\i,\y-.70)--(\i+.42,\y-.70)--(\i+.42,\y)--(\i+4,\y)--
+(\i+4,\y-.7)--(\i+4.42,\y-.7)--(\i+4.42,\y)--(8,\y);
+\ifnum\i=0
+\draw (8,\y)--(8,\y-.7)--(8.42,\y-.7)--(8.42,\y)--(8.8,\y);
+\else
+\draw (8,\y)--(8.8,\y);
+\fi}
+\end{tikzpicture}
+\end{Tfigure}
+假设每个体的存储字长和数据总线的宽度一致，并假设低位交叉的存储器模块数为 \(n\)，存取周期为 \(T\)，总线传输周期为 \(\tau\)，那么当采用流水线方式（如图 \Tref{tang-p116-fig4-44}{4.44} 所示）存取时，应满足 \(T=n\tau\)。为了保证启动某体后，经 \(n\tau\) 时间再次启动该体时，它的上次存取操作已完成，要求低位交叉存储器的模块数大于或等于 \(n\)。以四体低位交叉编址的存储器为例，采用流水方式存取的示意图如图 \Tref{tang-p117-fig4-45}{4.45} 所示。
+\end{Tbody}

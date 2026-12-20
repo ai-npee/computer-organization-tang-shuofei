@@ -1,0 +1,58 @@
+\RecoveryTangPage{161}
+\begin{sourcelist}[\arabic*.]
+\item[2.] \textbf{设备寻址}
+\end{sourcelist}
+\begin{sourceprose}
+由于每台设备都赋予一个设备号，因此，当要启动某一设备时，可由 I/O 指令的设备码字段直接指出该设备的设备号。通过接口电路中的设备选择电路，便可选中要交换信息的设备。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[3.] \textbf{传送方式}
+\end{sourcelist}
+\begin{sourceprose}
+在同一瞬间，$n$ 位信息同时从 CPU 输出至 I/O 设备，或由 I/O 设备输入到 CPU，这种传送方式称为并行传送。其特点是传送速度较快，但要求数据线多。例如，16 位信息并行传送需要 16 根数据线。
+
+若在同一瞬间只传送一位信息，在不同时刻连续逐位传送一串信息，这种传送方式称为串行传送。其特点是传送速度较慢，但它只需一根数据线和一根地线。当 I/O 设备与主机距离很远时，采用串行传送较为合理，例如远距离数据通信。
+
+不同的传送方式需配置不同的接口电路，如并行传送接口、串行传送接口或串并联用的传送接口等。用户可按需要选择合适的接口电路。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[4.] \textbf{联络方式}
+\end{sourcelist}
+\begin{sourceprose}
+不论是串行传送还是并行传送，I/O 设备与主机之间必须互相了解彼此当时所处的状态，如是否可以传送、传送是否已结束等。这就是 I/O 设备与主机之间的联络问题。按 I/O 设备工作速度的不同，可分为三种联络方式。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item \textbf{立即响应方式}
+\end{sourcelist}
+\begin{sourceprose}
+对于一些工作速度十分缓慢的 I/O 设备，如指示灯的亮与灭、开关的通与断、A/D 转换器缓变信号的输入等，当它们与 CPU 发生联系时，通常都已使其处于某种等待状态，因此，只要 CPU 的 I/O 指令一到，它们便立即响应，故这种设备无须特殊联络信号，称为立即响应方式。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(2)] \textbf{异步工作采用应答信号联络}
+\end{sourcelist}
+\begin{sourceprose}
+当 I/O 设备与主机工作速度不匹配时，通常采用异步工作方式。这种方式在交换信息前，I/O 设备与 CPU 各自完成自身的任务，一旦出现联络信号，彼此才准备交换信息。\FigRef{tang_f_5_6} 示意了并行传送的异步联络方式。
+\end{sourceprose}
+\noindent\begin{minipage}[t]{.555\linewidth}
+\begin{sourceprose}
+如\FigRef{tang_f_5_6} 所示，当 CPU 将数据输出到 I/O 接口后，接口立即向 I/O 设备发出一个“Ready”（准备就绪）信号，告诉 I/O 设备可以从接口内取数据。I/O 设备收到“Ready”信号后，通常便立即从接口中取出数据，接着便向接口回发一个“Strobe”信号，并让接口
+\end{sourceprose}
+\end{minipage}\hfill\begin{minipage}[t]{.42\linewidth}
+\vspace{0pt}
+\begin{recoverytangfigure}{tang_f_5_6}{异步并行“应答”联络方式}
+\begin{tikzpicture}[x=.8cm,y=.7cm,font=\small,>=Latex,b/.style={draw,align=center,minimum width=.9cm,minimum height=1.34cm}]
+\node[b](a)at(0,0){CPU};\node[b](b)at(2.78,0){I/O\\接\\口};\node[b](c)at(5.56,0){I/O\\设\\备};
+\draw[<->,double,double distance=1.2pt](a)--(b);
+\draw[<->,double,double distance=1.2pt](b.east |- 0,.54)--(c.west |- 0,.54);
+\draw[->](b.east |- 0,-.44)--node[above]{“Ready”}(c.west |- 0,-.44);
+\draw[->](c.south)--(5.56,-1.28)--node[above]{“Strobe”}(2.78,-1.28)--(b.south);
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}
+\begin{sourceprose}
+\noindent 转告 CPU，接口中的数据已被取走，CPU 还可继续向此接口送数据。同理，倘若 I/O 设备需向 CPU 传送数据，则先由 I/O 设备向接口送数据，并向接口发“Strobe”信号，表明数据已送出。接口接到联络信号后便通知 CPU 可以取数，一旦数据被取走，接口便向 I/O 设备发“Ready”信号，通知 I/O 设备，数据已被取走，尚可继续送数据。这种一应一答的联络方式称为异步联络。
+
+\FigRef{tang_f_5_7} 示意了串行传送的异步联络方式。
+
+I/O 设备与 CPU 双方设定一组特殊标记，用“起始”和“终止”来建立联系。图中 9.09 ms 的
+\end{sourceprose}

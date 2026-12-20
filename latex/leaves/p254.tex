@@ -1,0 +1,47 @@
+\TangLeaf{254}
+\vspace{.6em}\TangHeading{\large 6.3.3}{tang-p254-subsec-6-3-3}{\large 乘法运算}
+\begin{tangpara}
+在计算机中，乘法运算是一种很重要的运算，有的机器由硬件乘法器直接完成乘法运算，有的机器内没有乘法器，但可以按机器作乘法运算的方法，用软件编程实现。因此，学习乘法运算方法不仅有助于乘法器的设计，也有助于乘法编程。
+\end{tangpara}
+\begin{tangpara}下面从分析笔算乘法入手，介绍机器中用到的几种乘法运算方法。\end{tangpara}
+\TangHeading{1.}{tang-p254-written-multiplication}{分析笔算乘法}
+\begin{tangpara}设 $A=0.1101,B=0.1011$，求 $A\times B$。\end{tangpara}
+\begin{tangpara}
+笔算乘法时，乘积的符号由两数符号心算而得：正正得正。其数值部分的运算如下：
+\end{tangpara}
+\[
+\begin{array}{r@{}ll}
+0.1101&&\\
+\times\;0.1011&&\\\cline{1-1}
+1101&\cdots\cdots\quad A\times2^0& A\text{ 不移位}\\
+1101\phantom{1}&\cdots\cdots\quad A\times2^1& A\text{ 左移 1 位}\\
+0000\phantom{11}&\cdots\cdots\quad 0\times2^2& 0\text{ 左移 2 位}\\
+1101\phantom{111}&\cdots\cdots\quad A\times2^3& A\text{ 左移 3 位}\\\cline{1-1}
+0.10001111&&
+\end{array}
+\]
+\begin{tangcontinue}所以\qquad $A\times B=+0.10001111$\end{tangcontinue}
+\begin{tangpara}可见，这里包含着被乘数 $A$ 的多次左移，以及 4 个位积的相加运算。\end{tangpara}
+\begin{tangpara}
+若计算机完全模仿笔算乘法步骤，将会有两大困难：其一，将 4 个位积一次相加，机器难以实现；其二，乘积位数增长了一倍，这将造成器材的浪费和运算时间的增加。为此，对笔算乘法进行改进。
+\end{tangpara}
+\TangHeading{2.}{tang-p254-written-multiplication-improvement}{笔算乘法的改进}
+\begin{equation}\tag{6.8}\label{tang-p254-eq-6-8}
+\begin{aligned}
+ A\cdot B&=A\cdot0.1011\\
+ &=0.1A+0.00A+0.001A+0.0001A\\
+ &=0.1A+0.00A+0.001(A+0.1A)\\
+ &=0.1A+0.01[0A+0.1(A+0.1A)]\\
+ &=0.1\{A+0.1[0A+0.1(A+0.1A)]\}\\
+ &=2^{-1}\{A+2^{-1}[0A+2^{-1}(A+2^{-1}A)]\}\\
+ &=2^{-1}\{A+2^{-1}[0A+2^{-1}(A+2^{-1}(A+0))]\}
+\end{aligned}
+\end{equation}
+\begin{tangpara}
+由式（\TangLink{tang-p254-eq-6-8}{6.8}）可见，两数相乘的过程，可视为加法和移位（乘 $2^{-1}$ 相当于做一位右移）两种运算，这对计算机来说是非常容易实现的。
+\end{tangpara}
+\begin{tangpara}从初始值为 0 开始，对式（\TangLink{tang-p254-eq-6-8}{6.8}）作分步运算，则\end{tangpara}
+\noindent\hspace*{2em}\begin{tabular}{@{}l@{\qquad}l}
+第一步：被乘数加零&$A+0=0.1101+0.0000=0.1101$\\
+第二步：右移一位，得新的部分积&$2^{-1}(A+0)=0.01101$
+\end{tabular}\par

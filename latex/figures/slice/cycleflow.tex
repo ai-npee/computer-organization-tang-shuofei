@@ -1,0 +1,44 @@
+\begin{tikzpicture}[x=.84cm,y=.74cm,font=\scriptsize,bus/.style={draw,line width=.47pt},flow/.style={ar,line width=.72pt},rblk/.style={frame,minimum width=1.13cm,minimum height=.41cm}]
+\draw (-.41,-.58) rectangle (3.54,3.36); \node[above] at (1.57,3.36){CPU};
+\node[rblk] (mar) at (2.48,2.42){MAR};
+\node[rblk] (cu) at (2.48,1.36){CU};
+\node[rblk] (mdr) at (2.48,.28){MDR};
+\node[rblk,minimum width=1.23cm,minimum height=.75cm] (mem) at (7.00,1.82){存储器};
+\foreach \x/\nam in {4.19/地址总线,4.88/数据总线,5.57/控制总线}{
+ \draw[bus] (\x,-.36)--(\x,2.9) (\x+.23,-.36)--(\x+.23,2.9);
+ \node[above,text width=.85em,inner sep=0pt,align=center] at (\x+.115,2.92){\nam};
+}
+\draw[flow] (mar.east)--(4.19,2.42) node[pos=.48,above,inner sep=.5pt]{\TRCirc{2}};
+\draw[flow] (cu.east)--(5.57,1.36) node[pos=.25,above,inner sep=.5pt]{\TRCirc{3}};
+\ifnum\TRFlowKind=3
+ \draw[flow] (mdr.east)--(4.88,.28) node[pos=.44,above,inner sep=.5pt]{\TRCirc{5}};
+\else
+ \draw[flow] (4.88,.28)--(mdr.east) node[pos=.59,above,inner sep=.5pt]{\TRCirc{4}};
+\fi
+\draw[flow] (4.42,2.07)--(6.27,2.07);
+\ifnum\TRFlowKind=3 \draw[flow] (5.11,1.80)--(6.27,1.80);
+\else \draw[flow] (6.27,1.80)--(5.11,1.80);
+\fi
+\draw[flow] (5.80,1.54)--(6.27,1.54);
+\ifnum\TRFlowKind=1
+ \node[rblk] (pc) at (.67,2.42){PC};
+ \node[rblk] (ir) at (.67,.28){IR};
+ \draw[flow] (pc.east)--(mar.west) node[midway,above,inner sep=.5pt]{\TRCirc{1}};
+ \draw[flow] (mdr.west)--(ir.east) node[midway,above,inner sep=.5pt]{\TRCirc{5}};
+ \draw[flow] (cu.west)-|(pc.south);
+ \node[above,inner sep=.5pt] at (1.44,1.36){\TRCirc{6}};
+ \node[right,inner sep=.5pt] at (.67,1.72){$+1$};
+\else
+ \ifnum\TRFlowKind=2
+  \draw[flow] (mdr.west)--(1.14,.28)--(1.14,2.42)--(mar.west);
+  \node[above,inner sep=.5pt] at (1.60,.28){\TRCirc{1}};
+ \else
+  \node[rblk] (pc) at (.67,2.42){PC};
+  \draw[flow] (cu.north)--(mar.south) node[midway,right,inner sep=.5pt]{\TRCirc{1}};
+  \draw[flow] (.44,2.14) -- (.44,.28)--(mdr.west);
+  \node[above,inner sep=.5pt] at (1.22,.28){\TRCirc{4}};
+  \draw[flow] (cu.west)-|(.82,2.14);
+  \node[above,inner sep=.5pt] at (1.35,1.36){\TRCirc{6}};
+ \fi
+\fi
+\end{tikzpicture}

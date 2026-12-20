@@ -1,0 +1,49 @@
+\RecoveryTangPage{195}
+\begin{sourceprose}
+\noindent 在突然掉电的瞬间立即启动另一个备份电源，并迅速进行一些必要的处理，例如，将有用信息送至不受电源影响的存储系统内，待电源恢复后接着使用，这种处理技术也要用中断技术来实现。又如，在实时控制领域中，要求 CPU 能即时响应外来信号的请求，并能完成相应的操作，也都要求采用中断技术。总之，为了提高计算机的整机效率，为了应付突发事件，为了实时控制的需要，在计算机技术的发展过程中产生了“中断”技术。为了实现“中断”，计算机系统中必须配有相应的中断系统或中断机构。本节着重介绍 I/O 中断处理的相关内容，有关中断的其他内容将在第 8 章中讲述。
+\end{sourceprose}
+\subsection{程序中断方式的接口电路}\label{tang_s_5_5_3}
+\begin{sourceprose}
+为处理 I/O 中断，在 I/O 接口电路中必须配置相关的硬件线路。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item \textbf{中断请求触发器和中断屏蔽触发器}
+\end{sourcelist}
+\begin{sourceprose}
+每台外部设备都必须配置一个中断请求触发器 INTR，当其为“1”时，表示该设备向 CPU 提出中断请求。但是设备欲提出中断请求时，其设备本身必须准备就绪，即接口内的完成触发器 D 的状态必须为“1”。
+
+由于计算机应用的范围越来越广泛，向 CPU 提出中断请求的原因也越来越多，除了各种 I/O 设备外，还有其他许多突发性事件都是引起中断的因素，为此，把凡能向 CPU 提出中断请求的各种因素统称为中断源。当多个中断源向 CPU 提出中断请求时，CPU 必须坚持一个原则，即在任何瞬间只能接受一个中断源的请求。所以，当多个中断源同时提出请求时，CPU 必须对各中断源的请求进行排队，且只能接受级别最高的中断源的请求，不允许级别低的中断源中断正在运行的中断服务程序。这样，在 I/O 接口中需设置一个屏蔽触发器 MASK，当其为“1”时，表示被屏蔽，即封锁其中断源的请求。可见中断请求触发器和中断屏蔽触发器在 I/O 接口中是成对出现的。有关屏蔽的详细内容将在\TangSrcRef{364}{8.4.6 节}中讲述。
+
+此外，CPU 总是在统一的时间，即每条指令执行阶段的最后时刻，查询所有的设备是否有中断请求。
+\end{sourceprose}
+\noindent\begin{minipage}[t]{.567\linewidth}\vspace{0pt}
+\begin{sourceprose}
+综合上述各因素，可得出接口电路中的完成触发器 D、中断请求触发器 INTR、中断屏蔽触发器 MASK 和中断查询信号的关系如\FigRef{tang_f_5_37}所示。可见，仅当设备准备就绪（$\mathrm D=1$），且该设备未被屏蔽（$\mathrm{MASK}=0$）时，CPU 的中断查询信号可将中断请求触发器置“1”（$\mathrm{INTR}=1$）。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[2.] \textbf{排队器}
+\end{sourcelist}
+\begin{sourceprose}
+如上所述，当多个中断源同时向 CPU 提出请求时，CPU 只能按中断源的不同性质对其排队，给予不同等级的优先权，并按优先等级的高低予以响应。就
+\end{sourceprose}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.410\linewidth}\vspace{0pt}
+\begin{recoverytangfigure}{tang_f_5_37}{接口电路中 D、INTR、MASK 和中断查询信号的关系}
+\begin{tikzpicture}[x=.64cm,y=.73cm,font=\small]
+\draw[thick](2.40,4.06)rectangle(3.78,5.02);\node at(3.10,4.73){INTR};\node at(2.72,4.24){D};
+\draw[thick](2.36,3.06)rectangle(3.22,3.55)node[midway]{1};
+\draw[thick](2.36,2.14)rectangle(3.22,2.64)node[midway]{\&};
+\draw[thick](2.04,.62)rectangle(3.43,1.42);\node at(3.02,.98){D};\node at(2.48,1.24){Q};
+\draw[thick](5.32,3.81)rectangle(6.80,4.77);\node at(6.07,4.13){MASK};\node at(6.43,4.58){$\overline{\mathrm Q}$};
+\draw(2.72,4.06)--(2.72,3.64)circle(.071);
+\draw(2.79,3.06)--(2.79,2.74)circle(.071);
+\draw(2.51,1.42)--(2.51,2.14);
+\draw(3.01,2.14)--(3.01,1.78)--(4.43,1.78)--(4.43,5.20)--(6.43,5.20)--(6.43,4.84)circle(.067);
+\draw(.01,3.79)node[left,align=center,inner sep=0]{来自 CPU 的\\中断查询信号}--(3.51,3.79)--(3.51,4.05);
+\draw(3.42,4.05)--(3.51,4.23)--(3.60,4.05);
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}\par
+\begin{sourceprose}
+\noindent I/O 中断而言，速度越高的 I/O 设备，优先级越高，因为若 CPU 不及时响应高速 I/O 的请求，其信
+\end{sourceprose}

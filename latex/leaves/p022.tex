@@ -1,0 +1,53 @@
+\tangleaf{022}{11}
+\begin{tangparagraphs}
+例如，欲求$\sin x$的值，只能采用近似计算方法，用四则运算的式子来求得（因计算机内部没有直接完成三角函数运算的部件）。
+\[\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\frac{x^9}{9!}-\cdots\]
+又如，计算机不能直接求解开方$x$，但可用迭代公式：
+\[y_{n+1}=\sqrt{x}=\frac{1}{2}\left(y_n+\frac{x}{y_n}\right)(n=0,1,2,\cdots)\]
+\noindent 通过多次迭代，便可求得相应精度的$\sqrt{x}$值。
+\end{tangparagraphs}
+\tangheading{4}{（3）}{tang-p022-program}{编制解题程序}
+\begin{tangparagraphs}
+程序是适合于机器运算的全部步骤，编制解题程序就是将运算步骤用一一对应的机器指令描述。
+
+例如，计算$ax^2+bx+c$可分解为以下步骤。
+\end{tangparagraphs}
+\begin{sourcelist}[\protect\tangEarlyCirc{\arabic*}]
+\item 将$x$取至运算器中。
+\item 乘以$x$，得$x^2$，存于运算器中。
+\item 再乘以$a$，得$ax^2$，存于运算器中。
+\item 将$ax^2$送至存储器中。
+\item 取$b$至运算器中。
+\item 乘以$x$，得$bx$，存于运算器中。
+\item 将$ax^2$从存储器中取出与$bx$相加，得$ax^2+bx$，存于运算器中。
+\item 再取$c$与$ax^2+bx$相加，得$ax^2+bx+c$，存于运算器中。
+\end{sourcelist}
+\begin{tangparagraphs}
+可见，不包括停机、输出打印共需8步。若将上式改写成：$(ax+b)x+c$，则其步骤可简化为以下5步。
+\end{tangparagraphs}
+\begin{sourcelist}[\protect\tangEarlyCirc{\arabic*}]
+\item 将$x$取至运算器中。
+\item 乘以$a$，得$ax$，存于运算器中。
+\item 加$b$，得$ax+b$，存于运算器中。
+\item 乘以$x$，得$(ax+b)x$，存于运算器中。
+\item 加$c$，得$(ax+b)x+c$，存于运算器中。
+\end{sourcelist}
+\begin{tangparagraphs}
+将上述运算步骤写成某计算机一一对应的机器指令，就完成了运算程序的编写。
+
+设某机的指令字长为16位，其中操作码占6位，地址码占10位，如\tangEarlyXref{tang-p022-f110}{图 1.10}所示。
+\end{tangparagraphs}
+\noindent\begin{minipage}[t]{.72\linewidth}\vspace{0pt}\setlength\parindent{2em}
+操作码表示机器所执行的各种操作，如取数、存数、加、减、乘、除、停机、打印等。地址码表示参加运算的数在存储器内的位置。机器指令的操作码和地址码都采用0、1代码的组合来表示。\tangEarlyXref{tang-p023-t11}{表 1.1}列出了某机与上例有关的各条机器指令的操作码及其操作性质的对应关系。
+\end{minipage}\hfill
+\begin{minipage}[t]{.265\linewidth}\vspace{0pt}
+\begin{tangEarlyFigure}{tang-p022-f110}{1.10}{机器指令格式}
+\begin{tikzpicture}[tg]
+\draw (0,0) rectangle (3.25,.70); \draw (1.25,0)--(1.25,.70);
+\node at (.63,.35){操作码}; \node at (2.25,.35){地址码};
+\draw[<->] (0,-.21)--(1.25,-.21); \draw[<->] (1.25,-.21)--(3.25,-.21);
+\node[fill=white,inner sep=1pt] at (.63,-.21){6位};
+\node[fill=white,inner sep=1pt] at (2.25,-.21){10位};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\end{minipage}\par

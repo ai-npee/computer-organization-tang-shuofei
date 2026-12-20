@@ -1,0 +1,43 @@
+\TangLeaf{250}
+\TangHeading{（1）}{tang-p250-overflow-one-sign}{用一位符号位判断溢出}
+\begin{tangpara}
+对于加法，只有在正数加正数和负数加负数两种情况下才可能出现溢出，符号不同的两个数相加是不会溢出的。
+\end{tangpara}
+\begin{tangpara}
+对于减法，只有在正数减负数或负数减正数两种情况下才可能出现溢出，符号相同的两个数相减是不会溢出的。
+\end{tangpara}
+\begin{tangpara}下面以机器字长为 4 位（含 1 位符号位）为例，说明机器是如何判断溢出的。\end{tangpara}
+\begin{tangpara}
+机器字长为 4 位的补码所对应的真值范围为 $-8\sim+7$，运算结果一旦超过这个范围即为溢出。\TangLink{tang-p250-table-6-7}{表 6.7} 列出了四种溢出情况。
+\end{tangpara}
+\begin{tangpara}
+由于减法运算在机器中是用加法器实现的，因此可得出如下结论：不论是作加法还是减法，只要实际参加操作的两个数（减法时即为被减数和“求补”以后的减数）符号相同，结果又与原操作数的符号不同，即为溢出。
+\end{tangpara}
+\begin{tanggrid}{表\,6.7}{tang-p250-table-6-7}{补码定点运算溢出判断举例}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline
+真\quad 值&补码运算\\\hline
+$\begin{array}{r}A=5\\+B=4\\\hline A+B=9>7\end{array}$\quad 溢出&
+$\begin{array}{r@{=}l}\TB{A}&0,101\\+\TB{B}&0,100\\\hline\TB{A+B}&1,001\end{array}$\\\hline
+$\begin{array}{r}A=-5\\+B=-4\\\hline A+B=-9<-8\end{array}$\quad 溢出&
+$\begin{array}{r@{=}l}\TB{A}&1,011\\+\TB{B}&1,100\\\hline\TB{A+B}&10,111\end{array}$\\\hline
+$\begin{array}{r}A=5\\-B=-4\\\hline A-B=9>7\end{array}$\quad 溢出&
+$\begin{array}{r@{=}l}\TB{A}&0,101\\+\TB{-B}&0,100\\\hline\TB{A-B}&1,001\end{array}$\\\hline
+$\begin{array}{r}A=-5\\-B=+4\\\hline A-B=-9<-8\end{array}$\quad 溢出&
+$\begin{array}{r@{=}l}\TB{A}&1,011\\+\TB{-B}&1,100\\\hline\TB{A-B}&10,111\end{array}$\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{sourceexample}{6.12}{tang-p250-example-6-12}
+已知 $A=-\dfrac{11}{16},B=-\dfrac{7}{16}$，求 $\TB{A+B}$。
+\end{sourceexample}
+\begin{tangwork}{解：}
+由 $A=-\dfrac{11}{16}=-0.1011,B=-\dfrac{7}{16}=-0.0111$
+\end{tangwork}
+\begin{tangcontinue}得\qquad $\TB{A}=1.0101,\TB{B}=1.1001$\end{tangcontinue}
+\begin{tangcontinue}所以\qquad $\TB{A+B}=\TB{A}=1.0101$\end{tangcontinue}
+\[
+\begin{array}{r}
++\TB{B}=1.1001\\\hline
+\underset{\text{丢掉}\leftarrow}{\boxed{1}}\;0.1110
+\end{array}
+\]

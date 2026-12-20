@@ -1,0 +1,46 @@
+\TangLeaf{260}
+\begin{tangcontinue}
+乘数（当乘数位数为偶数时）的最高位前增加两个 0。这样，当乘数最高两个有效位出现“11”时，需将 $C_j$ 置“1”，再与所添补的两个 0 结合呈 001 状态，以完成加 $x^*$ 的操作（此步不必移位）。
+\end{tangcontinue}
+\begin{sourceexample}{6.18}{tang-p260-example-6-18}
+设 $x=0.111111,y=-0.111001$，用原码两位乘求 $\TR{x\cdot y}$。
+\end{sourceexample}
+\begin{tangwork}{解：}
+① 数值部分的计算如\TangLink{tang-p260-table-6-12}{表 6.12} 所示，其中
+\end{tangwork}
+\[
+x^*=0.111111,\TB{-x^*}=1.000001,2x^*=1.111110,y^*=0.111001
+\]
+\begin{tanggrid}{表\,6.12}{tang-p260-table-6-12}{\TangLink{tang-p260-example-6-18}{例 6.18} 原码两位乘数值部分的运算过程}
+\small\renewcommand{\arraystretch}{1.00}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.22\linewidth}|>{\raggedright\arraybackslash}p{.16\linewidth}|c|X}\hline
+部分积&乘数 $y^*$&$C_j$&\centering\arraybackslash 说\quad 明\\\hline
+$000.000000$&$001110\underline{01}$&$\underline{0}$&开始，部分积为 0，$C_j=0$\\
+$+000.111111$&&&根据 $y_{n-1}y_nC_j=010$，加 $x^*$，保持 $C_j=0$\\\hline
+$000.111111$&&&\\
+$000.001111$&$110011\underline{10}$&$\underline{0}$&$\rightarrow2$ 位，得新的部分积，乘数同时 $\rightarrow2$ 位\\
+$+001.111110$&&&根据“100”加 $2x^*$，保持 $C_j=0$\\\hline
+$010.001101$&$11$&&\\
+$000.100011$&$011100\underline{11}$&$\underline{0}$&$\rightarrow2$ 位，得新的部分积，乘数同时 $\rightarrow2$ 位\\
+$+111.000001$&&&根据“110”减 $x^*$（即加 $\TB{-x^*}$），$C_j$ 置“1”\\\hline
+$111.100100$&$0111$&&\\
+$111.111001$&$000111\underline{00}$&$\underline{1}$&$\rightarrow2$ 位，得新的部分积，乘数同时 $\rightarrow2$ 位\\
+$+000.111111$&&&根据“001”加 $x^*$，$C_j$ 置“0”\\\hline
+$000.111000$&$000111$&&形成最终结果\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangpara}② 乘积符号的确定：\end{tangpara}
+\[
+x_0\oplus y_0=0\oplus1=1
+\]
+\begin{tangcontinue}故\qquad $\TR{x\cdot y}=1.111000000111$\end{tangcontinue}
+\begin{tangpara}
+不难理解，当乘数为偶数时，需做 $n/2$ 次移位，最多做 $n/2+1$ 次加法。当乘数为奇数时，乘数高位前可只增加一个“0”，此时需做 $n/2+1$ 次移位（最后一步移一位），最多需做 $n/2+1$ 次加法。
+\end{tangpara}
+\begin{tangpara}
+虽然两位乘法可提高乘法速度，但它仍基于重复相加和移位的思想，而且随着乘数位数的增加，重复次数增多，仍然影响乘法速度的进一步提高。采用并行阵列乘法器可大大提高乘法速度。有关阵列乘法器的内容可参见附录 6B。
+\end{tangpara}
+\begin{tangpara}
+原码乘法实现比较容易，但由于机器都采用补码作加减运算，倘若做乘法前再将补码转换成原码，相乘之后又要将负积的原码变为补码形式，这样增添了许多操作步骤，反而使运算复杂。为此，有不少机器直接用补码相乘，机器里配置实现补码乘法的乘法器，避免了码制的转换，提高了机器效率。
+\end{tangpara}
+\TangHeading{4.}{tang-p260-twos-complement-multiply}{补码乘法}

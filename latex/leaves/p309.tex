@@ -1,0 +1,40 @@
+\TangLeaf{309}
+\begin{tangpara}
+以绝对值整数除法为例，第一步检查是否溢出，由第一行完成 $X_1X_2X_3-Y_1Y_2Y_3$ 操作，故控制电位 $P=1$。减法用 $\TB X+\TB{-|Y|}$ 实现，正好用 $P=1$ 作为第一行末位 CAS 的进位输入。由于 $X<Y$，所以相减后符号位的进位输出为 0，即商为 0，表示未溢出，除法可继续进行。此商接到第二行的 $P$ 端，决定第二行作加法。同理每个当前商反馈到下一行，决定下一行是作加法还是减法，满足“上商 1 作减法，上商 0 作加法”的运算规则。
+\end{tangpara}
+\phantomsection\label{tang-p309-example}
+\begin{tangwork}{例}
+设 $x=101001,y=111$，用阵列除法器计算 $x\div y$。
+\end{tangwork}
+\begin{tangwork}{解：}
+$\TB{x^*}=0,101001$；$\TB{y^*}=0,111$；$\TB{-y^*}=1,001$
+\end{tangwork}
+\par\noindent
+{\renewcommand\arraystretch{1.46}
+\begin{tabular*}{.992\linewidth}{@{}l@{\extracolsep{\fill}}clll@{}}
+\hline
+被除数 $x$ & & $0,101001$ & 商 & 控制端\\
+减除数 $y$ & $+$ & $1,001$ & & $P=1$\\ \hline
+余数为负 & & $1,110001$ & $Q_0=0$\qquad 未溢出 & $P=0$\\
+余数左移 & & $1,10001$ & &\\
+加除数 & $+$ & $0,111$ & &\\ \hline
+余数为正 & & $0,01101$ & $Q_1=1$ & $P=1$\\
+余数左移 & & $0,1101$ & &\\
+减除数 & $+$ & $1,001$ & &\\ \hline
+余数为负 & & $1,1111$ & $Q_2=0$ & $P=0$\\
+余数左移 & & $1,111$ & &\\
+加除数 & $+$ & $0,111$ & &\\ \hline
+ & & $0,110$ & $Q_3=1$ &\\
+\end{tabular*}}\par
+\medskip
+\begin{tangcontinue}
+故商为 $Q_1Q_2Q_3=101$；余数为 $R_4R_5R_6=110$。
+\end{tangcontinue}
+
+\medskip
+\pdfbookmark[1]{附录6C 74181 逻辑电路}{tang-p309-app6c-bookmark}
+\TangHeading{附录 6C}{tang-p309-app6c}{74181 逻辑电路}
+\medskip
+\begin{tangpara}
+\TangLink{tang-p310-fig6-30}{图 6.30} 所示是 74181 ALU 的负逻辑电路，其逻辑关系如\TangLink{tang-absent-tab6-32}{表 6.32} 所示。
+\end{tangpara}

@@ -1,0 +1,38 @@
+\TangLeaf{320}
+\begin{itemize}[nosep,leftmargin=0pt,itemindent=3.1em,labelsep=.55em]
+\item 子程序可在多处被调用。
+\item 子程序调用可出现在子程序中，即允许子程序嵌套。
+\item 每个 CALL 指令都对应一条 RETURN 指令。
+\end{itemize}
+\begin{tangpara}
+由于可以在许多处调用子程序，因此，CPU 必须记住返回地址，使子程序能准确返回。返回地址可存放在以下 3 处。
+\end{tangpara}
+\begin{itemize}[nosep,leftmargin=0pt,itemindent=3.1em,labelsep=.55em]
+\item 寄存器内。机器内设有专用寄存器，专门用于存放返回地址。
+\item 子程序的入口地址内。
+\item 栈顶内。现代计算机都设有堆栈，执行 RETURN 指令后，便可自动从栈顶内取出应返回的地址。
+\end{itemize}
+\begin{tangpara}（4）陷阱（Trap）与陷阱指令\end{tangpara}
+\begin{tangpara}
+陷阱其实是一种意外事故的中断。例如，机器在运行中，可能会出现电源电压不稳定、存储器校验出差错、输入输出设备出现了故障、用户使用未被定义的指令、除数出现为 0、运算结果溢出以及特权指令等种种意外事件，致使计算机不能正常工作。此刻必须及时采取措施，否则将影响整个系统的正常运行。因此，一旦出现意外故障，计算机就发出陷阱信号，暂停当前程序的执行，转入故障处理程序进行相应的故障处理。
+\end{tangpara}
+\begin{tangpara}
+计算机的陷阱指令一般不提供给用户直接使用，而作为隐指令（即指令系统中不提供的指令），在出现意外故障时，由 CPU 自动产生并执行。也有的机器设置供用户使用的陷阱指令或“访管”指令，利用它完成系统调用和程序请求。例如，IBM PC（Intel 8086）的软中断 INT TYPE（TYPE 是 8 位常数，表示中断类型），其实就是直接提供给用户使用的陷阱指令，用来完成系统调用。
+\end{tangpara}
+\begin{tangpara}\textbf{5. 输入输出}\end{tangpara}
+\begin{tangpara}
+对于 I/O 单独编址的计算机而言，通常设有输入输出指令，它完成从外设中的寄存器读入一个数据到 CPU 的寄存器内，或将数据从 CPU 的寄存器输出至某外设的寄存器中。
+\end{tangpara}
+\begin{tangpara}\textbf{6. 其他}\end{tangpara}
+\begin{tangpara}
+其他包括等待指令、停机指令、空操作指令、开中断指令、关中断指令、置条件码指令等。
+\end{tangpara}
+\begin{tangpara}
+为了适应计算机的信息管理、数据处理及办公自动化等领域的应用，有的计算机还设有非数值处理指令。如字符串传送、字符串比较、字符串查询及字符串转换等。
+\end{tangpara}
+\begin{tangpara}
+在多用户、多任务的计算机系统中，还设有特权指令，这类指令只能用于操作系统或其他系统软件，用户是不能使用的。
+\end{tangpara}
+\begin{tangpara}
+在有些大型或巨型机中，还设有向量指令，可对整个向量或矩阵进行求和、求积运算。在多处理器系统中还配有专门的多处理机指令。
+\end{tangpara}

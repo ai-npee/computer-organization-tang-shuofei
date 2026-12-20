@@ -1,0 +1,41 @@
+\TangLeaf{269}
+\begin{tangcontinue}故\quad $\TB{x\cdot y}=1.11001001$\end{tangcontinue}
+\begin{tangpara}
+由 \TangLink{tang-p268-table-6-19}{表 6.19} 可见，与补码一位乘相比（参见 \TangLink{tang-p265-table-6-16}{表 6.16} 和 \TangLink{tang-p266-table-6-17}{表 6.17}），补码两位乘的部分积多取 1 位符号位（共 3 位），乘数也多取 1 位符号位（共 2 位），这是由于乘数每次右移 2 位，且用 3 位判断，故采用双符号位更便于硬件实现。可见，当乘数数值位为偶数时，乘数取 2 位符号位，共需作 $n/2$ 次移位，最多作 $n/2+1$ 次加法，最后一步不移位；当 $n$ 为奇数时，可补 0 变为偶数位，以简化逻辑操作。也可对乘数取 1 位符号位，此时共进行 $n/2+1$ 次加法运算和 $n/2+1$ 次移位（最后一步移一位）。
+\end{tangpara}
+\begin{tangpara}
+对于整数补码乘法，其过程与小数补码乘法完全相同。为了区别于小数乘法，在书写上将符号位和数值位中间的“.”改为“,”即可。
+\end{tangpara}
+\TangHeading{6.3.4}{tang-p269-division}{\large 除法运算}
+\TangHeading{1.}{tang-p269-long-division}{分析笔算除法}
+\begin{tangpara}
+以小数为例，设 $x=-0.1011$，$y=0.1101$，求 $x/y$。
+\end{tangpara}
+\begin{tangpara}
+笔算除法时，商的符号心算而得：负正得负。其数值部分的运算如下面的竖式所示。
+\end{tangpara}
+\[
+\begin{array}{@{}r@{\ }l@{\qquad}l}
+&0.1101&\\\cline{2-2}
+0.1101\big)&0.10110&\\
+&0.01101&2^{-1}\cdot y\\\cline{2-2}
+&0.010010&\\
+&0.001101&2^{-2}\cdot y\\\cline{2-2}
+&0.00010100&\\
+&0.00001101&2^{-4}\cdot y\\\cline{2-2}
+&0.00000111&
+\end{array}
+\]
+\begin{tangcontinue}所以\qquad 商 $x/y=-0.1101$，余数 $=0.00000111$\end{tangcontinue}
+\begin{tangpara}其特点可归纳如下：\end{tangpara}
+\begin{tangcircled}
+\item 每次上商都是由心算来比较余数（被除数）和除数的大小，确定商为“1”还是“0”。
+\item 每做一次减法，总是保持余数不动，低位补 0，再减去右移后的除数。
+\item 上商的位置不固定。
+\item 商符单独处理。
+\end{tangcircled}
+\begin{tangpara}如果将上述规则完全照搬到计算机内，实现起来有一定困难，主要问题如下：\end{tangpara}
+\begin{tangcircled}
+\item 机器不能“心算”上商，必须通过比较被除数（或余数）和除数绝对值的大小来确定商值，即 $|x|-|y|$，若差为正（够减）上商 1，差为负（不够减）上商 0。
+\item 按照每次减法总是保持余数不动低位补 0，再减去右移后的除数这一规则，则要求加法器的位数必须为除数的两倍。仔细分析发现，右移除数可以用左移余数的方法代替，其运算结果是
+\end{tangcircled}

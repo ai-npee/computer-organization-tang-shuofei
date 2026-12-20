@@ -1,0 +1,46 @@
+\TRLeaf{366}{355}
+\begin{TRItems}[2]
+\item 非流水线时空图如\TRRef{tang-p366-fig819}{图\,8.19(b)} 所示。假设一个时间单位为一个时钟周期，则每隔\,4\,个时钟周期才有一个输出结果。
+\item 流水线时空图如\TRRef{tang-p366-fig819}{图\,8.19(c)} 所示。由图中可见，第一条指令出结果需要\,4\,个时钟周期。当流水线满载时，以后每一个时钟周期可以出一个结果，即执行完一条指令。
+\end{TRItems}
+\begin{TRFigure}{tang-p366-fig819}{8.19}{例\,8.1\,答图}
+\begin{tikzpicture}[x=.48cm,y=.49cm,font=\scriptsize]
+\node[left] at (0,0){入};
+\draw[ar] (0,0)--(1.32,0);
+\foreach[count=\i from 0] \n in {IF,ID,EX,WR}{
+  \TRField{1.32+2.11*\i}{-.29}{1.11}{.58}{\n}
+  \ifnum\i<3\draw[ar] (2.43+2.11*\i,0)--++(1,0);\fi
+}
+\node at (4.90,-1.08){(a)\quad 指令周期流程};
+\end{tikzpicture}\par\smallskip
+\begin{tikzpicture}[x=.46cm,y=.48cm,font=\scriptsize]
+\draw[step=1] (0,0) grid (8,4);
+\draw[ar] (0,0)--(0,5.16) node[left]{空间 $S$};
+\draw[ar] (0,0)--(10.35,0) node[below left]{时间 $T$};
+\foreach[count=\i from 0] \n in {IF,ID,EX,WR}{\node[left] at (0,\i+.5){\n};}
+\foreach \i in {1,...,8}\node[below] at (\i,0){\i};
+\foreach \i in {0,...,3}{\fill[pattern=north east lines] (\i+.12,\i+.12) rectangle ++(.76,.76);\fill[pattern=north east lines] (\i+4.12,\i+.12) rectangle ++(.76,.76);}
+\foreach \x/\i in {4/1,8/2}\draw[ar] (\x,4)--(\x,5.10) node[left]{$I_{\i}$};
+\node at (4.10,-1.29){(b)\quad 非流水线时空图};
+\end{tikzpicture}\par\smallskip
+\begin{tikzpicture}[x=.43cm,y=.48cm,font=\scriptsize]
+\draw[step=1] (0,0) grid (13,4);
+\draw[ar] (0,0)--(0,5.16) node[left]{空间 $S$};
+\draw[ar] (0,0)--(15.2,0) node[below left]{时间 $T$};
+\foreach[count=\i from 0] \n in {IF,ID,EX,WR}{\node[left] at (0,\i+.5){\n};}
+\foreach \i in {1,...,13}\node[below] at (\i,0){\i};
+\foreach \i in {0,...,3}{\fill[pattern=north east lines] (\i+.12,\i+.12) rectangle ++(.76,.76);\fill[pattern=north east lines] (\i+1.12,\i+.12) rectangle ++(.76,.76);}
+\foreach \i in {1,...,10}\draw[ar] (\i+3,4)--(\i+3,5.1) node[left,inner sep=.3pt]{$I_{\i}$};
+\node at (6.4,-1.31){(c)\quad 标准流水线时空图};
+\end{tikzpicture}
+\end{TRFigure}
+
+\begin{TRItems}[4]
+\item 由\TRRef{tang-p366-fig819}{图\,8.19(c)} 所示的\,10\,条指令进入流水线的时空图可见，在\,13\,个时钟周期结束时，CPU 执行完\,10\,条指令，故实际吞吐率为
+\[
+ 10/(100\ \mathrm{ns}\times13)\approx0.77\times10^7\ \text{条指令/秒}
+\]
+\item 在流水处理器中，当任务饱满时，指令不断输入流水线，不论是几级流水线，每隔一个时钟周期都输出一个结果。对于本题四级流水线而言，处理\,10\,条指令所需的时钟周期数为 $T_4=4+(10-1)=13$，而非流水线处理\,10\,条指令需 $4\times10=40$ 个时钟周期，故该流水处理器的加速比为 $40\div13\approx3.08$。
+\end{TRItems}
+\TRHeading{tang-p366-sec834}{8.3.4\quad 流水线中的多发技术}{2}
+流水线技术使计算机系统结构产生重大革新，为了进一步发展，除了采用好的指令调度算

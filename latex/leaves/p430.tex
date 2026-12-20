@@ -1,0 +1,53 @@
+\tangpage{419}
+\noindent\hspace*{2em}\begin{tabular}{@{}l@{\qquad}r@{\ }l@{\qquad}l@{}}
+\phantom{其中，}& 第 16 位 & 表示控制 & Ad（IR）$\to$PC\\
+& 第 17 位 & 表示控制 & $\mathrm{A}_0\cdot$Ad（IR）$+\overline{\mathrm{A}}_0\cdot$（PC）$\to$PC
+\end{tabular}
+\tangnumsub{编写微指令码点}
+
+\tangtref{tang_t_10_3}{10.3} 列出了对应 10 条机器指令的微指令码点。表中空格中“0”省略。
+
+\begin{tangtable}{tang_t_10_3}{对应 10 条机器指令的微指令码点}
+\begin{tikzpicture}[x=3.95mm,y=5.92mm,font=\small,line width=.38pt]
+\draw (-9,0)--(30,0) (-9,22)--(30,22);
+\draw (-5,0)--(-5,22) (0,0)--(0,22) (24,20)--(24,21);
+\draw (0,21)--(30,21) (-9,20)--(30,20) (-9,19)--(30,19);
+\foreach \x in {1,...,29}{\draw(\x,0)--(\x,20);}
+\foreach \y in {1,2,5,8,11,12,13,14,15,16}{\draw(-9,\y)--(30,\y);}
+\foreach \y in {3,4,6,7,9,10,17,18}{\draw(-5,\y)--(30,\y);}
+\node[align=center]at(-7.0,21){微程序\\名称};
+\node[align=center]at(-2.5,21){微指令地址\\（八进制）};
+\node at(15,21.52){微指令（二进制代码）};
+\node at(12,20.54){操作控制字段};\node at(27,20.54){顺序控制字段};
+\foreach \x in {0,...,29}{\node[inner sep=0pt] at(\x+.5,19.51){\fontsize{7.8bp}{8bp}\selectfont\x};}
+\foreach \y/\name in {17.5/取指,15.5/CLA,14.5/COM,13.5/SHR,12.5/CSL,11.5/STP,9.5/ADD,6.5/STA,3.5/LDA,1.5/JMP,.5/BAN}{\node at(-7,\y){\name};}
+\def\tangbitrow#1#2#3{\node at(-2.5,#1){#2};\foreach \x in {#3}{\node at(\x+.5,#1){1};}}
+\tangbitrow{18.5}{00}{0,1,29}
+\tangbitrow{17.5}{01}{2,3,28}
+\tangbitrow{16.5}{02}{4}
+\tangbitrow{15.5}{03}{5}
+\tangbitrow{14.5}{04}{6}
+\tangbitrow{13.5}{05}{7}
+\tangbitrow{12.5}{06}{8}
+\tangbitrow{11.5}{07}{9}
+\tangbitrow{10.5}{10}{1,10,26,29}
+\tangbitrow{9.5}{11}{2,26,28}
+\tangbitrow{8.5}{12}{11}
+\tangbitrow{7.5}{13}{10,12,26,27}
+\tangbitrow{6.5}{14}{13,26,27,29}
+\tangbitrow{5.5}{15}{14}
+\tangbitrow{4.5}{16}{1,10,26,27,28,29}
+\tangbitrow{3.5}{17}{2,25}
+\tangbitrow{2.5}{20}{15}
+\tangbitrow{1.5}{21}{16}
+\tangbitrow{.5}{22}{17}
+\foreach \x in {24,...,29}{\node at(\x+.5,16.5){$\times$};}
+\end{tikzpicture}
+\end{tangtable}
+
+\medskip
+在确定微指令格式及其字长的过程中，还可将一些微操作命令合用一位代码来控制，这样可大大压缩微指令的操作控制字段，缩短微指令字长。
+
+\begin{tangexample}
+某机有 5 条微指令，每条微指令发出的控制信号如\tangtref{tang_t_10_4}{10.4} 所示。采用直接控制
+\end{tangexample}

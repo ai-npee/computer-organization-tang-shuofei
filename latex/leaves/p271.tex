@@ -1,0 +1,35 @@
+\TangLeaf{271}
+\begin{tanggrid}{\TangLink{tang-p270-table-6-20}{续表}}{tang-p271-table-6-20-cont}{}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.29\linewidth}|>{\centering\arraybackslash}p{.24\linewidth}|X}\hline
+被除数（余数）&商&\centering\arraybackslash 说\qquad 明\\\hline
+$1.1110$&$0$&余数为负，上商“0”\\
+$+0.1101$&&恢复余数 $+\TB{y^*}$\\\hline
+$0.1011$&&被恢复的被除数\\
+$1.0110$&$0$&$\leftarrow1$ 位\\
+$+1.0011$&&$+\TB{-y^*}$（减去除数）\\\hline
+$0.1001$&$01$&余数为正，上商“1”\\
+$1.0010$&$01$&$\leftarrow1$ 位\\
+$+1.0011$&&$+\TB{-y^*}$（减去除数）\\\hline
+$0.0101$&$011$&余数为正，上商“1”\\
+$0.1010$&$011$&$\leftarrow1$ 位\\
+$+1.0011$&&$+\TB{-y^*}$（减去除数）\\\hline
+$1.1101$&$0110$&余数为负，上商“0”\\
+$+0.1101$&&恢复余数 $+\TB{y^*}$\\\hline
+$0.1010$&&被恢复的余数\\
+$1.0100$&$0110$&$\leftarrow1$ 位\\
+$+1.0011$&&$+\TB{-y^*}$（减去除数）\\\hline
+$0.0111$&$01101$&余数为正，上商“1”\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangcontinue}故\quad 商值为 $0.1101$\end{tangcontinue}
+\begin{tangpara}商的符号位为\end{tangpara}
+\[ x_0\oplus y_0=1\oplus1=0 \]
+\noindent 所以\hfill$\displaystyle\TR{\frac{x}{y}}=0.1101$\hfill\strut\par
+\begin{tangpara}
+由此例可见，共左移（逻辑左移）4 次，上商 5 次，第一次上的商在商的整数位上，这对小数除法而言，可用它作溢出判断。即当该位为“1”时，表示此除法溢出，不能进行，应由程序进行处理；当该位为“0”时，说明除法合法，可以进行。
+\end{tangpara}
+\begin{tangpara}
+在恢复余数法中，每当余数为负时，都需恢复余数，这就延长了机器除法的时间，操作也很不规则，对线路结构不利。加减交替法可克服这些缺点。
+\end{tangpara}
+\TangHeading{（2）}{tang-p271-nonrestoring-division}{加减交替法}

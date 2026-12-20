@@ -1,0 +1,40 @@
+\TRLeaf{359}{348}
+\begin{TRFigure}{tang-p359-fig815}{8.15}{指令六级流水时序}
+\begin{tikzpicture}[x=.42cm,y=.51cm,font=\scriptsize]
+\node[left] at (0,2.15){时间}; \draw[ar] (0,2.15)--(7,2.15) node[right]{$t$};
+\node[left,align=center] at (0,1.02){时间\\单元};
+\draw (0,1) -- (14,1);
+\foreach \x [evaluate=\x as \n using int(\x+1)] in {0,...,13}{
+ \draw (\x,1)--(\x,1.67);
+ \node at (\x+.5,1.34){\n};
+}
+\draw (14,1)--(14,1.67);
+\foreach \x in {0,...,14}\draw[dashed] (\x,.68)--(\x,-8.58);
+\foreach \i [evaluate=\i as \y using 1-\i] in {1,...,9}{
+ \node[left] at (0,\y){指令\,\i};
+ \foreach[count=\j from 0] \n in {FI,DI,CO,FO,EI,WO}{
+  \draw[ar] (\i+\j-1,\y-.29)--(\i+\j,\y-.29) node[midway,above,inner sep=.4pt]{\n};
+ }
+}
+\end{tikzpicture}
+\end{TRFigure}
+
+\TRHeading{tang-p359-sec832}{8.3.2\quad 影响流水线性能的因素}{2}
+要使流水线具有良好的性能，必须设法使流水线能畅通流动，即必须做到充分流水，不发生断流。但通常由于在流水过程中会出现三种相关，使流水线不断流实现起来很困难，这三种相关是结构相关、数据相关和控制相关。
+
+结构相关是当多条指令进入流水线后，硬件资源满足不了指令重叠执行的要求时产生的。数据相关是指令在流水线中重叠执行时，当后继指令需要用到前面指令的执行结果时发生的。控制相关是当流水线遇到分支指令和其他改变 PC 值的指令时引起的。
+
+为了讨论方便起见，假设流水线由\,5\,段组成，它们分别是取指令（IF）、指令译码/读寄存器（ID）、执行/访存有效地址计算（EX）、存储器访问（MEM）、结果写回寄存器（WB）。
+
+不同类型指令在各流水段的操作是不同的，\TRRef{tang-p359-tab81}{表\,8.1} 列出了 ALU 类指令、访存类（取数、存数）指令和转移类指令在各流水段中所进行的操作。
+\begin{TRTable}{tang-p359-tab81}{8.1}{不同类型指令在各流水段中所进行的操作}
+\renewcommand\arraystretch{1.22}
+\begin{tabularx}{.985\linewidth}{|c|*{3}{>{\centering\arraybackslash}X|}}
+\hline
+流水段 & \multicolumn{3}{c|}{指\quad 令}\\ \cline{2-4}
+ & ALU & 取/存 & 转移\\\hline
+IF & 取指 & 取指 & 取指\\\hline
+ID & \shortstack{译码\\读寄存器堆} & \shortstack{译码\\读寄存器堆} & \shortstack{译码\\读寄存器堆}\\\hline
+EX & 执行 & 计算访存有效地址 & \shortstack{计算转移目标地址，\\设置条件码}\\\hline
+\end{tabularx}
+\end{TRTable}

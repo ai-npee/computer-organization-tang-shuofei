@@ -1,0 +1,44 @@
+\Tleaf{089}
+\begin{Tbody}{10.21}{15.95}
+\begin{Tfigure}{4.13}{tang-p089-fig4-13}{2114 RAM 芯片结构示意图}
+\begin{tikzpicture}[x=1.01mm,y=1.03mm,font=\small]
+\draw (0,42) rectangle (5.4,62) (15.6,42) rectangle (35.6,62);
+\node[align=center] at (2.7,52){行\\选\\择};
+\node[align=center] at (25.6,52){\(64\times64\)\\存储矩阵};
+\foreach \y/\i in {60/8,57/7,54/6,51/5,48/4,45/3}{\draw (-9.7,\y)--(0,\y);\node[left,inner sep=.7pt] at (-9.7,\y){\(A_\i\)};}
+\foreach \y/\s in {59.6/0,56.3/1,44.9/63}{\draw (5.4,\y)--(15.6,\y);\node[above left,inner sep=.5pt] at (14.9,\y){\s};}
+\node at (12.9,51.4){\(\vdots\)};
+\draw (0,24) rectangle (5.4,39) (15.6,24) rectangle (35.6,39) (15.6,31.5)--(35.6,31.5) (46.2,24) rectangle (51.6,39);
+\node[align=center] at (2.7,31.5){输\\入\\三\\态};
+\node[align=center] at (48.9,31.5){输\\出\\三\\态};
+\node at (25.6,35.2){列 I/O 电路};\node at (25.6,27.6){列选择};
+\foreach \x/\i in {18.5/9,23.1/2,27.9/1,32.6/0}{\draw (\x,24)--(\x,18.9);\node[below] at (\x,18.9){\(A_\i\)};}
+\foreach \i [count=\j from 0] in {4,3,2,1}{
+ \pgfmathsetmacro\yy{36.6-3.16*\j}
+ \pgfmathsetmacro\zz{37.1-1.47*\j}
+ \pgfmathsetmacro\xx{-8.25+1.98*\j}
+ \pgfmathsetmacro\u{60.5-2.2*\j}
+ \pgfmathsetmacro\v{6.5+1.95*\j}
+ \draw (-10.4,\yy)--(0,\yy) (5.4,\zz)--(15.6,\zz) (35.6,\zz)--(46.2,\zz);
+ \node[left,inner sep=.65pt] at (-10.4,\yy){\(\mathrm{I/O}_{\i}\)};
+ \draw (51.6,\yy)--(\u,\yy)--(\u,\v)--(\xx,\v)--(\xx,\yy);
+ \fill (\xx,\yy) circle (.42);
+}
+\foreach \y in {-5,-12}{
+ \draw (-10.6,\y-2.1) rectangle (-7,\y+2.1);\node[inner sep=.3pt] at (-8.8,\y){\&};
+ \draw (-11.1,\y+1.3) circle (.43) (-11.1,\y-1.3) circle (.43);
+}
+\draw (-7,-5)--(2.7,-5)--(2.7,24) (-7,-12)--(49,-12)--(49,24);
+\draw (-17,-3.7)--(-11.55,-3.7) (-15,-3.7)--(-15,-11)--(-11.55,-11);
+\draw (-17,-13.3)--(-11.55,-13.3) (-13,-13.3)--(-13,-6.3)--(-11.55,-6.3);
+\node[left] at (-17,-3.7){\(\overline{\mathrm{CS}}\)};\node[left] at (-17,-13.3){\(\overline{\mathrm{WE}}\)};
+\fill (-15,-3.7) circle (.46); \fill (-13,-13.3) circle (.46);
+\end{tikzpicture}
+\end{Tfigure}
+2114 RAM 芯片内的存储矩阵结构如图 \Tref{tang-p090-fig4-14}{4.14} 所示。其中每一个小方块均为一个由 6 个 MOS 管组成的基本单元电路，排列成 \(64\times64\) 矩阵，64 列对应 64 对 \(T_7\)、\(T_8\) 管。又将 64 列分成 4 组，每组包含 16 列，并与一个读/写电路相连，读/写电路受 \(\overline{\mathrm{WE}}\) 和 \(\overline{\mathrm{CS}}\) 控制，4 个读/写电路对应 4 根数据线 \(\mathrm{I/O}_1\sim\mathrm{I/O}_4\)。由图中可见，行地址经译码后可选中某一行；列地址经译码后可选中 4 组中的对应列，共 4 列。
+
+当对某个基本单元电路进行读/写操作时，必须被行、列地址共同选中。例如，当 \(A_9\sim A_0\) 为全 0 时，对应行地址 \(A_8\sim A_3\) 为 000000，列地址 \(A_9\)、\(A_2\)、\(A_1\)、\(A_0\) 也为 0000，则第 0 行的第 0、16、32、48 这 4 个基本单元电路被选中。此刻，若做读操作，则 \(\overline{\mathrm{CS}}\) 为低电平，\(\overline{\mathrm{WE}}\) 为高电平，在读/写电路的输出端 \(\mathrm{I/O}_1\sim\mathrm{I/O}_4\) 便输出第 0 行的第 0、16、32、48 这 4 个基本单元电路所存的信息。若做写操作，将写入信息送至 \(\mathrm{I/O}_1\sim\mathrm{I/O}_4\) 端口，并使 \(\overline{\mathrm{CS}}\) 为低电平、\(\overline{\mathrm{WE}}\) 为低电平，同样这 4 个输入信息将分别写入到第 0 行的第 0、16、32、48 这 4 个单元之中。
+\Ttopic{（3）}{静态 RAM 读/写时序}
+\Ttopic{1）}{读周期时序}
+图 \Tref{tang-p090-fig4-15}{4.15} 是 2114 RAM 芯片读周期时序，在整个读周期中 \(\overline{\mathrm{WE}}\) 始终为高电平（故图中省略）。读周期 \(t_{\rm RC}\) 是指对芯片进行两次连续读操作的最小间隔时间。读时间 \(t_{\rm A}\) 表示从地址有效到数据稳定所需的时间，显然读时间小于读周期。图中 \(t_{\rm CO}\) 是从片选有效到输出稳定的时间。可见只有当地址有效经 \(t_{\rm A}\) 后，且当片选有效经 \(t_{\rm CO}\) 后，数据才能稳定输出，这两者必须同时具备。根据 \(t_{\rm A}\) 和 \(t_{\rm CO}\) 的值，便可知当地址有效后，经 \(t_{\rm A}-t_{\rm CO}\) 时间必须给出片选有效信号，否则信号不能出现在数据线上。
+\end{Tbody}

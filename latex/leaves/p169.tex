@@ -1,0 +1,57 @@
+\RecoveryTangPage{158}
+\begin{sourceprose}
+通道是用来负责管理 I/O 设备以及实现主存与 I/O 设备之间交换信息的部件，可以视为一种具有特殊功能的处理器。通道有专用的通道指令，能独立地执行用通道指令所编写的输入输出程序，但不是一个完全独立的处理器。它依据 CPU 的 I/O 指令进行启动、停止或改变工作状态，是从属于 CPU 的一个专用处理器。依赖通道管理的 I/O 设备在与主机交换信息时，CPU 不直接参与管理，故提高了 CPU 的资源利用率。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[4.] \textbf{具有 I/O 处理机的阶段}
+\end{sourcelist}
+\begin{sourceprose}
+输入输出系统发展到第四阶段，出现了 I/O 处理机。I/O 处理机又称为外围处理机（Peripheral Processor），它基本独立于主机工作，既可完成 I/O 通道要完成的 I/O 控制，又可完成码制变换、格式处理、数据块检错、纠错等操作。具有 I/O 处理机的输入输出系统与 CPU 工作的并行性更高，这说明 I/O 系统对主机来说具有更大的独立性。
+
+本章主要介绍第二阶段的输入输出系统，有关通道及 I/O 处理机管理 I/O 系统的内容将在“计算机体系结构”课程中讲述。
+\end{sourceprose}
+\subsection{输入输出系统的组成}
+\begin{sourceprose}
+输入输出系统由 I/O 软件和 I/O 硬件两部分组成。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item \textbf{I/O 软件}
+\end{sourcelist}
+\begin{sourceprose}
+输入输出系统软件的主要任务如下：
+\end{sourceprose}
+\begin{sourcelist}[\protect\TangCircle{\arabic*}]
+\item 将用户编制的程序（或数据）输入主机内。
+\item 将运算结果输送给用户。
+\item 实现输入输出系统与主机工作的协调等。
+\end{sourcelist}
+\begin{sourceprose}
+不同结构的输入输出系统所采用的软件技术差异很大。一般而言，当采用接口模块方式时，应用机器指令系统中的 I/O 指令及系统软件中的管理程序便可使 I/O 设备与主机协调工作。当采用通道管理方式时，除 I/O 指令外，还必须有通道指令及相应的操作系统。即使都采用操作系统，不同的机器其操作系统的复杂程度差异也是很大的。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item \textbf{I/O 指令}
+\end{sourcelist}
+\begin{sourceprose}
+I/O 指令是机器指令的一类，其指令格式与其他指令既有相似之处，又有所不同。I/O 指令
+\end{sourceprose}
+\noindent\begin{minipage}[t]{.69\linewidth}
+\begin{sourceprose}
+\noindent 可以和其他机器指令的字长相等，但它还应该能反映 CPU 与 I/O 设备交换信息的各种特点，如它必须反映出对多台 I/O 设备的选择，以及在完成信息交换过程中，对不同设备应做哪些具体操作等。\FigRef{tang_f_5_4} 示意了 I/O 指令的一般格式。
+\end{sourceprose}
+\end{minipage}\hfill\begin{minipage}[t]{.29\linewidth}
+\vspace{0pt}
+\begin{recoverytangfigure}{tang_f_5_4}{I/O 指令的一般格式}
+\begin{tikzpicture}[font=\small]
+\draw(0,0)rectangle(3.91,.71) (1.24,0)--(1.24,.71) (2.67,0)--(2.67,.71);
+\node at(.62,.355){操作码};\node at(1.955,.355){命令码};\node at(3.29,.355){设备码};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}
+\begin{sourceprose}
+图中的操作码字段可作为 I/O 指令与其他指令（如访存指令、算逻指令、控制指令等）的判别代码；命令码体现 I/O 设备的具体操作；设备码是多台 I/O 设备的选择码。
+
+I/O 指令的命令码一般可表述如下几种情况。
+\end{sourceprose}
+\begin{sourcebullets}
+\item 将数据从 I/O 设备输入主机。例如，将某台设备接口电路的数据缓冲寄存器中的数据读
+\end{sourcebullets}

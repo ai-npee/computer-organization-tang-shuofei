@@ -1,0 +1,57 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tangback}[2026/12/19 Tang Shuo-fei text proof style]
+\RequirePackage{booksemantic,geometry,fancyhdr,tabularx}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\hypersetup{hidelinks,pdfauthor={唐朔飞},pdftitle={计算机组成原理（第2版）}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\newcommand{\TangOddHead}{第\,5\,章\quad 输入输出系统}
+\newcommand{\TangEvenHead}{第\,2\,篇\quad 计算机系统的硬件结构}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[CE]{\bfseries\TangEvenHead}\fancyhead[CO]{\bfseries\TangOddHead}
+\fancyhead[LE,RO]{\bfseries\thepage}\renewcommand{\headrulewidth}{.36pt}
+\newif\ifTangBackFirst\TangBackFirsttrue
+\newcommand{\tangpage}[1]{\ifTangBackFirst\global\TangBackFirstfalse\else\clearpage\fi\setcounter{page}{#1}\phantomsection\label{tang_page_#1}}
+\newcommand{\tangtitle}[1]{\par\vspace{.8em}\noindent\textbf{\large #1}\par\vspace{.6em}\nobreak}
+\newcommand{\tangcenter}[1]{\par\vspace{.55em}\noindent\makebox[\linewidth]{\Large\bfseries #1}\par\vspace{.65em}\nobreak}
+\newcounter{tangclist}
+\newcommand{\tangcirc}[1]{\ifcase#1\or①\or②\or③\or④\or⑤\or⑥\or⑦\or⑧\or⑨\or⑩\fi}
+\NewDocumentEnvironment{tangcircle}{}{\setcounter{tangclist}{0}\begin{list}{}{\setlength\leftmargin{0pt}\setlength\labelwidth{0pt}\setlength\itemindent{2em}\setlength\labelsep{0pt}\setlength\topsep{0pt}\setlength\itemsep{0pt}\setlength\parsep{0pt}}}{\end{list}}
+\newcommand{\tangcircitem}{\stepcounter{tangclist}\item\tangcirc{\value{tangclist}}\,}
+\newcounter{tangquestion}[chapter]
+\providecommand{\theHtangquestion}{\theHchapter.\arabic{tangquestion}}
+\renewcommand{\thetangquestion}{\thechapter.\arabic{tangquestion}}
+\NewDocumentEnvironment{tangquestion}{}{\par\refstepcounter{tangquestion}\label{tang_q_\arabic{chapter}_\arabic{tangquestion}}\textbf{\thetangquestion}\enskip\ignorespaces}{\par}
+\NewDocumentEnvironment{tangsubquestions}{O{}}{\begin{enumerate}[leftmargin=0pt,itemindent=1.5em,label=(\arabic*),nosep,#1]}{\end{enumerate}}
+\newcommand{\tangsubhead}[1]{\par\textbf{#1}\par\nobreak}
+\newcommand{\tangfref}[2]{图\,\ifcsname r@#1\endcsname\ref{#1}\else#2\fi}
+\newcommand{\tangtref}[2]{表\,\ifcsname r@#1\endcsname\ref{#1}\else#2\fi}
+\newcommand{\micsec}[1]{#1\,\ensuremath{\mu}\text{s}}
+\newcommand{\tangchars}[1]{\texttt{#1}}
+\newlength{\tangcaptionsep}\setlength{\tangcaptionsep}{.5em}
+\NewDocumentEnvironment{tangtable}{m m}{\par\noindent\begin{minipage}{\linewidth}\centering\refstepcounter{table}\label{#1}\small\bfseries 表\,\thetable\quad #2\par\vspace{.35em}\normalfont}{\end{minipage}\par}
+\tikzset{tangbox/.style={draw,inner sep=1.2pt,align=center},tangbus/.style={{Latex[length=4pt]}-{Latex[length=4pt]},double,double distance=1.1pt},tangsignal/.style={-{Latex[length=3pt]}}}
+\renewcommand\thefigure{\thechapter.\arabic{figure}}
+\renewcommand\thetable{\thechapter.\arabic{table}}
+\NewDocumentEnvironment{tangfigure}{m m}{\par\vspace{.35em}\noindent\begin{minipage}{\linewidth}\centering\refstepcounter{figure}\label{#1}\def\TangFigureCaption{#2}}{\par\vspace{.35em}\small\bfseries 图\,\thefigure\quad \TangFigureCaption\end{minipage}\par\vspace{.6em}}
+\providecommand{\TangPage}[1]{\tangpage{#1}}
+\newcounter{tangappendix}[chapter]
+\newcommand{\tangappendix}[1]{\refstepcounter{tangappendix}\label{tang_app_\arabic{chapter}_\Alph{tangappendix}}\pdfbookmark[1]{附录\thechapter\Alph{tangappendix} #1}{tang-app-\thechapter-\Alph{tangappendix}}\tangtitle{附录\,\thechapter\Alph{tangappendix}\quad #1}}
+\newcommand{\tangappref}[2]{\ifcsname r@tang_app_#1_#2\endcsname\hyperref[tang_app_#1_#2]{附录\,#1#2}\else 附录\,#1#2\fi}
+\newcounter{tangtype}
+\newcommand{\tangtypesub}[1]{\refstepcounter{tangtype}\par（\arabic{tangtype}）#1\par\nobreak}
+\newcommand{\tangnumsub}[1]{\refstepcounter{subsubsection}\tangsubhead{\arabic{subsubsection}.\enskip #1}}
+\newcommand{\tangsec}[1]{\refstepcounter{section}\label{tang_s_\arabic{chapter}_\arabic{section}}\pdfbookmark[1]{\thesection\space #1}{tang-sec-\thesection}\tangtitle{\thesection\quad #1}}
+\newcommand{\tangsubsec}[1]{\refstepcounter{subsection}\label{tang_s_\arabic{chapter}_\arabic{section}_\arabic{subsection}}\pdfbookmark[2]{\thesubsection\space #1}{tang-subsec-\thesubsection}\tangtitle{\thesubsection\quad #1}}
+\NewDocumentEnvironment{tangcodes}{}{\par\begin{tabular}{@{\hspace{2em}}r@{\quad}c@{\qquad}l@{}}}{\end{tabular}\par}
+\newcommand{\tangpageclear}{\clearpage}
+\newcommand{\tangopenpart}[1]{\tangpageclear\thispagestyle{empty}\refstepcounter{part}\pdfbookmark[0]{第 \arabic{part} 篇 #1}{tang-part-\arabic{part}}\vspace*{41mm}\tangcenter{第\,\arabic{part}\,篇\qquad #1}\vspace{5mm}}
+\newcommand{\tangopenchapter}[1]{\thispagestyle{empty}\refstepcounter{chapter}\label{tang_ch_\arabic{chapter}}\pdfbookmark[0]{第 \thechapter\space 章 #1}{tang-chapter-\thechapter}\vspace*{10mm}\tangcenter{第\,\thechapter\,章\qquad #1}\vspace{6mm}}
+\newcommand{\tangregister}[4]{%
+\begin{tikzpicture}[baseline=(v.base),x=1cm,y=1cm,font=\small]
+\draw (0,-.23) rectangle (1.42,.23); \draw (.39,-.23)--(.39,.23); \draw (.44,-.23)--(.44,.23);
+\node (v) at (.19,0){#2};\node at (.93,0){#3};
+\draw[tangsignal] ({#4+.85},-.55)--(#4,-.55)--(#4,-.25);
+\node[anchor=west] at ({#4+.88},-.55){小数点位置};
+\end{tikzpicture}}
+\newcommand{\tangraw}[1]{[#1]_{\text{原}}}

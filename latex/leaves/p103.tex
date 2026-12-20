@@ -1,0 +1,48 @@
+\Tleaf{103}
+\begin{Tbody}{10.28}{16.3}
+\begin{Tfigure}{4.32}{tang-p103-fig4-32}{由 2 片 \(1\text{ K}\times4\) 位的芯片组成 \(1\text{ K}\times8\) 位的存储器}
+\begin{tikzpicture}[x=1.05mm,y=1.1mm,font=\small]
+\foreach \y/\s in {58.5/{$A_9$},56/{},53.5/{},49.5/{},47/{$A_0$},25.4/{$D_7$},23.15/{},20.9/{},18.65/{$D_4$},16.4/{},14.15/{},11.9/{},9.65/{$D_0$},5.3/{$\overline{\mathrm{CS}}$},2.2/{$\overline{\mathrm{WE}}$}}{
+ \draw (0,\y)--(92,\y);\node[left,inner sep=.7pt] at (0,\y){\s};}
+\foreach \y in {52.1,21.7,13.7}{\node[left,inner sep=.7pt] at (-1,\y){\(\vdots\)};}
+\foreach \x/\shift in {18/0,55/4}{
+ \draw (\x,30.5) rectangle (\x+19,42.4);\node at (\x+9.5,36.45){2114};
+ \foreach \d/\y in {1.3/58.5,4.4/56,7.55/53.5,14.9/49.5,17.7/47}{
+  \draw (\x+\d,42.4)--(\x+\d,\y);\fill (\x+\d,\y) circle (.52);}
+ \node at (\x+11.05,44.2){\ldots};
+ \foreach \d/\i in {1.35/0,6.1/1,11.1/2,16.15/3}{
+  \pgfmathsetmacro\dy{25.4-(\shift+\i)*2.25}
+  \draw (\x+\d,30.5)--(\x+\d,\dy);\fill (\x+\d,\dy) circle (.52);}
+ \foreach \d/\y/\u in {5.2/35.35/5.3,9.55/39.6/2.2}{
+  \draw (\x+19,\y)--(\x+19+\d,\y)--(\x+19+\d,\u);\fill (\x+19+\d,\u) circle (.52);}
+}
+\end{tikzpicture}
+\end{Tfigure}
+\vspace{4mm}
+\begin{Tfigure}{4.33}{tang-p103-fig4-33}{由 8 片 \(16\text{ K}\times1\) 位的芯片组成 \(16\text{ K}\times8\) 位的存储器}
+\begin{tikzpicture}[x=1.04mm,y=1.08mm,font=\small]
+\foreach \y/\s in {59.5/{$A_{13}$},56.5/{$A_{12}$},47.25/{$A_1$},44.3/{$A_0$},
+23.95/{$D_7$},21.1/{$D_6$},18.25/{},15.4/{},12.55/{},9.7/{},6.85/{},4/{$D_0$},
+1.4/{$\overline{\mathrm{CS}}$},-1.5/{$\overline{\mathrm{WE}}$}}{
+ \draw (0,\y)--(105,\y); \node[left,inner sep=.7pt] at (0,\y){\s};}
+\foreach \y in {52.25,13.1}{\node[left] at (.5,\y){\(\vdots\)};}
+\foreach \x/\dy in {6/23.95,31.3/21.1,77.5/4}{
+ \draw (\x,30) rectangle (\x+16,40);\node[inner sep=.7pt] at (\x+8,35){\(16\text{ K}\times1\) 位};
+ \foreach \d/\y in {2.1/59.5,4.75/56.5,11.5/47.25,14.1/44.3}{
+  \draw (\x+\d,40)--(\x+\d,\y);\fill (\x+\d,\y) circle (.49);}
+ \node at (\x+8.3,42.2){\ldots};
+ \draw (\x+10.2,30)--(\x+10.2,\dy);\fill (\x+10.2,\dy) circle (.49);
+ \draw (\x+16,32.7)--(\x+19.2,32.7)--(\x+19.2,1.4);
+ \fill (\x+19.2,1.4) circle (.49);
+ \draw (\x+16,37.1)--(\x+22.7,37.1)--(\x+22.7,-1.5);
+ \fill (\x+22.7,-1.5) circle (.49);
+}
+\node at (65.5,35.2){\ldots};
+\end{tikzpicture}
+\end{Tfigure}
+字扩展是指增加存储器字的数量。例如，用 2 片 \(1\text{ K}\times8\) 位的存储芯片可组成一个 \(2\text{ K}\times8\) 位的存储器，即存储字增加了一倍，如图 \Tref{tang-p104-fig4-34}{4.34} 所示。
+
+在此，将 \(A_{10}\) 用做片选信号。由于存储芯片的片选输入端要求低电平有效，故当 \(A_{10}\) 为低电平时，\(\overline{\mathrm{CS}}_0\) 有效，选中左边的 \(1\text{ K}\times8\) 位芯片；当 \(A_{10}\) 为高电平时，反相后 \(\overline{\mathrm{CS}}_1\) 有效，选中右边的 \(1\text{ K}\times8\) 位芯片。
+\Ttopic{（3）}{字、位扩展}
+字、位扩展是指既增加存储字的数量，又增加存储字长。图 \Tref{tang-p104-fig4-35}{4.35} 示意用 8 片 \(1\text{ K}\times4\) 位的芯片组成 \(4\text{ K}\times8\) 位的存储器。
+\end{Tbody}

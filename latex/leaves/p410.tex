@@ -1,0 +1,48 @@
+\TRLeaf{410}{399}
+\begin{TRWideMicroList}
+\quad \TRMicro{(PC)\to Bus\to ALU_{+1}\to R_2} & ；PC 通过总线送 ALU 完成 \TRMicro{(PC)+1\to R_2}\\
+$T_2$ \TRMicro{MDR\to Bus\to IR}， & ；MDR 通过总线送 IR\\
+\quad \TRMicro{OP(IR)\to}微操作命令形成部件 & \\
+$T_3$ \TRMicro{R_2\to Bus\to PC} & ；$R_2$ 通过总线送 PC\\
+\end{TRWideMicroList}
+\begin{TRItems}[2]
+\item 立即寻址的加法指令执行周期的微操作命令及节拍安排如下：
+\begin{TRWideMicroList}
+$T_0$ \TRMicro{Ad(IR)\to Bus\to R_1} & ；立即数\TRMicro{\to R_1}\\
+$T_1$ \TRMicro{(ACC)+(R_1)\to ALU\to R_2} & ；ACC 通过总线送 ALU\\
+$T_2$ \TRMicro{R_2\to Bus\to ACC} & ；结果通过总线送 ACC\\
+\end{TRWideMicroList}
+\end{TRItems}
+\begin{TRExample}{tang-p410-ex102}{10.2}
+设 CPU 内部结构如\TRRef{tang-p409-fig102}{图\,10.2} 所示，且 PC 有自动加\,1\,功能。此外还有 B、C、D、E、H、L\,6\,个寄存器（图中未画），它们各自的输入端和输出端都与内部总线 Bus 相连，并分别受控制信号控制。要求写出完成下列指令组合逻辑控制单元所发出的微操作命令及节拍安排。
+\begin{TRItems}
+\item \TRMicro{ADD\ B,C}\qquad ；\TRMicro{(B)+(C)\to B}
+\item \TRMicro{SUB\ E,\text{@}H}\qquad ；\TRMicro{(E)-((H))\to E}\quad 寄存器间接寻址
+\item \TRMicro{STA\ \text{@}mem}\qquad ；\TRMicro{ACC\to((mem))}\quad 存储器间接寻址
+\end{TRItems}
+\textbf{解：}（1）完成“ADD B,C”指令所需的微操作命令及节拍安排如下：
+
+\textbf{取指周期}
+\input{figures/slice/fetchops.tex}
+\textbf{执行周期}
+\begin{TRTickOps}
+$T_0$ & \TRMicro{C\to Bus\to R_1}\\
+$T_1$ & \TRMicro{(B)+(R_1)\to ALU\to R_2}\qquad ；B 通过总线送 ALU\\
+$T_2$ & \TRMicro{R_2\to Bus\to B}\\
+\end{TRTickOps}
+\begin{TRItems}[2]
+\item 完成“SUB E,@ H”指令所需的微操作命令及节拍安排如下：
+\end{TRItems}
+\textbf{取指周期}
+\input{figures/slice/fetchops.tex}
+\textbf{间址周期}
+\begin{TRTickOps}
+$T_0$ & \TRMicro{H\to Bus\to MAR},\,\TRMicro{1\to R}\\
+$T_1$ & \TRMicro{M(MAR)\to MDR}\\
+\end{TRTickOps}
+\textbf{执行周期}
+\begin{TRTickOps}
+$T_0$ & \TRMicro{MDR\to Bus\to R_1}\\
+$T_1$ & \TRMicro{(E)-(R_1)\to ALU\to R_2}\qquad ；E 通过总线送 ALU\\
+\end{TRTickOps}
+\end{TRExample}

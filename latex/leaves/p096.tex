@@ -1,0 +1,50 @@
+\Tleaf{096}
+\begin{Tbody}{10.24}{16.15}
+\noindent 间 \(t_{\rm CRD}\)，也是 \(\overline{\mathrm{RAS}}\) 的一个周期。如图 \Tref{tang-p096-fig4-22}{4.22} 所示，为了确保读出数据无误，必须要求写允许 \(\overline{\mathrm{WE}}=1\) 在列地址送入前（即 \(\overline{\mathrm{CAS}}\) 下降沿到来前）建立，而 \(\overline{\mathrm{WE}}=1\) 的撤除应在 \(\overline{\mathrm{CAS}}\) 失效后（即 \(\overline{\mathrm{CAS}}\) 上升沿后）；还要求读出数据应在 \(\overline{\mathrm{RAS}}\) 有效后一段时间 \(t_{\mathrm{aRAS}}\) 且 \(\overline{\mathrm{CAS}}\) 有效后一段时间 \(t_{\mathrm{aCAS}}\) 时出现，而数据有效的撤除时间应在 \(\overline{\mathrm{CAS}}\) 失效后一段时间 \(t_{\mathrm{hCAS\text{-}OUT}}\)。
+\begin{Tfigure}{4.22}{tang-p096-fig4-22}{动态 RAM 读工作方式时序图}
+\begin{tikzpicture}[x=1.04mm,y=1.03mm,font=\small]
+\draw (0,42)--(9,42)--(13,38.2)--(52,38.2)--(56,42)--(68,42)--(72,38.2)--(81,38.2);
+\draw (0,34)--(27.5,34)--(31.4,30.3)--(59.4,30.3)--(63.5,34)--(81,34);
+\draw (0,21.5)--(13.3,21.5)--(17.2,24.6)--(66.2,24.6)--(70.1,21.5)--(81,21.5);
+\draw (0,24.6)--(81,24.6);
+\fill[pattern=north east lines] (0,21.5) rectangle (13.3,24.6);
+\fill[pattern=north east lines] (70.1,21.5) rectangle (81,24.6);
+\draw (0,11.1)--(38.1,11.1)--(42.2,13.65)--(74.9,13.65)--(79,11.1)--(82,11.1)
+ (38.1,11.1)--(42.2,8.55)--(74.9,8.55)--(79,11.1);
+\foreach \y/\s in {42/RAS,34/CAS,24/WE}{\node[left] at (0,\y){\(\overline{\mathrm{\s}}\)};}
+\node[left] at (0,11.1){\(D_{\rm OUT}\)};
+\foreach \x/\l/\h in {11/4/47.6,15.5/16/43.5,29.5/.3/35,40.4/.3/15.9,70.1/17.2/47.6,63.4/3/35,77.8/3/15.9}{\draw[thin] (\x,\l)--(\x,\h);}
+\Tsignalscale{11}{70.1}{45.9}{\(t_{\rm CRD}\)}{above}
+\Tsignalscale{15.5}{29.5}{19.05}{\(t_{\mathrm{suRD\text{-}CAS}}\)}{above}
+\Tsignalscale{63.4}{70.1}{19.05}{\(t_{\mathrm{hRD\text{-}CAS}}\)}{below}
+\Tsignalscale{11}{40.4}{4.9}{\(t_{\mathrm{aRAS}}\)}{above}
+\Tsignalscale{29.5}{40.4}{1.7}{\(t_{\mathrm{aCAS}}\)}{above}
+\Tsignalscale{63.4}{77.8}{4.8}{\(t_{\mathrm{hCAS\text{-}OUT}}\)}{above}
+\end{tikzpicture}
+\end{Tfigure}
+\Ttopic{2）}{写时序}
+在写工作方式时（写允许 \(\overline{\mathrm{WE}}=0\)），\(\overline{\mathrm{RAS}}\) 的一个周期 \(t_{\rm CWR}\) 即为写工作周期，如图 \Tref{tang-p096-fig4-23}{4.23} 所示。
+
+为了确保写入数据准确无误，\(\overline{\mathrm{WE}}=0\) 应先于 \(\overline{\mathrm{CAS}}=0\)，而且数据的有效存在时间应与 \(\overline{\mathrm{CAS}}\) 及 \(\overline{\mathrm{WE}}\) 的有效相对应，即写入数据应在 \(\overline{\mathrm{CAS}}\) 有效前的一段时间 \(t_{\mathrm{suDIN\text{-}CAS}}\) 出现，它的保持时间应为 \(\overline{\mathrm{CAS}}\) 有效后的一段时间 \(t_{\mathrm{hDIN\text{-}CAS}}\)，这是因为数据的写入实际上是由 \(\overline{\mathrm{CAS}}\) 的下降沿激发而成的。可见，为了保证正常写入，\(\overline{\mathrm{WE}}\)、\(\overline{\mathrm{CAS}}\) 有效均要大于数据 \(D_{\rm IN}\) 有效的时间。
+\begin{Tfigure}{4.23}{tang-p096-fig4-23}{动态 RAM 写工作方式时序图}
+\begin{tikzpicture}[x=1.04mm,y=1.03mm,font=\small]
+\draw (0,42)--(10.6,42)--(14.6,38.2)--(52,38.2)--(56,42)--(70.5,42)--(74.5,38.2)--(80,38.2);
+\draw (0,32)--(19,32)--(23,28.3)--(45.5,28.3)--(49.5,32)--(80,32);
+\draw (0,22)--(10.6,22)--(14.6,18.4)--(40.2,18.4)--(44.2,22)--(80,22);
+\fill[pattern=north east lines] (0,18.4) rectangle (10.6,22);
+\fill[pattern=north east lines] (44.2,18.4) rectangle (80,22);
+\Twave{0}{15}{35.5}{80}{9.7}
+\Thatch{0}{11.4}{9.7}\Thatch{39.1}{80}{9.7}
+\draw (0,1.2)--(80,1.2);
+\foreach \y/\s in {42/RAS,32/CAS,22/WE}{\node[left] at (0,\y){\(\overline{\mathrm{\s}}\)};}
+\node[left] at (0,9.7){\(D_{\rm IN}\)};\node[left] at (0,1.2){\(D_{\rm OUT}\)};
+\foreach \x/\l/\h in {12.6/36.1/45.8,72.5/36.1/45.8,21/6.2/34,42.2/16/27.1,15/5.8/16.6,35.5/5.8/17.8}{\draw[thin] (\x,\l)--(\x,\h);}
+\Tsignalscale{12.6}{72.5}{44.25}{\(t_{\rm CWR}\)}{above}
+\Tsignalscale{21}{42.2}{25.65}{\(t_{\rm WWR}\)}{above}
+\Tsignalscale{21}{42.2}{21.6}{\(t_{\mathrm{hWR\text{-}CAS}}\)}{above}
+\Tsignalscale{15}{35.5}{14.6}{\(t_{\mathrm{hDIN\text{-}CAS}}\)}{above}
+\draw[Ta] (5,26)--(18.3,21.7);\node[above left] at (11,25.2){\(t_{\mathrm{suWR\text{-}CAS}}\)};
+\draw[Ta] (5,16.1)--(19.2,14.3);\node[above left] at (12,16.3){\(t_{\mathrm{suDIN\text{-}CAS}}\)};
+\end{tikzpicture}
+\end{Tfigure}
+\end{Tbody}

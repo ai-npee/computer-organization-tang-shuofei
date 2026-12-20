@@ -1,0 +1,51 @@
+\TangLeaf{236}
+\[
+\TF{x}=0.0110
+\]
+\begin{tangpara}当 $x=-0.0110$ 时，\end{tangpara}
+\[
+\TF{x}=(2-2^{-4})+x=1.1111-0.0110=1.1001
+\]
+\begin{tangpara}当 $x=0$ 时，\end{tangpara}
+\[
+\begin{aligned}
+\TF{+0.0000}&=0.0000\\
+\TF{-0.0000}&=(10.0000-0.0001)-0.0000=1.1111
+\end{aligned}
+\]
+\begin{tangpara}可见 $\TF{+0}$ 不等于 $\TF{-0}$，即反码中的“零”也有两种表示形式。\end{tangpara}
+\begin{tangpara}
+实际上，反码也可看做是 $\bmod (2-2^{-n})$（对于小数）或 $\bmod (2^{n+1}-1)$（对于整数）的补码。与补码相比，仅在末位差 1，因此有些书上称小数的补码为 2 的补码，而称小数的反码为 1 的补码。
+\end{tangpara}
+\begin{tangpara}综上所述，三种机器数的特点可归纳如下：\end{tangpara}
+\begin{sourcebullets}
+\item 三种机器数的最高位均为符号位。符号位和数值部分之间可用“.”（对于小数）或“,”（对于整数）隔开。
+\item 当真值为正时，原码、补码和反码的表示形式均相同，即符号位用“0”表示，数值部分与真值相同。
+\item 当真值为负时，原码、补码和反码的表示形式不同，但其符号位都用“1”表示，而数值部分有这样的关系，即补码是原码的“求反加 1”，反码是原码的“每位求反”。
+\end{sourcebullets}
+\begin{tangpara}下面通过实例来进一步理解和掌握三种机器数的表示。\end{tangpara}
+\begin{sourceexample}{6.1}{tang-p236-example-6-1}
+设机器数字长为 8 位（其中 1 位为符号位），对于整数，当其分别代表无符号数、原码、补码和反码时，对应的真值范围各为多少？
+\end{sourceexample}
+\begin{tangwork}{解：}
+\TangLink{tang-p236-table-6-1}{表 6.1} 列出了 8 位寄存器中所有二进制代码组合与无符号数、原码、补码和反码所代表的真值的对应关系。
+\end{tangwork}
+\begin{tanggrid}{表\,6.1}{tang-p236-table-6-1}{\TangLink{tang-p236-example-6-1}{例 6.1} 对应的真值范围}
+\small\setlength{\tabcolsep}{.4em}\renewcommand{\arraystretch}{.91}
+\noindent\begin{tabularx}{\linewidth}{*{4}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline
+二进制代码 & \shortstack{无符号数\\对应的真值}&\shortstack{原码对应\\的真值}&\shortstack{补码对应\\的真值}&\shortstack{反码对应\\的真值}\\\hline
+\texttt{00000000}&0&$+0$&$\pm0$&$+0$\\
+\texttt{00000001}&1&$+1$&$+1$&$+1$\\
+\texttt{00000010}&2&$+2$&$+2$&$+2$\\
+$\vdots$&$\vdots$&$\vdots$&$\vdots$&$\vdots$\\
+\texttt{01111110}&126&$+126$&$+126$&$+126$\\
+\texttt{01111111}&127&$+127$&$+127$&$+127$\\
+\texttt{10000000}&128&$-0$&$-128$&$-127$\\
+\texttt{10000001}&129&$-1$&$-127$&$-126$\\
+\texttt{10000010}&130&$-2$&$-126$&$-125$\\
+$\vdots$&$\vdots$&$\vdots$&$\vdots$&$\vdots$\\
+\texttt{11111101}&253&$-125$&$-3$&$-2$\\
+\texttt{11111110}&254&$-126$&$-2$&$-1$\\
+\texttt{11111111}&255&$-127$&$-1$&$-0$\\\hline
+\end{tabularx}
+\end{tanggrid}

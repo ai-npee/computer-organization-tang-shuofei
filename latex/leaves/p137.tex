@@ -1,0 +1,45 @@
+\tangleaf{137}{126}
+\begin{tangEarlyFigure}{tang-p137-f461}{4.61}{磁表面存储器写入原理}
+\begin{tikzpicture}[tg,maghead,x=.84cm,y=.78cm]
+\begin{scope}[shift={(-2.62,0)}]\tangmaghead{N}{S}{写线圈}
+\draw[tgline] (-.48,2.45)--(-.48,2.80);\node[left] at (-.48,2.58){$I$};
+\node at (0,-1.12){（a）写入“0”};
+\node[font=\footnotesize] at (-.95,-.51){局部磁化单元};
+\draw (-.94,-.37)--(-.21,.27);
+\end{scope}
+\begin{scope}[shift={(2.62,0)}]\tangmaghead{S}{N}{写线圈}
+\draw[tgline] (.48,2.80)--(.48,2.45);\node[right] at (.48,2.58){$I$};
+\node at (0,-1.12){（b）写入“1”};
+\node[font=\footnotesize] at (.03,-.51){局部磁化单元};
+\draw (.03,-.37)--(-.23,.27);
+\end{scope}
+\foreach \y/\xp/\yp/\n in {2.79/1.25/2.32/铁芯,1.96/1.05/1.41/磁通,.88/1.08/.28/磁层,-.54/1.16/-.01/载磁体}{
+\node[fill=white,inner sep=1pt] (u) at (0,\y){\n};
+\draw (u.west)--(-2.62+\xp,\yp) (u.east)--(2.62-\xp,\yp);}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+读出时，记录介质在磁头下方匀速通过，磁头相对于一个个被读出的磁化单元作切割磁力线的运动，从而在磁头读线圈中产生感应电势$e$，且$e=-n\dfrac{\mathrm d\phi}{\mathrm dt}$（$n$为读出线圈匝数），其方向正好和磁通的变化方向相反。由于原来磁化单元的剩磁通$\phi$的方向不同，感应电势方向也不同，便可读出“1”或“0”两种不同信息，如\tangEarlyXref{tang-p137-f462}{图 4.62}所示。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p137-f462}{4.62}{磁表面存储器读出原理}
+\begin{tikzpicture}[tg,maghead,x=.84cm,y=.78cm]
+\foreach \x/\n/\a/\b/\k/\pol in {-2.62/a/N/S/0/-1,2.62/b/S/N/1/1}{
+\begin{scope}[shift={(\x,0)}]
+\tangmaghead{\a}{\b}{读线圈}
+\draw[tgline] (1.36,-.33)--(.79,-.33);\node[right,font=\scriptsize] at (1.39,-.33){运动方向};
+\foreach \lx in {-.69,-.41,.37,.65}{\draw[dashed,gray] (\lx,.14)--(\lx,-3.33);}
+\draw[tgline] (-1.48,-1.26)--(1.68,-1.26) node[below]{$s$};\draw[tgline] (-1.48,-1.97)--(-1.48,-.55) node[left]{$\phi$};
+\draw[tgline] (-1.48,-2.83)--(1.68,-2.83) node[below]{$t$};\draw[tgline] (-1.48,-3.42)--(-1.48,-2.16) node[left]{$e$};
+\draw[thick] (-1.42,-1.26)--(-.69,-1.26)..controls (-.29,-1.26+\pol*.02) and (-.31,-1.26+\pol*.59)..(-.01,-1.26+\pol*.59)..controls (.29,-1.26+\pol*.59) and (.25,-1.26+\pol*.02)..(.65,-1.26)--(1.61,-1.26);
+\draw[thick] (-1.42,-2.83)--(-.69,-2.83)..controls (-.43,-2.83) and (-.48,-2.83-\pol*.47)..(-.36,-2.83-\pol*.47)..controls (-.21,-2.83-\pol*.47) and (-.26,-2.83)..(.0,-2.83)..controls (.24,-2.83) and (.21,-2.83+\pol*.45)..(.36,-2.83+\pol*.45)..controls (.48,-2.83+\pol*.45) and (.50,-2.83)..(.65,-2.83)--(1.61,-2.83);
+\node at (0,-3.76){（\n）读“\k”};
+\end{scope}}
+\foreach \y/\xp/\yp/\n in {2.79/1.25/2.32/铁芯,1.96/1.05/1.41/磁通,.88/1.08/.28/磁层}{
+\node[fill=white,inner sep=1pt] (u) at (0,\y){\n};
+\draw (u.west)--(-2.62+\xp,\yp) (u.east)--(2.62-\xp,\yp);}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\tangheading{3}{2.}{tang-p137-method}{磁表面存储器的记录方式}
+\begin{tangparagraphs}
+磁记录方式又称为编码方式，它是按某种规律将一串二进制数字信息变换成磁表面相应的
+\end{tangparagraphs}

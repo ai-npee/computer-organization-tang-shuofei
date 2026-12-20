@@ -1,0 +1,42 @@
+\TRLeaf{373}{362}
+\noindent 的核心问题。通常有两种方法寻找入口地址：硬件向量法和软件查询法。
+\TRUnit{1.\ 硬件向量法}
+硬件向量法就是利用硬件产生向量地址，再由向量地址找到中断服务程序的入口地址。向量地址由中断向量地址形成部件产生，这个电路可分散设置在各个接口电路中（如图\,5.41 中的设备编码器），也可设置在 CPU 内，如\TRRef{tang-p373-fig827}{图\,8.27} 所示。
+
+由向量地址寻找中断服务程序的入口地址通常采用两种办法。一种如图\,5.40 所示，在向量地址内存放一条无条件转移指令，CPU 响应中断时，只要将向量地址（如\,12H）送至 PC，执行这条指令，便可无条件转向打印机服务程序的入口地址\,200。另一种是设置向量地址表，如\TRRef{tang-p373-fig828}{图\,8.28} 所示。该表设在存储器内，存储单元的地址为向量地址，存储单元的内容为入口地址，例如，\TRRef{tang-p373-fig828}{图\,8.28} 中的\,12H、13H、14H 为向量地址，200、300、400 为入口地址，只要访问向量地址所指示的存储单元，便可获得入口地址。
+
+硬件向量法寻找入口地址速度快，在现代计算机中被普遍采用。
+\par\noindent\begin{minipage}[b]{.55\linewidth}
+\begin{TRFigure}{tang-p373-fig827}{8.27}{集中在 CPU 内的向量地址形成部件}
+\begin{tikzpicture}[x=.80cm,y=.70cm,font=\scriptsize]
+\TRField{0}{0}{2.3}{1.05}{向量地址\\形成部件}
+\foreach \x in {.24,.62,2.06}{
+ \draw[ar] (\x,-.56)--(\x,0);
+ \draw[ar] (\x,1.05)--(\x,1.6);
+}
+\node[above] at (1.15,1.60){中断向量};
+\node at (1.28,-.30){$\cdots$};\node at (1.28,1.31){$\cdots$};
+\node[below] at (1.15,-.56){来自\TRRef{tang-p372-fig825}{图\,8.25} 的排队器输出};
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\hfill\begin{minipage}[b]{.44\linewidth}
+\begin{TRFigure}{tang-p373-fig828}{8.28}{中断向量地址表}
+\begin{tikzpicture}[x=.78cm,y=.73cm,font=\scriptsize]
+\draw (0,0) rectangle (2.23,2.68);
+\node[above] at (1.115,2.68){主存};
+\foreach[count=\i from 0] \lab/\n in {14H/400,13H/300,12H/200}{
+  \TRField{0}{.62+\i*.47}{2.23}{.47}{入口地址\,\n}
+  \node[left,inner sep=1pt] at (0,.855+\i*.47){\lab};
+}
+\draw[decorate,decoration={brace,mirror,amplitude=3pt}] (-.70,.72)--(-.70,1.92);
+\node[left] at (-.81,1.31){向量地址};
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\par
+
+\TRUnit{2.\ 软件查询法}
+用软件寻找中断服务程序入口地址的方法称为软件查询法，其框图同\TRRef{tang-p372-fig826}{图\,8.26}。由\TRRef{tang-p372-fig826}{图\,8.26} 中可见，当查到某一中断源有中断请求时，接着安排一条转移指令，直接指向此中断源的中断服务程序入口地址，机器便能自动进入中断处理。至于各中断源对应的入口地址，则由程序员（或系统）事先确定。这种方法不涉及硬设备，但查询时间较长。计算机可具备软、硬件两种方法寻找入口地址，使用户使用更方便、灵活。
+
+\TRHeading{tang-p373-sec844}{8.4.4\quad 中断响应}{2}
+\TRUnit{1.\ 响应中断的条件}
+由第\,5\,章已知，CPU 响应 I/O 中断的条件是允许中断触发器必须为“1”，这一结论同样适合于其他中断源。在中断系统中有一个允许中断触发器 EINT，它可被开中断指令置“1”，也可被关中断指令置“0”。当允许中断触发器为“1”时，意味着 CPU 允许响应中断源的请求；当其为“0”时，意味着 CPU 禁止响应中断。故当 $\mathrm{EINT}=1$，且有中断请求（即中断请求标记触发器 $\mathrm{INTR}=$

@@ -1,0 +1,58 @@
+\tangpage{427}
+\begin{tangfigure}{tang_f_10_19}{Pentium 主板结构示意图}
+\begin{tikzpicture}[x=9.7mm,y=8.8mm,line width=.48pt,font=\small]
+\draw(0,0)rectangle(10.04,11.46) (4.49,9.04)rectangle(6.88,10.50);
+\node[tangbox,minimum width=17.3mm,minimum height=9.5mm](cpu)at(5.69,9.76){Pentium\\CPU};
+\draw[tangsignal](4.49,10.26)to[out=169,in=40](3.17,9.85)node[below,xshift=2mm]{Socket 7 插座};
+\node[tangbox,minimum width=12mm,minimum height=12mm](mc)at(1.89,7.24){主存与\\Cache\\控制器};
+\node[tangbox,minimum width=12mm,minimum height=12mm](ca)at(3.77,7.24){L2 Cache\\（256～\\512 KB）};
+\node[tangbox,minimum width=17.7mm,minimum height=12mm](mem)at(5.92,7.24){主存（DRAM）\\（4～128 MB）};
+\node[tangbox,minimum width=14.5mm,minimum height=10.6mm](nb)at(8.58,7.24){CPU 总线\\-PCI 总线\\桥芯片};
+\filldraw[fill=black!64] (7.48,6.64)rectangle(7.84,7.84) (9.32,6.64)rectangle(9.68,7.84);
+\draw(cpu.south)--(5.69,8.48) (mc.north)--(1.89,8.48)--(8.58,8.48)--(nb.north);
+\node[above left]at(8.58,8.48){CPU 总线};\node[above]at(9.39,7.84){北桥};
+\draw (mc)--(ca) (ca)--(mem) (mem.east)--(7.48,7.24);
+\draw (2.13,7.92)--(2.13,8.30)--(5.92,8.30);
+\draw[tangsignal](3.77,8.30)--(ca.north);
+\draw[tangsignal](5.92,8.30)--(mem.north);
+\draw(nb.south)--(8.58,5.66)--(1.42,5.66);
+\foreach \x in {1.44,2.01,2.59}{\draw[fill=white](\x-.11,4.80)rectangle(\x+.11,6.33)(\x,4.95)--(\x,6.18);}
+\node[align=center]at(.96,5.60){120\\引脚};\node at(2.05,4.55){PCI 扩展槽};
+\foreach \x in {3.68,5.02,6.36}{\draw(\x-.56,5.89)rectangle(\x+.56,6.39)(\x,5.66)--(\x,5.89);}
+\node[align=left]at(7.36,6.19){芯片\\可选};\node[below]at(7.10,5.66){PCI 总线};
+\node[tangbox,minimum width=13.6mm,minimum height=22mm](sb)at(4.38,3.51){PCI 总线\\-ISA 总线\\桥芯片\\及 DMA，\\中断\\控制逻辑};
+\draw(4.38,5.66)--(4.38,4.91); \node[above right]at(4.38,4.98){南桥};
+\filldraw[fill=black!64](3.68,4.63)rectangle(5.08,4.91)(3.68,2.11)rectangle(5.08,2.39);
+\draw(4.38,2.11)--(4.38,1.78)--(1.45,1.78);
+\foreach \x in {1.44,2.01,2.59}{\draw[fill=white](\x-.11,1.64)rectangle(\x+.11,3.13) (\x-.11,.70)rectangle(\x+.11,1.64) (\x,.82)--(\x,1.52) (\x,1.77)--(\x,3.00);}
+\node[align=center]at(.78,2.29){62 引脚\\（长槽）};\node[align=center]at(.78,1.17){36 引脚\\（短槽）};
+\node at(2.05,.44){ISA 扩展槽};\node[below]at(3.89,1.78){ISA 总线};
+\node[tangbox,minimum width=20mm,minimum height=8.8mm](rom)at(6.49,4.28){ROM BIOS\\（64～128 KB）};
+\node[tangbox,minimum width=20mm,minimum height=8.8mm](clock)at(6.49,2.67){实时时钟/日历\\CMOS RAM};
+\node[tangbox,minimum width=15.5mm,minimum height=22mm](mpu)at(8.74,3.49){8042 MPU\\[1.08em]键盘、\\鼠标\\控制器};
+\draw(sb.east)--(mpu.west) (rom.south)--(clock.north);
+\draw(5.97,2.17)--(5.97,1.85)--(6.47,1.85) (6.62,1.85)--(7.02,1.85)--(7.02,2.17);
+\draw(6.47,1.73)--(6.47,1.98)(6.62,1.62)--(6.62,2.08);
+\node[below]at(6.58,1.65){电池};\node[above left]at(9.84,.07){主板};
+\draw(mpu.east)--(10.25,3.49)to[out=0,in=93](11.25,2.86);
+\draw(10.25,3.49)to[out=104,in=180](10.87,4.57);
+\draw(10.87,4.18)rectangle(11.60,4.98);
+\draw (11.26,4.99)..controls(11.74,4.84)and(10.55,4.91)..(11.17,4.53);
+\draw[rotate around={-39:(11.33,4.46)},fill=black!70](11.18,4.30)rectangle(11.48,4.62);
+\draw[rotate around={-39:(11.33,4.46)},white](11.18,4.55)--(11.48,4.55) (11.33,4.55)--(11.33,4.62);
+\node[above]at(11.24,4.98){鼠标};
+\draw(10.91,2.31)rectangle(12.72,2.86);
+\foreach \x in {11.05,11.50,11.94,12.39}{\foreach \y in {2.45,2.58,2.71}{\draw(\x,\y)--++(.16,0);}}
+\node[below]at(11.81,2.31){键盘};
+\end{tikzpicture}
+\end{tangfigure}
+
+\noindent 了 Pentium Ⅱ CPU、AGP、100 MHz SDRAM 和 PCI 总线间的速度和带宽，使在 MPEG-2 视频解码及 DVD-ROM 等应用领域的性能得到提高。
+
+\tangfref{tang_f_10_20}{10.20} 是采用 440 BX 芯片组的主板结构示意图。
+
+440 BX 芯片组由 82443 BX 主桥（Host Bridge）芯片和 82371 AB/EB 多功能 I/O 芯片组成。它基本保持了 430 芯片组由北桥芯片和南桥芯片组成的结构。北桥集成了存储器控制器和 PCI 控制器，南桥集成了 ISA 控制器和 IDE（Integrated Drive Electronics）控制器（硬盘驱动器接口）。
+
+82443 BX 芯片采用了四端口加速技术，它把 CPU（支持单/双 Pentium 处理器）、AGP 端口、主存和 PCI 总线相互连接起来并控制四者的数据传输。它支持 1 GB 的扩展数据输出 EDO（Extended Data Output）DRAM 和 SDRAM 的主存，但不允许 EDO 和 SDRAM 混合使用，它也支持 Ultra DMA/33。
+
+82371 EB（Pentium Ⅱ $\times$4E）芯片是一个高度集成的多功能 I/O 芯片，它包括 PCI-ISA 桥接器，提供两个硬盘驱动器接口 IDE，支持 Ultra DMA/33 接口标准，具有 USB 控制器，支持两个

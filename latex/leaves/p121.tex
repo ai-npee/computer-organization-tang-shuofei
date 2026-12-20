@@ -1,0 +1,45 @@
+\Tleaf{121}
+\begin{Tbody}{10.27}{15.9}
+\noindent 原理。根据这一原理，很容易设想，只要将 CPU 近期要用到的程序和数据提前从主存送到 Cache，那么就可以做到 CPU 在一定时间内只访问 Cache。一般 Cache 采用高速的 SRAM 制作，其价格比主存贵，但因其容量远小于主存，因此能很好地解决速度和成本的矛盾。
+\Ttopic{2.}{Cache 的工作原理}
+图 \Tref{tang-p121-fig4-49}{4.49} 是 Cache–主存存储空间的基本结构示意图。
+
+主存由 \(2^n\) 个可编址的字组成，每个字有惟一的 \(n\) 位地址。为了与 Cache 映射，将主存与缓存都分成若干块，每块内又包含若干个字，并使它们的块大小相同（即块内的字数相同）。这就将主存的地址分成两段：高 \(m\) 位表示主存的块地址，低 \(b\) 位表示块内地址，则 \(2^m=M\) 表示主存的块数。同样，缓存的地址也分为两段：高 \(c\) 位表示缓存的块号，低 \(b\) 位表示块内地址，则 \(2^c=C\) 表示缓存块数，且 \(C\) 远小于 \(M\)。主存与缓存地址中都用 \(b\) 位表示其块内字数，即 \(B=2^b\) 反映了块的大小，称 \(B\) 为块长。
+\begin{Tfigure}{4.49}{tang-p121-fig4-49}{Cache–主存存储空间的基本结构}
+\begin{tikzpicture}[x=.23cm,y=.197cm,semithick,font=\small]
+\foreach \x/\head/\h/\bot/\nb/\ll/\z in {0/主存/12/10/{M-1}/m/0,22/Cache/7/14/{C-1}/c/1}{
+\draw (\x,39) rectangle ++(8,-\h-15);
+\draw (\x,37.65)--++(8,0) (\x,36.3)--++(8,0) (\x,31.85)--++(8,0) (\x,25.95)--++(8,0) (\x,\bot+7.75)--++(8,0);
+\node[above] at (\x+4,39){\head};
+\foreach \y in {34.3,29.3,22.1}{\node at (\x+4,\y){\(\vdots\)};}
+\foreach \y/\ylo/\cap in {39/31.85/0,31.85/25.95/1,{\bot+7.75}/{24-\h}/{\nb}}{
+\draw[decorate,decoration={brace,amplitude=4pt}] (\x+8.1,\y)--(\x+8.1,\ylo);
+\node[anchor=west,inner sep=2pt] at (\x+8.85,.5*\y+.5*\ylo){字块 \(\cap\)};}
+\foreach \s in {0,8}{
+\draw[white,line width=2.3pt] (\x+\s,20.45)--(\x+\s,21);
+\draw (\x+\s-.46,21).. controls (\x+\s-.1,21.6) and (\x+\s+.1,20.5)..(\x+\s+.46,21.12)
+(\x+\s-.46,20.5).. controls (\x+\s-.1,21.1) and (\x+\s+.1,20)..(\x+\s+.46,20.62);}
+\ifnum\z=0
+\node[above,anchor=south west,inner sep=1pt] at (\x+8.15,39){主存块号};
+\foreach \y/\j in {35.0/0,29.0/1,14.88/{2^m-1}}{\node[anchor=east,inner sep=1pt] at (\x,\y){\(\j\)};}
+\else
+\node[above,anchor=south west,inner sep=1pt] at (\x+8.15,39){缓存块号};
+\node[above] at (\x-1.8,39){标记};
+\foreach \y/\j in {39/0,36.3/1,21.75/{2^c-1}}{
+\draw (\x-3.7,\y) rectangle ++(3.7,-1.36);
+\node[anchor=east,inner sep=1pt] at (\x-3.78,\y-.68){\(\j\)};}
+\fi}
+\foreach \x/\s/\t/\k in {-1.8/主存块号/M/m,22/块号/C/c}{
+\draw (\x,4.9) rectangle ++(11.4,-1.74) (\x+6.35,3.16)--(\x+6.35,7.45)
+(\x,4.9)--(\x,7.45)
+(\x+11.4,4.9)--(\x+11.4,7.45);
+\node at (\x+3.17,4.03){\s};\node at (\x+8.85,4.03){块内地址};
+\node[below] at (\x+3.17,3.16){\(\t\) 块};\node[below] at (\x+8.85,3.16){\(B\) 个字};
+\draw[Tb] (\x,6.18)--++(6.35,0) node[midway,above,inner sep=1pt]{\(\k\) 位};
+\draw[Tb] (\x+6.35,6.18)--++(5.05,0) node[midway,above,inner sep=1pt]{\(b\) 位};}
+\draw (-1.8,7.45)--(-1.8,9.95) (9.6,7.45)--(9.6,9.95);
+\draw[Tb] (-1.8,8.62)--(9.6,8.62) node[midway,above,inner sep=1pt]{\(n\) 位};
+\end{tikzpicture}
+\end{Tfigure}
+任何时刻都有一些主存块处在缓存块中。CPU 欲读取主存某字时，有两种可能：一种是所需要的字已在缓存中，即可直接访问 Cache（CPU 与 Cache 之间通常一次传送一个字）；另一种是所需的字不在 Cache 内，此时需将该字所在的主存整个字块一次调入 Cache 中（Cache 与主存之间是字块传送）。如果主存块已调入缓存块，则称该主存块与缓存块建立了对应
+\end{Tbody}

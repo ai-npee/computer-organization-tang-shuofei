@@ -1,0 +1,43 @@
+\TRLeaf{353}{342}
+\TRHeading{tang-p353-sec814}{8.1.4\quad 控制单元和中断系统}{2}
+控制单元（CU）是提供完成计算机全部指令操作的微操作命令序列部件。现代计算机中微操作命令序列的形成方法有两种：一种是组合逻辑设计方法，为硬连线逻辑；另一种是微程序设计方法，为存储逻辑。具体内容详见第\,4\,篇。
+
+中断系统主要用于处理计算机的各种中断，详细内容在\,\TRRef{tang-p369-sec84}{8.4 节}介绍。
+
+\vspace{.8\baselineskip}
+\TRHeading{tang-p353-sec82}{8.2\quad 指令周期}{1}
+\vspace{1.75\baselineskip}
+\TRHeading{tang-p353-sec821}{8.2.1\quad 指令周期的基本概念}{2}
+CPU 每取出并执行一条指令所需的全部时间称为指令周期，也即 CPU 完成一条指令的时间，如\TRRef{tang-p353-fig85}{图\,8.5} 所示。图中的取指阶段完成取指令和分析指令的操作，又称取指周期；执行阶段完成执行指令的操作，又称执行周期。在大多数情况下，CPU 就是按“取指—执行—再取指—再执行…”的顺序自动工作的。
+
+由于各种指令操作功能不同，因此各种指令的指令周期是不相同的。例如，无条件转移指令“JMP X”，在执行阶段不需要访问主存，而且操作简单，完全可以在取指阶段的后期将转移地址 X 送至 PC，以达到转移的目的。这样，“JMP X”指令的指令周期就是取指周期。又如一地址格式的加法指令“ADD X”，在执行阶段首先要从 X 所指示的存储单元中取出操作数，然后和 ACC 的内容相加，结果存于 ACC，故这种指令的指令周期在取指和执行阶段各访问一次存储器，其指令周期就包括两个存取周期。再如乘法指令，其执行阶段所要完成的操作比加法指令多得多，故它的执行周期超过了加法指令，如\TRRef{tang-p353-fig86}{图\,8.6} 所示。
+
+\par\noindent\begin{minipage}[b]{.46\linewidth}
+\begin{TRFigure}{tang-p353-fig85}{8.5}{指令周期定义示意图}
+\begin{tikzpicture}[font=\scriptsize,x=.70cm,y=.75cm]
+\draw (0,0)--(0,1.66) (2.60,.72)--(2.60,1.66) (5.20,0)--(5.20,1.66);
+\draw[<->] (0,1.24)--(2.60,1.24) node[midway,above]{取指阶段};
+\draw[<->] (2.60,1.24)--(5.20,1.24) node[midway,above]{执行阶段};
+\draw[<->] (0,.84)--(2.60,.84) node[midway,above]{取指周期};
+\draw[<->] (2.60,.84)--(5.20,.84) node[midway,above]{执行周期};
+\node at (1.30,.59){（取指、分析）};\node at (3.90,.59){（执行指令）};
+\draw[<->] (0,.10)--(5.20,.10) node[midway,above]{指令周期};
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\hfill\begin{minipage}[b]{.53\linewidth}
+\begin{TRFigure}{tang-p353-fig86}{8.6}{各种指令周期的比较}
+\begin{tikzpicture}[font=\scriptsize,x=.66cm,y=.80cm]
+\foreach \yy/\m/\nam in {2.84/1.87/无条件转移指令,1.42/3.76/加法指令,0/5.49/乘法指令}{
+ \draw (0,\yy) -- (0,\yy+1.08) (\m,\yy)--(\m,\yy+1.08);
+ \draw[<->] (0,\yy+.72)--(1.87,\yy+.72) node[midway,above]{取指周期};
+ \draw[<->] (0,\yy+.15)--(\m,\yy+.15) node[midway,above]{指令周期};
+ \node[right,inner sep=1pt] at (\m,\yy+.54){\nam};
+}
+\draw (1.87,2.11)--(1.87,2.48) (1.87,.70)--(1.87,1.07);
+\draw[<->] (1.87,2.14)--(3.76,2.14) node[midway,above]{执行周期};
+\draw[<->] (1.87,.72)--(5.49,.72) node[midway,above]{执行周期};
+\draw (0,3.28)--(1.87,3.28) (0,1.90)--(3.76,1.90) (0,.47)--(3.81,.47) (4.50,.47)--(5.49,.47);
+\node at (4.15,.47){$\cdots$};
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\par

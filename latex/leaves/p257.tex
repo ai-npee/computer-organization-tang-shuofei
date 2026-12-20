@@ -1,0 +1,56 @@
+\TangLeaf{257}
+\begin{tanggrid}{表\,6.9}{tang-p257-table-6-9}{\TangLink{tang-p256-example-6-17}{例 6.17} 数值部分的计算}
+\renewcommand{\arraystretch}{.97}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.20\linewidth}|>{\centering\arraybackslash}p{.16\linewidth}|X}\hline
+部分积&乘数&\centering\arraybackslash 说\quad 明\\\hline
+$0.0000$&$110\underline{1}$&开始部分积 $z_0=0$\\
+$+0.1110$&&乘数为 1，加上 $x^*$\\\hline
+$0.1110$&&\\
+$0.0111$&$011\underline{0}$&$\rightarrow1$ 位得 $z_1$，乘数同时 $\rightarrow1$ 位\\
+$+0.0000$&&乘数为 0，加上 0\\\hline
+$0.0111$&$0$&\\
+$0.0011$&$101\underline{1}$&$\rightarrow1$ 位得 $z_2$，乘数同时 $\rightarrow1$ 位\\
+$+0.1110$&&乘数为 1，加上 $x^*$\\\hline
+$1.0001$&$10$&\\
+$0.1000$&$110\underline{1}$&$\rightarrow1$ 位得 $z_3$，乘数同时 $\rightarrow1$ 位\\
+$+0.1110$&&乘数为 1，加上 $x^*$\\\hline
+$1.0110$&$110$&\\
+$0.1011$&$0110$&$\rightarrow1$ 位得 $z_4$，乘数已全部移出\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangpara}即 $x^*\cdot y^*=0.10110110$\end{tangpara}
+\begin{tangpara}乘积的符号位为 $x_0\oplus y_0=1\oplus1=0$\end{tangpara}
+\begin{tangcontinue}故\qquad $\TR{x\cdot y}=0.10110110$\end{tangcontinue}
+\begin{tangpara}
+值得注意的是，这里部分积取 $n+1$ 位，以便存放乘法过程中绝对值大于或等于 1 的值。此外，由于乘积的数值部分是两数绝对值相乘的结果，故原码一位乘法运算过程中的右移操作均为逻辑右移。
+\end{tangpara}
+\TangHeading{（2）}{tang-p257-s-mult-hardware}{原码一位乘所需的硬件配置}
+\begin{tangpara}
+\TangLink{tang-p257-fig-6-7}{图 6.7} 是实现原码一位乘运算的基本硬件配置框图。
+\end{tangpara}
+\begin{tangcaptioned}{图 6.7}{tang-p257-fig-6-7}{原码一位乘运算基本配置}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small,line width=.52pt]
+\foreach \x/\y/\s in {0/4.28/A,4.30/4.28/Q,0/.15/X}{
+\draw (\x,\y) rectangle + (3.27,.70);
+\node at (\x+.38,\y+.35){0};
+\node at (\x+1.60,\y+.35){\s};
+\node at (\x+2.94,\y+.35){$n$};
+}
+\draw (6.88,4.28)--(6.88,4.98);
+\node[draw,minimum width=3.27cm,minimum height=.70cm] (add) at (1.635,3.25){$n+1$ 位加法器};
+\node[draw,minimum width=3.27cm,minimum height=.70cm] (gate) at (1.635,1.86){控制门};
+\node[draw,minimum width=3.27cm,minimum height=.70cm] (ctrl) at (5.935,3.25){移位和加控制};
+\node[draw,minimum width=1.72cm,minimum height=.70cm] at (4.54,.50){计数器 C};
+\node[draw,minimum width=.92cm,minimum height=.70cm] at (6.23,.50){S};
+\node[draw,minimum width=.92cm,minimum height=.70cm] at (7.55,.50){$\mathrm G_{\mathrm M}$};
+\foreach \x/\y/\z in {.82/4.28/3.61,1.63/3.61/4.27,1.63/2.22/2.89,1.63/.85/1.50}{\draw[->,double,double distance=1.55pt] (\x,\y)--(\x,\z);}
+\draw[->] (3.27,4.63)--(4.29,4.63);
+\draw[->] (7.23,4.98)--(7.23,5.27)--(8.03,5.27)|-(ctrl.east);
+\draw[->] (ctrl.west)--(add.east);
+\draw[->] (ctrl.south)|-(gate.east);
+\draw (5.96,3.62)--(5.96,3.92)--(2.22,3.92);
+\draw[->] (2.23,3.92)--(2.87,4.27);
+\draw[->] (4.43,3.92)--(5.00,4.27);
+\node[anchor=west] at (6.01,3.93){右移};
+\end{tikzpicture}
+\end{tangcaptioned}

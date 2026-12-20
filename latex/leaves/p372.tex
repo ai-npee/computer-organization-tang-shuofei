@@ -1,0 +1,50 @@
+\TRLeaf{372}{361}
+\renewcommand{\TRRunningOdd}{第\,8\,章\quad CPU 的结构和功能}
+\noindent 列。这样，当最高优先级的中断源有请求时 $\mathrm{INTR}_1=1$，就可封住比它级别低的中断源的请求。
+\begin{TRFigure}{tang-p372-fig825}{8.25}{集中在 CPU 内的排队器}\label{tang_f_8_25}
+\begin{tikzpicture}[x=.82cm,y=.73cm,font=\scriptsize]
+\foreach \i [evaluate=\i as \x using 1.78*(\i-1)] in {1,...,4}{
+ \draw (\x-.37,1.28) rectangle ++(.74,.43) node[midway]{1};
+ \draw (\x,1.76) circle (.058);
+ \draw[ar] (\x,1.82)--(\x,2.36) node[above]{$\mathrm{INTP}_{\i}$};
+ \draw (\x,1.28)--(\x,.79) (\x,.73) circle (.058);
+ \ifnum\i=1
+  \draw (\x-.37,.24) rectangle ++(.74,.43) node[midway]{1};
+  \draw (\x,.24)--(\x,-1.02);
+ \else
+  \draw (\x-.37,.24) rectangle ++(.74,.43) node[midway]{\&};
+  \draw (\x+.22,.24)--(\x+.22,-1.02);
+ \fi
+ \node[below] at (\x+.12,-1.03){$\mathrm{INTR}_{\i}$};
+}
+\foreach \i/\n in {0/最高优先级,1.78/次优先级,3.56/再次优先级}
+ \node[below,align=center] at (\i+.12,-1.55){\n\\请求中断};
+\draw (0,.98)--(.90,.98)--(.90,-.14)--(5.07,-.14)--(5.07,.24);
+\draw (1.78,.98)--(2.67,.98)--(2.67,-.40)--(5.22,-.40)--(5.22,.24);
+\draw (3.56,.98)--(4.45,.98)--(4.45,-.66)--(5.34,-.66)--(5.34,.24);
+\draw (1.59,.24)--(1.59,-.14) (3.36,.24)--(3.36,-.14) (3.53,.24)--(3.53,-.40);
+\foreach \x/\y in {0/.98,1.78/.98,3.56/.98,1.59/-.14,3.36/-.14,3.53/-.40}\fill (\x,\y) circle (1.1pt);
+\end{tikzpicture}
+\end{TRFigure}
+\begin{TRItems}[2]
+\item \textbf{软件排队}
+
+软件排队是通过编写查询程序实现的，其程序框图如\TRRef{tang-p372-fig826}{图\,8.26} 所示。程序按中断源的优先等级，从高至低逐级查询各中断源是否有中断请求，这样就可以保证 CPU 首先响应级别高的中断源的请求。
+\end{TRItems}
+\begin{TRFigure}{tang-p372-fig826}{8.26}{按 A $>$ B $>$ C$\cdots$ 优先级别的软件排队}
+\begin{tikzpicture}[x=.91cm,y=.73cm,font=\scriptsize]
+\foreach[count=\i from 0] \n in {A,B,C}{
+ \node[draw,diamond,aspect=4.0,inner sep=1.4pt] (q\i) at (0,-1.68*\i){是否 \n\ 请求?};
+ \draw[ar] (q\i.east)--(2.85,-1.68*\i) node[right,align=left]{转 \n\ 的服务\\程序入口地址};
+ \node[above right,inner sep=1pt] at (q\i.east){Y};
+ \node[below right,inner sep=1pt] at (q\i.south){N};
+}
+\draw[ar] (0,1.13)--(q0.north);
+\draw[ar] (q0.south)--(q1.north);
+\draw[ar] (q1.south)--(q2.north);
+\draw[ar] (q2.south)--(0,-4.50)node[below,inner sep=1pt]{$\vdots$};
+\end{tikzpicture}
+\end{TRFigure}
+\vspace{.5\baselineskip}
+\TRHeading{tang-p372-sec843}{8.4.3\quad 中断服务程序入口地址的寻找}{2}
+由于不同的中断源对应不同的中断服务程序，故准确找到服务程序的入口地址是中断处理

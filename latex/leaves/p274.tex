@@ -1,0 +1,51 @@
+\TangLeaf{274}
+\begin{tangcaptioned}{图\,6.12}{tang-p274-fig-6-12}{原码加减交替法控制流程图}
+\begin{tikzpicture}[x=1.17cm,y=1.085cm,>=Latex,semithick,font=\small,
+ term/.style={draw,rounded corners=7pt,minimum width=1.14cm,minimum height=.42cm},
+ process/.style={draw,align=center,minimum width=3.03cm,minimum height=.44cm},
+ side/.style={process,minimum width=2.05cm},
+ choice/.style={draw,diamond,aspect=3,inner sep=.2em}]
+\node[term](start) at (0,7.47){开始};
+\node[process](prep) at (0,6.29){$0\to\mathrm Q$\\被除数（原码）$\to\mathrm A$\\除数（原码）$\to\mathrm X$\\$n\to\mathrm C$};
+\node[process](sign) at (0,5.11){$\mathrm A_0\oplus\mathrm X_0\to\mathrm S$};
+\node[process](abs) at (0,4.39){$0\to\mathrm A_0$，$0\to\mathrm X_0$};
+\node[process](sub) at (0,3.67){$\mathrm{(A)-(X)\to A}$};
+\node[choice](t1) at (0,2.88){$\mathrm A<0$?};
+\node[side](c0) at (0,2.10){$0\to\mathrm Q_n$};
+\node[side](over) at (2.37,2.10){溢出 $1\to\mathrm V$};
+\node[process](shift) at (0,1.38){A、Q 同时左移一位};
+\node[process](c1) at (0,.65){$\mathrm{(C)-1\to C}$};
+\node[process](add) at (0,-.08){$\mathrm{(A)+(X)\to A}$};
+\node[choice](t2) at (0,-1.06){$\mathrm A<0$?};
+\node[side](left) at (-1.90,-1.83){$0\to\mathrm Q_n$\\A、Q 左移一位};
+\node[side](right) at (1.90,-1.83){$1\to\mathrm Q_n$\\A、Q 左移一位};
+\node[side](ladd) at (-1.90,-2.72){$\mathrm{(A)+(X)\to A}$};
+\node[side](rsub) at (1.90,-2.72){$\mathrm{(A)-(X)\to A}$};
+\node[side](cc) at (0,-3.73){$\mathrm{(C)-1\to C}$};
+\node[choice](t3) at (0,-4.53){$\mathrm C=0$?};
+\node[choice](t4) at (1.98,-5.11){$\mathrm A<0$?};
+\node[side](lq) at (0,-5.71){$1\to\mathrm Q_n$};
+\node[side](rq) at (3.98,-5.71){$0\to\mathrm Q_n$};
+\node[term](end) at (1.98,-6.90){结束};
+\foreach \a/\b in {start/prep,prep/sign,sign/abs,abs/sub,sub/t1,c0/shift,shift/c1,c1/add,add/t2,left/ladd,right/rsub,cc/t3}
+ {\draw[->] (\a)--(\b);}
+\draw[->] (t1.south)--node[right]{Y}(c0.north);
+\draw[->] (t1.east)--node[above,near start]{N}(over.north |- t1.east)--(over.north);
+\draw[->] (t2.west)--node[above,near start]{Y}(left.north |- t2.west)--(left.north);
+\draw[->] (t2.east)--node[above,near start]{N}(right.north |- t2.east)--(right.north);
+\draw (ladd.south)--(-1.90,-3.22)--(1.90,-3.22)--(rsub.south);
+\fill (0,-3.22) circle (1.2pt);
+\draw[->] (0,-3.22)--(cc.north);
+\draw[->] (t3.west)--node[above,near start]{N}(-3.48,-4.53)|-(0,-.49);
+\draw[->] (t3.east)--node[above,near start]{Y}(t4.north |- t3.east)--(t4.north);
+\draw[->] (t4.west)--node[above,near start]{N}(lq.north |- t4.west)--(lq.north);
+\draw[->] (t4.east)--node[above,near start]{Y}(rq.north |- t4.east)--(rq.north);
+\draw (lq.south)--(0,-6.35)--(3.98,-6.35)--(rq.south);
+\fill (1.98,-6.35) circle (1.2pt);
+\draw[->] (1.98,-6.35)--(end.north);
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (-3.72,6.95)--(-3.72,5.64) node[midway,left=5pt]{准备};
+\node at (-4.32,5.11){求商符};\node at (-4.32,4.39){变为绝对值};
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (-3.72,3.90)--(-3.72,-6.38) node[midway,left=5pt]{相除};
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}对于整数除法，要求满足以下条件：\end{tangpara}

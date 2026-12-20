@@ -1,0 +1,59 @@
+\TangLeaf{284}
+\begin{tangcontinue}所以\qquad $\TB{x-y}=11,101;\,11.011001$\end{tangcontinue}
+\TangHeading{5.}{tang-p284-float-overflow}{溢出判断}
+\begin{tangpara}
+与定点加减法一样，浮点加减运算最后一步也需判断溢出。在浮点规格化中已指出，当尾数之和（差）出现 $01.\times\times\cdots\times$ 或 $10.\times\times\cdots\times$ 时，并不表示溢出，只有将此数右规后，再根据阶码来判断浮点运算结果是否溢出。
+\end{tangpara}
+\begin{tangpara}
+若机器数为补码，尾数为规格化形式，并假设阶符取 2 位，阶码的数值部分取 7 位，数符取 2 位，尾数的数值部分取 $n$ 位，则它们能表示的补码在数轴上的表示范围如 \TangLink{tang-p284-fig-6-14}{图 6.14} 所示。
+\end{tangpara}
+\begin{tangcaptioned}{图\,6.14}{tang-p284-fig-6-14}{补码在数轴上的表示}
+\begin{tikzpicture}[x=1.03cm,y=.85cm,>=Latex,font=\small]
+\foreach \a/\b in {0/1.44,3.63/5.12,7.33/8.66}{
+ \fill[pattern=north east lines] (\a,0) rectangle (\b,.38);
+}
+\draw[thick](0,0)--(8.66,0);
+\foreach \x/\t in {1.44/A,3.63/a,5.12/b,7.33/B}{\draw[thick](\x,0)--(\x,.45) node[above]{$\t$};}
+\node at (.68,.62){上溢};\node at (8.0,.62){上溢};
+\node[align=center] at (2.55,.56){对应\\负浮点数};
+\node[align=center] at (6.22,.56){对应\\正浮点数};
+\node at (4.38,.81){下溢};\node at (4.38,.53){0};
+\draw[->] (1.44,-.53)--(1.44,-.045);
+\draw[->] (7.33,-.53)--(7.33,-.045);
+\draw[->] (3.02,-1.19)--(3.02,-.77)--(3.63,-.77)--(3.63,-.045);
+\draw[->] (5.73,-1.19)--(5.73,-.77)--(5.12,-.77)--(5.12,-.045);
+\node[font=\scriptsize] at (1.44,-.72){$00,1111111;\,11.00\cdots0$};
+\node[font=\scriptsize] at (7.33,-.72){$00,1111111;\,00.11\cdots1$};
+\node[font=\scriptsize] at (2.98,-1.45){$11,0000000;\,11.011\cdots1$};
+\node[font=\scriptsize] at (5.84,-1.45){$11,0000000;\,00.100\cdots0$};
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}
+图中 $A$、$B$、$a$、$b$ 的坐标均为补码表示，分别对应最小负数、最大正数、最大负数和最小正数。它们所对应的真值如下：
+\end{tangpara}
+\TangMathPref{$\begin{array}{@{}ll}
+A\text{ 最小负数}&2^{+127}\times(-1)\\
+B\text{ 最大正数}&2^{+127}\times(1-2^{-n})\\
+a\text{ 最大负数}&2^{-128}\times(-2^{-1}-2^{-n})\\
+b\text{ 最小正数}&2^{-128}\times2^{-1}
+\end{array}$}
+\begin{tangpara}
+注意，由于 \TangLink{tang-p284-fig-6-14}{图 6.14} 所示的 $A$、$B$、$a$、$b$ 均为补码规格化的形式，故其对应的真值与 \TangLink{tang-p241-fig-6-2}{图 6.2} 所示的结果有所不同。
+\end{tangpara}
+\begin{tangpara}
+在 \TangLink{tang-p284-fig-6-14}{图 6.14} 中 $a$、$b$ 之间的阴影部分对应的阶码小于 $-128$，这种情况称为浮点数的下溢。下溢时，浮点数值趋于零，故机器不作溢出处理，仅把它作为机器零。
+\end{tangpara}
+\begin{tangpara}
+在 \TangLink{tang-p284-fig-6-14}{图 6.14} 中 $A$、$B$ 两侧的阴影部分对应的阶码大于 $+127$，这种情况称为浮点数的上溢。此刻，浮点数真正溢出，机器需停止运算，作溢出中断处理。一般说浮点溢出，均是指上溢。
+\end{tangpara}
+\begin{tangpara}可见，浮点机的溢出与否可由阶码的符号决定，即\end{tangpara}
+\begin{tangpara}阶码 $\TB{j}=01,\times\times\cdots\times$ 为上溢。\end{tangpara}
+\begin{tangpara}阶码 $\TB{j}=10,\times\times\cdots\times$ 为下溢，按机器零处理。\end{tangpara}
+\begin{tangpara}当阶符为“01”时，需作溢出处理。\end{tangpara}
+\begin{tangpara}
+\TangLink{tang-p283-example-6-30}{例 6.30} 经舍入处理后得 $\TB{x-y}=11,101;\,11.011001$，阶符为“11”，不溢出，故最终结果为
+\end{tangpara}
+\[x-y=2^{-011}\times(-0.100111)\]
+\begin{sourceexample}{6.31}{tang-p284-example-6-31}
+设机器数字长 16 位，阶码 5 位（含 1 位阶符），基值为 2，尾数 11 位（含 1 位数符）。
+\end{sourceexample}

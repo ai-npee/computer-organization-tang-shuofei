@@ -1,0 +1,56 @@
+\Tleaf{114}
+\begin{Tbody}{10.27}{15.75}
+\begin{center}
+\setlength{\tabcolsep}{6.4pt}
+\begin{tabular}{c|*{11}{c}}
+二进制序号&1&2&3&4&5&6&7&8&9&10&11\\\hline
+汉明码&\(C_1\)&\(C_2\)&1&\(C_4\)&1&0&0&\(C_8\)&1&0&1\\
+\end{tabular}
+\end{center}
+按配奇原则配置，则
+
+\(C_1=\overline{3\oplus5\oplus7\oplus9\oplus11}=1\)
+
+\(C_2=\overline{3\oplus6\oplus7\oplus10\oplus11}=1\)
+
+\(C_4=\overline{5\oplus6\oplus7}=0\)
+
+\(C_8=\overline{9\oplus10\oplus11}=1\)
+
+故新配置的汉明码为 11101001101。
+\Tsub{4.2.7}{tang-p114-sec4-2-7}{提高访存速度的措施}
+随着计算机应用领域的不断扩大，处理的信息量越来越多，对存储器的工作速度和容量要求也越来越高。此外，因 CPU 的功能不断增强，I/O 设备的数量不断增多，致使主存的存取速度已成为计算机系统的瓶颈。可见，提高访存速度也成为迫不及待的任务。为了解决此问题，除了寻找高速元件和采用层次结构以外，调整主存的结构也可提高访存速度。
+\Ttopic{1.}{单体多字系统}
+由于程序和数据在存储体内是连续存放的，因此 CPU 访存取出的信息也是连续的，如果可以在一个存取周期内，从同一地址取出 4 条指令，然后再逐条将指令送至 CPU 执行，即每隔 1/4 存取周期，主存向 CPU 送一条指令，这样显然增大了存储器的带宽，提高了单体存储器的工作速度，如图 \Tref{tang-p114-fig4-41}{4.41} 所示。
+\begin{Tfigure}{4.41}{tang-p114-fig4-41}{单体四字结构存储器}
+\begin{tikzpicture}[x=.215cm,y=.183cm,font=\small,semithick]
+\draw (0,19) rectangle (2.8,8);
+\node[align=center,inner sep=1pt] at (1.4,13.5){主\\[-2pt]存\\[-2pt]控\\[-2pt]制\\[-2pt]器};
+\draw (15.2,22.6) rectangle (20.8,20.2);
+\node at (18,21.4){\(W\) 位};
+\node[anchor=west] at (24.2,21.4){单字长寄存器};
+\draw (7,18.0) rectangle (29,15.55);
+\foreach \i in {0,...,3}{
+\pgfmathsetmacro\xleft{7+5.5*\i}
+\pgfmathsetmacro\xmid{\xleft+2.75}
+\pgfmathsetmacro\xright{\xleft+5.5}
+\draw (\xleft,18)--(\xleft,15.55);
+\draw[decorate,decoration={brace,amplitude=2.6pt}] (\xleft,18.2)--(\xright,18.2);
+\draw[Ta] (\xmid,18.7)--({15.5+1.68*\i},20.2);
+\node at (\xmid,16.77){\(W\) 位};}
+\draw (7,12.4) rectangle (29,10);
+\foreach \x in {12.5,18,23.5}{\draw[dashed] (\x,12.4)--(\x,10);}
+\foreach \x in {8.5,27.55}{\draw[Ta] (\x,12.4)--(\x,15.55);}
+\foreach \x in {13.85,22.15}{\draw[Ta] (\x,6.85)--(\x,10);}
+\node at (18,14.0){\ldots};\node at (18,8.15){\ldots};
+\draw (12.5,6.85) rectangle (23.5,4.45);
+\node at (18,5.65){地址寄存器};
+\draw[Ta] (2.8,16.77)--(7,16.77);
+\draw[Ta] (1.4,8)--(1.4,5.65)--(12.5,5.65);
+\node[anchor=west] at (29.4,16.77){数据寄存器};
+\node[anchor=west] at (29.4,11.2){存储体};
+\end{tikzpicture}
+\end{Tfigure}
+图中示意了一个单体四字结构的存储器，每字 \(W\) 位。按地址在一个存取周期内可读出 \(4\times W\) 位的指令或数据，使主存带宽提高到 4 倍。显然，采用这种办法的前提是：指令和数据在主存内必须是连续存放的，一旦遇到转移指令，或者操作数不能连续存放，这种方法的效果就不明显。
+\Ttopic{2.}{多体并行系统}
+\end{Tbody}

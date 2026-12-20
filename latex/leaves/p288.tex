@@ -1,0 +1,46 @@
+\TangLeaf{288}
+\begin{tangcontinue}
+要进行左规，左规时调整阶码后如果发生阶下溢，则作机器零处理；如果发生阶上溢，则作溢出处理。此外，尾数相乘会得到一个双倍字长的结果，若限定只取 1 倍字长，则乘积的若干低位将会丢失。如何处理丢失的各位值，通常有两种方法。
+\end{tangcontinue}
+\begin{tangpara}
+其一，无条件地丢掉正常尾数最低位之后的全部数值，这种方法被称为截断处理，处理简单，但影响精度。
+\end{tangpara}
+\begin{tangpara}
+其二，按浮点加减运算讨论的两种舍入原则进行舍入处理。对于原码，采用 0 舍 1 入法时，不论其值是正数或负数，“舍”使数的绝对值变小，“入”使数的绝对值变大。对于补码，采用 0 舍 1 入法时，若丢失的位不是全 0，对正数来说，“舍”、“入”的结果与原码分析正好相同；对负数来说，“舍”、“入”的结果与原码分析正好相反，即“舍”使绝对值变大，“入”使绝对值变小。为了使原码、补码舍入处理后的结果相同，对负数的补码可采用如下规则进行舍入处理。
+\end{tangpara}
+\begin{tangcircled}
+\item 当丢失的各位均为 0 时，不必舍入。
+\item 当丢失的各位数中的最高位为 0 时，且以下各位不全为 0，或丢失的各位数中的最高位为 1，且以下各位均为 0 时，则舍去被丢失的各位。
+\item 当丢失的各位数中的最高位为 1，且以下各位又不全为 0 时，则在保留尾数的最末位加 1 修正。
+\end{tangcircled}
+\begin{tangpara}
+例如，对下列 4 个补码进行只保留小数点后 4 位有效数字的舍入操作，如 \TangLink{tang-p288-table-6-28}{表 6.28} 所示。
+\end{tangpara}
+\begin{tanggrid}{表\,6.28}{tang-p288-table-6-28}{补码舍入操作实例}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.30\linewidth}|>{\centering\arraybackslash}p{.30\linewidth}|>{\centering\arraybackslash}X}\hline
+$\TB{x}$ 舍入前&舍入后&对应真值 $x$\\\hline
+$1.01110000$&$1.0111$（不舍不入）&$-0.1001$\\
+$1.01111000$&$1.0111$（舍）&$-0.1001$\\
+$1.01110101$&$1.0111$（舍）&$-0.1001$\\
+$1.01111100$&$1.1000$（入）&$-0.1000$\\\hline
+\end{tabularx}
+\end{tanggrid}
+\medskip
+\begin{tangpara}
+如果将上述 4 个补码变成原码后再舍入，其结果列于 \TangLink{tang-p288-table-6-29}{表 6.29} 中。
+\end{tangpara}
+\begin{tanggrid}{表\,6.29}{tang-p288-table-6-29}{原码舍入操作实例}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.30\linewidth}|>{\centering\arraybackslash}p{.30\linewidth}|>{\centering\arraybackslash}X}\hline
+$\TR{x}$ 舍入前&舍入后&对应真值 $x$\\\hline
+$1.10010000$&$1.1001$（不舍不入）&$-0.1001$\\
+$1.10001000$&$1.1001$（入）&$-0.1001$\\
+$1.10001011$&$1.1001$（入）&$-0.1001$\\
+$1.10000100$&$1.1000$（舍）&$-0.1000$\\\hline
+\end{tabularx}
+\end{tanggrid}
+\medskip
+\begin{tangpara}
+比较 \TangLink{tang-p288-table-6-28}{表 6.28} 和 \TangLink{tang-p288-table-6-29}{表 6.29} 可见，按照上述的约定对负数的补码进行舍入处理，与对其原码进行舍入处理后的真值是一样的。
+\end{tangpara}

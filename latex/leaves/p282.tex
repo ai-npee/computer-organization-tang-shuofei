@@ -1,0 +1,62 @@
+\TangLeaf{282}
+\begingroup\fontsize{10.35bp}{14bp}\selectfont
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\begin{tangcontinue}
+（$\TB{S}$）而言，它不满足于式 \TangLink{tang-p281-eq-6-21}{(6.21)}。为了便于硬件判断，特规定 $-\dfrac12$ 不是规格化的数（对补码而言）。
+\end{tangcontinue}
+\begin{tangcircled}\setcounter{enumi}{1}
+\item $S=-1$，则 $\TB{S}=11.00\cdots0$，因小数补码允许表示 $-1$，故 $-1$ 视为规格化的数。
+\end{tangcircled}
+\begin{tangpara}
+当尾数求和（差）结果不满足式 \TangLink{tang-p281-eq-6-20}{(6.20)} 或式 \TangLink{tang-p281-eq-6-21}{(6.21)} 时，则需规格化。规格化又分左规和右规两种。
+\end{tangpara}
+\TangHeading{（1）}{tang-p282-left-normalization}{左规}
+\begin{tangpara}
+当尾数出现 $00.0\times\times\cdots\times$ 或 $11.1\times\times\cdots\times$ 时，需左规。左规时尾数左移一位，阶码减 1，直到符合式 \TangLink{tang-p281-eq-6-20}{(6.20)} 或式 \TangLink{tang-p281-eq-6-21}{(6.21)} 为止。
+\end{tangpara}
+\begin{tangpara}如上例求和结果为\end{tangpara}
+\[\TB{x+y}=00,11;\,11.1001\]
+\begin{tangpara}尾数的第一数值位与符号位相同，需左规，即将其左移一位，同时阶码减 1，得\end{tangpara}
+\[\TB{x+y}=00,10;\,11.0010\]
+\begin{tangcontinue}则\end{tangcontinue}
+\[x+y=(-0.1110)\times2^{10}\]
+\TangHeading{（2）}{tang-p282-right-normalization}{右规}
+\begin{tangpara}
+当尾数出现 $01.\times\times\cdots\times$ 或 $10.\times\times\cdots\times$ 时，表示尾数溢出，这在定点加减运算中是不允许的，但在浮点运算中这不算溢出，可通过右规处理。右规时尾数右移一位，阶码加 1。
+\end{tangpara}
+\begin{sourceexample}{6.29}{tang-p282-example-6-29}
+已知两浮点数 $x=0.1101\times2^{10}$，$y=0.1011\times2^{01}$，求 $x+y$。
+\end{sourceexample}
+\begin{tangwork}{解：}$x$、$y$ 在机器中以补码表示为\end{tangwork}
+\[
+\begin{aligned}
+\TB{x}&=00,10;\,00.1101\\
+\TB{y}&=00,01;\,00.1011
+\end{aligned}
+\]
+\begin{tangcircled}\item 对阶：\end{tangcircled}
+\[
+\begin{aligned}
+\TB{\Delta_j}&=\TB{j_x}-\TB{j_y}\\
+ &=00,10+11,11=00,01
+\end{aligned}
+\]
+\begin{tangcontinue}
+即 $\Delta_j=1$，表示 $y$ 的阶码比 $x$ 的阶码小 1，因此将 $y$ 的尾数向右移一位，阶码相应加 1，即
+\end{tangcontinue}
+\[\TB{y}'=00,10;\,00.0101\]
+\begin{tangcontinue}这时 $\TB{y}'$ 的阶码与 $\TB{x}$ 的阶码相等，阶差为 0，表示对阶完毕。\end{tangcontinue}
+\begin{tangcircled}\setcounter{enumi}{1}\item 求和：\end{tangcircled}
+\[
+\begin{array}{r@{\qquad}l}
+00.1101&\TB{S_x}\\
++00.0101&\TB{S_y}'\\\cline{1-1}
+01.0010&\TB{S_x+S_y}'
+\end{array}
+\]
+\noindent 即\hfill$\TB{x+y}=00,10;\,01.0010$\hfill\strut\par
+\begin{tangcircled}\setcounter{enumi}{2}\item 右规：\end{tangcircled}
+\begin{tangpara}
+运算结果两符号位不等，表示尾数之和绝对值大于 1，需右规，即将尾数之和向右移一位，阶码加 1，故得
+\end{tangpara}
+\endgroup

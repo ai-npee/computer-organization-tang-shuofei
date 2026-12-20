@@ -1,0 +1,45 @@
+\TRLeaf{398}{387}
+\begin{TRFigure}{tang-p398-fig99}{9.9}{指令周期、机器周期、节拍和时钟周期的关系}
+\begin{tikzpicture}[x=.50cm,y=.60cm,font=\scriptsize]
+\node[left] at (-.22,5.73){时钟};
+\foreach \i in {0,...,11}\draw (\i,5.52)--(\i,5.97)--(\i+.5,5.97)--(\i+.5,5.52)--(\i+1,5.52);
+\begin{scope}[shift={(0,3.90)}]
+\draw (0,.44)--(12,.44);
+\node[left,align=center] at (-.22,.44){节拍\\（状态）};
+\foreach \x [evaluate=\x as \n using {int(mod(\x,4))}] in {0,...,11}{
+ \draw (\x,.44)--(\x,.72); \node[above] at (\x+.5,.57){$T_{\n}$};}
+\foreach \x in {0,4,8,12}\draw (\x,.67)--(\x,-1.66);
+\foreach \x/\n in {0/取指令,4/取有效地址,8/执行指令}
+ \draw[<->] (\x,-.52)--++(4,0)node[midway,above,align=center,inner sep=.8pt]{机器周期\\（\n）};
+\draw[<->] (0,-1.35)--(12,-1.35)node[midway,above]{指令周期};
+\node at (6,-2.17){(a)\quad 定长的机器周期};
+\end{scope}
+\begin{scope}[shift={(0,-.70)}]
+\draw (0,.44)--(7,.44);
+\node[left,align=center] at (-.22,.44){节拍\\（状态）};
+\foreach \x [evaluate=\x as \n using {int(mod(\x,4))}] in {0,...,6}{
+ \draw (\x,.44)--(\x,.72); \node[above] at (\x+.5,.57){$T_{\n}$};}
+\foreach \x in {0,4,7}\draw (\x,.67)--(\x,-1.66);
+\draw[<->] (0,-.52)--(4,-.52)node[midway,above,align=center,inner sep=.8pt]{机器周期\\（取指令）};
+\draw[<->] (4,-.52)--(7,-.52)node[midway,above,align=center,inner sep=.8pt]{机器周期\\（执行指令）};
+\draw[<->] (0,-1.35)--(7,-1.35)node[midway,above]{指令周期};
+\node at (6,-2.17){(b)\quad 不定长的机器周期};
+\end{scope}
+\end{tikzpicture}
+\end{TRFigure}
+\noindent 含的机器周期数有关。同样主频的机器，由于机器周期所含时钟周期数不同，运行速度也不同。机器周期所含时钟周期数少的机器，速度更快。
+\begin{TRExample}{tang-p398-ex93}{9.3}
+设某计算机的 CPU 主频为\,8\,MHz，每个机器周期平均含\,2\,个时钟周期，每条指令的指令周期平均有\,2.5\,个机器周期，试问该机的平均指令执行速度为多少 MIPS？若 CPU 主频不变，但每个机器周期平均含\,4\,个时钟周期，每条指令的指令周期平均有\,5\,个机器周期，则该机的平均指令执行速度又是多少 MIPS？由此可得出什么结论？
+
+\textbf{解：}由于主频为\,8\,MHz，所以时钟周期为 $1/8=0.125\ \mu\mathrm{s}$，机器周期为 $0.125\times2=0.25\ \mu\mathrm{s}$，指令周期为 $0.25\times2.5=0.625\ \mu\mathrm{s}$。
+
+\TRCirc{1}\ 平均指令执行速度为 $1/0.625=1.6\,\mathrm{MIPS}$。
+
+\TRCirc{2}\ 若 CPU 主频不变，机器周期含\,4\,个时钟周期，每条指令平均含\,5\,个机器周期，则指令周期为 $0.125\times4\times5=2.5\ \mu\mathrm{s}$，故平均指令执行速度为 $1/2.5=0.4\,\mathrm{MIPS}$。
+
+\TRCirc{3}\ 可见机器的运行速度并不完全取决于主频。
+\end{TRExample}
+此外，机器的运行速度还和其他很多因素有关，如主存的运行速度、机器是否配有 Cache、总线的数据传输率、硬盘的运行速度以及机器是否采用流水技术等。机器速度还可以用 MIPS（执行百万条指令数每秒）和 CPI（执行一条指令所需的时钟周期数）来衡量。
+
+\TRHeading{tang-p398-sec924}{9.2.4\quad 控制方式}{2}
+控制单元控制一条指令执行的过程实质上是依次执行一个确定的微操作序列的过程。由于不同指令所对应的微操作数及其复杂程度不同，因此每条指令和每个微操作所需的执行时间也不同。通常将如何形成控制不同微操作序列所采用的时序控制方式称为 CU 的控制方式。常见

@@ -1,0 +1,74 @@
+\RecoveryTangPage{191}
+\begin{sourceprose}
+当 I/O 设备较多时，CPU 需按各个 I/O 设备在系统中的优先级别进行逐级查询，其流程图如\FigRef{tang_f_5_33}所示。图中设备的优先顺序按 1 至 $N$ 降序排列。
+\end{sourceprose}
+\noindent\begin{minipage}[t]{.597\linewidth}\vspace{0pt}
+\begin{sourceprose}
+为了正确完成这种查询，通常要执行如下 3 条指令。
+\end{sourceprose}
+\begin{sourcelist}[\TangCircle{\arabic*}]
+\item 测试指令，用来查询 I/O 设备是否准备就绪。
+\item 传送指令，当 I/O 设备已准备就绪时，执行传送指令。
+\item 转移指令，若 I/O 设备未准备就绪，执行转移指令，转至测试指令，继续测试 I/O 设备的状态。
+\end{sourcelist}
+\begin{sourceprose}
+\FigRef{tang_f_5_34}所示为单个 I/O 设备程序查询方式的程序流程。当需要启动某一 I/O 设备时，必须将该程序插入到现行程序中。该程序包括如下几项，其中①～③为准备工作。
+\end{sourceprose}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.371\linewidth}\vspace{0pt}
+\begin{recoverytangfigure}{tang_f_5_32}{单个 I/O 设备的查询流程}
+\begin{tikzpicture}[x=.90cm,y=.72cm,font=\small,>=stealth,b/.style={draw,thick,minimum width=3cm,minimum height=6mm}]
+\node[b](c)at(2.0,3.92){检查状态标记};
+\draw[thick](2,3.12)--(3.52,2.54)--(2,1.96)--(.48,2.54)--cycle;
+\node at(2,2.54){准备就绪？};
+\node[b](e)at(2,.97){交换数据};
+\draw[->](2,4.90)--(c.north); \draw[->](c.south)--(2,3.12);
+\draw[->](2,1.96)--(e.north)node[midway,right]{Y};
+\draw[->](3.52,2.54)--(4.51,2.54)node[pos=.20,above]{N}--(4.51,4.64)--(2,4.64);
+\draw[->](e.south)--(2,.04);
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}\par
+\noindent\begin{minipage}[b]{.517\linewidth}
+\begin{recoverytangfigure}{tang_f_5_33}{多个 I/O 设备的查询流程}
+\begin{tikzpicture}[x=.78cm,y=.60cm,font=\small,>=stealth,b/.style={draw,thick,minimum width=2.65cm,minimum height=5.45mm,align=center}]
+\foreach \i/\v in {0/1,1/2,2/3,3/$N$}{
+\pgfmathsetmacro\y{13.7-3.14*\i}
+\node[b](c\i)at(2.61,\y){检查状态标志 \v};
+\draw[thick](2.61,\y-.79)--(4.16,\y-1.56)--(2.61,\y-2.33)--(1.06,\y-1.56)--cycle;
+\node[align=center,font=\footnotesize,inner sep=0]at(2.61,\y-1.56){I/O 设备 \v\\准备就绪？};
+\draw[->](c\i.south)--(2.61,\y-.79);
+\ifnum\i<3
+\node[b](p\i)at(6.07,\y-1.56){处理 I/O 设备 \v};
+\draw[->](4.16,\y-1.56)--(p\i.west)node[midway,above]{Y};
+\ifnum\i=2\draw[->,dashed](2.61,\y-2.33)--(2.61,\y-2.86)node[midway,right]{N};
+\else\draw[->](2.61,\y-2.33)--(2.61,\y-2.86)node[midway,right]{N};\fi
+\draw[->](p\i.east)--(8.10,\y-1.56);
+\else
+\node[b](z)at(2.61,\y-3.10){处理 I/O 设备 \v};\draw[->](2.61,\y-2.33)--(z.north)node[midway,right]{Y};\draw[->](z.south)--(2.61,-.06);
+\draw[->](1.06,\y-1.56)--(-.08,\y-1.56)node[pos=.16,above]{N}--(-.08,14.39)--(2.61,14.39);
+\fi}
+\draw[->](2.61,14.67)--(c0.north);
+\draw[->](8.10,12.14)--(8.10,.30)--(2.61,.30);
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}\hfill%
+\begin{minipage}[b]{.447\linewidth}
+\begin{recoverytangfigure}{tang_f_5_34}{程序查询方式的程序流程}
+\begin{tikzpicture}[x=.78cm,y=.62cm,font=\small,>=stealth,b/.style={draw,thick,minimum width=3.06cm,minimum height=5.2mm,align=center}]
+\foreach \y/\s in {10.80/保护寄存器内容,9.78/设置计数值,8.76/设置主存缓冲区首址,7.64/{启动 I/O 设备},4.98/传送一个数据,3.96/修改主存地址,2.94/修改计数值,.53/{结束 I/O 传送}}{
+\node[b]at(2.60,\y){\s};}
+\foreach \y in {10.46,9.44,8.42,4.64,3.62}{\draw[->](2.60,\y)--(2.60,\y-.32);}
+\draw[thick](2.60,6.81)--(3.88,6.23)--(2.60,5.64)--(1.32,6.23)--cycle;
+\node at(2.60,6.23){准备好？};
+\draw[thick](2.60,2.20)--(3.88,1.63)--(2.60,1.05)--(1.32,1.63)--cycle;
+\node at(2.60,1.63){传送完？};
+\draw[->](2.60,7.30)--(2.60,6.81);
+\draw[->](2.60,5.64)--(2.60,5.32)node[midway,right]{Y};
+\draw[->](2.60,2.60)--(2.60,2.20);
+\draw[->](2.60,1.05)--(2.60,.87)node[midway,right]{Y};
+\draw[->](3.88,6.23)--(4.75,6.23)node[pos=.17,above]{N}--(4.75,7.12)--(2.60,7.12);
+\draw[->](1.32,1.63)--(.08,1.63)node[pos=.19,above]{N}--(.08,8.13)--(2.60,8.13);
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}

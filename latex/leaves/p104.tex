@@ -1,0 +1,63 @@
+\Tleaf{104}
+\begin{Tbody}{10.28}{16.25}
+\begin{Tfigure}{4.34}{tang-p104-fig4-34}{由 2 片 \(1\text{ K}\times8\) 位的芯片组成 \(2\text{ K}\times8\) 位的存储器}
+\begin{tikzpicture}[x=1.04mm,y=1.05mm,font=\small]
+\foreach \y/\s in {59/{$A_{10}$},56/{$A_9$},53.5/{},44.8/{},42.1/{$A_0$},
+17.5/{$D_7$},15/{},12.5/{},4.45/{$D_0$},.75/{$\overline{\mathrm{WE}}$}}{
+\draw (0,\y)--(91,\y);\node[left,inner sep=.7pt] at (0,\y){\s};}
+\foreach \y in {49.05,10.5}{\node[left] at (.2,\y){\(\vdots\)};}
+\foreach \x/\i in {18/0,55/1}{
+ \draw (\x,25.5) rectangle (\x+19,37.4);\node at (\x+9.5,31.45){\(1\text{ K}\times8\) 位};
+ \foreach \d/\y in {2/56,4.7/53.5,12.6/44.8,15.2/42.1}{
+  \draw (\x+\d,37.4)--(\x+\d,\y);\fill (\x+\d,\y) circle (.49);}
+ \node at (\x+9.45,39.8){\ldots};
+ \foreach \d/\y in {2/17.5,4.7/15,8.2/12.5,17.2/4.45}{
+  \draw (\x+\d,25.5)--(\x+\d,\y);\fill (\x+\d,\y) circle (.49);}
+ \node at (\x+12.5,21.4){\ldots};
+ \draw (\x+19,33.5)--(\x+27.7,33.5)--(\x+27.7,59);\fill (\x+27.7,59) circle (.49);
+ \node[above right,inner sep=.5pt] at (\x+19.4,33.5){\(\overline{\mathrm{CS}}_\i\)};
+ \draw (\x+19,28.2)--(\x+23.55,28.2)--(\x+23.55,.75);
+ \fill (\x+23.55,.75) circle (.49);
+}
+\draw[fill=white] (62,56.3) rectangle (65.7,61.7);
+\node at (63.85,59){1};\draw[fill=white] (66.2,59) circle (.49);
+\end{tikzpicture}
+\end{Tfigure}
+\vspace{2mm}
+\begin{Tfigure}{4.35}{tang-p104-fig4-35}{由 8 片 \(1\text{ K}\times4\) 位的芯片组成 \(4\text{ K}\times8\) 位的存储器}
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1.05mm,y=1mm,font=\small]
+\draw (9.25,54.7) rectangle (16.8,65.6);\node[align=center,inner sep=.6pt] at (13.03,60.05){片选\\译码};
+\foreach \y/\s in {62.95/11,56.1/10}{\draw (-1.7,\y)--(9.25,\y);\node[left,inner sep=.5pt] at (-1.7,\y){\(A_\s\)};}
+\foreach \y/\s in {50.3/{$A_9$},47.7/{$A_8$},39.6/{$A_0$},18.2/{$D_7$},15.9/{},13.6/{},11.3/{},9/{},6.7/{},4.4/{},2.1/{$D_0$},-.55/{$\overline{\mathrm{WE}}$}}{
+ \draw (0,\y)--(127,\y);\node[left] at (0,\y){\s};}
+\foreach \y in {44.7,8.2}{\node[left] at (.6,\y){\(\vdots\)};}
+\foreach \g/\ya in {0/56.4,1/58.8,2/61.2,3/63.6}{
+ \pgfmathsetmacro\xb{30.2+31.6*\g}
+ \draw (17.32,\ya) circle (.45);
+ \draw (17.8,\ya)--(\xb,\ya)--(\xb,38);
+ \node[below right,inner sep=1pt] at (\xb,\ya){\(\overline{\mathrm{CS}}_\g\)};
+ \foreach \j in {0,1}{
+  \pgfmathsetmacro\x{.1+31.6*\g+15.8*\j}
+  \draw (\x,25.4) rectangle (\x+11.7,32.25);
+  \node[inner sep=.2pt,font=\footnotesize] at (\x+5.85,28.8){\(1\text{ K}\times4\) 位};
+  \foreach \d/\y in {1.6/50.3,4.3/47.7,9.4/39.6}{\draw (\x+\d,32.25)--(\x+\d,\y);\fill (\x+\d,\y) circle (.48);}
+  \node[inner sep=0pt] at (\x+6.9,35.7){\ldots};
+  \foreach \i in {0,1,2,3}{
+   \pgfmathsetmacro\d{1.85+2.75*\i}
+   \pgfmathsetmacro\y{18.2-2.3*(4*\j+\i)}
+   \draw (\x+\d,25.4)--(\x+\d,\y);\fill (\x+\d,\y) circle (.48);
+  }
+  \draw (\x+11.7,30.7)--(\x+13.45,30.7)--(\x+13.45,38)--(\xb,38);
+  \draw (\x+11.7,26.8)--(\x+14.3,26.8)--(\x+14.3,-.55);
+  \fill (\x+14.3,-.55) circle (.48);
+ }
+ \fill (\xb,38) circle (.48);
+}
+\end{tikzpicture}}
+\end{Tfigure}
+由图中可见，每 2 片构成一组 \(1\text{ K}\times8\) 位的存储器，4 组便构成 \(4\text{ K}\times8\) 位的存储器。地址线 \(A_{11}\)、\(A_{10}\) 经片选译码器得到 4 个片选信号 \(\overline{\mathrm{CS}}_0\)、\(\overline{\mathrm{CS}}_1\)、\(\overline{\mathrm{CS}}_2\)、\(\overline{\mathrm{CS}}_3\)，分别选择其中 \(1\text{ K}\times8\) 位的存储芯片。\(\overline{\mathrm{WE}}\) 为读/写控制信号。
+\Ttopic{2.}{存储器与 CPU 的连接}
+存储芯片与 CPU 芯片相连时，特别要注意片与片之间的地址线、数据线和控制线的连接。
+\Ttopic{（1）}{地址线的连接}
+存储芯片的容量不同，其地址线数也不同，CPU 的地址线数往往比存储芯片的地址线数多。
+\end{Tbody}

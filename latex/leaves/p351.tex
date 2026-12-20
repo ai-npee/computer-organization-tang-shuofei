@@ -1,0 +1,64 @@
+\TRLeaf{351}{340}
+\noindent 存储器作读操作，存储器就可将指定地址单元内的指令读至 MDR，再由 MDR 送至 IR。
+
+在 CPU 内部必须给 ALU 提供数据，因此，ALU 必须可直接访问 MDR 和用户可见寄存器，ALU 的外围还可以有另一些寄存器，这些寄存器用于 ALU 的输入/输出以及用于和 MDR 及用户可见寄存器交换数据（如\TRRef{tang-p392-fig94}{图\,9.4} 中的 Y 和 Z 寄存器）。
+
+在 CPU 的控制和状态寄存器中，还有用来存放程序状态字 PSW 的寄存器，该寄存器用来存放条件码和其他状态信息。在具有中断系统的机器中还有中断标记寄存器。
+\TRUnit{3.\ 举例}
+不同计算机的 CPU 中，寄存器组织是不一样的，\TRRef{tang-p351-fig83}{图\,8.3} 画出了 Z8000、8086 和 MC68000 三种计算机的寄存器组织。
+
+Zilog Z8000 有\,16\,个\,16\,位的通用寄存器，这些寄存器可存放地址、数据，也可作为变址寄存器，其中有两个寄存器被用做栈指针，寄存器可被用做\,8\,位和\,32\,位的运算。Z8000 中有\,5\,个与程序状态有关的寄存器，一个用于存放状态标记，两个用于程序计数器，两个用于存放偏移量。确定一个地址需要两个寄存器。
+
+Intel 8086 采用不同的寄存器组织，尽管某些寄存器可以通用，但它的每个寄存器大多是专
+\begin{TRFigure}{tang-p351-fig83}{8.3}{三种微处理器的寄存器组织}
+\begin{tikzpicture}[x=.81cm,y=.82cm,font=\scriptsize]
+\node[above] at (.84,0){通用寄存器};
+\foreach \i in {0,...,15}{
+ \draw (0,-.34*\i) rectangle ++(1.68,-.34);
+ \node[left] at (0,-.34*\i-.17){\i};
+}
+\foreach \i in {14,15}\node at (.84,-.34*\i-.17){SP};
+\node[above] at (.84,-6.19){程序状态};
+\foreach[count=\i from 0] \n in {标志控制字,PC 段,PC 偏移,P.S.A 段,P.S.A 偏移}{
+ \draw (0,-6.19-.34*\i) rectangle ++(1.68,-.34) node[midway]{\n};
+}
+\node[above] at (3.68,0){通用寄存器};
+\foreach[count=\i from 0] \n in {AX,BX,CX,DX}{
+ \draw (2.84,-.34*\i) rectangle ++(1.68,-.34);
+ \node[left] at (2.84,-.34*\i-.17){\n};
+}
+\node[above] at (3.68,-2.38){指针和变址};
+\foreach[count=\i from 0] \n in {SP,BP,SI,DI}{
+ \draw (2.84,-2.38-.34*\i) rectangle ++(1.68,-.34);
+ \node[left] at (2.84,-2.38-.34*\i-.17){\n};
+}
+\node[above] at (3.68,-4.84){段};
+\foreach[count=\i from 0] \lab/\n in {CS/代码,DS/数据,SS/堆栈,ES/附加}{
+ \draw (2.84,-4.84-.34*\i) rectangle ++(1.68,-.34) node[midway]{\n};
+ \node[left] at (2.84,-4.84-.34*\i-.17){\lab};
+}
+\node[above] at (3.68,-7.21){程序状态};
+\foreach[count=\i from 0] \lab/\n in {IP/指令指针,F/标志}{
+ \draw (2.84,-7.21-.34*\i) rectangle ++(1.68,-.34) node[midway]{\n};
+ \node[left] at (2.84,-7.21-.34*\i-.17){\lab};
+}
+\node[above] at (6.92,0){数据寄存器};
+\foreach \i in {0,...,7}{
+ \draw (5.68,-.34*\i) rectangle ++(2.48,-.34);
+ \node[left] at (5.68,-.34*\i-.17){$D_{\i}$};
+}
+\node[above] at (6.92,-3.39){地址寄存器};
+\foreach \i in {0,...,7}{
+ \draw (5.68,-3.39-.34*\i) rectangle ++(2.48,-.34);
+ \node[left] at (5.68,-3.39-.34*\i-.17){$A_{\i}$};
+}
+\node at (6.92,-5.94){用户栈指针};
+\draw (5.68,-6.11) rectangle ++(2.48,-.34) node[midway]{管理栈指针};
+\node[left] at (5.68,-6.28){$A'_7$};
+\node[above] at (6.92,-7.21){程序状态};
+\TRField{5.68}{-7.55}{2.48}{.34}{PC}
+\TRField{6.92}{-7.89}{1.24}{.34}{状态}
+\foreach \x/\n in {.84/{(a) Z8000},3.68/{(b) 8086},6.92/{(c) MC68000}}
+ \node[below] at (\x,-8.02){\n};
+\end{tikzpicture}
+\end{TRFigure}

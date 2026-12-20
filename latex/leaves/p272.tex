@@ -1,0 +1,37 @@
+\TangLeaf{272}
+\begin{tangpara}加减交替法又称不恢复余数法，可以认为它是恢复余数法的一种改进算法。\end{tangpara}
+\begin{tangpara}分析原码恢复余数法得知：\end{tangpara}
+\begin{tangpara}当余数 $R_i>0$ 时，可上商“1”，再对 $R_i$ 左移一位后减除数，即 $2R_i-y^*$。\end{tangpara}
+\begin{tangpara}当余数 $R_i<0$ 时，可上商“0”，然后先做 $R_i+y^*$，即完成恢复余数的运算，再做 $2(R_i+y^*)-y^*$，即 $2R_i+y^*$。\end{tangpara}
+\begin{tangpara}可见，原码恢复余数法可归纳如下：\end{tangpara}
+\begin{tangpara}当 $R_i>0$，商上“1”，做 $2R_i-y^*$ 的运算。\end{tangpara}
+\begin{tangpara}当 $R_i<0$，商上“0”，做 $2R_i+y^*$ 的运算。\end{tangpara}
+\begin{tangpara}这里已经看不出余数的恢复问题了，而只是做加 $y^*$ 或减 $y^*$，因此，一般将其称为加减交替法或不恢复余数法。\end{tangpara}
+\begin{sourceexample}{6.25}{tang-p272-example-6-25}
+已知 $x=-0.1011$，$y=0.1101$，求 $\TR{\frac{x}{y}}$。
+\end{sourceexample}
+\begin{tangwork}{解：}由 $x=-0.1011$，$y=0.1101$\end{tangwork}
+\begin{tangcontinue}得\qquad $\TR{x}=1.1011$，$x^*=0.1011$\par
+\hphantom{得\qquad}$\TR{y}=0.1101$，$y^*=0.1101$，$\TB{-y^*}=1.0011$\end{tangcontinue}
+\begin{tangpara}\TangLink{tang-p272-table-6-21}{表 6.21} 列出了此例商值的求解过程。\end{tangpara}
+\begin{tanggrid}{表\,6.21}{tang-p272-table-6-21}{\TangLink{tang-p272-example-6-25}{例 6.25} 加减交替法的求解过程}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.30\linewidth}|>{\centering\arraybackslash}p{.23\linewidth}|X}\hline
+被除数（余数）&商&\centering\arraybackslash 说\qquad 明\\\hline
+$0.1011$&$0.0000$&\\
+$+1.0011$&&$+\TB{-y^*}$（减除数）\\\hline
+$1.1110$&$0$&余数为负，上商“0”\\
+$1.1100$&$0$&$\leftarrow1$ 位\\
+$+0.1101$&&$+\TB{y^*}$（加除数）\\\hline
+$0.1001$&$01$&余数为正，上商“1”\\
+$1.0010$&$01$&$\leftarrow1$ 位\\
+$+1.0011$&&$+\TB{-y^*}$（减除数）\\\hline
+$0.0101$&$011$&余数为正，上商“1”\\
+$0.1010$&$011$&$\leftarrow1$ 位\\
+$+1.0011$&&$+\TB{-y^*}$（减除数）\\\hline
+$1.1101$&$0110$&余数为负，上商“0”\\
+$1.1010$&$0110$&$\leftarrow1$ 位\\
+$+0.1101$&&$+\TB{y^*}$（加除数）\\\hline
+$0.0111$&$01101$&余数为正，上商“1”\\\hline
+\end{tabularx}
+\end{tanggrid}

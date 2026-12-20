@@ -1,0 +1,34 @@
+\tangpage{213}
+\begin{tangsubquestions}
+\item 3 个设备的优先级按 \(\mathrm{A}\to\mathrm{B}\to\mathrm{C}\) 降序排列。
+\item A、B、C 的向量地址分别为 110100、010100、000110。
+\item 排队器采用链式排队电路。
+\item 当 CPU 发来中断响应信号 INTA 时，可将向量地址取至 CPU。
+\end{tangsubquestions}
+\end{tangquestion}
+\begin{tangquestion}什么是多重中断？实现多重中断的必要条件是什么？\end{tangquestion}
+\begin{tangquestion}DMA 方式有何特点？什么样的 I/O 设备与主机交换信息时采用 DMA 方式，举例说明。\end{tangquestion}
+\begin{tangquestion}CPU 对 DMA 请求和中断请求的响应时间是否相同？为什么？\end{tangquestion}
+\begin{tangquestion}结合 DMA 接口电路说明其工作过程。\end{tangquestion}
+\begin{tangquestion}在 DMA 的工作方式中，CPU 暂停方式和周期挪用方式的数据传送流程有何不同，画图说明。\end{tangquestion}
+\begin{tangquestion}假设某设备向 CPU 传送信息的最高频率是 40\,000 次/秒，而相应的中断处理程序执行时间为 \micsec{40}，试问该外设是否可用程序中断方式与主机交换信息，为什么？\end{tangquestion}
+\begin{tangquestion}设磁盘存储器转速为 3\,000 转/分，分 8 个扇区，每扇区存储 1 KB，主存与磁盘存储器数据传送的宽度为 16 位（即每次传送 16 位）。假设一条指令最长执行时间是 \micsec{25}，是否可采用一条指令执行结束时响应 DMA 请求的方案，为什么？若不行，应采取什么方案？\end{tangquestion}
+\begin{tangquestion}试从下面 7 个方面比较程序查询、程序中断和 DMA 三种方式的综合性能。
+\begin{tangsubquestions}
+\item 数据传送依赖软件还是硬件。
+\item 传送数据的基本单位。
+\item 并行性。
+\item 主动性。
+\item 传输速度。
+\item 经济性。
+\item 应用对象。
+\end{tangsubquestions}
+\end{tangquestion}
+\begin{tangquestion}解释周期挪用，分析周期挪用可能会出现的几种情况。\end{tangquestion}
+\begin{tangquestion}试从 5 个方面比较程序中断方式和 DMA 方式的区别。\end{tangquestion}
+
+\tangappendix{ASCII 码}
+
+\tangtref{tang_t_5_2}{5.2}列出了 ASCII 码（American Standard Code for Information Interchange，美国信息交换标准码）是美国信息交换标准委员会制定的 7 位二进制码，共有 128 种字符，其中包括 32 个通用控制字符、10 个十进制数码、52 个英文大写与小写字母、34 个专用符号（如 \$、\%、\( + \)、\( = \) 等）。除了 32 个控制字符不打印外，其余 96 个字符全部可以打印。
+
+ASCII 码由 \(b_7b_6b_5b_4b_3b_2b_1\) 这 7 个二进制位组成，书写上可用两位十六进制数表示，如“A”可用 41H 表示，“7”可用 37H 表示。为了提高信息传输的可靠性，通常增加一位 \(b_8\) 做校验位，这样一个字符就可用 8 位二进制代码表示。

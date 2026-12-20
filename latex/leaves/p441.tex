@@ -1,0 +1,99 @@
+% Physical leaf 441: editorial drawing (no scan embedded).
+\tangpage{430}
+\thispagestyle{empty}
+\phantomsection\label{tang_back_cover}
+\pdfbookmark[0]{封底}{tang-back-cover}
+\definecolor{tangrust}{HTML}{704020}
+\definecolor{tangumber}{HTML}{462619}
+\definecolor{tangbronze}{HTML}{9A6538}
+\definecolor{tangdeep}{HTML}{351615}
+\definecolor{tangamber}{HTML}{B78955}
+\definecolor{tangivory}{HTML}{F5E7D6}
+\begin{tikzpicture}[remember picture,overlay,x=1cm,y=-1cm]
+\begin{scope}[shift={(current page.north west)}]
+\clip (0,0) rectangle (18.5,26.0);\fill[tangrust] (0,0) rectangle (18.5,26.0);
+\foreach \i in {0,...,129}{\pgfmathtruncatemacro{\tone}{56*\i/129}\fill[tangrust!\number\numexpr100-\tone\relax!tangumber](0,\i*.2)rectangle(18.5,\i*.2+.275);}
+\foreach \x/\y/\s in {1/4/6,10/4/5,15/14/4,6/16/5,1/23/5,13/24/7}{
+\foreach \k in {10,9,...,1}{\fill[tangbronze,opacity=.016](\x,\y)circle({\s*\k/10});}}
+\path[draw=tangdeep,line width=3.5mm,opacity=.68] (-1,15) .. controls (0,21) and (10.4,23.1) .. (16.1,19.6) .. controls (18.3,18.6) and (19,15.8) ..(20,14.8);
+\path[draw=tangamber,line width=3.7mm,opacity=.25] (-1,14.3) .. controls (0,20.3) and (10.4,22.4) .. (16.1,18.9) .. controls (18.3,17.9) and (19,15.1) ..(20,14.1);
+\path[draw=tangdeep,line width=4.2mm,opacity=.65] (5.8,28) .. controls (14.0,25.1) and (15.6,14.8) ..(19.6,10.5);
+\path[draw=tangamber,line width=5.1mm,opacity=.22] (6.3,28) .. controls (14.5,25.1) and (16.1,14.8) ..(20.1,10.5);
+\path[draw=tangdeep,line width=4.5mm,opacity=.55](-4,24)..controls(5.7,18.2)and(9.6,25.8)..(20,27.2);
+\path[draw=tangbronze,line width=4.6mm,opacity=.39](-4,24.5)..controls(5.7,18.7)and(9.6,26.3)..(20,27.7);
+\node[rotate=-53,tangamber,opacity=.40,font=\fontsize{23bp}{25bp}\selectfont]at(2.6,18.6){00010};
+\node[rotate=7,tangamber,opacity=.45,font=\fontsize{23bp}{25bp}\selectfont]at(10.1,21.35){1000110010};
+\node[rotate=-67,tangamber,opacity=.38,font=\fontsize{23bp}{25bp}\selectfont]at(16.6,17.6){10010001};
+\node[rotate=-40,tangamber,opacity=.39,font=\fontsize{23bp}{25bp}\selectfont]at(6.7,25.6){011100101};
+\begin{scope}\clip(2.70,3.40)circle(1.06);\fill[red!66!tangrust](1.64,2.34)rectangle(3.76,4.46);\fill[red!48!black](1.64,3.68)rectangle(3.76,4.46);\end{scope}
+\begin{scope}[shift={(2.70,3.40)}]
+\path[decorate,decoration={text along path,text color=tangivory,text align=center,text={|\fontsize{6.3bp}{7bp}\selectfont|面 向 21 世 纪 课 程 教 材}}](-.88,-.10)arc[start angle=187,end angle=353,radius=.89];
+\foreach \k in {0,...,5}{\pgfmathsetmacro{\yy}{.57-.158*\k}\pgfmathsetmacro{\ww}{.68-.101*\k}%
+\fill[tangivory](-\ww,\yy)rectangle(\ww,\yy+.124);\fill[tangbronze,opacity=.41](-\ww,\yy+.087)rectangle(\ww,\yy+.124);}
+\fill[red!46!tangrust](-.038,-.52)rectangle(.04,.50);
+\end{scope}
+\node[anchor=west,tangivory,font=\fontsize{17bp}{22bp}\selectfont]at(4.45,2.86){面\quad 向\quad 2\,1\quad 世\quad 纪\quad 课\quad 程\quad 教\quad 材};
+\node[anchor=west,tangivory,font=\fontsize{16bp}{21bp}\selectfont]at(4.45,3.77){Textbook Series for 21st Century};
+\node[anchor=west,tangdeep,font=\sffamily\bfseries\fontsize{32bp}{35bp}\selectfont]at(1.73,7.07){计算机组成原理};
+\node[anchor=west,tangivory,font=\sffamily\bfseries\fontsize{32bp}{35bp}\selectfont]at(1.68,6.99){计算机组成原理};
+\node[anchor=west,tangivory,font=\sffamily\bfseries\fontsize{18bp}{21bp}\selectfont]at(10.25,7.12){（第 2 版）};
+\node[anchor=west,tangivory,font=\sffamily\bfseries\fontsize{14bp}{18bp}\selectfont]at(1.71,9.13){本\enspace 书\enspace 特\enspace 色：};
+\node[anchor=north west,text width=13.18cm,inner sep=0pt,tangivory,font=\sffamily\fontsize{10.6bp}{19.4bp}\selectfont]at(1.78,10.38){%
+\setlength{\parindent}{2em}
+\indent ◆本书突出介绍计算机组成的一般原理，不结合任何具体机型，采用自顶向下的分析方法，详述计算机组成原理，使读者更容易形成计算机的整体概念。\par\medskip
+\indent ◆本书在编写思路上充分体现“以学生为中心”的教学理念。注重激发学生主动探索知识的欲望。全书各个篇章始末提出了各种悬念，从而诱发学生主动探索答案的积极性。\par\medskip
+\indent ◆本书层次分明，语言简洁，图文并茂，有与其配套的电子课件（光盘）和辅助教材，便于学生自学。};
+\draw[fill=white,draw=white] (13.83,20.10) rectangle (17.49,24.02);
+\node[font=\sffamily\bfseries\fontsize{6.8bp}{8bp}\selectfont]at(15.65,20.56){ISBN 978-7-04-022390-3};
+\begin{scope}[shift={(14.32,20.78)},x=.0282cm,y=-.94cm]
+\fill (0,0) rectangle (1,2.19);
+\fill (2,0) rectangle (3,2.19);
+\fill (4,0) rectangle (5,2.06);
+\fill (5,0) rectangle (6,2.06);
+\fill (6,0) rectangle (7,2.06);
+\fill (8,0) rectangle (9,2.06);
+\fill (9,0) rectangle (10,2.06);
+\fill (13,0) rectangle (14,2.06);
+\fill (16,0) rectangle (17,2.06);
+\fill (19,0) rectangle (20,2.06);
+\fill (23,0) rectangle (24,2.06);
+\fill (27,0) rectangle (28,2.06);
+\fill (28,0) rectangle (29,2.06);
+\fill (30,0) rectangle (31,2.06);
+\fill (33,0) rectangle (34,2.06);
+\fill (34,0) rectangle (35,2.06);
+\fill (35,0) rectangle (36,2.06);
+\fill (37,0) rectangle (38,2.06);
+\fill (41,0) rectangle (42,2.06);
+\fill (42,0) rectangle (43,2.06);
+\fill (44,0) rectangle (45,2.06);
+\fill (46,0) rectangle (47,2.19);
+\fill (48,0) rectangle (49,2.19);
+\fill (50,0) rectangle (51,2.06);
+\fill (51,0) rectangle (52,2.06);
+\fill (53,0) rectangle (54,2.06);
+\fill (54,0) rectangle (55,2.06);
+\fill (57,0) rectangle (58,2.06);
+\fill (58,0) rectangle (59,2.06);
+\fill (60,0) rectangle (61,2.06);
+\fill (61,0) rectangle (62,2.06);
+\fill (64,0) rectangle (65,2.06);
+\fill (69,0) rectangle (70,2.06);
+\fill (71,0) rectangle (72,2.06);
+\fill (72,0) rectangle (73,2.06);
+\fill (73,0) rectangle (74,2.06);
+\fill (75,0) rectangle (76,2.06);
+\fill (78,0) rectangle (79,2.06);
+\fill (79,0) rectangle (80,2.06);
+\fill (80,0) rectangle (81,2.06);
+\fill (83,0) rectangle (84,2.06);
+\fill (85,0) rectangle (86,2.06);
+\fill (90,0) rectangle (91,2.06);
+\fill (92,0) rectangle (93,2.19);
+\fill (94,0) rectangle (95,2.19);
+\end{scope}
+\node[font=\sffamily\bfseries\fontsize{8.7bp}{10bp}\selectfont]at(15.67,23.01){9\,787040\,223903\,\textgreater};
+\node[font=\sffamily\fontsize{9.5bp}{11bp}\selectfont]at(15.66,23.72){定价 38.50 元};
+\end{scope}
+\end{tikzpicture}
+\null

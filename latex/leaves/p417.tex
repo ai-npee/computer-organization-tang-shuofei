@@ -1,0 +1,43 @@
+\tangpage{406}
+\begin{tangcircle}\setcounter{tangclist}{2}
+\tangcircitem 产生微操作命令。
+
+第一条微指令的操作控制字段中为“1”的各位发出控制信号，如 \(\mathrm{PC}\to\mathrm{MAR},\,1\to\mathrm R\)，命令主存接收程序首地址并进行读操作。
+\tangcircitem 形成下一条微指令的地址。
+
+此微指令的顺序控制字段指出了下一条微指令的地址为 \(\mathrm M+1\)，将 \(\mathrm M+1\) 送至 CMAR，即 \(\mathrm{Ad(CMDR)}\to\mathrm{CMAR}\)。
+\tangcircitem 取下一条微指令。
+
+将对应控存 \(\mathrm M+1\) 地址单元中的第二条微指令读到 CMDR 中，即 \(\mathrm{CM(CMAR)}\to\mathrm{CMDR}\)。
+\tangcircitem 产生微操作命令。
+
+由第二条微指令的操作控制字段中对应“1”的各位发出控制信号，如 \(\mathrm{M(MAR)}\to\mathrm{MDR}\) 使对应主存 2000H 地址单元中的第一条机器指令从主存中读出送至 MDR 中。
+\tangcircitem 形成下一条微指令的地址。
+
+将第二条微指令下地址字段指出的地址 \(\mathrm M+2\) 送至 CMAR，即
+
+\hspace*{3em}\(\mathrm{Ad(CMDR)}\to\mathrm{CMAR}\)
+
+\hspace*{5em}\(\vdots\)
+\end{tangcircle}
+\noindent 以此类推，直到取出取指周期最后一条微指令，并发出微操作命令为止。此时第一条机器指令“LDA X”已存至指令寄存器 IR 中。
+\tangtypesub{执行阶段}
+\begin{tangcircle}
+\tangcircitem 取数指令微程序首地址的形成。
+
+当取数指令存入 IR 后，其操作码 OP(IR) 直接送到微地址形成部件，该部件的输出即为取数指令微程序的首地址 P，且将 P 送至 CMAR，记作 \(\mathrm{OP(IR)}\to\)微地址形成部件\(\to\mathrm{CMAR}\)。
+\tangcircitem 取微指令。
+
+将对应控存 P 地址单元中的微指令读到 CMDR 中，即 \(\mathrm{CM(CMAR)}\to\mathrm{CMDR}\)。
+\tangcircitem 产生微操作命令。
+
+由微指令操作控制字段中对应“1”的各位发出控制信号，如 \(\mathrm{Ad(IR)}\to\mathrm{MAR},\,1\to\mathrm R\)，命令主存读操作数。
+\tangcircitem 形成下一条微指令的地址。
+
+将此条微指令下地址字段指出的 \(\mathrm P+1\) 送至 CMAR，即 \(\mathrm{Ad(CMDR)}\to\mathrm{CMAR}\)。
+\tangcircitem 取微指令，即 \(\mathrm{CM(CMAR)}\to\mathrm{CMDR}\)。
+\tangcircitem 产生微操作命令。
+
+\hspace*{3em}\(\vdots\)
+\end{tangcircle}
+\noindent 以此类推，直到取出取数指令微程序的最后一条微指令 \(\mathrm P+2\)，并发出微操作命令。至此即完成了将主存 X 地址单元中的操作数取至累加器 AC 的操作。这条微指令的顺序控制字段为 M，即表明 CPU 又开始进入下一条机器指令的取指周期，控存又要依次读出取指周期微程序的逐条微指令，发出微操作命令，完成将第二条机器指令“ADD Y”从主存取至指令寄存器 IR 中……微程

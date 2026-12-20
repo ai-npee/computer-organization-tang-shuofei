@@ -1,0 +1,49 @@
+\TRLeaf{325}{314}
+\TRRef{tang-p325-fig714}{图\,7.14} 示意了寄存器间接寻址的过程。
+\par\noindent
+\begin{minipage}[t]{.475\linewidth}
+\begin{TRFigure}{tang-p325-fig713}{7.13}{寄存器寻址示意图}
+\begin{tikzpicture}[x=.70cm,y=.59cm,font=\scriptsize]
+\TRField{0}{2.88}{.75}{.45}{OP}\draw[pattern=north east lines] (.75,2.88) rectangle (1.32,3.33);
+\TRField{1.32}{2.88}{1.01}{.45}{\(R_i\)}
+\node[above] at (1.03,3.33){寻址特征};
+\draw (1.04,.05) rectangle (2.66,2.22);
+\draw (1.04,1.12)--(2.66,1.12) (1.04,.67)--(2.66,.67);
+\node at (1.85,1.62){\(\vdots\)};\node at (1.85,.89){操作数};\node at (1.85,.32){\(\vdots\)};
+\node[below] at (1.85,.05){寄存器};
+\node[anchor=east] at (1.03,.88){\(R_i\)};
+\draw[ar] (1.80,2.88)--(1.80,2.48)--(.02,2.48)--(.02,.88)--(.68,.88);
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\hfill
+\begin{minipage}[t]{.505\linewidth}
+\begin{TRFigure}{tang-p325-fig714}{7.14}{寄存器间接寻址示意图}
+\begin{tikzpicture}[x=.69cm,y=.59cm,font=\scriptsize]
+\TRField{0}{2.88}{.75}{.45}{OP}\draw[pattern=north east lines] (.75,2.88) rectangle (1.32,3.33);
+\TRField{1.32}{2.88}{1.01}{.45}{\(R_i\)}
+\node[above] at (1.03,3.33){寻址特征};
+\draw (1.09,.05) rectangle (2.68,2.22) (3.07,.05) rectangle (4.68,2.64);
+\foreach \x in {1.09,3.07}{\draw (\x,1.12)--++(1.60,0) (\x,.67)--++(1.60,0);}
+\node at (1.71,.90){EA};\node at (1.88,1.57){\(\vdots\)};\node at (1.88,.30){\(\vdots\)};
+\node[below] at (1.85,.05){寄存器};\node[above] at (3.89,2.64){主存};
+\node at (3.88,.90){操作数};\node[anchor=east] at (1.07,.90){\(R_i\)};
+\draw[ar] (1.80,2.88)--(1.80,2.43)--(.02,2.43)--(.02,.90)--(.74,.90);
+\fill (2.09,.90) circle[radius=1.5pt];\draw[ar] (2.09,.90)--(3.07,.90);
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}
+\par
+图中 \(R_i\) 中的内容不是操作数，而是操作数所在主存单元的地址号，即有效地址 \(\mathrm{EA}=(R_i)\)。与寄存器寻址相比，指令的执行阶段还需访问主存。与\TRRef{tang-p323-fig711}{图\,7.11(a)}相比，因有效地址不是存放在存储单元中，而是存放在寄存器中，故称其为寄存器间接寻址，它比间接寻址少访存一次。
+\TRUnit{7. 基址寻址}
+基址寻址需设有基址寄存器 BR，其操作数的有效地址 EA 等于指令字中的形式地址 A 与基址寄存器中的内容(称为基地址)相加，即
+\[
+\mathrm{EA}=\mathrm{A}+(\mathrm{BR})
+\]
+\TRRef{tang-p325-fig715}{图\,7.15} 示意了基址寻址过程。
+\begin{TRFigure}{tang-p325-fig715}{7.15}{基址寻址示意图}
+\def\TRAddrSym{BR}\def\TRAddrGen{BR}\def\TRAddrSelect{R_0}\def\TRAddrY{1.70}
+\def\TRAddrDedicated{(a) 专用基址寄存器 BR}
+\def\TRAddrGeneral{(b) 通用寄存器作基址寄存器}
+\input{figures/slice/addr-add.tex}
+\end{TRFigure}
+基址寄存器可采用隐式的和显式的两种。所谓隐式，是在计算机内专门设有一个基址寄存器 BR，使用时用户不必明显指出该基址寄存器，只需由指令的寻址特征位反映出基址寻址即可。显式是在一组通用寄存器里，由用户明确指出哪个寄存器用做基址寄存器，存放基地址。例如，

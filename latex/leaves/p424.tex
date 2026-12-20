@@ -1,0 +1,39 @@
+\tangpage{413}
+（2）根据下地址字段为 8 位，微指令字长为 28 位，得控制存储器的容量为 \(256\times28\) 位。
+\medskip
+\tangsubsec{静态微程序设计和动态微程序设计}
+\medskip
+通常指令系统是固定的，对应每一条机器指令的微程序是计算机设计者事先编好的，因此一般微程序无须改变，这种微程序设计技术即称为静态微程序设计，其控制存储器采用 ROM。前面讲述的内容基本上属于这一类。
+
+如果采用 EPROM 作为控制存储器，人们可以通过改变微指令和微程序来改变机器的指令系统，这种微程序设计技术称为动态微程序设计。动态微程序设计由于可以根据需要改变微指令和微程序，因此可以在一台机器上实现不同类型的指令系统，有利于仿真。但是这种设计对用户的要求很高，目前难以推广。
+\medskip
+\tangsubsec{毫微程序设计}
+\medskip
+微程序可看做是解释机器指令的，毫微程序可看做是解释微程序的，而组成毫微程序的毫微指令则是用来解释微指令的。采用毫微程序设计计算机的优点是用少量的控制存储器空间来达到高度的并行。
+
+毫微程序设计采用两级微程序的设计方法。第一级微程序为垂直型微指令，并行功能不强，但有严格的顺序结构，由它确定后续微指令的地址，当需要时可调用第二级。第二级微程序为水平型微指令，具有很强的并行操作能力，但不包含后续微指令的地址。第二级微程序执行完毕后又返回到第一级微程序。两级微程序分别放在两级控制存储器内。\tangfref{tang_f_10_14}{10.14} 示意了毫微程序控制存储器的基本组成。
+\begin{tangfigure}{tang_f_10_14}{毫微程序控制存储器的基本组成}
+\begin{tikzpicture}[x=1.02cm,y=.79cm,font=\small]
+\draw(0,5.76)rectangle(3.05,6.38) (1.31,5.76)--(1.31,6.38);
+\node[left]at(0,6.09){IR};\node at(.65,6.09){OP};
+\node[tangbox,minimum width=2.09cm](ma)at(1.2,4.54){\(\mathrm{CMAR}_1\)};
+\node[tangbox,minimum width=2.09cm,minimum height=1.02cm](mem)at(1.2,3.07){控制存储器\\（微程序）};
+\draw (0,1.33)rectangle(2.40,1.97) (1.07,1.33)--(1.07,1.97);
+\node at(.53,1.68){MOP};\node[left]at(0,1.68){\(\mathrm{CMDR}_1\)};\node[right,align=center]at(2.40,1.68){垂直型\\微指令};
+\node[tangbox,minimum width=2.09cm](mb)at(6.24,1.68){\(\mathrm{CMAR}_2\)};
+\node[tangbox,minimum width=2.09cm,minimum height=1.02cm](nan)at(6.24,3.07){控制存储器\\（毫微程序）};
+\node[tangbox,minimum width=2.09cm](cb)at(6.24,4.54){水平型微指令};
+\node[right]at(cb.east){\(\mathrm{CMDR}_2\)};
+\draw[double,-{Latex[length=3pt]}](.72,5.76)--(.72,4.86);
+\draw[tangsignal](-.42,5.33)node[left]{+1}--(.25,5.33)--(.25,4.85);
+\draw[double,-{Latex[length=3pt]}](3.72,5.48)node[below left]{转移地址}--(1.66,5.48)--(1.66,4.87);
+\draw[double,-{Latex[length=3pt]}](ma)--(mem);
+\draw[double,-{Latex[length=3pt]}](mem.south)--(1.20,1.97);
+\draw[double,-{Latex[length=3pt]}](1.74,1.33)--(1.74,.56)--(6.24,.56)--(mb.south);
+\draw[double,-{Latex[length=3pt]}](mb)--(nan);
+\draw[double,-{Latex[length=3pt]}](nan)--(cb);
+\foreach \x in {5.30,5.61,7.03}{\draw[tangsignal](\x,4.87)--(\x,5.56);}
+\node at(6.29,5.11){\(\cdots\)};\node at(6.29,5.84){控制信号};
+\end{tikzpicture}
+\end{tangfigure}
+图中 \(\mathrm{CMAR}_1\) 为第一级控存地址寄存器，\(\mathrm{CMDR}_1\) 存放从第一级控制存储器中读出的微指令，

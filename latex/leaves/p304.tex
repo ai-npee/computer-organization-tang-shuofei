@@ -1,0 +1,48 @@
+\TangLeaf{304}
+\begin{tangexercise}{6.32}{tang-p304-ex-6-32}
+设机器字长为 16 位，分别按 4、4、4、4 和 5、5、3、3 分组后\par
+（1）画出两种分组方案的单重分组并行进位链框图，并比较哪种方案运算速度快。\par
+（2）画出两种分组方案的双重分组并行进位链，并对这两种方案进行比较。\par
+（3）用 74181 和 74182 画出单重和双重分组的并行进位链框图。
+\end{tangexercise}
+\bigskip
+\TangHeading{附录 6A}{tang-p304-appendix-6a}{\Large 各种进位制}\label{tang_app_6_A}
+\medskip
+\TangHeading{6A.1}{tang-p304-base-correspondence}{各种进位制的对应关系}
+\begin{tangpara}
+\TangLink{tang-p304-table-6-33}{表 6.33} 是十进制数、二进制数、十六进制数对照表。书写时，可在十六进制数后面加上“H”，如 17DBH 或 $(17\mathrm{DB})_{\text{十六}}$；若在数的后面加上“B”，如 10101100B，即表示此数为二进制数，或写成 $(10101100)_{\text{二}}$。
+\end{tangpara}
+\begin{tanggrid}{表\,6.33}{tang-p304-table-6-33}{十进制数、二进制数、十六进制数对照表}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\linewidth}{*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X||*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline
+十进制数&二进制数&十六进制数&十进制数&二进制数&十六进制数\\\hline
+0&00000&0&16&10000&10\\\hline
+1&00001&1&17&10001&11\\\hline
+2&00010&2&18&10010&12\\\hline
+3&00011&3&19&10011&13\\\hline
+4&00100&4&20&10100&14\\\hline
+5&00101&5&21&10101&15\\\hline
+6&00110&6&22&10110&16\\\hline
+7&00111&7&23&10111&17\\\hline
+8&01000&8&24&11000&18\\\hline
+9&01001&9&25&11001&19\\\hline
+10&01010&A&26&11010&1A\\\hline
+11&01011&B&27&11011&1B\\\hline
+12&01100&C&28&11100&1C\\\hline
+13&01101&D&29&11101&1D\\\hline
+14&01110&E&30&11110&1E\\\hline
+15&01111&F&31&11111&1F\\\hline
+\end{tabularx}
+\end{tanggrid}
+\TangHeading{6A.2}{tang-p304-base-conversion}{各种进位制的转换}
+\begin{tangpara}任意一个数 $N$ 可用下式表示：\end{tangpara}
+\[
+\begin{aligned}
+N&=(d_{n-1}d_{n-2}\cdots d_1d_0.d_{-1}d_{-2}\cdots d_{-m})_r\\
+ &=d_{n-1}r^{n-1}+d_{n-2}r^{n-2}+\cdots+d_1r^1+d_0r^0+d_{-1}r^{-1}+\cdots+d_mr^{-m}\\
+ &=\sum_{i=-m}^{n-1}d_ir^i
+\end{aligned}
+\]
+\begin{tangcontinue}
+其中，$r$ 为基值；$n$、$m$ 为正整数，分别代表整数位和小数位的位数；$d_i$ 为系数，代表第 $i$ 位的一个数码，可以是 $0\sim(r-1)$ 数码中的任意一个；$r^i$ 为第 $i$ 位的权数。
+\end{tangcontinue}

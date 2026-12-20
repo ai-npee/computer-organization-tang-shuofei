@@ -1,0 +1,42 @@
+\TRLeaf{390}{379}
+\vspace{.75\baselineskip}
+\TRHeading{tang-p390-sec92}{9.2\quad 控制单元的功能}{1}
+\vspace{1.65\baselineskip}
+\TRHeading{tang-p390-sec921}{9.2.1\quad 控制单元的外特性}{2}
+\TRRef{tang-p390-fig92}{图\,9.2} 是反映控制单元外特性的框图。
+\begin{TRFigure}{tang-p390-fig92}{9.2}{控制单元外特性}\label{tang_f_9_2}
+\begin{tikzpicture}[x=.86cm,y=.75cm,font=\small]
+\TRField{0}{0}{2.27}{1.80}{控制单元}
+\TRField{0}{2.35}{2.27}{.57}{指令寄存器}
+\draw[ar,line width=.8pt] (1.135,2.35)--(1.135,1.8);
+\foreach \y in {.84,1.58,.26}\draw[ar] (-.95,\y)--(0,\y);
+\node[left] at (-.93,1.17){标志};
+\node at (-.45,1.17){$\vdots$};
+\node[left] at (-.93,.26){时钟};
+\draw[ar,line width=.8pt] (2.27,1.56)--(2.91,1.56) node[right]{CPU 内的控制信号};
+\draw[ar,line width=.8pt] (2.27,1.03)--(5.86,1.03) node[midway,below]{到系统总线的控制信号};
+\draw[ar,line width=.8pt] (5.86,.29)--(2.27,.29) node[midway,below]{来自系统总线的控制信号};
+\draw (5.86,-.35)--(5.86,2.55) (6.09,-.35)--(6.09,2.55);
+\node[right,text width=.85em,inner sep=1pt] at (6.16,1.14){系统总线};
+\end{tikzpicture}
+\end{TRFigure}
+
+\TRUnit{1.\ 输入信号}
+\begin{TRItems}
+\item \textbf{时钟}
+
+上述各种操作有以下两点应特别注意。
+
+\TRCirc{1}\ 完成每个操作都需占用一定的时间。
+
+\TRCirc{2}\ 各个操作是有先后顺序的。例如，存储器读操作要用到 MAR 中的地址，故 \TRMicro{PC\to MAR} 应先于 \TRMicro{M(MAR)\to MDR}。
+
+为了使控制单元按一定的先后顺序、一定的节奏发出各个控制信号，控制单元必须受时钟控制，即每一个时钟脉冲使控制单元发送一个操作命令，或发送一组需要同时执行的操作命令。
+\item \textbf{指令寄存器}
+
+现行指令的操作码决定了不同指令在执行周期所需完成的不同操作，故指令的操作码字段是控制单元的输入信号，它与时钟配合可产生不同的控制信号。
+\item \textbf{标志}
+
+控制单元有时需依赖 CPU 当前所处的状态（如 ALU 操作的结果）产生控制信号，如 BAN 指令，控制单元要根据上条指令的结果是否为负而产生不同的控制信号。因此“标志”也是控制单元的输入信号。
+\item \textbf{来自系统总线（控制总线）的控制信号}
+\end{TRItems}

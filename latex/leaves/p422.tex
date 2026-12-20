@@ -1,0 +1,30 @@
+\tangpage{411}
+\medskip
+\tangsubsec{微指令格式}
+\medskip
+微指令格式与微指令的编码方式有关，通常分为水平型微指令和垂直型微指令两种。
+\tangnumsub{水平型微指令}
+水平型微指令的特点是一次能定义并执行多个并行操作的微命令。\tangfref{tang_f_10_7}{10.7} 就是典型的水平型微指令。从编码方式看，直接编码、字段直接编码、字段间接编码以及直接和字段混合编码都属于水平型微指令。其中，直接编码速度最快，字段编码要经过译码，故速度受影响。
+\tangnumsub{垂直型微指令}
+垂直型微指令的特点是采用类似机器指令操作码的方式，在微指令字中，设置微操作码字段，由微操作码规定微指令的功能。通常一条微指令有 1～2 个微命令，控制 1～2 种操作。这种微指令不强调其并行控制功能。
+
+\tangtref{tang_t_10_2}{10.2} 列出了一种垂直型微指令的格式，其中微操作码 3 位，共分六类操作；地址码字段共 10 位，对不同的操作有不同的含义；其他字段 3 位，可协助本条微指令完成其他控制功能。
+\begin{tangtable}{tang_t_10_2}{垂直型微指令示例}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{.112\linewidth}|>{\centering\arraybackslash}p{.115\linewidth}|>{\centering\arraybackslash}p{.115\linewidth}|>{\centering\arraybackslash}p{.063\linewidth}|>{\centering\arraybackslash}p{.045\linewidth}|X@{}}
+\hline 微操作码 & \multicolumn{2}{c|}{地址码} & \multicolumn{2}{c|}{其他} & \raisebox{-.55em}[0pt][0pt]{\makebox[.35\linewidth]{微指令类别及功能}}\\\cline{1-5}
+0 1 2 & 3～7 & 8～12 & \multicolumn{2}{c|}{13\quad 15} & \\\hline
+0 0 0 & 源寄存器 & 目的寄存器 & \multicolumn{2}{c|}{其他控制} & 传送型微指令\\\hline
+0 0 1 & \shortstack{ALU\\左输入} & \shortstack{ALU\\右输入} & \multicolumn{2}{c|}{ALU} & 运算控制型微指令\newline 按 ALU 字段所规定的功能执行，其结果送暂存器\\\hline
+0 1 0 & 寄存器 & 移位次数 & \multicolumn{2}{c|}{移位方式} & 移位控制型微指令\newline 按移位方式对寄存器中的数据移位\\\hline
+0 1 1 & 寄存器 & 存储器 & 读写 & \shortstack{其\\他} & 访存微指令\newline 完成存储器和寄存器之间的传送\\\hline
+1 0 0 & \multicolumn{3}{c|}{D} & S & 无条件转移微指令\newline D 为微指令的目的地址\\\hline
+1 0 1 & \multicolumn{2}{c|}{D} & \multicolumn{2}{c|}{测试条件} & 条件转移微指令\newline 最低 4 位为测试条件\\\hline
+\shortstack{1 1 0\\1 1 1} & \multicolumn{4}{c|}{} & 可定义 I/O 或其他操作\newline 第 3～15 位可根据需要定义各种微命令\\\hline
+\end{tabularx}
+\end{tangtable}
+\medskip
+\tangnumsub{两种微指令格式的比较}
+\begin{tangcircle}
+\tangcircitem 水平型微指令比垂直型微指令并行操作能力强、效率高、灵活性强。
+\end{tangcircle}

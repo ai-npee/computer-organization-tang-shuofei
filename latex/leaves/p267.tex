@@ -1,0 +1,47 @@
+\TangLeaf{267}
+\begin{tangcontinue}位。计数器 C 用于控制逐位相乘的次数，$\mathrm{G_M}$ 为乘法标记。\end{tangcontinue}
+\TangHeading{（3）}{tang-p267-booth-flow}{补码比较法（Booth 算法）控制流程}
+\begin{tangpara}
+补码一位乘比较法的控制流程图如 \TangLink{tang-p267-fig-6-10}{图 6.10} 所示。乘法运算前 A 寄存器被清零，作为初始部分积。Q 寄存器末位清零，作为附加位的初态。被乘数的补码存在 X 中（双符号位），乘数的补码在 Q 高 $n+1$ 位中，计数器 C 存放乘数的位数 $n$。乘法开始后，根据 Q 寄存器末两位 $\mathrm{Q}_n$、$\mathrm{Q}_{n+1}$ 的状态决定部分积与被乘数相加还是相减，或是不加也不减，然后按补码规则进行算术移位，这样重复 $n$ 次。最后，根据 Q 的末两位状态决定部分积是否与被乘数相加（或相减），或不加也不减，但不必移位，这样便可得到最后结果。补码乘法乘积的符号位在运算中自然形成。
+\end{tangpara}
+\begin{tangpara}
+需要说明的是，图中 $\mathrm{(A)-(X)\to A}$ 实际是用加法器实现的，即 $\mathrm{(A)+(\overline X+1)\to A}$。同理，Booth 运算规则也适用于整数补码。
+\end{tangpara}
+\begin{tangcaptioned}{图\,6.10}{tang-p267-fig-6-10}{补码一位乘比较法控制流程图}
+\begin{tikzpicture}[x=1cm,y=.81cm,>=Latex,semithick,
+  font=\small,
+  round/.style={draw,rounded corners=7pt,minimum width=1.3cm,minimum height=.42cm},
+  op/.style={draw,rectangle,minimum width=2.05cm,minimum height=.43cm},
+  test/.style={draw,diamond,aspect=2.3,inner sep=.19em}]
+\node[round](start) at (0,5.9){开始};
+\node[op,align=center](prep) at (0,4.78){$0\to\mathrm A$，$0\to\mathrm Q_{n+1}$\\被乘数（补码）$\to\mathrm X$\\乘数（补码）$\to\mathrm Q$\\$n\to\mathrm C$};
+\node[test](test) at (0,3.42){$\mathrm Q_n\mathrm Q_{n+1}$};
+\node[op](sub) at (-2.26,2.69){$\mathrm{(A)-(X)\to A}$};
+\node[op](add) at (2.26,2.69){$\mathrm{(A)+(X)\to A}$};
+\node[op](shift) at (0,1.63){A、Q 同时算术右移一位};
+\node[op](count) at (0,.79){$\mathrm{(C)-1\to C}$};
+\node[test](zero) at (0,-.15){$\mathrm C=0$?};
+\node[test](final) at (1.8,-1.12){$\mathrm Q_n\mathrm Q_{n+1}$};
+\node[op](subf) at (-.42,-1.98){$\mathrm{(A)-(X)\to A}$};
+\node[op](addf) at (4.05,-1.98){$\mathrm{(A)+(X)\to A}$};
+\node[round](stop) at (1.8,-3.05){结束};
+\draw[->] (start)--(prep);\draw[->] (prep)--(test);
+\draw[->] (test.west) -- node[above,near start]{10} (sub.north |- test.west) -- (sub);
+\draw[->] (test.east) -- node[above,near start]{01} (add.north |- test.east) -- (add);
+\draw[->] (test.south)-- node[right,align=left,near start]{00\\11} (shift.north);
+\draw[->] (sub.south) -- ++(0,-.30) -| ([xshift=-.82cm]shift.north);
+\draw[->] (add.south) -- ++(0,-.30) -| ([xshift=.82cm]shift.north);
+\draw[->] (shift)--(count);\draw[->] (count)--(zero);
+\draw[->] (zero.west) -- node[above,near start]{N} (-3.70,-.15) |- (0,4.01);
+\draw[->] (zero.east) -- node[above,near start]{Y} (final.north |- zero.east)--(final);
+\draw[->] (final.west) -- node[above,near start]{10} (subf.north |- final.west)--(subf);
+\draw[->] (final.east) -- node[above,near start]{01} (addf.north |- final.east)--(addf);
+\draw[->] (final.south) -- node[right,align=left,near start]{00\\11} (stop.north);
+\draw[->] (subf.south)--++(0,-.34)-|([xshift=-.32cm]stop.north);
+\draw[->] (addf.south)--++(0,-.34)-|([xshift=.32cm]stop.north);
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (-4.12,5.6)--(-4.12,4.1) node[midway,left=5pt]{准备};
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (-4.12,3.8)--(-4.12,-2.3) node[midway,left=5pt]{相乘};
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}为了提高乘法的运算速度，可采用补码两位乘。\end{tangpara}
+\TangHeading{（4）}{tang-p267-two-bit-complement}{补码两位乘}

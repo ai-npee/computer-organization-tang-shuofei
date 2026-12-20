@@ -1,0 +1,41 @@
+\RecoveryTangPage{192}
+\begin{sourcelist}[\TangCircle{\arabic*}]
+\item 由于这种方式传送数据时要占用 CPU 中的寄存器，故首先需将寄存器原内容保护起来（若该寄存器中存有有用信息）。
+\item 由于传送往往是一批数据，因此需先设置 I/O 设备与主机交换数据的计数值。
+\item 设置欲传送数据在主存缓冲区的首地址。
+\item CPU 启动 I/O 设备。
+\item 将 I/O 接口中的设备状态标志取至 CPU 并测试 I/O 设备是否准备就绪。如果未准备就绪，则等待，直到准备就绪为止。当准备就绪时，接着可实现传送。对输入而言，准备就绪意味着接口电路中的数据缓冲寄存器已装满欲传送的数据，称为输入缓冲满，CPU 即可取走数据；对输出而言，准备就绪意味着接口电路中的数据已被设备取走，故称为输出缓冲空，这样 CPU 可再次将数据送到接口，设备可再次从接口接收数据。
+\item CPU 执行 I/O 指令，或从 I/O 接口的数据缓冲寄存器中读出一个数据，或把一个数据写入 I/O 接口中的数据缓冲寄存器内，同时将接口中的状态标志复位。
+\item 修改主存地址。
+\item 修改计数值，若原设置计数值为原码，则依次减 1；若原设置计数值为负数的补码，则依次加 1（有关原码、补码的概念可参阅\TangSrcRef{219}{6.1 节}）。
+\item 判断计数值。若计数值不为 0，表示一批数据尚未传送完，重新启动外设继续传送；若计数值为 0，则表示一批数据已传送完毕。
+\item 结束 I/O 传送，继续执行现行程序。
+\end{sourcelist}
+\subsection{程序查询方式的接口电路}\label{tang_s_5_4_2}
+\begin{sourceprose}
+由程序查询流程和\TangSrcRef{187}{5.3.2 节}所述的接口功能及组成，得出程序查询方式接口电路的基本组成，\linebreak 如\FigRef{tang_f_5_35}所示。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_35}{程序查询方式接口电路（输入）的基本组成}
+\begin{tikzpicture}[x=.91cm,y=.85cm,font=\small,>=stealth]
+\draw[dash dot,thick](.80,.20)rectangle(6.95,4.64);
+\draw[thick](2.96,3.57)rectangle(6.20,4.19)node[midway]{数据缓冲寄存器};
+\draw[thick](2.96,.55)rectangle(6.20,1.20)node[midway]{设备选择电路};
+\draw[thick](3.19,2.25)rectangle(4.24,2.89);\node at(3.70,2.40){D};\node at(3.40,2.72){Q};
+\draw[thick](5.09,2.25)rectangle(6.19,2.89);\node at(5.65,2.40){B};\node at(5.29,2.72){Q};
+\draw[<-,double,thick,double distance=1.55pt](-.08,3.88)node[left]{数据线}--(2.96,3.88);
+\draw[->,double,thick,double distance=1.55pt](7.76,3.88)node[right]{输入数据}--(6.20,3.88);
+\draw[->,double,thick,double distance=1.55pt](-.08,.88)node[left]{地址线}--(2.96,.88);
+\draw[<-](-.08,3.14)node[left]{准备就绪}--(3.40,3.14)--(3.40,2.89);
+\draw[->](5.29,2.89)--(5.29,3.14)--(7.76,3.14)node[right]{启动设备};
+\draw[->](-.08,2.08)node[left]{启动命令}--(1.83,2.08);
+\draw[thick](1.83,1.62)rectangle(2.21,2.30)node[midway]{\&};
+\draw(2.21,1.96)--(2.30,1.96)circle(.065);
+\draw(7.76,1.68)node[right]{设备工作结束}--(2.77,1.68)--(2.77,2.56)--(3.12,2.56)circle(.067);
+\draw(4.31,2.56)circle(.067)--(5.02,2.56)circle(.067);
+\draw(6.26,2.56)circle(.067)--(6.55,2.56)--(6.55,1.68);
+\draw(2.37,1.96)--(4.64,1.96)--(4.64,2.56);
+\fill(4.64,2.56)circle(1.1pt);\fill(6.55,1.68)circle(1.1pt);
+\draw(3.61,1.20)--(3.61,1.43)node[above right,inner sep=1pt]{SEL}--(1.31,1.43)--(1.31,1.80)--(1.83,1.80);
+\foreach \x/\y/\n in {.57/1.18/1,2.55/1.63/2,.57/2.25/3,7.15/3.38/4,7.15/4.15/5,7.15/1.91/6,.57/3.41/7,.57/4.08/8}{\node[inner sep=0]at(\x,\y){\TangCircle{\n}};}
+\end{tikzpicture}
+\end{recoverytangfigure}

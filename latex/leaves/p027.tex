@@ -1,0 +1,21 @@
+\tangleaf{027}{16}
+\begin{tangcontinuation}
+以上就是通常所说的完成一条指令操作的取指、分析和执行3个阶段。
+\end{tangcontinuation}
+\begin{tangparagraphs}
+控制器由程序计数器（Program Counter，PC）、指令寄存器（Instruction Register，IR）以及控制单元（CU）组成。PC用来存放当前欲执行指令的地址，它与主存的MAR之间有一条直接通路，且具有自动加1的功能，即可自动形成下一条指令的地址。IR用来存放当前的指令，IR的内容来自主存的MDR。IR中的操作码（OP（IR））送至CU，记作$\mathrm{OP}(\mathrm{IR})\to\mathrm{CU}$，用来分析指令；其地址码（Ad（IR））作为操作数的地址送至存储器的MAR，记作$\mathrm{Ad}(\mathrm{IR})\to\mathrm{MAR}$。CU用来分析当前指令所需完成的操作，并发出各种微操作命令序列，用以控制所有被控对象。
+\end{tangparagraphs}
+\tangheading{4}{（4）}{tang-p027-io}{I/O}
+\begin{tangparagraphs}
+I/O子系统包括各种I/O设备及其相应的接口。每一种I/O设备都由I/O接口与主机联系，它接收CU发出的各种控制命令，并完成相应的操作。例如，键盘（输入设备）由键盘接口电路与主机联系；打印机（输出设备）由打印机接口电路与主机联系。
+
+下面结合\tangEarlyXref{tang-p024-f111}{图 1.11}进一步深入领会计算机工作的全过程。
+
+首先按\tangEarlyXref{tang-p023-t12}{表 1.2}所列的有序指令和数据，通过键盘输入到主存第0号至第12号单元中，并置PC的初值为0（令程序的首地址为0）。启动机器后，计算机便自动按存储器中所存放的指令顺序有序地逐条完成取指令、分析指令和执行指令，直至执行到程序的最后一条指令为止。
+
+例如，启动机器后，控制器立即将PC的内容送至主存的MAR（记作$\mathrm{PC}\to\mathrm{MAR}$），并命令存储器做读操作，此刻主存“0”号单元的内容“0000010000001000”（\tangEarlyXref{tang-p023-t12}{表 1.2}所列程序的第一条指令）便被送入MDR内。然后由MDR送至控制器的IR（记作$\mathrm{MDR}\to\mathrm{IR}$），完成了一条指令的取指过程。经CU分析（记作$\mathrm{OP}(\mathrm{IR})\to\mathrm{CU}$），操作码“000001”为取数指令，于是CU又将IR中的地址码“0000001000”送至MAR（记作$\mathrm{Ad}(\mathrm{IR})\to\mathrm{MAR}$），并命令存储器做读操作，将该地址单元中的操作数$x$送至MDR，再由MDR送至运算器的ACC（记作$\mathrm{MDR}\to\mathrm{ACC}$），完成此指令的执行过程。此刻，也即完成了第一条取数指令的全过程；即将操作数$x$送至运算器ACC中。与此同时，PC完成自动加1的操作，形成下一条指令的地址“1”号。同上所述，由PC将第二条指令的地址送至MAR，命令存储器做读操作，将“0001000000001001”送入MDR，又由MDR送至IR。接着CU分析操作码“000100”为乘法指令，故CU向存储器发出读命令，取出对应地址为“0000001001”单元中的操作数$a$，经MDR送至运算器MQ，CU再向运算器发送乘法操作命令，完成$ax$的运算，并把运算结果$ax$存放在ACC中。同时PC又完成一次$(\mathrm{PC})+1\to\mathrm{PC}$，形成下一条指令的地址“2”号。依次类推，逐条取指、分析、执行，直至打印出结果。最后执行完停机指令后，机器便自动停机。
+\end{tangparagraphs}
+\tangheading{1}{1.3}{tang-p027-13}{计算机硬件的主要技术指标}
+\begin{tangparagraphs}
+衡量一台计算机性能的优劣是根据多项技术指标综合确定的。其中，既包含硬件的各种性能指标，又包括软件的各种功能。这里主要讨论硬件的技术指标。
+\end{tangparagraphs}

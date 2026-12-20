@@ -1,0 +1,69 @@
+\TRLeaf{392}{381}
+\TRCirc{5}\ $C_3$ 有效，打开 MDR 和 IR 之间的控制门，至此指令送至 IR。
+
+\TRCirc{6}\ $C_4$ 有效，打开指令操作码送至 CU 的输出门。CU 在操作码和时钟的控制下，可产生各种控制信号。
+
+\TRCirc{7}\ 使 PC 内容加\,1（图中未标出）。
+\begin{TRItems}[2]
+\item \textbf{间址周期}
+
+\TRCirc{1}\ $C_5$ 有效，打开 MDR 和 MAR 之间的控制门，将指令的形式地址送至 MAR。
+
+\TRCirc{2}\ $C_1$ 有效，打开 MAR 送往地址总线的输出门。
+
+\TRCirc{3}\ 通过控制总线向主存发送读命令。
+
+\TRCirc{4}\ $C_2$ 有效，打开数据总线送至 MDR 的输入门，至此，有效地址存入 MDR。
+
+\TRCirc{5}\ $C_3$ 有效，打开 MDR 和 IR 之间的控制门，将有效地址送至 IR 的地址码字段。
+\item \textbf{执行周期}
+
+\TRCirc{1}\ $C_5$ 有效，打开 MDR 和 MAR 之间的控制门，将有效地址送至 MAR。
+
+\TRCirc{2}\ $C_1$ 有效，打开 MAR 送往地址总线的输出门。
+
+\TRCirc{3}\ 通过控制总线向主存发送读命令。
+\end{TRItems}
+\par\noindent\begin{minipage}[t]{.635\linewidth}
+\TRCirc{4}\ $C_2$ 有效，打开数据总线送至 MDR 的输入门，至此，操作数存入 MDR。
+
+\TRCirc{5}\ $C_6$、$C_7$ 同时有效，打开 AC 和 MDR 通往 ALU 的控制门。
+
+\TRCirc{6}\ 通过 CPU 内部控制总线对 ALU 发“ADD”加控制信号，完成 AC 的内容和 MDR 的内容相加。
+
+\TRCirc{7}\ $C_8$ 有效，打开 ALU 通往 AC 的控制门，至此将求和结果存入 AC。
+
+图中 $C_9$ 和 $C_{10}$ 分别是控制 PC 的输出和输入的控制信号，$C_{11}$ 和 $C_{12}$ 分别是控制 AC 的输出和输入的控制信号。
+\TRUnit{2.\ 采用 CPU 内部总线的方式}
+\TRRef{tang-p392-fig94}{图\,9.4} 示意了采用 CPU 内部总线方式的数据通路和控制信号的关系，图中每一个小圆处都有一个控制信号，它控制寄存器到总线或总线到寄存器之间的传送。例如，$\mathrm{IR}_i$ 表示控制从内部总线到指令寄存器的输入控制门；$\mathrm{PC}_o$ 表示控制从程序计数器到内部总线的输出控制门。下标为 $i$ 表示输入控制，下标为 $o$ 表示输出控制，以此类推。与\TRRef{tang-p391-fig93}{图\,9.3} 相比，\TRRef{tang-p392-fig94}{图\,9.4} 多了两个寄存器 Y 和 Z，这是由于 ALU 是一个组合逻辑电路，在其运算过程中必须保持两个输入端不变，其中一个输入可以从 Y 寄存器中获得，另一个输入可以从内部总线上获得。当 CPU 内有多个通用寄存器时，由于设置了
+\end{minipage}\hfill\begin{minipage}[t]{.353\linewidth}\vspace{0pt}
+\begin{TRFigure}{tang-p392-fig94}{9.4}{采用 CPU 内部总线方式的数据通路和控制信号}
+\begin{tikzpicture}[x=.72cm,y=.57cm,font=\scriptsize]
+\draw (4.10,-.12)--(4.10,8.00) (4.38,-.12)--(4.38,8.00);
+\node[right,inner sep=1pt] at (4.4,6.56){\shortstack{CPU\\内\\部\\总\\线}};
+\foreach \y/\n in {8.30/CU,7.38/IR,6.40/PC,5.40/MAR,4.38/MDR,3.30/AC,2.28/Y,1.10/ALU,.19/Z}
+ \TRField{1.66}{\y}{1.09}{.53}{\n}
+\TRField{.02}{8.35}{1.07}{.43}{时钟}
+\draw[ar] (1.09,8.565)--(1.66,8.565);
+\draw[ar] (2.20,7.91)--(2.20,8.30);
+\foreach \x in {1.94,2.53}\draw[ar] (\x,8.83)--(\x,9.27);
+\node[above] at (2.20,9.27){控制信号};
+\node at (2.20,9.06){$\cdots$};
+\draw[ar] (1.66,5.66)--(.94,5.66) node[left]{地址线};
+\draw[<->] (.94,4.64) node[left]{数据线}--(1.66,4.64);
+\draw[ar] (2.20,2.28)--(2.20,1.63);
+\draw[ar] (2.20,1.10)--(2.20,.72);
+\foreach \y/\n/\inout in {7.64/IR/i,7.12/PC/i,6.17/PC/o,5.66/MAR/i,5.13/MDR/i,4.64/MDR/o,3.83/AC/i,3.00/AC/o,2.55/Y/i,1.98/ALU/i,.455/Z/o}{
+ \if i\inout\draw[ar] (4.10,\y)--(2.75,\y);\else\draw[ar] (2.75,\y)--(4.10,\y);\fi
+ \draw[ar] (3.22,\y+.30)--(3.22,\y);
+ \filldraw[fill=white] (3.22,\y) circle (1.15pt);
+ \node[above right,inner sep=.3pt] at (3.22,\y){$\mathrm{\n}_{\inout}$};
+}
+\draw (2.75,7.12)-|(2.17,6.93) (2.75,6.17)-|(2.17,6.40)
+ (2.75,5.13)-|(2.17,4.91) (2.75,3.83)-|(2.17,3.83)
+ (2.75,3.00)-|(2.17,3.30) (2.75,1.98)-|(2.61,1.63);
+\node[left] at (1.0,1.36){控制信号};
+\foreach \y in {1.19,1.39,1.58}\draw[ar] (1.04,\y)--(1.66,\y);
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\par

@@ -1,0 +1,63 @@
+\tangleaf{020}{9}
+\begin{tangEarlyFigure}{tang-p020-f17}{1.7}{典型的冯·诺依曼计算机结构框图}
+\begin{tikzpicture}[tg]
+\node[tgbox,minimum width=1.51cm] (mem) at (0,1.37){存储器};
+\node[tgbox,minimum width=1.51cm] (cpu) at (0,0){运算器};
+\node[tgbox,minimum width=1.51cm] (ctl) at (0,-1.53){控制器};
+\node[tgbox,minimum width=1.51cm] (in) at (-2.66,0){输入设备};
+\node[tgbox,minimum width=1.51cm] (out) at (2.66,0){输出设备};
+\draw[tgline] (-4.10,0)--(in); \draw[tgline] (in)--(cpu); \draw[tgline] (cpu)--(out); \draw[tgline] (out)--(4.10,0);
+\draw[<->] (-.31,.34)--(-.31,1.04);
+\draw[<->] (.26,.34)--(.26,1.04);
+\draw[dashed,<->] (0,-.35)--(0,-1.19);
+\draw[dashed,tgline] (mem.west)--(-1.44,1.37)--(-1.44,-.58)--(-.44,-.58)--(-.44,-1.18);
+\draw[dashed,<->] (in.south)|-(ctl.west);
+\draw[dashed,tgline] (ctl.east)--(2.66,-1.53)--(out.south);
+\draw[tgline] (.26,.75)--(1.30,.75)--(1.30,-1.42)--(.77,-1.42);
+\draw[tgline] (4.62,1.78)--(5.17,1.78) node[right]{数据线};
+\draw[dashed,tgline] (4.62,1.34)--(5.17,1.34) node[right]{控制线和反馈线};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangEarlyFigure}{tang-p020-f18}{1.8}{以存储器为中心的计算机结构框图}
+\begin{tikzpicture}[tg,datawire/.style={line width=.8pt,-{Triangle[open,length=4pt]}}]
+\node[tgbox,minimum width=1.51cm] (mem) at (0,0){存储器};
+\node[tgbox,minimum width=1.51cm] (ctl) at (0,1.45){控制器};
+\node[tgbox,minimum width=1.51cm] (cpu) at (0,-1.45){运算器};
+\node[tgbox,minimum width=1.51cm] (in) at (-2.72,0){输入设备};
+\node[tgbox,minimum width=1.51cm] (out) at (2.72,0){输出设备};
+\draw[datawire] (-4.71,0)--(in.west); \draw[datawire] (in.east)--(mem.west);
+\draw[datawire] (mem.east)--(out.west); \draw[datawire] (out.east)--(4.67,0);
+\draw[datawire] (0,.34)--(0,1.10);
+\draw[datawire] (-.33,-.34)--(-.33,-1.12); \draw[datawire] (.33,-1.12)--(.33,-.34);
+\draw[tgline] (ctl.west) -- (-3.14,1.45) -- (-3.14,.35);
+\draw[tgline] (ctl.east) -- (3.12,1.45) -- (3.12,.35);
+\draw[tgline] (.46,1.10)--(.46,.34);
+\draw[tgline] (-.75,1.23)--(-1.49,1.23)--(-1.49,-1.45)--(cpu.west);
+\draw[dashed,tgline] (-2.53,.34)--(-2.53,1.22)--(-.75,1.22);
+\draw[dashed,tgline] (2.54,.34)--(2.54,1.22)--(.75,1.22);
+\draw[dashed,tgline] (-.46,.34)--(-.46,1.10);
+\draw[dashed,tgline] (cpu.east)--(1.52,-1.45)--(1.52,1.01)--(.75,1.01);
+\node[align=center] at (-4.24,-.64){计算步骤\\和原始数据};
+\node at (4.29,-.43){计算结果};
+\draw[tgline] (4.95,2.48)--(5.49,2.48) node[right]{控制线};
+\draw[dashed,tgline] (4.95,2.04)--(5.49,2.04) node[right]{反馈线};
+\draw[datawire] (4.95,1.60)--(5.49,1.60) node[right]{数据线};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+图中各部件的功能如下：
+\end{tangparagraphs}
+\begin{itemize}[leftmargin=3em,itemsep=0pt,parsep=0pt,topsep=2pt]
+\item 运算器用来完成算术运算和逻辑运算，并将运算的中间结果暂存在运算器内。
+\item 存储器用来存放数据和程序。
+\item 控制器用来控制、指挥程序和数据的输入、运行以及处理运算结果。
+\item 输入设备用来将人们熟悉的信息形式转换为机器能识别的信息形式，常见的有键盘、鼠标等。
+\item 输出设备可将机器运算结果转换为人们熟悉的信息形式，如打印机输出、显示器输出等。
+\end{itemize}
+\begin{tangparagraphs}
+计算机的五大部件（又称五大子系统）在控制器的统一指挥下，有条不紊地自动工作。
+
+由于运算器和控制器在逻辑关系和电路结构上联系十分紧密，尤其在大规模集成电路制作工艺出现后，这两大部件往往集成在同一芯片上，因此，通常将它们合起来统称为中央处理器（Central Processing Unit，CPU）。把输入设备与输出设备简称为I/O设备（Input/Output Equipment）。
+
+这样，现代计算机可以认为由三大部分组成：CPU、I/O设备及主存储器（Main Memory，MM），如\tangEarlyXref{tang-p021-f19}{图 1.9}所示。CPU与主存储器合起来又可称为主机，I/O设备又可称为外部设备。
+\end{tangparagraphs}

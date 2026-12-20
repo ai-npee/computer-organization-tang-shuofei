@@ -1,0 +1,48 @@
+\tangleaf{147}{136}
+\begin{tangEarlyFigure}{tang-p147-f471}{4.71}{ISOT型磁盘的磁道记录格式}
+\begin{tikzpicture}[tg,x=.85cm,y=.79cm]
+\draw[thick] (0,0)--(8.90,0) to[bend left=26] (8.90,.68)--(0,.68) to[bend right=24] (0,0);
+\foreach \x in {.44,.76,1.94,3.13,4.32,5.49,7.70}{\draw[thick] (\x,0)--(\x,.68);}
+\foreach \x/\a in {1.35/0,2.52/1,3.72/2,8.27/11}{\node at (\x,.34){$\mathrm R_{\a}$};}
+\node at (6.56,.34){$\cdots$};
+\foreach \x/\a in {.59/{扇区标志0\\和磁道标志},1.94/{扇区\\标志1},3.13/{扇区\\标志2},4.32/{},5.49/{},7.70/{扇区\\标志11}}{\draw[tgline] (\x,1.30) node[above,align=center,font=\footnotesize,inner sep=2pt]{\a}--(\x,.68);}
+\draw[tgline] (7.12,-.25)--(6.24,-.25);\node[right] at (7.23,-.30){运动方向};
+\draw[dashed] (1.94,0)--(.93,-1.46) (3.13,0)--(8.15,-1.46);
+\draw[thick] (.46,-2.04)--(.93,-2.04)--(.93,-1.46)--(1.37,-1.46)--(1.37,-2.04)--(8.15,-2.04)--(8.15,-1.46)--(8.58,-1.46)--(8.58,-2.04)--(9.67,-2.04);
+\node[left] at (1.19,-.96){扇标脉冲};
+\draw[dashed] (.93,-2.04)--(.93,-4.59) (8.15,-2.04)--(8.15,-4.59);
+\draw[thick] (.45,-2.86)--(10.10,-2.86) (.45,-3.63)--(10.10,-3.63);
+\foreach \x in {1.99,3.16,5.70,7.22}{\draw[thick] (\x,-2.86)--(\x,-3.63);}
+\foreach \x/\tag in {1.46/头空,2.55/序标,4.43/{数据（512 B）},6.47/检验字段,7.68/尾空}{\node at (\x,-3.24){\tag};}
+\draw[<->] (.93,-4.22)--node[above]{一个扇段（记录块）}(8.15,-4.22);
+\draw[->] (10.04,-4.22)--node[above]{下一扇段}(8.15,-4.22);
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+（2）计算该磁盘存储器的平均寻址时间。
+\end{tangparagraphs}
+\begin{tangEarlySolution}
+（1）6个盘片共有10个记录面，磁盘存储器的总容量为$512\,\mathrm B\times12\times204\times10=12\,533\,760$ B
+
+（2）磁盘存储器的平均寻址时间包括平均寻道时间和平均等待时间。其中，平均寻道时间即平均定位时间为8 ms，平均等待时间与磁盘转速有关。根据磁盘转速为7 200 rpm，得磁盘每转一周的平均时间为
+\[[60\,\mathrm s/(7\,200\,\mathrm{rpm})]\times0.5\approx4.165\,\mathrm{ms}\]
+故平均寻址时间为
+\[8\,\mathrm{ms}+4.165\,\mathrm{ms}=12.165\,\mathrm{ms}\]
+\end{tangEarlySolution}
+\begin{tangEarlyExample}{tang-p147-ex413}{4.13}
+一个磁盘组共有11片，每片有203道，数据传输率为983 040 Bps，磁盘组转速为3 600 rpm。假设每个记录块有1 024 B，且系统可挂16台这样的磁盘机，计算该磁盘存储器的总容量并设计磁盘地址格式。
+\end{tangEarlyExample}
+\begin{tangEarlySolution}
+（1）由于数据传输速率$=$每一条磁道的容量$\times$磁盘转速，且磁盘转速为$3\,600\,\mathrm{rpm}=60\,\mathrm{rps}$，故每一磁道的容量为$983\,040\,\mathrm{Bps}/60\,\mathrm{rps}=16\,384\,\mathrm B$。
+
+（2）根据每个记录块（即扇段）有1 024 B，故每个磁道有$16\,384\,\mathrm B/1\,024\,\mathrm B=16$个扇段。
+
+（3）磁盘地址格式如\tangEarlyXref{tang-p147-f472}{图 4.72}所示。其中：台号4位，表示有16台磁盘机；磁道号8位，能反映203道；盘面号5位，对应11个盘片共有20个记录面；扇段号4位，对应16个扇段。
+\end{tangEarlySolution}
+\begin{tangEarlyFigure}{tang-p147-f472}{4.72}{\tangEarlyXref{tang-p147-ex413}{例 4.13}磁盘地址格式}
+\begin{tikzpicture}[tg,x=.39cm,y=.59cm]
+\foreach \a/\b/\name/\i in {0/4/台号/4,4/12/磁道号/8,12/17/盘面号/5,17/21/扇段号/4}{
+\draw[thick] (\a,0) rectangle (\b,.81);\node at ({(\a+\b)/2},.40){\name};
+\draw[|<->|] (\a,1.17)--node[above]{\i}(\b,1.17);}
+\end{tikzpicture}
+\end{tangEarlyFigure}

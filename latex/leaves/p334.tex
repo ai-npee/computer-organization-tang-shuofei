@@ -1,0 +1,30 @@
+\TRLeaf{334}{323}
+\noindent 也可以是寄存器－立即数型或存储器－立即数型，它们所占的字节数分别为 2、\(2\sim4\)、\(2\sim3\)、\(3\sim6\) 个字节。有关该系列机的指令格式，读者可以查阅有关资料自行分析。
+\TRHeading{tang-p334-sub743}{7.4.3\quad 指令格式设计举例}{2}
+\begin{TRExample}{tang-p334-ex74}{7.4}
+某机字长 16 位，存储器直接寻址空间为 128 字，变址时的位移量为 \(-64\sim+63\)，16 个通用寄存器均可作为变址寄存器。设计一套指令系统格式，满足下列寻址类型的要求。
+\begin{TRItems}
+\item 直接寻址的二地址指令 3 条。
+\item 变址寻址的一地址指令 6 条。
+\item 寄存器寻址的二地址指令 8 条。
+\item 直接寻址的一地址指令 12 条。
+\item 零地址指令 32 条。
+\end{TRItems}
+试问还有多少种代码未用？若安排寄存器寻址的一地址指令，还能容纳多少条？
+\end{TRExample}
+\textbf{解：}(1) 在直接寻址的二地址指令中，根据题目给出直接寻址空间为 128 字，则每个地址码为 7 位，其格式如\TRRef{tang-p334-fig722}{图\,7.22(a)}所示。3 条这种指令的操作码为 00、01 和 10，剩下的 11 可作为下一种格式指令的操作码扩展用。
+\begin{TRFigure}{tang-p334-fig722}{7.22}{例7.4 五种指令格式}
+\begin{tikzpicture}[x=.276cm,y=.78cm,font=\small]
+ \foreach \y/\ch/\cnt/\low/\hi/\ff in {0/e/32/1111111000000000/1111111000011111/{16/OP},1.75/d/12/111110000/111111011/{9/OP,7/A},3.50/c/8/11110000/11110111/{8/OP,4/\(R_i\),4/\(R_j\)},5.25/b/6/11000/11101/{5/OP,4/\(R_x\),7/A},7/a/3/00/10/{2/OP,7/\(A_1\),7/\(A_2\)}}{
+  \node[anchor=east] at (-.3,\y+.33){(\ch)};
+  \xdef\TRFmtPos{0}
+  \foreach \ww/\name in \ff{
+   \TRField{\TRFmtPos}{\y}{\ww}{.67}{\name}
+   \node[above,inner sep=1pt] at (\TRFmtPos+.5*\ww,\y+.67){\ww};
+   \pgfmathparse{\TRFmtPos+\ww}\xdef\TRFmtPos{\pgfmathresult}
+  }
+  \node[anchor=west,align=center,text width=4.0cm,inner sep=0pt] at (16.2,\y+.33){\low\\\(\vdots\)\\\hi};
+  \node[anchor=west] at (32.0,\y+.33){\cnt 条};
+ }
+\end{tikzpicture}
+\end{TRFigure}

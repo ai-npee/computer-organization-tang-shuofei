@@ -1,0 +1,43 @@
+\TRLeaf{407}{396}
+\TRHeading{tang-p407-sec1012}{10.1.2\quad 微操作的节拍安排}{2}
+假设机器采用同步控制，每个机器周期包含\,3\,个节拍，而且 CPU 内部结构如\TRRef{tang-p391-fig93}{图\,9.3} 所示，其中 MAR 和 MDR 分别直接和地址总线和数据总线相连，并假设 IR 的地址码部分与 MAR 之间有通路。
+
+安排微操作节拍时应注意以下\,3\,点。
+
+\TRCirc{1}\ 有些微操作的次序是不容改变的，故安排微操作节拍时必须注意微操作的先后顺序。
+
+\TRCirc{2}\ 凡是被控制对象不同的微操作，若能在一个节拍内执行，应尽可能安排在同一个节拍内，以节省时间。
+
+\TRCirc{3}\ 如果有些微操作所占的时间不长，应该将它们安排在一个节拍内完成，并且允许这些微操作有先后次序。
+
+按上述\,3\,条原则，以\,\TRRef{tang-p386-sec91}{9.1 节}所分析的\,10\,条指令为例，其微操作的节拍安排如下：
+\TRUnit{1.\ 取指周期微操作的节拍安排}
+\begin{itemize}[nosep,leftmargin=2.7em]
+\item 根据原则\TRCirc{2}，$T_0$ 节拍可安排两个微操作：\TRMicro{PC\to MAR}，\TRMicro{1\to R}。
+\item 根据原则\TRCirc{2}，$T_1$ 节拍可安排 \TRMicro{M(MAR)\to MDR} 和 \TRMicro{(PC)+1\to PC} 两个微操作。
+\item $T_2$ 节拍可安排 \TRMicro{MDR\to IR}，考虑到指令译码时间较短，根据原则\TRCirc{3}，可将指令译码\newline\TRMicro{OP(IR)\to ID} 也安排在 $T_2$ 节拍内。
+\end{itemize}
+实际上 \TRMicro{(PC)+1\to PC} 操作也可安排在 $T_2$ 节拍内，因一旦 \TRMicro{PC\to MAR} 后，PC 的内容就可修改。
+\TRUnit{2.\ 间址周期微操作的节拍安排}
+\begin{TRTickOps}
+$T_0$ & \TRMicro{Ad(IR)\to MAR},\,\TRMicro{1\to R}\\
+$T_1$ & \TRMicro{M(MAR)\to MDR}\\
+$T_2$ & \TRMicro{MDR\to Ad(IR)}\\
+\end{TRTickOps}
+\TRUnit{3.\ 执行周期微操作的节拍安排}
+\begin{TRItems}
+\item \textbf{非访存指令}
+
+\textbf{1）清除累加器指令 CLA}
+
+该指令在执行周期只有一个微操作，按同步控制的原则，此操作可安排在 $T_0\sim T_2$ 的任一节拍内，其余节拍空，例如：
+\begin{TRTickOps}
+$T_0$ & \\
+$T_1$ & \\
+$T_2$ & \TRMicro{0\to AC}\\
+\end{TRTickOps}
+
+\textbf{2）累加器取反指令 COM}
+
+同理，累加器取反操作可安排在 $T_0\sim T_2$ 的任一节拍中，即
+\end{TRItems}

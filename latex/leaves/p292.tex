@@ -1,0 +1,72 @@
+\TangLeaf{292}
+\begin{tangcontinue}器。当需要完成逻辑运算时，势必需要配置相应的逻辑电路，而 ALU 电路是既能完成算术运算又能完成逻辑运算的部件。\end{tangcontinue}
+\bigskip
+\TangHeading{6.5.1}{tang-p292-alu-circuit}{\large ALU 电路}
+\medskip
+\begin{tangpara}
+\TangLink{tang-p292-fig-6-16}{图 6.16} 所示是 ALU 框图。图中 $A_i$ 和 $B_i$ 为输入变量；$k_i$ 为控制信号，$k_i$ 的不同取值可决定该电路作哪一种算术运算或哪一种逻辑运算；$F_i$ 是输出函数。
+\end{tangpara}
+\begin{tangpara}
+现在 ALU 电路已制成集成电路芯片，例如，74181 是能完成 4 位二进制代码的算逻运算部件，外特性如 \TangLink{tang-p292-fig-6-17}{图 6.17} 所示。
+\end{tangpara}
+\noindent
+\begin{minipage}[b]{.24\linewidth}
+\begin{tangcaptioned}{图\,6.16}{tang-p292-fig-6-16}{ALU 框图}
+\begin{tikzpicture}[x=.57cm,y=.64cm,>=Latex,semithick,font=\scriptsize]
+\draw (0,1.7)--(1.15,1.7)--(1.72,1.22)--(2.27,1.7)--(3.43,1.7)--(2.65,.40)--(.89,.40)--cycle;
+\node at (1.74,.88){ALU};
+\draw[->] (.60,2.22) node[above]{$A_i$}--(.60,1.70);
+\draw[->] (2.83,2.22) node[above]{$B_i$}--(2.83,1.70);
+\draw[->] (1.74,.40)--(1.74,-.13) node[below]{$F_i$};
+\draw[->] (3.96,1.48)--(3.32,1.48);
+\draw[->] (3.96,.75)--(2.84,.75);
+\node at (3.82,1.12){$\vdots$};\node[right] at (3.96,1.12){$k_i$};
+\end{tikzpicture}
+\end{tangcaptioned}
+\end{minipage}\hfill
+\begin{minipage}[b]{.72\linewidth}
+\begin{tangcaptioned}{图\,6.17}{tang-p292-fig-6-17}{74181 外特性示意图}
+\begin{tikzpicture}[x=.66cm,y=.74cm,>=Latex,font=\scriptsize,semithick]
+\foreach \dx/\casekey/\pol in {0/a/正,6.61/b/负}{
+\begin{scope}[shift={(\dx,0)}]
+\draw (0,0) rectangle (3.75,1.75);
+\node at (1.875,1.22){74181};\node at (1.875,.52){4 位 ALU};
+\foreach \x/\n in {.8/3,1.51/2,2.22/1,2.93/0}{\draw[->] (\x,1.75)--(\x,2.24) node[above]{$F_\n$};}
+\foreach \y/\n in {1.59/3,1.24/2,.89/1,.54/0}{\draw[<-] (3.75,\y)--(4.30,\y) node[right]{$S_\n$};}
+\draw[<-] (3.75,.19)--(4.30,.19) node[right]{$M$};
+\foreach \x/\q in {.22/B_3,.57/B_2,.92/B_1,1.27/B_0,1.88/A_3,2.23/A_2,2.58/A_1,2.93/A_0,3.30/C_{-1}}{
+ \draw[<-] (\x,0)--(\x,-.48) node[below,inner sep=.12pt]{$\q$};}
+\foreach \y/\q in {1.52/C_{n+4},1.11/A=B,.70/G,.29/P}{\draw[->] (0,\y)--(-.57,\y) node[left,inner sep=.75pt]{$\q$};}
+\if a\casekey
+ \draw[fill=white] (-.075,1.52) circle (.071);
+ \draw[fill=white] (3.30,-.069) circle (.071);
+\else
+ \draw[fill=white] (-.075,.70) circle (.071);
+ \draw[fill=white] (-.075,.29) circle (.071);
+\fi
+\node at (1.88,-1.17){(\casekey)\quad \pol 逻辑};
+\end{scope}
+}
+\end{tikzpicture}
+\end{tangcaptioned}
+\end{minipage}\par
+\begin{tangpara}
+74181 有两种工作方式，即正逻辑和负逻辑，分别如 \TangLink{tang-p292-fig-6-17}{图 6.17(a)} 和 \TangLink{tang-p292-fig-6-17}{图 6.17(b)} 所示。\TangLink{tang-p292-table-6-32}{表 6.32} 列出了其算术/逻辑运算功能；逻辑电路参见附录 6C 的图 6.30。
+\end{tangpara}
+\begin{tanggrid}{表\,6.32}{tang-p292-table-6-32}{74181 ALU 的算术/逻辑运算功能表}
+\small
+\renewcommand{\arraystretch}{1.31}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.18\linewidth}|p{.15\linewidth}|p{.19\linewidth}|p{.15\linewidth}|X}\hline
+\multicolumn{5}{c}{功\quad 能\quad 表}\\\hline
+\multirow{3}{*}{\shortstack{工作方式选择\\输入 $S_3S_2S_1S_0$}}&\multicolumn{2}{c|}{负逻辑输入或输出}&\multicolumn{2}{c}{正逻辑输入或输出}\\\cline{2-5}
+&逻辑运算&算术运算&逻辑运算&算术运算\\
+&$(M=1)$&$(M=0)(C_{-1}=0)$&$(M=1)$&$(M=0)(C_{-1}=1)$\\\hline
+$0000$&$\overline A$&$A$ 减 1&$\overline A$&$A$\\
+$0001$&$\overline{AB}$&$AB$ 减 1&$\overline{A+B}$&$A+B$\\
+$0010$&$\overline A+B$&$A\overline B$ 减 1&$\overline A B$&$A+\overline B$\\
+$0011$&逻辑 1&减 1&逻辑 0&减 1\\
+$0100$&$\overline{A+B}$&$A$ 加 $(A+\overline B)$&$\overline{AB}$&$A$ 加 $A\overline B$\\
+$0101$&$\overline B$&$AB$ 加 $(A+\overline B)$&$\overline B$&$(A+B)$ 加 $A\overline B$\\
+$0110$&$\overline{A\oplus B}$&$A$ 减 $B$ 减 1&$A\oplus B$&$A$ 减 $B$ 减 1\\\hline
+\end{tabularx}
+\end{tanggrid}

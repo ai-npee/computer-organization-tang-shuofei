@@ -1,0 +1,55 @@
+\RecoveryTangPage{162}
+\begin{recoverytangfigure}{tang_f_5_7}{异步串行联络方式}
+\begin{tikzpicture}[x=.73cm,y=.66cm,>=Latex,font=\small]
+\draw[fill=gray!67] (0,2.11)rectangle(1.04,2.76) (7.12,2.11)rectangle(8.15,2.76);
+\draw (1.04,2.11)rectangle(2.73,2.76) (2.73,2.11)rectangle(5.43,2.76) (5.43,2.11)rectangle(7.12,2.76);
+\node at(1.885,2.44){命令字};\node at(4.08,2.44){数据字};\node at(6.275,2.44){命令字};
+\draw[thick] (0,1.9)--(2.07,1.9)--(2.07,1.46)--(3.08,1.46)--(3.08,1.9)--(3.76,1.9)--(3.76,1.46)--(4.13,1.46)--(4.13,1.9)--(4.43,1.9)--(4.43,1.46)--(5.43,1.46)--(5.43,1.9)--(7.17,1.9);
+\foreach \x/\d in {2.91/0,3.27/1,3.63/1,3.94/0,4.30/1,4.56/0,4.91/0,5.27/0}{\node at(\x,1.64){\d};}
+\draw (2.07,1.44)--(2.07,.14) (2.73,2.1)--(2.73,.14) (5.43,1.44)--(5.43,.14) (6.82,1.9)--(6.82,.14);
+\node[align=center]at(2.38,.8){起\\始\\位};\node[align=center]at(6.12,.8){终\\止\\位};
+\draw[->](1.3,.43)--(2.07,.43);\draw[->](3.49,.43)--(2.73,.43);
+\draw[->](4.66,.43)--(5.43,.43);\draw[->](7.59,.43)--(6.82,.43);
+\node[left]at(1.31,.43){9.09 ms};\node[right]at(7.59,.43){$2\times9.09$ ms};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+\noindent 低电平表示“起始”，又用 $2\times9.09$ ms 的高电平表示“终止”。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(3)] \textbf{同步工作采用同步时标联络}
+\end{sourcelist}
+\begin{sourceprose}
+同步工作要求 I/O 设备与 CPU 的工作速度完全同步。例如，在数据采集过程中，若外部数据以 2\,400 bps 的速率传送至接口，则 CPU 也必须以 $1/2\,400$ s 的速率接收每一位数。这种联络互相之间还得配有专用电路，用以产生同步时标来控制同步工作。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[5.] \textbf{I/O 设备与主机的连接方式}
+\end{sourcelist}
+\noindent\begin{minipage}[t]{.69\linewidth}
+\begin{sourceprose}
+I/O 设备与主机的连接方式通常有两种：辐射式和总线式。\FigRef{tang_f_5_8} 和\FigRef{tang_f_5_2} 分别示意了这两种方式。
+
+采用辐射式连接方式时，要求每台 I/O 设备都有一套控制线路和一组信号线，因此所用的器件和连线较多，对 I/O 设备的增删都比较困难。这种连接方式大多出现在计算机发展的初级阶段。
+
+\FigRef{tang_f_5_2} 所示的是总线连接方式，通过一组总线（包括地址线、数据线、控制线等），将所有的 I/O 设备与主机连接。这种连接方式是现代大多数计算机系统所采用的方式。
+\end{sourceprose}
+\end{minipage}\hfill\begin{minipage}[t]{.277\linewidth}
+\vspace{0pt}
+\begin{recoverytangfigure}{tang_f_5_8}{I/O 设备与主机的辐射式连接示意图}
+\begin{tikzpicture}[>=Latex,font=\small,x=.62cm,y=.72cm]
+\node[draw,align=center,minimum height=1.65cm,minimum width=.86cm](a)at(0,0){主\\机};
+\foreach \j/\y in {1/1.2,2/0,3/-1.2}{\node[draw,minimum width=1.52cm,minimum height=.44cm](e\j)at(3.5,\y){I/O 设备 \j};}
+\foreach \j/\y in {1/.47,2/0,3/-.47}{\draw [<->,double,double distance=1.3pt](a.east |- 0,\y)--(e\j.west);}
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}
+\subsection{I/O 设备与主机信息传送的控制方式}
+\begin{sourceprose}
+I/O 设备与主机交换信息时，共有 5 种控制方式：程序查询方式、程序中断方式、直接存储器存取方式（DMA）、I/O 通道方式、I/O 处理机方式。本节主要介绍前 3 种方式，后两种方式在 \TangSrcRef{156}{5.1.1} 节已进行了一般介绍，更详尽的内容将由“计算机体系结构”课程讲述。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item \textbf{程序查询方式}
+\end{sourcelist}
+\begin{sourceprose}
+程序查询方式是由 CPU 通过程序不断查询 I/O 设备是否已做好准备，从而控制 I/O 设备与主机交换信息。采用这种方式实现主机和 I/O 设备交换信息，要求 I/O 接口内设置一个能反映 I/O 设备是否准备就绪的状态标记，CPU 通过对此标记的检测，可得知 I/O 设备的准备情况。\FigRef{tang_f_5_9} 所示为 CPU 从某一 I/O 设备读数据块（例如从磁带上读一记录块）至主存的查询方式流程。当现行程序需启动某 I/O 设备工作时，即将此程序流程插入到运行的程序中。由图中可知，CPU 启动 I/O 设备后便开始对 I/O 设备的状态进行查询。若查得 I/O 设备未准备就绪，就继续查询；
+\end{sourceprose}

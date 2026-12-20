@@ -1,0 +1,66 @@
+% Source physical leaf 162, printed folio 151.
+\RecoveryTangPage{151}
+\begingroup
+\fontsize{9.8bp}{12.6bp}\selectfont
+\begin{sourceprose}\noindent 种芯片的地址线和数据线，并说明有几种解答。\end{sourceprose}
+\begin{recoveryquestion}{4.14}
+某 8 位微型计算机地址码为 18 位，若使用 $4\mathrm{K}\times4$ 位的 RAM 芯片组成模块板结构的存储器，试问：
+\begin{sourcelist}[(\arabic*)]
+\item 该机所允许的最大主存空间是多少？
+\item 若每个模块板为 $32\mathrm{K}\times8$ 位，共需几个模块板？
+\item 每个模块板内共有几片 RAM 芯片？
+\item 共有多少片 RAM？
+\item CPU 如何选择各模块板？
+\end{sourcelist}
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.15}
+设 CPU 共有 16 根地址线，8 根数据线，并用 $\overline{\mathrm{MREQ}}$（低电平有效）作访存控制信号，$\mathrm{R}/\overline{\mathrm{W}}$ 作读/写命令信号（高电平为读，低电平为写）。现有这些存储芯片：ROM（$2\mathrm{K}\times8$ 位，$4\mathrm{K}\times4$ 位，$8\mathrm{K}\times8$ 位），RAM（$1\mathrm{K}\times4$ 位，$2\mathrm{K}\times8$ 位，$4\mathrm{K}\times8$ 位）及 74138 译码器和其他门电路（门电路自定）。
+
+试从上述规格中选用合适的芯片，画出 CPU 和存储芯片的连接图。要求如下：
+\begin{sourcelist}[(\arabic*)]
+\item 最小 4 K 地址为系统程序区，$4096\sim16383$ 地址范围为用户程序区。
+\item 指出选用的存储芯片类型及数量。
+\item 详细画出片选逻辑。
+\end{sourcelist}
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.16}
+CPU 假设同上题，现有 8 片 $8\mathrm{K}\times8$ 位的 RAM 芯片与 CPU 相连。
+\begin{sourcelist}[(\arabic*)]
+\item 用 74138 译码器画出 CPU 与存储芯片的连接图。
+\item 写出每片 RAM 的地址范围。
+\item 如果运行时发现不论往哪片 RAM 写入数据，以 A000H 为起始地址的存储芯片都有与其相同的数据，分析故障原因。
+\item 根据（1）的连接图，若出现地址线 $A_{13}$ 与 CPU 断线，并搭接到高电平上，将出现什么后果？
+\end{sourcelist}
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.17}写出 1100、1101、1110、1111 对应的汉明码。\end{recoveryquestion}
+\begin{recoveryquestion}{4.18}
+已知接收到的汉明码（按配偶原则配置）为 1100100、\allowbreak1100111、\allowbreak1100000、\linebreak 1100001，检查上述代码是否出错？第几位出错？
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.19}
+已知接收到下列汉明码，分别写出它们所对应的欲传送代码。
+\begin{flushleft}\hspace{3em}
+\begin{tabular}{@{}l@{}}
+1100000（按偶性配置）\\
+1100010（按偶性配置）\\
+1101001（按偶性配置）\\
+0011001（按奇性配置）\\
+1000000（按奇性配置）\\
+1110001（按奇性配置）
+\end{tabular}
+\end{flushleft}
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.20}
+欲传送的二进制代码为 1001101，用奇校验来确定其对应的汉明码，若在第 6 位出错，说明纠错过程。
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.21}
+为什么在汉明码纠错过程中，新的检测位 $P_4P_2P_1$ 的状态即指出了编码中错误的信息位？
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.22}
+某机字长为 16 位，常规的存储空间为 64 K 字，若想不改用其他高速的存储芯片，而使访存速度提高到 8 倍，可采取什么措施？画图说明。
+\end{recoveryquestion}
+\begin{recoveryquestion}{4.23}
+设 CPU 共有 16 根地址线，8 根数据线，并用 $\mathrm{M}/\overline{\mathrm{IO}}$ 作为访问存储器或 I/O 的控制信号（高电平为访存，低电平为访 I/O），$\overline{\mathrm{WR}}$（低电平有效）为写命令，$\overline{\mathrm{RD}}$（低电平有效）为读命令。设计一个容量为 64 KB 的采用低位交叉编址的 8 体并行结构存储器。现有右图所示的存储芯片及 138 译码器。
+
+画出 CPU 和存储芯片（芯片容量自定）的连接图，并写出图中每个存储芯片的地址范围（用十六进制数表
+\end{recoveryquestion}
+\endgroup

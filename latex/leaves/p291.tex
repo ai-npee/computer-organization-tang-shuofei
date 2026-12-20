@@ -1,0 +1,42 @@
+\TangLeaf{291}
+\begin{tanggrid}{\TangLink{tang-p290-table-6-31}{续表}}{tang-p291-table-6-31-cont}{}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.30\linewidth}|>{\centering\arraybackslash}p{.19\linewidth}|X}\hline
+被除数（余数）&商&\centering\arraybackslash 说\qquad 明\\\hline
+$00.0101$&$10$&$\TB{R}$ 与 $\TB{S_y}$ 异号，上商“0”\\
+$00.1010$&$10$&$\leftarrow1$ 位\\
+$+11.0011$&&$+\TB{S_y}$\\\hline
+$11.1101$&$101$&$\TB{R}$ 与 $\TB{S_y}$ 同号，上商“1”\\
+$11.1010$&$101$&$\leftarrow1$ 位\\
+$+00.1101$&&$+\TB{-S_y}$\\\hline
+$00.0111$&$1010$&$\TB{R}$ 与 $\TB{S_y}$ 异号，上商“0”\\
+$+00.1110$&$1010\underline1$&$\leftarrow1$ 位，末位商恒置“1”\\\hline
+\end{tabularx}
+\end{tanggrid}
+\noindent 所以\hfill$\displaystyle\TB{\frac{S_x}{S_y}}=1.0101$\hfill\strut\par
+\begin{tangcircled}\setcounter{enumi}{2}\item 规格化：\end{tangcircled}
+\begin{tangpara}尾数相除结果已为规格化数。\end{tangpara}
+\[
+\begin{aligned}
+\text{所以}\qquad &\TB{\frac{x}{y}}=00,010;\,11.0101\\
+\text{则}\qquad &\left[\frac{x}{y}\right]=2^{010}\times(-0.1011)=\left[2^2\times\left(-\frac{11}{16}\right)\right]
+\end{aligned}
+\]
+\bigskip
+\TangHeading{6.4.3}{tang-p291-float-hardware}{\large 浮点运算所需的硬件配置}
+\medskip
+\begin{tangpara}
+由于浮点运算分阶码和尾数两部分，因此浮点运算器的硬件配置比定点运算器的复杂。分析浮点四则运算发现，对于阶码只有加减运算，对于尾数则有加、减、乘、除四种运算。可见浮点运算器主要由两个定点运算部件组成。一个是阶码运算部件，用来完成阶码加、减，以及控制对阶时小阶的尾数右移次数和规格化时对阶码的调整；另一个是尾数运算部件，用来完成尾数的四则运算以及判断尾数是否已规格化，此外，还需有判断运算结果是否溢出的电路等。
+\end{tangpara}
+\begin{tangpara}
+现代计算机可把浮点运算部件做成独立的选件，或称协处理器，用户可根据需要选择，不用选件的机器，也可用编程的方法来完成浮点运算，不过这将会影响机器的运算速度。
+\end{tangpara}
+\begin{tangpara}
+例如，Intel 80287 是浮点协处理器，它可与 Intel 80286 或 80386 微处理器配合处理浮点数的算术运算和多种函数计算。
+\end{tangpara}
+\bigskip
+\TangHeading{6.5}{tang-p291-alu}{\Large 算术逻辑单元}
+\bigskip
+\begin{tangpara}
+针对每一种算术运算，都必须有一个相对应的基本硬件配置，其核心部件是加法器和寄存
+\end{tangpara}

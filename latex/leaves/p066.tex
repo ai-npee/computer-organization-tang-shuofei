@@ -1,0 +1,32 @@
+\tangleaf{066}{55}
+\begin{tangcontinuation}
+的设备如图文传真FAX、调制解调器及串行接口仍然挂在扩展总线上，并由扩展总线接口与高速总线相连。
+\end{tangcontinuation}
+\begin{tangparagraphs}
+这种结构对高速设备而言，其自身的工作可以很少依赖CPU，同时它们又比扩展总线上的设备更贴近CPU，可见对于高性能设备与CPU来说，各自的效率将获得更大的提高。在这种结构中，CPU、高速总线的速度以及各自信号线的定义完全可以不同，以至各自改变其结构也不会影响高速总线的正常工作，反之亦然。
+\end{tangparagraphs}
+\tangheading{2}{3.4.3}{tang-p066-343}{总线结构举例}
+\begin{tangparagraphs}
+\tangEarlyXref{tang-p066-f311}{图 3.11}是传统微型计算机的总线结构示意图。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p066-f311}{3.11}{传统微型计算机的总线结构}
+\begin{tikzpicture}[tg,tgdouble,tgdevice,x=.94cm,y=.83cm]
+\node[tgport] (c) at (1.02,0){CPU};\node[tgport,align=center] (m) at (10.05,0){主存控制器\\[-.18ex]\rule{1.64cm}{.35pt}\\[-.18ex]存储器};
+\draw[tgbi] (c.east)--node[above]{系统总线}node[below]{33 MHz的32位数据通路}(m.west);
+\node[tgport] (ct) at (5.45,-1.68){标准总线控制器};
+\draw[tgone] (5.45,-.36)--(ct.north);
+\node[tgport] (scsi) at (0,-3.05){SCSI II\\控制器};
+\draw[tgbi] (scsi.east)--(10.58,-3.05) node[above,pos=.57]{ISA、EISA$\cdots$} node[below,pos=.49]{8 MHz的16位数据通路};
+\draw (ct.south)--(5.45,-3.02);
+\foreach \xx/\t in {1.53/多媒体,3.48/高速局域网,5.68/高性能图形,7.66/图文传真,9.63/Modem}{
+\node[tgport] (v) at (\xx,-5.14){\t};
+\draw[tgbi] (\xx,-3.44)--(v.north);}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+由\tangEarlyXref{tang-p066-f311}{图 3.11}中可见，不论高速局域网、高性能图形还是低速的FAX、Modem都挂接在ISA或EISA总线上，并通过ISA或EISA总线控制器与系统总线相连，这样势必出现总线数据传输的瓶颈。只有将高速、高性能的外设，如高速局域网卡、高性能图形卡等尽量靠近CPU本身的总线，并与CPU同步或准同步，才可能消除瓶颈问题。这就要求改变总线结构来提高数据传送速率，为此，出现了\tangEarlyXref{tang-p067-f312}{图 3.12}的VL-BUS局部总线结构。
+
+由\tangEarlyXref{tang-p067-f312}{图 3.12}中可见，将原先挂在ISA总线上的高速局域网卡、多媒体卡、高性能图形卡等从ISA总线卸下来，挂到局部总线VL-BUS上，再与系统总线相连。而将打印机、FAX、Modem等低速设备仍挂在ISA总线上。局部总线VL-BUS就相当于在CPU与高速I/O设备之间架上了高速通道，使CPU与高性能外设得到充分发挥，满足了图形界面软件的要求。
+
+由于VL-BUS是从CPU总线演化而来的，与CPU的关系太紧密（实际上这种总线与486配合最佳），以致很难支持功能更强的CPU，因此出现了PCI总线。
+\end{tangparagraphs}

@@ -1,0 +1,49 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{assembly}[2026/12/19 Tang single source assembly]
+\RequirePackage{tangseg,tangmemory,tangsegment,tangslice,tangback,tangtail,tangrecovery}
+\hypersetup{hidelinks,hypertexnames=false,pdfauthor={唐朔飞},pdftitle={计算机组成原理（第2版）}}
+\XeTeXlinebreaklocale "zh"
+\DeclareMathSizes{10.43898}{10}{7}{5}
+\DeclareMathSizes{10.53937}{10}{7}{5}
+\makeatletter
+\newcommand{\TangSetAvailable}[1]{\@for\TangNum:=#1\do{\expandafter\gdef\csname tanghas@\TangNum\endcsname{1}}}
+\def\TangActivePhysical{0}
+\newcommand{\TangUsePhysical}[1]{\clearpage\xdef\TangActivePhysical{#1}}
+\newcommand{\TangPrintDestination}{\ifnum\TangActivePhysical>11 \ifnum\TangActivePhysical<441
+\edef\x{\noexpand\hypertarget{tang-print-\number\numexpr\TangActivePhysical-11\relax}{}}\x\fi\fi}
+\AddToHook{shipout/foreground}{\put(0,-10mm){\hypertarget{tang-physical-\TangActivePhysical}{}\TangPrintDestination}}
+\AddToHook{shipout/before}{\typeout{TANG-SHIP physical=\TangActivePhysical; printed=\thepage}}
+\renewcommand{\TangTOCText}[2]{\ifcsname tanghas@\number\numexpr#2+11\relax\endcsname\hyperlink{tang-print-#2}{#1}\else#1\fi}
+\renewcommand{\TangSrcRef}[2]{\ifcsname r@tang_page_#1\endcsname\hyperref[tang_page_#1]{#2}\else\TangTOCText{#2}{#1}\fi}
+\newcommand\TangHeadSpec[2]{\fancyhf{}\fancyhead[LE,RO]{\small\bfseries\thepage}%
+\fancyhead[CE]{\small\bfseries #1}\fancyhead[CO]{\small\bfseries #2}\renewcommand\headrulewidth{.36pt}}
+\fancypagestyle{earlybook}{\TangHeadSpec{\tangpartname}{\tangchaptername}}
+\fancypagestyle{memorybook}{\TangHeadSpec{\TangMemoryEvenHead}{\TangMemoryOddHead}}
+\fancypagestyle{middlebook}{\TangHeadSpec{\TangPartTitle}{\TangChapterTitle}}
+\fancypagestyle{slicebook}{\TangHeadSpec{\TRRunningEven}{\TRRunningOdd}}
+\fancypagestyle{backbook}{\TangHeadSpec{\TangEvenHead}{\TangOddHead}}
+\newcommand\TangPhaseFront{\clearpage\restoregeometry\pagestyle{plain}\normalsize%
+\XeTeXlinebreakskip=0pt plus 1pt minus .1pt\relax}
+\newcommand\TangPhaseEarly{\clearpage\newgeometry{inner=16mm,outer=16mm,top=25mm,bottom=13mm,headsep=4mm,headheight=5mm}%
+\pagestyle{earlybook}\fontsize{10.35bp}{14.3bp}\selectfont\setlength\emergencystretch{1.6em}%
+\setlength\abovedisplayskip{4bp}\setlength\belowdisplayskip{4bp}}
+\newcommand\TangPhaseMemory{\clearpage\newgeometry{inner=15mm,outer=15mm,top=23mm,bottom=18mm,headheight=15pt,headsep=6pt}%
+\pagestyle{memorybook}\normalsize}
+\newcommand\TangPhaseRecover{\clearpage\newgeometry{inner=15mm,outer=14mm,top=25mm,bottom=18mm,headheight=13pt,headsep=8pt}%
+\pagestyle{tangbody}\let\@makechapterhead\RecoveryMakeChapterHead\let\section\RecoverySection\let\subsection\RecoverySubsection\fontsize{10.25bp}{15.2bp}\selectfont\setlength\emergencystretch{1.5em}%
+\XeTeXlinebreakskip=0pt plus 1pt minus .1pt\relax}
+\newcommand\TangPhaseBack{\clearpage\newgeometry{inner=14mm,outer=13.5mm,top=26mm,bottom=16mm,headsep=3.2mm,headheight=13pt}%
+\pagestyle{backbook}\fontsize{10.5bp}{15.6bp}\selectfont\setlength\emergencystretch{1.2em}%
+\XeTeXlinebreakskip=0pt plus .45pt minus .04pt\relax}
+\newcommand\TangPhaseMiddle{\clearpage\newgeometry{inner=14.4mm,outer=13.2mm,top=23mm,bottom=17.5mm,headheight=13pt,headsep=4.5pt}%
+\pagestyle{middlebook}\fontsize{10.35bp}{15bp}\selectfont\setlength\emergencystretch{2em}%
+\XeTeXlinebreakskip=0pt plus 1pt minus .1pt\relax}
+\newcommand\TangPhaseAssist{\TangPhaseMiddle\fontsize{10.4bp}{15.2bp}\selectfont%
+\XeTeXlinebreakskip=0pt plus .45pt minus .1pt\relax}
+\newcommand\TangPhaseSlice{\clearpage\newgeometry{inner=14mm,outer=13.5mm,top=25.5mm,bottom=16mm,headsep=3.2mm,headheight=13pt}%
+\pagestyle{slicebook}\fontsize{10.35bp}{14.45bp}\selectfont\setlength\emergencystretch{1.6em}%
+\XeTeXlinebreakskip=0pt plus .45pt minus .04pt\relax}
+\newcommand\TangPhaseTail{\TangPhaseBack
+\renewcommand{\TangEvenHead}{第\,4\,篇\quad 控制单元}%
+\renewcommand{\TangOddHead}{第\,10\,章\quad 控制单元的设计}}
+\makeatother

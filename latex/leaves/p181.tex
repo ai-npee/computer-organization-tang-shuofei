@@ -1,0 +1,58 @@
+\RecoveryTangPage{170}
+\begin{sourceprose}
+\noindent 板配合使用。安装在鼠标底部的光电转换器可以确定坐标点的位置，同样由显示器显示器所寻找的方位。光电式鼠标比机械式鼠标可靠性高，但需要增加一块金属板。机械式鼠标可以直接在光滑的桌面上摩擦，但往往因桌面上的灰尘随金属球滚动带入鼠标内，致使金属球转动不灵。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[3.] \textbf{触摸屏}
+\end{sourcelist}
+\begin{sourceprose}
+触摸屏是一种对物体的接触或靠近能产生反应的定位设备。按原理的不同，触摸屏大致可分为 5 类：电阻式、电容式、表面超声波式、扫描红外线式和压感式。
+\end{sourceprose}
+\noindent\begin{minipage}[t]{.69\linewidth}
+\begin{sourceprose}
+电阻式触摸屏由显示屏上加一个两层高透明度的、并涂有导电物质的薄膜组成。在两层薄膜之间由绝缘支点隔开，其间隙为 0.000\,1 英寸，如\FigRef{tang_f_5_16} 所示。
+
+当用户触摸塑料薄膜片时，涂有金属导电物质的第一层塑料片与挨着玻璃罩上的第二层塑料片（也涂有金属导电物质）接触，这样根据其接触电阻的大小求得触摸点所在的 $x$ 和 $y$ 坐标位置。
+
+电容式触摸屏是在显示屏幕上加一个内部涂有金属层的玻璃罩。当用户触摸此罩表面时，与电场建立了电容耦合，在触摸点产生小电流到屏幕 4 个角，然后根据 4 个电流大小计算出触摸点的位置。
+\end{sourceprose}
+\end{minipage}\hfill
+\begin{minipage}[t]{.29\linewidth}
+\vspace{0pt}
+\begin{recoverytangfigure}{tang_f_5_16}{电阻式触摸屏原理}
+\begin{tikzpicture}[x=.61cm,y=.6cm,font=\scriptsize]
+\draw[thick] (0,0)rectangle(.57,3.76);
+\fill[gray!45](.57,0)rectangle(.72,3.76);
+\draw[thick] (.57,0)--(.57,3.76) (1.48,0)--(1.48,1.02) to[out=90,in=-43](1.18,1.43) to[out=137,in=-130](1.21,1.98) to[out=50,in=-90](1.48,2.67)--(1.48,3.76)--(1.28,3.76)--(1.28,2.67) to[out=-90,in=53](1,1.98) to[out=-130,in=141](.98,1.43) to[out=-41,in=90](1.25,1.02)--(1.25,0)--cycle;
+\draw[densely dotted,line width=1.05pt](1.3,3.72)--(1.29,2.65)to[out=-90,in=55](1.02,2)to[out=-128,in=130](1,1.42)to[out=-46,in=90](1.24,1.02)--(1.24,.05);
+\fill[gray!45](.72,.33)rectangle(1.23,.52) (.72,3.15)rectangle(1.27,3.33);
+\draw (3.19,1.12) to[out=159,in=-7](1.48,1.57) to[out=151,in=177](1.39,1.36) to[out=-72,in=159](2.47,.47);
+\draw (1.79,1.48) to[out=-128,in=0](1.48,1.3) (2.34,1.35)--(2.27,1.16);
+\draw (.66,3.76)--(.29,4.22) (1.3,3.76)--(1.63,4.23) (1.49,2.56)--(2,3.05) (0,1.97)--(-.54,2.38) (.9,.42)--(.63,-.42);
+\node[above]at(.11,4.22){金属涂层};\node[above]at(1.83,4.23){金属涂层};\node[right]at(2,3.05){柔软塑料片};\node[left]at(-.54,2.38){玻璃罩};\node[below]at(.63,-.42){绝缘支点};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}
+\begin{sourceprose}
+表面超声波式触摸屏是由一个透明的玻璃罩组成的。在罩的 $x$ 和 $y$ 轴方向都有一个发射和接收压电转换器和一组反射器条，触摸屏还有一个控制器发送 5 MHz 的触发信号给发射、接收转换器，让它转换成表面超声波，此超声波在屏幕表面传播。当用手指触摸屏幕时，在触位置上的超声波被吸收，使接收信号发生变化，经控制分析和数字转换为 $x$ 和 $y$ 的坐标值。
+
+可见，任何一种触摸屏都是通过某种物理现象来测得人手触及屏幕上各点的位置，从而通过 CPU 对此做出响应，由显示屏再现所需的位置。由于物理原理不同，体现出各类触摸屏的不同特点及其适用的场合。例如，电阻式能防尘、防潮，并可戴手套触摸，适用于饭店、医院等。电容式触摸屏亮度高，清晰度好，也能防尘、防潮，但不可戴手套触摸，并且易受温度、湿度变化的影响，因此，它适合于游戏机及供公共信息查询系统使用。表面超声波式触摸屏透明、坚固、稳定，不受温度、湿度变化的影响，是一种抗恶劣环境的设备。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[4.] \textbf{其他输入设备}
+\end{sourcelist}
+\begin{sourceprose}
+在此主要介绍图形、图像的输入设备，有关语音和文字的输入设备不作介绍。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item \textbf{光笔}
+\end{sourcelist}
+\begin{sourceprose}
+光笔（Light Pen）的外形与钢笔相似，头部装有一个透镜系统，能把进入的光会聚成一个光点。光笔的后端用导线连到计算机输入电路上。光笔头部附有开关，当按下开关时，进行光检测，光笔便可拾取显示屏上的绝对坐标。光笔与屏幕的光标配合，可使光标跟踪光笔移动，在屏幕上画出图形或修改图形，类似人们用钢笔画图的过程。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(2)] \textbf{画笔与图形板}
+\end{sourcelist}
+\begin{sourceprose}
+画笔（Stylus）同样为笔状，但必须配合图形板（Tablet）使用。当画笔接触到图形板上的某一
+\end{sourceprose}

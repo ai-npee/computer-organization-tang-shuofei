@@ -1,0 +1,51 @@
+\tangleaf{069}{58}
+\tangheading{4}{（1）}{tang-p069-chain}{链式查询}
+\begin{tangparagraphs}
+链式查询方式如\tangEarlyXref{tang-p069-f315}{图 3.15（a）}所示。图中控制总线中有3根线用于总线控制（BS总线忙、BR总线请求、BG总线同意），其中总线同意信号BG是串行地从一个I/O接口送到下一个I/O接口。如果BG到达的接口有总线请求，BG信号就不再往下传，意味着该接口获得了总线使用权，并建立总线忙BS信号，表示它占用了总线。可见在链式查询中，离总线控制部件最近的设备具有最高的优先级。这种方式的特点是：只需很少几根线就能按一定优先次序实现总线控制，并且很容易扩充设备，但对电路故障很敏感，且优先级别低的设备可能很难获得请求。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p069-f315}{3.15}{集中控制的三种优先权仲裁方式}
+\begin{tikzpicture}[tg,x=.87cm,y=.68cm,arblock/.style={tgbox,minimum width=1.86cm,minimum height=.6cm},arbiter/.style={tgbox,minimum width=.9cm,minimum height=3.1cm,inner sep=2pt}]
+\begin{scope}
+\node[arbiter] (a) at (0,-1.80){总\\[-.4ex]线\\[-.4ex]控\\[-.4ex]制\\[-.4ex]部\\[-.4ex]件};
+\foreach \y/\lab in {-.20/数据线,-.65/地址线}{\draw (.52,\y)--(9.15,\y) node[right]{\lab};}
+\draw[tgline] (9.15,-1.15)--(.52,-1.15);\node at (1.41,-1.00){BS};
+\draw[tgline] (9.15,-1.65)--(.52,-1.65);\node at (1.41,-1.88){BR};
+\foreach \x/\i in {3.25/0,5.76/1,8.27/n}{
+\node[arblock] (p\i) at (\x,-2.87){I/O接口 \i};
+\foreach \off/\y in {.47/-.20,.10/-.65}{\draw[tgline] (\x+\off,\y)--(\x+\off,-2.43);\fill (\x+\off,\y) circle[radius=1.1pt];}
+\foreach \off/\y in {-.45/-1.15,-.79/-1.65}{\draw[tgline] (\x+\off,-2.43)--(\x+\off,\y);}
+\draw[dashed] (\x-.60,-3.24) to[bend left=30] (\x+.60,-3.24);
+}
+\draw[tgline] (.52,-3.97)--node[above]{BG}(2.65,-3.97)--(2.65,-3.28);
+\draw[tgline] (3.85,-3.29)--(3.85,-3.97)--(5.16,-3.97)--(5.16,-3.28);
+\draw[tgline] (6.36,-3.29)--(6.36,-3.97)--(7.67,-3.97)--(7.67,-3.28);
+\draw[tgline] (8.87,-3.29)--(8.87,-3.97)--(9.52,-3.97) node[right]{$\cdots$}; 
+\node at (4.85,-4.62){（a）链式查询方式};\node at (7.02,-2.89){$\cdots$};
+\end{scope}
+\begin{scope}[yshift=-3.54cm]
+\node[arbiter,minimum height=2.60cm] at (0,-1.82){总\\[-.4ex]线\\[-.4ex]控\\[-.4ex]制\\[-.4ex]部\\[-.4ex]件};
+\foreach \y/\lab in {-.35/数据线,-.80/地址线,-1.25/设备地址线}{\draw (.52,\y)--(9.15,\y) node[right]{\lab};}
+\draw[tgline] (9.15,-1.71)--(.52,-1.71);\node at (1.41,-1.54){BS};
+\draw[tgline] (9.15,-2.16)--(.52,-2.16);\node at (1.41,-2.00){BR};
+\foreach \x/\i in {2.79/0,5.29/1,7.79/n}{
+\node[arblock] (p\i) at (\x,-3.28){I/O接口 \i};
+\foreach \off/\y in {.71/-.35,.36/-.80,.01/-1.25}{\draw[tgline] (\x+\off,\y)--(\x+\off,-2.84);\fill (\x+\off,\y) circle[radius=1.1pt];}
+\foreach \off/\y in {-.34/-1.71,-.69/-2.16}{\draw[tgline] (\x+\off,-2.84)--(\x+\off,\y);}
+}
+\node at (6.54,-3.29){$\cdots$};\node at (4.95,-4.25){（b）计数器定时查询方式};
+\end{scope}
+\begin{scope}[yshift=-6.77cm]
+\node[arbiter,minimum height=2.98cm] at (0,-2.02){总\\[-.4ex]线\\[-.4ex]控\\[-.4ex]制\\[-.4ex]部\\[-.4ex]件};
+\draw (.52,-.05)--(9.24,-.05) node[right]{地址线};
+\draw (.52,-.50)--(9.24,-.50) node[right]{数据线};
+\foreach \x/\i/\y in {2.40/0/-2.87,5.00/1/-1.94,7.62/n/-1.01}{
+\node[arblock] (p\i) at (\x,-4.12){I/O接口 \i};
+\foreach \off/\yy in {.59/-.05,.20/-.50}{\draw[tgline] (\x+\off,\yy)--(\x+\off,-3.68);\fill (\x+\off,\yy) circle[radius=1.1pt];}
+\draw[tgline] (.52,\y)--node[above,pos=.89]{BG\textsubscript{\i}}(\x-.24,\y)--(\x-.24,-3.68);
+\draw[tgline] (\x-.63,-3.68)--(\x-.63,\y-.45)--node[above,pos=.19]{BR\textsubscript{\i}}(.52,\y-.45);
+}
+\node at (6.31,-4.12){$\cdots$};\node at (5.03,-5.20){（c）独立请求方式};
+\end{scope}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\tangheading{4}{（2）}{tang-p069-poll}{计数器定时查询}

@@ -1,0 +1,36 @@
+\ProvidesPackage{tangrecovery}
+\makeatletter
+\def\TangPartHeading{}
+\def\TangOddHeading{}
+\def\tanghead#1#2#3{\hbox to\textwidth{\rlap{#1}\hfil #2\hfil\llap{#3}}\vskip2pt\hrule height .45pt}
+\def\ps@tangbody{\def\@oddhead{\vbox{\small\bfseries\tanghead{}{\TangOddHeading}{\thepage}}}\def\@evenhead{\vbox{\small\bfseries\tanghead{\thepage}{\TangPartHeading}{}}}\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\def\ps@tangfront{\def\@oddhead{\vbox{\small\bfseries\tanghead{}{\TangOddHeading}{\thepage}}}\def\@evenhead{\vbox{\small\bfseries\tanghead{\thepage}{\TangOddHeading}{}}}\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\NewDocumentCommand\TangLeafAnchor{m}{\phantomsection\label{tang_page_#1}}
+\NewDocumentCommand\RecoveryTangPage{m}{\clearpage\setcounter{page}{#1}\thispagestyle{tangbody}\TangLeafAnchor{#1}}
+\NewDocumentCommand\RecoveryTangPart{mm}{\clearpage\setcounter{page}{#1}\refstepcounter{part}\thispagestyle{empty}\pdfbookmark[0]{第 \thepart\ 篇\quad #2}{tangpart\thepart}\TangLeafAnchor{#1}\gdef\TangPartHeading{第 \thepart\ 篇\quad #2}\vspace*{39mm}{\centering\sffamily\bfseries\fontsize{24}{30}\selectfont \TangPartHeading\par}\vspace{6mm}}
+\NewDocumentCommand\RecoveryTangChapter{mm}{\clearpage\setcounter{page}{#1}\chapter{#2}\thispagestyle{empty}\gdef\TangOddHeading{第 \thechapter\ 章\quad #2}\TangLeafAnchor{#1}}
+\NewDocumentEnvironment{recoverytangfigure}{mm}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\refstepcounter{figure}\label{#1}\def\TangCaption{#2}}{\par\smallskip{\small 图~\thefigure\quad\TangCaption}\end{minipage}\par\medskip}
+\newcommand\RecoveryMakeChapterHead[1]{\vspace*{14mm}{\centering\sffamily\bfseries\fontsize{21}{28}\selectfont 第~\thechapter~章\quad #1\par}\vspace{12mm}}
+\newcommand\RecoverySection{\@startsection{section}{1}{0pt}{-2ex \@plus -0.4ex}{1.6ex}{\normalfont\sffamily\bfseries\fontsize{15}{21}\selectfont}}
+\newcommand\RecoverySubsection{\@startsection{subsection}{2}{0pt}{-1.8ex \@plus -0.3ex}{1.4ex}{\normalfont\sffamily\bfseries\fontsize{13}{18}\selectfont}}
+\makeatother
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,patterns,decorations.pathreplacing}
+\providecommand\TangCircle[1]{\textcircled{\scriptsize #1}}
+\makeatletter
+\providecommand\TangExistingFigure[2]{\@ifundefined{r@#1}{#2}{\hyperref[#1]{#2}}}
+\providecommand\TangSrcRef[2]{\@ifundefined{r@tang_page_#1}{#2}{\hyperref[tang_page_#1]{#2}}}
+\providecommand\TabRef[1]{\hyperref[#1]{表~\ref*{#1}}}
+\providecommand\FigRef[1]{\hyperref[#1]{图~\ref*{#1}}}
+\makeatother
+\makeatletter
+\def\RecoveryFigureNumber tang_f_#1_#2\@nil{图~#1.#2}
+\renewcommand\FigRef[1]{\@ifundefined{r@#1}{\RecoveryFigureNumber#1\@nil}{\hyperref[#1]{图~\ref*{#1}}}}
+\makeatother
+\RequirePackage{multirow}
+\makeatletter
+\renewcommand\TabRef[1]{\@ifundefined{r@#1}{\RecoveryTableNumber#1\@nil}{\hyperref[#1]{表~\ref*{#1}}}}
+\def\RecoveryTableNumber tang_t_#1_#2\@nil{表~#1.#2}
+\newenvironment{recoverytangtable}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\refstepcounter{table}\label{#1}{\small 表~\thetable\quad #2\par}\smallskip}{\end{minipage}\par\medskip}
+\makeatother
+\newenvironment{recoveryquestion}[1]{\par\phantomsection\label{tang_q_#1}\noindent\hspace{2em}\textbf{#1}\quad\ignorespaces}{\par}

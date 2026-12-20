@@ -1,0 +1,36 @@
+\tangleaf{015}{4}
+\begin{tangparagraphs}
+通常由用户用高级语言编写程序（称为源程序），然后将它和数据一起送入计算机内，再由计算机将其翻译成机器能识别的机器语言程序（称为目标程序），机器自动运行该机器语言程序，并将计算结果输出。其过程如\tangEarlyXref{tang-p015-f11}{图 1.1}所示。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p015-f11}{1.1}{计算机的解题过程}
+\begin{tikzpicture}[tg]
+\node[tgbox,minimum width=2.18cm,minimum height=1.13cm] (a) at (0,0){翻译成机器\\语言程序};
+\node[tgbox,minimum width=2.18cm,minimum height=1.13cm] (b) at (4.05,0){运行};
+\draw (-1.52,-.99) rectangle (5.59,.99);
+\draw[tgline] (-4.66,0)--node[above,pos=.45]{用户编写的高级}node[below,pos=.45]{语言程序（源程序）}(a.west);
+\draw[tgline] (a.east)--node[above]{目标程序}node[below]{计算机}(b.west);
+\draw[tgline] (b.east)--node[below,pos=.73]{结果}(6.68,0);
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+实际上，早期的计算机只有机器语言（用0、1代码表示的语言），用户必须用二进制代码（0、1）来编写程序（即机器语言程序）。这就要求程序员对他们所使用的计算机硬件及其指令系统十分熟悉，编写程序难度很大，操作过程也极容易出错。但用户编写的机器语言程序可以直接在机器上执行。直接执行机器语言的机器称为实际机器$\mathrm{M}_1$，如\tangEarlyXref{tang-p015-f12}{图 1.2}所示。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p015-f12}{1.2}{实际机器$\mathrm{M}_1$}
+\begin{tikzpicture}[tg]
+\node[tgbox,minimum width=2.85cm] (a){实际机器 $\mathrm{M}_1$\\（机器语言程序）};
+\node[right=3pt] at (a.east){机器语言程序直接在 $\mathrm{M}_1$ 上执行};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+20世纪50年代开始出现了符号式的程序设计语言，即汇编语言。它用符号ADD、SUB、MUL、DIV等分别表示加、减、乘、除等操作，并用符号表示指令或数据所在存储单元的地址，使程序员可以不再使用繁杂而又易错的二进制代码来编写程序。但是，实际上没有一种机器能直接识别这种汇编语言程序，必须先将汇编语言程序翻译成机器语言程序，然后才能被机器接受并自动运行。这个翻译过程是由机器系统软件中的汇编程序来完成的。如果把具有翻译功能的汇编程序的计算机看做一台机器$\mathrm{M}_2$，那么，可以认为$\mathrm{M}_2$在$\mathrm{M}_1$之上，用户可以利用$\mathrm{M}_2$的翻译功能直接向$\mathrm{M}_2$输入汇编语言程序，而$\mathrm{M}_2$又会将翻译后的机器语言程序输入给$\mathrm{M}_1$，$\mathrm{M}_1$执行后将结果输出。因此，$\mathrm{M}_2$并不是一台实际机器，它只是人们感到存在的一台具有翻译功能的机器，称这类机器为虚拟机。这样，整个计算机系统便具有两级层次结构，如\tangEarlyXref{tang-p015-f13}{图 1.3}所示。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p015-f13}{1.3}{具有两级层次结构的计算机系统}
+\begin{tikzpicture}[tg]
+\node[tgbox,minimum width=2.95cm] (a) at (0,0){虚拟机器 $\mathrm{M}_2$\\（汇编语言机器）};
+\node[tgbox,minimum width=2.95cm] (b) at (0,-1.70){实际机器 $\mathrm{M}_1$\\（机器语言机器）};
+\node[left=3pt] at (a.west){第二级};\node[left=3pt] at (b.west){第一级};
+\node[right=3pt,align=left] at (a.east){将汇编语言程序先翻译成机器\\语言程序，再在 $\mathrm{M}_1$ 上执行};
+\node[right=3pt] at (b.east){机器语言程序直接在 $\mathrm{M}_1$ 上执行};
+\draw[tgline] (a)--(b);
+\end{tikzpicture}
+\end{tangEarlyFigure}

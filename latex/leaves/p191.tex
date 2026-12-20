@@ -1,0 +1,42 @@
+\RecoveryTangPage{180}
+\begin{sourceprose}
+\noindent 印任务。
+
+上面介绍的针式打印机是串行点阵针式打印机，打印速度每秒 100 个字符左右，在微型计算机系统广泛采用。在大型、中型通用计算机系统中，为提高打印速度，通常配备行式点阵打印机，它是将多根打印针沿横向排成一行，安装在一块形似梳齿状的梳形板上，每根针各由一个电磁铁驱动。打印时梳形板可向左右移动，每移动一次印出一行印点。当梳形板改变移动方向时，走纸机构使纸移动一个印点间距，如此重复多次即可打印出一行字符。例如，44 针行式打印，沿水平方向均匀排列 44 根打印针，每根针负责打印 3 个字符，打印行宽为 $44\times3=132$ 列字符。如果每根针负责打印两个字符，则可采用 66 针结构。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(3)] \textbf{激光打印机}
+\end{sourcelist}
+\begin{sourceprose}
+激光打印机采用了激光技术和照相技术，由于它的印字质量好，在各种计算机系统中广泛采用。激光打印机的工作原理如\FigRef{tang_f_5_24}所示。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_24}{激光打印机原理框图}
+\begin{tikzpicture}[x=.91cm,y=.74cm,font=\small,>=stealth]
+\draw[dash dot,thick](0,3.28)rectangle(2.42,6.44);
+\draw[thick](.48,5.25)rectangle(1.85,5.91)node[midway]{激光器};
+\node at(1.19,4.46){激光扫描系统};
+\draw[thick](.20,1.49)rectangle(2.26,2.18)node[midway]{字形发生器};
+\draw[thick](.20,-.13)rectangle(2.26,.56)node[midway]{接口控制器};
+\draw[->](3.52,.21)node[right]{计算机}--(2.26,.21);
+\draw[->,thick](1.23,.56)--(1.23,1.49);
+\draw[->,thick](1.23,2.18)--(1.23,3.28)node[midway,right,align=center]{字符点阵\\脉冲};
+\draw[dash dot,thick](3.19,.70)rectangle(9.59,6.44);
+\draw[->,thick,double distance=1.6pt,double](2.42,3.83)--(4.21,3.83);
+\draw[thick](4.26,3.83)circle(.92); \node[align=center]at(4.26,3.83){感光鼓\\硒鼓};
+\draw[thick](4.20,5.06)rectangle(6.01,5.79)node[midway]{清扫系统};
+\draw[thick](4.19,1.90)rectangle(6.02,2.57)node[midway]{显像系统};
+\draw[thick](3.30,4.16)rectangle(3.96,5.11)node[midway,align=center]{充\\电};
+\draw[->](3.26,3.62)arc(190:253:1.03);\draw[->](4.59,2.81)arc(287:350:1.02);
+\draw[thick](6.96,2.33)..controls(6.60,2.38)and(6.44,2.65)..(6.42,3.01)..controls(6.63,3.04)and(6.67,3.30)..(6.67,3.61)--(6.67,5.29)arc(180:90:.20)--(8.43,5.49)arc(90:0:.20)--(8.63,3.51)..controls(8.60,2.62)and(8.32,2.34)..(7.94,2.33);
+\draw(6.87,5.29)circle(.17) (8.43,5.29)circle(.17);
+\node[above]at(7.66,5.49){纸};\node[left]at(6.65,4.22){纸};
+\draw[thick](7.13,3.13)rectangle(7.74,5.02)node[midway,align=center]{转\\印\\转\\写};
+\draw[thick](7.93,3.13)rectangle(8.48,5.02)node[midway,align=center]{定\\影\\（预\\热）};
+\foreach \j in {0,...,5}{\draw(6.32,{1.58+.14*\j})--(7.16,{1.58+.14*\j}) (7.87,{1.63+.14*\j})--(8.72,{1.63+.14*\j});}
+\node[right]at(7.17,1.98){纸};\node[right,align=center]at(8.73,2.02){接\\纸};
+\node at(6.80,1.11){电子照相系统};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+激光打印机由激光扫描系统、电子照相系统、字形发生器和接口控制器几部分组成。接口控制器接收由计算机输出的二进制字符编码及其他控制信号；字形发生器可将二进制字符编码转换成字符点阵脉冲信号；激光扫描系统的光源是激光器，该系统受字符点阵脉冲信号的控制，能输出很细的激光束，该激光束对做圆周运动的感光鼓进行轴向（垂直于纸面）扫描。感光鼓是电子照相系统的核心部件，鼓面上涂有一层具有光敏特性的感光材料，主要成分为硒，故感光鼓又称为硒鼓。感光鼓在未被激光扫描之前，先在黑暗中充电，使鼓表面均匀地沉积一层电荷，扫描时激光束对鼓表面有选择地曝光，被曝光的部分产生放电现象，未被曝光的部分仍保留充电时的电荷，这就形成了“潜像”。随着鼓的圆周运动，“潜像”部分通过装有碳粉盒的显像系统，使“潜像”部分（实际上是具有字符信息的区域）吸附上碳粉，达到“显影”的目的。当鼓上的字符信息区和打印纸接触时，由纸的背面施以反向的静电电荷，则鼓面上的碳粉就会被吸附到纸面上，这就是“转印”或“转写”过程。最后经过定影系统就将碳粉永久性地粘在纸上。转印后的鼓面还
+\end{sourceprose}

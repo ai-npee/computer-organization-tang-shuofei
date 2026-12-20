@@ -1,0 +1,9 @@
+\providecommand\Taddressmap[1]{%
+\pgfmathsetmacro{\xx}{0}%
+\foreach \textlabel/\len/\bits [remember=\right as \previous (initially 0)] in {#1}{
+\pgfmathsetmacro{\left}{\previous}
+\pgfmathsetmacro{\right}{\previous+\len}
+\draw (\left,2.55) rectangle (\right,0);
+\draw (\left,0)--(\left,-2.08) (\right,0)--(\right,-2.08);
+\node[inner sep=1pt] at ({(\left+\right)/2},1.275){\textlabel};
+\draw[Tb] (\left,-1.48)--(\right,-1.48) node[midway,above,inner sep=1pt]{\bits};}}

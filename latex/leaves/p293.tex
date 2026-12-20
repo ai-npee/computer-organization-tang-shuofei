@@ -1,0 +1,33 @@
+\TangLeaf{293}
+\begin{tanggrid}{\TangLink{tang-p292-table-6-32}{续表}}{tang-p293-table-6-32-cont}{}
+\small
+\renewcommand{\arraystretch}{1.34}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.18\linewidth}|p{.15\linewidth}|p{.19\linewidth}|p{.15\linewidth}|X}\hline
+\multicolumn{5}{c}{功\quad 能\quad 表}\\\hline
+\multirow{3}{*}{\shortstack{工作方式选择\\输入 $S_3S_2S_1S_0$}}&\multicolumn{2}{c|}{负逻辑输入或输出}&\multicolumn{2}{c}{正逻辑输入或输出}\\\cline{2-5}
+&逻辑运算&算术运算&逻辑运算&算术运算\\
+&$(M=1)$&$(M=0)(C_{-1}=0)$&$(M=1)$&$(M=0)(C_{-1}=1)$\\\hline
+$0111$&$A+\overline B$&$A+\overline B$&$A\overline B$&$A\overline B$ 减 1\\
+$1000$&$\overline A B$&$A$ 加 $(A+B)$&$\overline A+B$&$A$ 加 $AB$\\
+$1001$&$A\oplus B$&$A$ 加 $B$&$\overline{A\oplus B}$&$A$ 加 $B$\\
+$1010$&$B$&$A\overline B$ 加 $(A+B)$&$B$&$(A+\overline B)$ 加 $AB$\\
+$1011$&$A+B$&$A+B$&$AB$&$AB$ 减 1\\
+$1100$&逻辑 0&$A$ 加 $A^*$&逻辑 1&$A$ 加 $A^*$\\
+$1101$&$A\overline B$&$AB$ 加 $A$&$A+\overline B$&$(A+B)$ 加 $A$\\
+$1110$&$AB$&$A\overline B$ 加 $A$&$A+B$&$(A+\overline B)$ 加 $A$\\
+$1111$&$A$&$A$&$A$&$A$ 减 1\\\hline
+\end{tabularx}
+\end{tanggrid}
+{\small\TangMathPref{① 1 = 高电平，0 = 低电平；② $*$ 表示每一位均移到下一个更高位，即 $A^*=2A$。}}
+\begin{tangpara}
+以正逻辑为例，$B_3\sim B_0$ 和 $A_3\sim A_0$ 是两个操作数，$F_3\sim F_0$ 为输出结果。$C_{-1}$ 表示最低位的外来进位，$C_{n+4}$ 是 74181 向高位的进位；$P$、$G$ 可供先行进位使用（有关 $P$、$G$ 的具体含义参见 \TangLink{tang-p294-carry}{6.5.2 节}）。$M$ 用于区别算术运算还是逻辑运算；$S_3\sim S_0$ 的不同取值可实现不同的运算。例如，当 $M=1$，$S_3\sim S_0=0110$ 时，74181 作逻辑运算 $A\oplus B$；当 $M=0$，$S_3\sim S_0=0110$ 时，74181 作算术运算。由 \TangLink{tang-p292-table-6-32}{表 6.32} 可见，在正逻辑条件下，$M=0$，$S_3\sim S_0=0110$，且 $C_{-1}=1$ 时，完成 $A$ 减 $B$ 减 1 的操作。若想完成 $A$ 减 $B$ 运算，可使 $C_{-1}=0$。注意，74181 算术运算是用补码实现的，其中减数的反码是由内部电路形成的，而末位加“1”，则通过 $C_{-1}=0$ 来体现（\TangLink{tang-p292-fig-6-17}{图 6.17(a)} 中 $C_{-1}$ 输入端处有一个小圈，意味着 $C_{-1}=0$ 反相后为 1）。尤其要注意的是，ALU 为组合逻辑电路，因此实际应用 ALU 时，其输入端口 A 和 B 必须与锁存器相连，而且在运算的过程中锁存器的内容是不变的。其输出也必须送至寄存器中保存。现在有的芯片将寄存器和 ALU 电路集成在一个芯片内，如 29C101，如 \TangLink{tang-p294-fig-6-18}{图 6.18} 所示（图中 ALU 的控制端 $\mathrm I_8\sim\mathrm I_0$ 未画出）。
+\end{tangpara}
+\begin{tangpara}
+该芯片的核心部件是一个容量为 16 字的双端口 RAM 和一个高速 ALU 电路。
+\end{tangpara}
+\begin{tangpara}
+RAM 可视为由 16 个寄存器组成的寄存器堆。只要给出 $\mathrm A_{\mathrm i}$ 口或 $\mathrm B_{\mathrm i}$ 口的 4 位地址，就可以从 $\mathrm A_{\mathrm o}$ 出口或 $\mathrm B_{\mathrm o}$ 出口读出对应于口地址的存储单元内容。写入时，只能写入到由 $\mathrm B_{\mathrm i}$ 口指定的那个单元内。参与操作的两个数分别由 RAM 的 $\mathrm A_{\mathrm o}$、$\mathrm B_{\mathrm o}$ 出口输出至两个锁存器中。
+\end{tangpara}
+\begin{tangpara}
+ALU 受 $\mathrm I_8\sim\mathrm I_1$ 控制，$\mathrm I_2$、$\mathrm I_1$ 控制 ALU 的数据源；$\mathrm I_5$、$\mathrm I_4$、$\mathrm I_3$ 控制 ALU 所能完成的 3 种算术运算和 5 种逻辑运算；$\mathrm I_8\sim\mathrm I_6$ 用来控制 RAM 和 Q 移位器，决定是否移位以及 Y 口输出是来自 RAM 的 A 出口还是 ALU 的 F 出口。
+\end{tangpara}

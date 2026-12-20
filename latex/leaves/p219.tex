@@ -1,0 +1,51 @@
+\RecoveryTangPage{208}
+\begingroup
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\begin{sourceprose}
+\noindent 申请程序中断，标志数据块传送结束。
+
+若为输出数据，则应完成以下操作：
+\end{sourceprose}
+\begin{sourcelist}[\TangCircle{\arabic*}]
+\item 当 DMA 数据缓冲寄存器已将输出数据送至 I/O 设备后，表示数据缓冲寄存器已“空”。
+\item 设备向 DMA 接口发请求（DREQ）。
+\item DMA 接口向 CPU 申请总线控制权（HRQ）。
+\item CPU 发回 HLDA 信号，表示允许将总线控制权交给 DMA 接口使用。
+\item 将 DMA 主存地址寄存器中的主存地址送地址总线，并命令存储器读。
+\item 通知设备已被授予一个 DMA 周期（DACK），并为交换下一个字做准备。
+\item 主存将相应地址单元的内容通过数据总线读入到 DMA 的数据缓冲寄存器中。
+\item 将 DMA 数据缓冲寄存器的内容送到输出设备，若为字符设备，则需将其拆成字符输出。
+\item 修改主存地址和字计数值。
+\item 判断数据块是否已传送完毕，若未完毕，继续传送；若已传送完毕，则向 CPU 申请程序中断。
+\end{sourcelist}
+\begin{sourcelist}[(\arabic*)]
+\item[(3)] \textbf{后处理}
+\end{sourcelist}
+\begin{sourceprose}
+当 DMA 的中断请求得到响应后，CPU 停止原程序的执行，转去执行中断服务程序，做一些 DMA 的结束工作，如\FigRef{tang_f_5_48}（a）的后处理部分。这包括校验送入主存的数据是否正确；决定是否继续用 DMA 传送其他数据块，若继续传送，则又要对 DMA 接口进行初始化，若不需要传送，则停止外设；测试在传送过程中是否发生错误，若出错，则转错误诊断及处理错误程序。
+\end{sourceprose}
+\begin{sourceexample}{5.3}{tang_ex_5_3}
+一个 DMA 接口可采用周期窃取方式把字符传送到存储器，它支持的最大批量为 400 个字节。若存取周期为 100 ns，每处理一次中断需 5 $\mu$s，现有的字符设备的传输率为 9\,600 bps。假设字符之间的传输是无间隙的，若忽略预处理所需的时间，试问采用 DMA 方式每秒因数据传输需占用处理器多少时间？如果完全采用中断方式，又需占用处理器多少时间？
+\end{sourceexample}
+\begin{sourcesolution}
+根据字符设备的传输率为 9\,600 bps，则每秒能传输
+\[
+9\,600/8=1\,200\text{ B（1\,200 个字符）}
+\]
+若采用 DMA 方式，传送 1\,200 个字符共需 1\,200 个存取周期，考虑到每传 400 个字符需中断处理一次，因此 DMA 方式每秒因数据传输占用处理器的时间是
+\[
+0.1\,\mu\mathrm s\times1\,200+5\,\mu\mathrm s\times(1\,200/400)=135\,\mu\mathrm s
+\]
+若采用中断方式，每传送一个字符要申请一次中断请求，每秒因数据传输占用处理器的时间是
+\[
+5\,\mu\mathrm s\times1\,200=6\,000\,\mu\mathrm s
+\]
+\end{sourcesolution}
+\begin{sourceexample}{5.4}{tang_ex_5_4}
+假设磁盘采用 DMA 方式与主机交换信息，其传输速率为 2 MBps，而且 DMA 的预处理需 1\,000 个时钟周期，DMA 完成传送后处理中断需 500 个时钟周期。如果平均传输的数据长度为 4 KB，试问在硬盘工作时，50 MHz 的处理器需用多少时间比率进行 DMA 辅助操作（预处理和后处理）？
+\end{sourceexample}
+\begin{sourcesolution}
+DMA 传送过程包括预处理、数据传送和后处理 3 个阶段。传送 4 KB 的数据长度需
+\end{sourcesolution}
+\endgroup

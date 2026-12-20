@@ -1,0 +1,35 @@
+\Tleaf{086}
+\begin{Tbody}{10.27}{15.95}
+\begin{Tfigure}{4.7}{tang-p086-fig4-7}{存储芯片的基本结构}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\draw (0,0) rectangle (59,32);
+\foreach \l/\r/\s in {3/13/{译\\码\\驱\\动},16/43/{存\\储\\矩\\阵},46/56/{读\\写\\电\\路}}{\draw (\l,4) rectangle (\r,28);\node[align=center] at ({(\l+\r)/2},16){\s};}
+\foreach \y in {28.8,26,12.8,10}{\draw[Ta] (-9,\y)--(0,\y);\draw[Tb] (59,\y)--(68,\y);}
+\draw[decorate,decoration={brace,amplitude=3pt}] (-9,10)--(-9,28.8);
+\draw[decorate,decoration={brace,amplitude=3pt}] (68,28.8)--(68,10);
+\node[align=center,left] at (-10.5,19){地\\址\\线};\node[align=center,right] at (70,19){数\\据\\线};
+\node at (-5.2,19.2){\(\vdots\)};\node at (64.5,19.2){\(\vdots\)};
+\draw[Ta] (-9,5.1)--(0,5.1) (68,5.1)--(59,5.1);
+\node[left] at (-9,5.1){片选线};\node[right] at (68,5.1){读/写控制线};
+\end{tikzpicture}
+\end{Tfigure}
+地址线是单向输入的，其位数与芯片容量有关。
+
+数据线是双向的（有的芯片可用成对出现的数据线分别作为输入和输出），其位数与芯片可读出或写入的数据位数有关。数据线的位数与芯片容量有关。
+
+地址线和数据线的位数共同反映存储芯片的容量。例如，地址线为 10 根，数据线为 4 根，则芯片容量为 \(2^{10}\times4=4\) K 位；又如地址线为 14 根，数据线为 1 根，则其容量为 16 K 位。
+
+控制线主要有读/写控制线与片选线两种。不同存储芯片的读/写控制线和片选线可以不同。有的芯片的读/写控制线共用 1 根（如 2114），有的分用两根（如 6264）；有的芯片的片选线用 1 根（如 2114），有的用 2 根（如 6264）。读/写控制线决定芯片进行读/写操作，片选线用来选择存储芯片。由于半导体存储器是由许多芯片组成的，为此需用片选信号来确定哪个芯片被选中。例如，一个 \(64\text{ K}\times8\) 位的存储器可由 32 片 \(16\text{ K}\times1\) 位的存储芯片组成，如图 \Tref{tang-p086-fig4-8}{4.8} 所示。但每次读出一个存储字时，只需选中 8 片。
+\begin{Tfigure}{4.8}{tang-p086-fig4-8}{\(64\text{ K}\times8\) 位的存储器}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \x in {0,18,36,54}{
+ \foreach \i in {7,6,...,0}{\draw[fill=white] (\x+\i*2.25,\i*1.95) rectangle ++(10.8,5.1);}
+ \node[above,align=center] at (\x+20,19){\(16\text{K}\times1\) 位\\8 片};
+}
+\end{tikzpicture}
+\end{Tfigure}
+\Ttopic{2.}{半导体存储芯片的译码驱动方式}
+半导体存储芯片的译码驱动方式有两种：线选法和重合法，如图 \Tref{tang-p087-fig4-9}{4.9} 和图 \Tref{tang-p087-fig4-10}{4.10} 所示。
+
+图 \Tref{tang-p087-fig4-9}{4.9} 是一个 \(16\times1\) 字节线选法存储芯片的结构示意图。它的特点是用一根字选择线（字线），直接选中一个存储单元的各位（如一个字节）。这种方式结构较简单，但只适于容量不大的存储芯片。如当地址线 \(A_3 A_2 A_1 A_0\) 为 1111 时，则第 15 根字线被选中，对应图 \Tref{tang-p087-fig4-9}{4.9} 中的最后一行 8 位代码便可直接读出或写入。
+\end{Tbody}

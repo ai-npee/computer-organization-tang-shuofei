@@ -1,0 +1,59 @@
+\RecoveryTangPage{173}
+\begin{sourceprose}
+字符显示器是计算机系统中最基本的输出设备，它通常由 CRT 控制器和显示器（CRT）组成，\FigRef{tang_f_5_18} 示意了它的原理框图。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_18}{字符显示器原理框图}
+\begin{tikzpicture}[>=Latex,font=\small,b/.style={draw,align=center,minimum width=1.8cm,minimum height=.7cm}]
+\node[b](a) at (0,0){接口电路};\node[b](b) at (2.35,0){显示存储器\\VRAM};\node[b](c) at (4.7,0){字符发生器\\ROM};\node[b](d) at (2.35,-2){CRT 控制器};\node[left,align=center](h) at (-1.79,0){主\\机};
+\draw (-.91,-1.64)--(-.11,-1.64)--(.21,-1.97)--(.21,-2.37)--(-.91,-2.37)--cycle;\node at (-.35,-2){键盘};
+\draw[<->] (h)--(a);\draw[->] (a)--(b);\draw[->] (b)--(c);
+\draw[->] (-.5,-1.64)--(-.5,-.35);\draw[->] (.48,-.36)|-(d.west);\draw[->](d)--(b);
+\draw (4.64,-1.66)--(5.08,-1.66)--(5.53,-1.92) to[out=76,in=-76] (5.53,-.87)--(5.08,-1.13)--(4.64,-1.13)--cycle;\node at (5.04,-1.4){CRT};
+\draw[->] (c.south)--node[left]{视频信号}(4.7,-1.13);\draw[->] (d.east)-|(4.7,-1.66);
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourcelist}[\arabic*)]
+\item \textbf{显示存储器（刷新存储器）VRAM}
+\end{sourcelist}
+\begin{sourceprose}
+显示存储器存放欲显示字符的 ASCII 码，其容量与显示屏能显示的字符个数有关。如显示屏上能显示 80 列 $\times$ 25 行 $=2\,000$ 个字符，则显示存储器的容量应为 $2\,000\times8$（字符编码 7 位，闪烁 1 位），每个字符所在存储单元的地址与字符在荧光屏上的位置一一对应，即显示存储器单元的地址顺序与屏面上每行从左到右，按行从上到下的显示器位置对应。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*)]
+\item[2)] \textbf{字符发生器}
+\end{sourcelist}
+\begin{sourceprose}
+由于荧光屏上的字符由光点组成，而显示存储器中存放的是 ASCII 码，因此，必须有一个部件能将每个 ASCII 字符码转变为一组 $5\times7$ 或 $7\times9$ 的光点矩阵信息。具有这种变换功能的部件称为字符发生器，它实质是一个 ROM。\FigRef{tang_f_5_19} 是一个对应 $7\times9$ 光点矩阵的字符发生器原理框图。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_19}{对应 $7\times9$ 光点矩阵的字符发生器原理图}
+\begin{tikzpicture}[>=Latex,x=1cm,y=.87cm,font=\small]
+\draw (0,-.23)rectangle(5.05,.26); \node at (2.52,0){列地址译码};
+\draw (0,-.66) rectangle (5.05,-3.56);
+\draw (-1.37,-.66) rectangle(-.7,-3.56);
+\node[align=center] at(-1.04,-2.06){行\\地\\址\\译\\码};
+\node[rotate=90] at(-2.12,-2.08){行地址选择（来自 CRT 控制器）};
+\node[above] at(2.13,.83){ASCII 码};
+\foreach \x/\i in {.76/1,2.12/2,4.01/n}{
+ \draw[->](\x,.83)--(\x,.26);
+ \draw[->](\x,-.23)--(\x,-1.08);
+ \draw[->](\x,-3.33)--(\x,-3.89);
+ \draw (\x-.45,-1.08)rectangle(\x+.45,-2.96);
+ \foreach \j in {1,...,8} {\draw (\x-.45,{-1.08-.2089*\j})--(\x+.45,{-1.08-.2089*\j});}
+ \node at(\x,-3.18){$\mathrm{ROM}_{\i}$};
+}
+\node at (3.04,.55){$\cdots$};\node at (3.04,-.45){$\cdots$};\node at (3.04,-3.7){$\cdots$};
+\foreach \j in {0,...,8}{\pgfmathsetmacro{\yy}{-1.18-.209*\j}
+\draw (-.7,\yy)--(.31,\yy) (1.21,\yy)--(1.67,\yy) (2.57,\yy)--(2.83,\yy) (3.29,\yy)--(3.56,\yy); \node at(3.05,\yy){\scriptsize$\cdots$};}
+\foreach \yy in {-1.05,-1.49,-1.93,-2.37}{\draw[->](-1.79,\yy)--(-1.37,\yy);}
+\draw (0,-3.91)rectangle (5.05,-4.5) (0,-4.86)rectangle(5.05,-5.46);
+\node at(2.53,-4.2){输出缓冲寄存器};\node at(2.53,-5.15){并-串变换移位寄存器};
+\foreach \x in {.76,1.28,1.79,2.31,2.83,3.35,3.86,4.38}{\draw[->](\x,-4.5)--(\x,-4.86);}
+\node[align=center] at(-1.1,-4.2){控制\\信号};\draw[->](-.65,-4.2)--(0,-4.2);
+\node[align=center] at(-1.1,-5.14){点阵\\时钟};\draw[->](-.65,-5.14)--(0,-5.14);
+\draw[->](5.05,-5.15)--(5.85,-5.15);
+\begin{scope}[shift={(5.85,-5.88)},x=.226cm,y=.243cm]
+\draw(0,0)grid(7,9);
+\foreach \x/\y in {1/8,2/8,3/8,4/8,5/8,0/7,6/7,0/6,0/5,0/4,0/3,0/2,0/1,6/1,1/0,2/0,3/0,4/0,5/0}{\fill(\x+.5,\y+.5)circle[radius=.34];}
+\foreach \i in {1,...,9}{\node[right,font=\scriptsize,inner sep=.6pt]at(7,{9.5-\i}){\i};}
+\end{scope}
+\end{tikzpicture}
+\end{recoverytangfigure}

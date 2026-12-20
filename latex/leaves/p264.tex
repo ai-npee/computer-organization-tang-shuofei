@@ -1,0 +1,70 @@
+\TangLeaf{264}
+\begingroup\fontsize{10.35bp}{14bp}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\begin{tangpara}
+比较式 \TangLink{tang-p261-eq-6-12}{(6.12)} 和式 \TangLink{tang-p263-eq-6-16}{(6.16)}，在 $\bmod\,2$ 的前提下，$\TB{-x}=-\TB{x}$ 成立\TangLink{tang-p264-note-1}{①}，所以式 \TangLink{tang-p263-eq-6-15}{(6.15)} 和式 \TangLink{tang-p263-eq-6-16}{(6.16)} 表达的算法与校正法的结论完全相同，故式 \TangLink{tang-p263-eq-6-14}{(6.14)} 可以改写为
+\end{tangpara}
+\begin{equation}\tag{6.17}\label{tang-p264-eq-6-17}
+\begin{aligned}
+\TB{x\cdot y}
+&=\TB{x}(y_12^{-1}+y_22^{-2}+\cdots+y_n2^{-n})-\TB{x}\cdot y_0\\
+&=\TB{x}(-y_0+y_12^{-1}+y_22^{-2}+\cdots+y_n2^{-n})\\
+&=\TB{x}[-y_0+(y_1-y_12^{-1})+(y_22^{-1}-y_22^{-2})+\cdots+(y_n2^{-(n-1)}-y_n2^{-n})]\\
+&=\TB{x}[(y_1-y_0)+(y_2-y_1)2^{-1}+\cdots+(y_n-y_{n-1})2^{-(n-1)}+(0-y_n)2^{-n}]\\
+&=\TB{x}[(y_1-y_0)+(y_2-y_1)2^{-1}+\cdots+(y_{n+1}-y_n)2^{-n}]
+\end{aligned}
+\end{equation}
+\begin{tangpara}其中，$y_{n+1}=0$。\end{tangpara}
+\begin{tangpara}这样，可得如下递推公式。\end{tangpara}
+\begin{equation}\tag{6.18}\label{tang-p264-eq-6-18}
+\left.\begin{aligned}
+\TB{z_0}&=0\\
+\TB{z_1}&=2^{-1}\{\TB{z_0}+(y_{n+1}-y_n)\TB{x}\}\\
+\TB{z_2}&=2^{-1}\{\TB{z_1}+(y_n-y_{n-1})\TB{x}\}\\[-.25em]
+&\ \vdots\\[-.25em]
+\TB{z_i}&=2^{-1}\{\TB{z_{i-1}}+(y_{n-i+2}-y_{n-i+1})\TB{x}\}\\[-.25em]
+&\ \vdots\\[-.25em]
+\TB{z_n}&=2^{-1}\{\TB{z_{n-1}}+(y_2-y_1)\TB{x}\}\\
+\TB{x\cdot y}&=\TB{z_{n+1}}=\TB{z_n}+(y_1-y_0)\TB{x}
+\end{aligned}\right\}
+\end{equation}
+\begin{tangpara}
+由此可见，开始时 $y_{n+1}=0$，部分积初值 $\TB{z_0}$ 为 0，每一步乘法由 $(y_{i+1}-y_i)$（$i=1,2,\cdots,n$）决定原部分积加 $\TB{x}$ 或加 $\TB{-x}$ 或加 0，再右移一位得新的部分积，以此重复 $n$ 步。第 $n+1$ 步由 $(y_1-y_0)$ 决定原部分积加 $\TB{x}$ 或加 $\TB{-x}$ 或加 0，但不移位，即得 $\TB{x\cdot y}$。
+\end{tangpara}
+\begin{tangpara}
+这里的 $(y_{i+1}-y_i)$ 之差值恰与乘数末两位 $y_i$ 及 $y_{i+1}$ 的状态对应，对应的操作如 \TangLink{tang-p265-table-6-15}{表 6.15} 所示。当运算至最后一步时，乘积不再右移。这样的运算规则计算机很容易实现。
+\end{tangpara}
+\par\medskip\noindent\rule{4cm}{.3pt}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\fontsize{8.35bp}{11.2bp}\selectfont
+\phantomsection\label{tang-p264-note-1}
+①\enspace 证明：$\TB{-x}=-\TB{x}\quad(\bmod\,2)$\par\smallskip
+\begin{minipage}[t]{.49\linewidth}
+\setlength{\parindent}{0pt}
+（1）若 $\TB{x}=0.x_1x_2\cdots x_n$\par
+则 $x=0.x_1x_2\cdots x_n$\par
+所以 $-x=-0.x_1x_2\cdots x_n$\par
+故 $\TB{-x}=1.\overline{x}_1\overline{x}_2\cdots\overline{x}_n+2^{-n}(\bmod\,2)$\hfill(a)\par
+又因为 $\TB{x}=0.x_1x_2\cdots x_n$\par
+所以 $-\TB{x}=-0.x_1x_2\cdots x_n$\par
+\hspace*{4.2em}$=2-0.x_1x_2\cdots x_n(\bmod\,2)$\par
+\hspace*{4.2em}$=1.\overline{x}_1\overline{x}_2\cdots\overline{x}_n+2^{-n}$\hfill(b)\par
+比较 (a)、(b) 两式可得\par
+\quad$\TB{-x}=-\TB{x}\;(\bmod\,2)$\par
+证毕
+\end{minipage}\hfill
+\begin{minipage}[t]{.46\linewidth}
+\setlength{\parindent}{0pt}
+（2）若 $\TB{x}=1.x_1x_2\cdots x_n$\par
+则 $x=-(0.\overline{x}_1\overline{x}_2\cdots\overline{x}_n+2^{-n})$\par
+所以 $-x=0.\overline{x}_1\overline{x}_2\cdots\overline{x}_n+2^{-n}$\par
+故 $\TB{-x}=0.\overline{x}_1\overline{x}_2\cdots\overline{x}_n+2^{-n}(\bmod\,2)$\hfill(c)\par
+又因为 $\TB{x}=1.x_1x_2\cdots x_n$\par
+\hspace*{5em}$=-(0.\overline{x}_1\overline{x}_2\cdots\overline{x}_n+2^{-n})\;(\bmod\,2)$\par
+所以 $-\TB{x}=0.\overline{x}_1\overline{x}_2\cdots\overline{x}_n+2^{-n}$\hfill(d)\par
+比较 (c)、(d) 两式可得\par
+$\TB{-x}=-\TB{x}\;(\bmod\,2)$\par
+证毕
+\end{minipage}
+\end{minipage}\par
+\endgroup

@@ -1,0 +1,39 @@
+\tangpage{210}
+与程序中断方式相比，DMA 方式有如下特点。
+\begin{tangcircle}
+\tangcircitem 从数据传送看，程序中断方式靠程序传送，DMA 方式靠硬件传送。
+\tangcircitem 从 CPU 响应时间看，程序中断方式是在一条指令执行结束时响应，而 DMA 方式可在指令周期内的任一存取周期结束时响应。
+\tangcircitem 程序中断方式有处理异常事件的能力，DMA 方式没有这种能力，主要用于大批数据的传送，如硬盘存取、图像处理、高速数据采集系统等，可提高数据吞吐量。
+\tangcircitem 程序中断方式需要中断现行程序，故需保护现场；DMA 方式不中断现行程序，无须保护现场。
+\tangcircitem DMA 的优先级比程序中断的优先级高。
+\end{tangcircle}
+
+\setcounter{section}{6}\setcounter{subsection}{3}\refstepcounter{subsection}\label{tang_s_5_6_4}
+\tangtitle{\thesubsection\quad DMA 接口的类型}
+现代集成电路制造技术已将 DMA 接口制成芯片，通常有选择型和多路型两类。
+\setcounter{subsubsection}{0}\refstepcounter{subsubsection}
+\tangsubhead{\arabic{subsubsection}.\enskip 选择型 DMA 接口}
+这种类型的 DMA 接口的基本组成如\tangfref{tang_f_5_47}{5.47}所示，它的主要特点是在物理上可连接多个设备，在逻辑上只允许连接一个设备，即在某一段时间内，DMA 接口只能为一个设备服务，关键是在预处理时将所选设备的设备号送入设备地址寄存器。\tangfref{tang_f_5_50}{5.50}是选择型 DMA 接口的逻辑框图。选择型 DMA 接口特别适用于数据传输率很高的设备。
+
+\begin{tangfigure}{tang_f_5_50}{选择型 DMA 接口的逻辑框图}
+\begin{tikzpicture}[x=1cm,y=.92cm,font=\small,line width=.55pt]
+\draw[tangbus] (0,0)--(8.1,0) node[pos=.16,above=3pt]{系统总线};
+\draw (0.14,-.7) rectangle (1,-4.68) node[midway]{主存};
+\draw (1.48,-.7) rectangle (2.32,-4.68) node[midway]{CPU};
+\draw (2.85,-.7) rectangle (5.24,-4.68);
+\node at (4.05,-.92){DMA 接口};
+\foreach \a/\t in {0/字计数器,1/主存地址寄存器,2/数据缓冲寄存器,3/控制状态寄存器,4/设备地址寄存器,5/时序电路} {
+ \node[tangbox,minimum width=2.15cm,minimum height=.48cm] at (4.05,{-1.32-.6*\a}){\t};}
+\foreach \x in {.57,1.9,4.05}{\draw[tangbus] (\x,-.04)--(\x,-.67);}
+\draw[tangbus] (6.21,-.52)--(6.21,-4.6);
+\draw[tangsignal] (6.19,-2.17)--(5.29,-2.17) node[midway,below=3pt]{选择线};
+\foreach \y/\t in {-.96/1,-1.65/2,-4.02/\(n\)} {
+ \node[tangbox,anchor=west,minimum width=.91cm] (d) at (6.69,\y){设备\,\t};
+ \draw[tangsignal] (6.25,\y)--(d.west);}
+\node at (7.13,-2.83){\(\vdots\)};
+\end{tikzpicture}
+\end{tangfigure}
+
+\refstepcounter{subsubsection}
+\tangsubhead{\arabic{subsubsection}.\enskip 多路型 DMA 接口}
+多路型 DMA 接口不仅在物理上可以连接多个设备，而且在逻辑上也允许多个设备同时工作，各个设备采用字节交叉的方式通过 DMA 接口进行数据传送。在多路型 DMA 接口中，为每

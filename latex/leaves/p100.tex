@@ -1,0 +1,58 @@
+\Tleaf{100}
+\input{figures/memory/p100-prom}
+\begin{Tbody}{10.28}{16.0}
+\Ttopic{2.}{PROM}
+PROM 是可以实现一次性编程的只读存储器，图 \Tref{tang-p100-fig4-28}{4.28} 示意一个由双极型电路和熔丝构成的基
+\par\noindent\begin{minipage}[t]{.63\linewidth}\vspace{0pt}\setlength\parindent{2em}
+\noindent 本单元电路。在这个电路中，基极由行线控制，发射极与列线之间形成一条镍铬合金薄膜制成的熔丝（可用光刻技术实现），集电极接电源 \(V_{\rm CC}\)。熔丝断和未断可区别其所存信息是“1”或“0”。
+
+图 \Tref{tang-p100-fig4-29}{4.29} 是由图 \Tref{tang-p100-fig4-28}{4.28} 所示基本单元电路构成的 \(16\times1\) 位双极型镍铬熔丝式 PROM 芯片。用户在使用前，可按需要将信息存入行、列交叉的耦合元件内。若欲存“0”，则置耦合元件一大电流，将熔丝烧掉。若欲存“1”，则耦合处不置大电流，熔丝不断。当被选中时，熔丝断掉处将读出“0”，熔丝未断处将读出“1”。例如，当地址 \(A_3\sim A_0\) 为 0000 时，第 0 行、第 0 列被选中，此刻行、列交叉的耦合元件熔丝未断，故读出 \(D=1\)；若 \(A_3\sim A_0=0001\)，则第 1 行、第 0 列被选中，此刻行、列交叉的耦合元件熔
+\end{minipage}\hfill\begin{minipage}[t]{.35\linewidth}\vspace{0pt}
+\begin{Tfigure}{4.28}{tang-p100-fig4-28}{双极型镍铬熔丝式单元电路}
+\begin{tikzpicture}[x=1.05mm,y=1.06mm,font=\small]
+\draw (-8,0)--(27,0) (24,5.3)--(24,-32);
+\Tpromcell{1}{0}{1}{23}
+\draw (7,-2)--(7,-.9);\draw (7,-.42) circle (.48);
+\draw (7,-17)--(7,-29)--(24,-29);
+\fill (24,-29) circle (.48);
+\node[left] at (-7.5,0){行线};\node[below] at (24,-32){列线};
+\node[above right,inner sep=.65pt] at (7,-3){\(V_{\rm CC}\)};
+\node[left] at (7,-12.4){熔丝};
+\end{tikzpicture}
+\end{Tfigure}
+\end{minipage}\par
+\noindent 丝已断，读出 \(D=0\)。当然，已断的熔丝是无法再恢复的，故这种 ROM 往往只能实现一次编程，不得再修改。
+\begin{Tfigure}{4.29}{tang-p100-fig4-29}{\(16\times1\) 位双极型镍铬熔丝式 PROM}
+\begin{tikzpicture}[x=1.06mm,y=.99mm,font=\small,>=Latex]
+\draw (0,39) rectangle (8,86) (0,-.5) rectangle (8,32.5);
+\node[align=center] at (4,63.8){X\\行\\地\\址\\译\\码};\node[align=center] at (4,16){Y\\列\\地\\址\\译\\码};
+\foreach \y/\i in {77/0,49/1,25/2,6.1/3}{\draw (-5.4,\y)--(0,\y);\node[left,inner sep=1pt] at (-5.4,\y){\(A_\i\)};}
+\draw (17,94)--(80,94);\node[right] at (80,94){\(V_{\rm CC}\)};
+\foreach \x in {30,43,56,69}{\draw (\x,94)--(\x,34); \fill (\x,94) circle (.45);}
+\foreach \y/\r/\fA/\fB/\fC/\fD in {82/0/1/0/0/1,68/1/0/1/0/0,55/2/1/1/0/0,42/3/1/0/1/1}{
+ \draw (8,\y)--(13,\y) (20,\y)--(76,\y);
+ \draw (13,\y-2.7)--(13,\y+2.7)--(20,\y)--cycle;
+ \node[above right,inner sep=.7pt] at (8.5,\y){\r};
+ \foreach \x/\v in {24/\fA,37/\fB,50/\fC,63/\fD}{
+  \begin{scope}[shift={(0,\y)},yscale=.73]
+  \Tpromcell{\x}{0}{\v}{9.8}
+  \end{scope}
+ }
+}
+\foreach \x/\y/\j in {33.8/25/0,46.8/18/1,59.8/10.7/2,72.8/3.6/3}{
+ \draw (\x,65)--(\x,27);
+ \draw (\x-2,27)--(\x+2,27)--(\x,22)--cycle;
+ \draw[Ta] (8,\y)--(\x-5,\y)--(\x-5,24.7)--(\x-2,24.7);
+ \node[above right,inner sep=.7pt] at (8.5,\y){\j};
+ \draw (\x,22)--(\x,16.7);
+ \fill (\x,16.7) circle (.47);
+}
+\draw (33.8,16.7)--(72.8,16.7)--(72.8,13.2);
+\draw (70.8,13.2)--(74.8,13.2)--(72.8,8.1)--cycle;
+\draw[Ta] (72.8,8.1)--(72.8,3.45) (79.6,10.75)--(74.1,10.75);
+\node[below] at (72.8,3.45){D};\node[right,inner sep=.5pt] at (79.6,10.75){\(\overline{\mathrm{CS}}\)};
+\draw (75.5,69)--(80.1,69) (75.5,55)--(80.1,55);
+\node[right] at (80.1,69){熔丝未断为 1};\node[right] at (80.1,55){熔丝烧断为 0};
+\end{tikzpicture}
+\end{Tfigure}
+\end{Tbody}

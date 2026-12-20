@@ -1,0 +1,50 @@
+\TangLeaf{273}
+\begin{tangpara}商的符号位为\end{tangpara}
+\[ x_0\oplus y_0=1\oplus0=1 \]
+\noindent 所以\hfill$\displaystyle\TR{\frac{x}{y}}=1.1101$\hfill\strut\par
+\begin{tangpara}
+分析此例可见，$n$ 位小数的除法共上商 $n+1$ 次（第一次商用来判断是否溢出），左移（逻辑左移）$n$ 次，可用移位次数判断除法是否结束。倘若比例因子选择恰当，除法结果不溢出，则第一次商肯定是 0。如果省去这位商，只需上商 $n$ 次即可，此时除法运算一开始应将被除数左移一位减去除数，然后再根据余数上商。读者可以自己练习。
+\end{tangpara}
+\begin{tangpara}
+需要说明一点，\TangLink{tang-p272-table-6-21}{表 6.21} 中操作数也可采用双符号位，此时移位操作可按算术左移处理，最高符号位是真正的符号，次高位符号位在移位时可被第一数值位占用。
+\end{tangpara}
+\TangHeading{（3）}{tang-p273-nonrestoring-hardware}{原码加减交替法所需的硬件配置}
+\begin{tangpara}\TangLink{tang-p273-fig-6-11}{图 6.11} 是实现原码加减交替法运算的基本硬件配置框图。\end{tangpara}
+\begin{tangcaptioned}{图\,6.11}{tang-p273-fig-6-11}{原码加减交替法运算的基本硬件配置}
+\begin{tikzpicture}[x=.9cm,y=.88cm,font=\small,>=Latex,thick]
+\draw (0,4.65) rectangle (3.14,5.32) (4.06,4.65) rectangle (7.2,5.32);
+\draw (6.56,4.65)--(6.56,5.32);
+\node at (.25,4.98){0};\node at (1.55,4.98){A};\node at (2.72,4.98){$n$};
+\node at (4.29,4.98){0};\node at (5.60,4.98){Q};\node at (6.88,4.98){$n$};
+\draw[->] (4.06,4.98)--(3.14,4.98);
+\draw (0,3.36) rectangle (3.14,4.03);\node at (1.57,3.70){$n+1$ 位加法器};
+\draw (0,2.06) rectangle (3.14,2.73);\node at (1.57,2.40){控制门};
+\draw (0,.77) rectangle (3.14,1.44);
+\node at (.26,1.1){0};\node at (1.55,1.1){X};\node at (2.8,1.1){$n$};
+\draw[->,double,double distance=1.3pt] (.87,4.65)--(.87,4.03);
+\draw[->,double,double distance=1.3pt] (1.58,4.03)--(1.58,4.65);
+\draw[->,double,double distance=1.3pt] (1.58,2.73)--(1.58,3.36);
+\draw[->,double,double distance=1.3pt] (1.58,1.44)--(1.58,2.06);
+\draw (4.70,3.36) rectangle (7.2,4.03);
+\node at (5.95,3.70){移位和加控制逻辑};
+\draw[->] (4.70,3.82) -- node[above]{加} (3.14,3.82);
+\draw[->] (4.70,3.54) -- node[below]{减} (3.14,3.54);
+\draw[->] (5.89,3.36)--(5.89,2.40)--(3.14,2.40);
+\draw[->] (5.89,4.03)--(5.89,4.31)--(2.13,4.31)--(2.68,4.65);
+\draw[->] (4.19,4.31)--(4.74,4.65);
+\node[right,inner sep=2pt] at (5.89,4.31){左移};
+\draw[->] (6.86,5.32)--(6.86,5.61)--(7.9,5.61)--(7.9,3.7)--(7.2,3.7);
+\draw (3.24,.77) rectangle (4.86,1.44) (4.96,.77) rectangle (5.86,1.44)
+(5.96,.77) rectangle (6.86,1.44) (6.96,.77) rectangle (7.86,1.44);
+\node at (4.05,1.1){计数器 C};\node at (5.41,1.1){$\mathrm{G_D}$};
+\node at (6.41,1.1){S};\node at (7.41,1.1){V};
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}
+图中 A、X、Q 均为 $n+1$ 位寄存器，其中 A 存放被除数的原码，X 存放除数的原码。移位和加控制逻辑受 Q 的末位 $\mathrm Q_n$ 控制（$\mathrm Q_n=1$ 作减法，$\mathrm Q_n=0$ 作加法），计数器 C 用于控制逐位相除的次数 $n$，$\mathrm{G_D}$ 为除法标记，V 为溢出标记，S 为商符。
+\end{tangpara}
+\TangHeading{（4）}{tang-p273-nonrestoring-flow}{原码加减交替法控制流程}
+\begin{tangpara}\TangLink{tang-p274-fig-6-12}{图 6.12} 为原码加减交替法控制流程图。\end{tangpara}
+\begin{tangpara}
+除法开始前，Q 寄存器被清零，准备接收商，被除数的原码放在 A 中，除数的原码放在 X 中，计数器 C 中存放除数的位数 $n$。除法开始后，首先通过异或运算求出商符，并存于 S。接着将被除数和除数变为绝对值，然后开始用第一次上商判断是否溢出。若溢出，则置溢出标记 V 为 1，停止运算，进行中断处理，重新选择比例因子；若无溢出，则先上商，接着 A、Q 同时左移一位，然后再根据上一次商值的状态，决定是加还是减除数，这样重复 $n$ 次后，再上最后一次商（共上商 $n+1$ 次），即得运算结果。
+\end{tangpara}

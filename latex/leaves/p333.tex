@@ -1,0 +1,25 @@
+\TRLeaf{333}{322}
+\TRUnit{3. IBM 360}
+IBM 360 属于系列机。所谓系列机，是指其基本指令系统相同，基本体系结构相同的一系列计算机。IBM 370 对 IBM 360 是完全向上兼容的。所以 IBM 370 可看做 IBM 360 的扩展或延伸或改进。
+
+IBM 360 是 32 位机器，按字节寻址，并可支持多种数据类型，如字节、半字、字、双字(双精度实数)、压缩十进制数、字符串等。在 CPU 中有 16 个 32 位通用寄存器(用户可选定任一个寄存器作为基址寄存器 BR 或变址寄存器 IX)，4 个双精度(64 位)浮点寄存器。指令字长有 16 位、32 位、48 位三种，如\TRRef{tang-p333-fig721}{图\,7.21}所示。
+\begin{TRFigure}{tang-p333-fig721}{7.21}{IBM 360/370 指令格式}
+\begin{tikzpicture}[x=.225cm,y=.61cm,font=\small]
+ \foreach \h/\y/\format in {RR/4.7/{8/OP,4/\(R_1\),4/\(R_2\)},RX/3.53/{8/OP,4/\(R_1\),4/X,4/B,12/D},RS/2.36/{8/OP,4/\(R_1\),4/\(R_3\),4/B,12/D},SI/1.19/{8/OP,8/I,4/B,12/D},SS/.02/{8/OP,8/L,4/\(B_1\),12/\(D_1\),4/\(B_2\),12/\(D_2\)}}{
+  \node[anchor=east,align=center] at (-.45,\y+.26){\h\\格式};
+  \xdef\TRFmtPos{0}
+  \foreach \ww/\name in \format{
+    \TRField{\TRFmtPos}{\y}{\ww}{.50}{\name}
+    \node[below,inner sep=1pt] at (\TRFmtPos+.5*\ww,\y){\ww};
+    \pgfmathparse{\TRFmtPos+\ww}\xdef\TRFmtPos{\pgfmathresult}
+  }
+ }
+ \foreach \a/\b/\ord in {0/16/一,16/32/二,32/48/三}{
+  \draw (\a,5.45)--(\a,5.97) (\b,5.45)--(\b,5.97);
+  \draw[<->] (\a,5.69)--(\b,5.69) node[midway,above]{第\ord 个半字};
+ }
+\end{tikzpicture}
+\end{TRFigure}
+图中共画出了五种指令格式，它们的操作码位数均为 8 位。RR 格式是寄存器－寄存器格式，两个操作数均在寄存器中，完成 \((R_1)\,\mathrm{OP}\,(R_2)\to R_1\) 的操作。RX 是二地址格式的寄存器－存储器型指令，一个操作数在寄存器中，另一个操作数在存储器中，其有效地址由变址(X)和基址(B)寻址方式求得，可以完成 \((R_1)\,\mathrm{OP}\,\mathrm M[(\mathrm X)+(\mathrm B)+\mathrm D]\to R_1\) 的操作。RS 格式是三地址格式的寄存器－存储器型指令，完成 \((R_3)\,\mathrm{OP}\,\mathrm M[(\mathrm B)+\mathrm D]\to R_1\) 操作。SI 格式中的 I 为立即数，它完成立即数 \(\to\mathrm M[(\mathrm B)+\mathrm D]\) 的操作。SS 格式是存储器－存储器型指令，两个操作数均在存储器，这类指令用于十进制运算和字符串处理。数据长度字段 L 可定义一个长度(\(1\sim256\) 个字符)或两个长度(每一个为 \(1\sim16\) 个十进制数)，它完成 \(\mathrm M[(\mathrm B_1)+\mathrm D_1]\,\mathrm{OP}\,\mathrm M[(\mathrm B_2)+\mathrm D_2]\to\mathrm M[(\mathrm B_1)+\mathrm D_1]\) 的操作。
+\TRUnit{4. Intel 8086/80486 系列机}
+Intel 8086/80486 系列微型计算机的指令字长为 \(1\sim6\) 个字节，即不定长。例如，零地址格式的空操作指令 NOP 只占一个字节；一地址格式的 CALL 指令可以是 3 字节(段内调用)或 5 字节(段间调用)；二地址格式指令中的两个操作数既可以是寄存器－寄存器型、寄存器－存储器型，

@@ -1,0 +1,51 @@
+\TangLeaf{322}
+\begin{tangcontinue}
+址码字段通常都不代表操作数的真实地址，把它称为形式地址，记作 A。操作数的真实地址称为有效地址，记作 EA，它是由寻址方式和形式地址共同来确定的。由此可得指令的格式应如\TangLink{tang-p322-fig7-7}{图 7.7} 所示。
+\end{tangcontinue}
+\begin{tangcaptioned}{图 7.7}{tang-p322-fig7-7}{一种一地址指令的格式}
+\TangInstrWidths{1.08/操作码,1.15/寻址特征,1.35/形式地址 A}
+\end{tangcaptioned}
+
+\begin{tangpara}
+为了便于分析研究各类寻址方式，假设指令字长、存储字长、机器字长均相同。
+\end{tangpara}
+\phantomsection\label{tang-p322-immediate}
+\begin{tangpara}\textbf{1. 立即寻址}\end{tangpara}
+\begin{tangpara}
+立即寻址的特点是操作数本身设在指令字内，即形式地址 A 不是操作数的地址，而是操作数本身，又称之为立即数。数据是采用补码形式存放的，如\TangLink{tang-p322-fig7-8}{图 7.8} 所示，图中“\#”表示立即寻址特征标记。
+\end{tangpara}
+\begin{tangcaptioned}{图 7.8}{tang-p322-fig7-8}{立即寻址示意图}
+\begin{tikzpicture}[x=1.65cm,y=.7cm,font=\small,line width=.48pt]
+\foreach \i/\x in {0/OP,1/\#,2/A}{\draw(\i,0)rectangle++(1,.80)node[midway]{\x};}
+\draw[decorate,decoration={brace,amplitude=3pt}](1,.83)--(2,.83)node[midway,above=4pt]{立即寻址特征};
+\draw[decorate,decoration={brace,mirror,amplitude=3pt}](2,-.025)--(3,-.025)node[midway,below=4pt]{立即数};
+\end{tikzpicture}
+\end{tangcaptioned}
+
+\begin{tangpara}
+可见，它的优点在于只要取出指令，便可立即获得操作数，这种指令在执行阶段不必再访问存储器。显然 A 的位数限制了这类指令所能表达的立即数的范围。
+\end{tangpara}
+\phantomsection\label{tang-p322-direct}
+\begin{tangpara}\textbf{2. 直接寻址}\end{tangpara}
+\begin{tangpara}
+直接寻址的特点是，指令字中的形式地址 A 就是操作数的真实地址 EA，即
+\end{tangpara}
+\[ \mathrm{EA}=\mathrm{A} \]
+\begin{tangpara}\TangLink{tang-p322-fig7-9}{图 7.9} 示意了直接寻址。\end{tangpara}
+\begin{tangcaptioned}{图 7.9}{tang-p322-fig7-9}{直接寻址示意图}
+\begin{tikzpicture}[x=1.12cm,y=.66cm,font=\small,line width=.5pt]
+\fill[black!24](.72,1.53)rectangle(1.31,2.25);
+\draw(0,1.53)rectangle(2.15,2.25) (.72,1.53)--(.72,2.25) (1.31,1.53)--(1.31,2.25);
+\node at(.36,1.88){OP};\node at(1.73,1.88){A};
+\draw[decorate,decoration={brace,amplitude=2.5pt}](.72,2.27)--(1.31,2.27)node[midway,above=3.5pt]{寻址特征};
+\draw[decorate,decoration={brace,mirror,amplitude=2.5pt}](1.31,1.48)--(2.15,1.48);
+\draw[-Latex](1.73,1.37)--(1.73,.91)--(2.85,.91)node[right]{A};
+\draw(3.13,0)rectangle(4.61,2.11) (3.13,.72)--(4.61,.72) (3.13,1.40)--(4.61,1.40);
+\node at(3.87,1.05){操作数};\node[above]at(3.87,2.11){主存};
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}
+它的优点是寻找操作数比较简单，也不需要专门计算操作数的地址，在指令执行阶段对主存只访问一次。它的缺点在于 A 的位数限制了操作数的寻址范围，而且必须修改 A 的值，才能修改操作数的地址。
+\end{tangpara}
+\phantomsection\label{tang-p322-implicit}
+\begin{tangpara}\textbf{3. 隐含寻址}\end{tangpara}

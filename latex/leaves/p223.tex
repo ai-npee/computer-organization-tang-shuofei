@@ -1,0 +1,30 @@
+\tangpage{212}
+假设 DMA 接口完成一次 DMA 数据传送需 \micsec{5}，由\tangfref{tang_f_5_52}{5.52}可见，打印机首先发请求，故 DMA 接口首先为打印机服务（\(T_1\)）；接着磁盘、磁带同时又有 DMA 请求，DMA 接口按优先级别先响应磁盘请求（\(T_2\)），再响应磁带请求（\(T_3\)），每次 DMA 传送都是一个字节。这样，在 90 多微秒的时间里，DMA 接口为打印机服务一次（\(T_1\)），为磁盘服务 4 次（\(T_2\)、\(T_4\)、\(T_6\)、\(T_7\)），为磁带服务 3 次（\(T_3\)、\(T_5\)、\(T_8\)）。可见 DMA 接口还有很多空闲时间，可再容纳更多的设备。
+
+\phantomsection\pdfbookmark[1]{思考题与习题}{tang-chap5-exercises}
+\tangcenter{思考题与习题}
+\begin{tangquestion}I/O 设备有哪些编址方式，各有何特点？\end{tangquestion}
+\begin{tangquestion}简要说明 CPU 与 I/O 设备之间传递信息可采用哪几种联络方式，它们分别用于什么场合。\end{tangquestion}
+\begin{tangquestion}I/O 设备与主机交换信息时，共有哪几种控制方式？简述它们的特点。\end{tangquestion}
+\begin{tangquestion}试比较程序查询方式、程序中断方式和 DMA 方式对 CPU 工作效率的影响。\end{tangquestion}
+\begin{tangquestion}图形显示和图像显示有何区别？\end{tangquestion}
+\begin{tangquestion}字符显示器的接口电路中配有缓冲存储器和只读存储器，各有何作用？\end{tangquestion}
+\begin{tangquestion}试比较针式打印机、激光打印机和喷墨打印机的特点。\end{tangquestion}
+\begin{tangquestion}某计算机的 I/O 设备采用异步串行传送方式传送字符信息。字符信息的格式为 1 位起始位、7 位数据位、1 位检验位和 1 位停止位。若要求每秒钟传送 480 个字符，那么该设备的数据传送速率为多少？\end{tangquestion}
+\begin{tangquestion}什么是多媒体技术？简要说明研制多媒体计算机的关键技术。\end{tangquestion}
+\begin{tangquestion}什么是 I/O 接口，它与端口有何区别？为什么要设置 I/O 接口？I/O 接口如何分类？\end{tangquestion}
+\begin{tangquestion}简述 I/O 接口的功能和基本组成。\end{tangquestion}
+\begin{tangquestion}结合程序查询方式的接口电路，说明其工作过程。\end{tangquestion}
+\begin{tangquestion}说明中断向量地址和入口地址的区别和联系。\end{tangquestion}
+\begin{tangquestion}在什么条件下，I/O 设备可以向 CPU 提出中断请求？\end{tangquestion}
+\begin{tangquestion}什么是中断允许触发器？它有何作用？\end{tangquestion}
+\begin{tangquestion}在什么条件和什么时间，CPU 可以响应 I/O 的中断请求？\end{tangquestion}
+\begin{tangquestion}某系统对输入数据进行取样处理，每抽取一个输入数据，CPU 就要中断处理一次，将取样的数据存至存储器的缓冲区中，该中断处理需 \(P\) 秒。此外，缓冲区内每存储 \(N\) 个数据，主程序就要将其取出进行处理，这个处理需 \(Q\) 秒。试问该系统可以跟踪到每秒多少次中断请求？\end{tangquestion}
+\begin{tangquestion}试以键盘设备为例，结合中断接口电路，说明其工作过程。\end{tangquestion}
+\begin{tangquestion}在程序中断方式中，磁盘申请中断的优先级高于打印机。当打印机正在进行打印时，磁盘申请中断请求。试问是否要将打印机输出停下来，等磁盘操作结束后，打印机输出才能继续进行？为什么？\end{tangquestion}
+\begin{tangquestion}试比较单重中断和多重中断服务程序的处理流程，说明它们不同的原因。\end{tangquestion}
+\begin{tangquestion}中断向量通过什么总线送至什么地方？为什么？\end{tangquestion}
+\begin{tangquestion}程序查询方式和程序中断方式都是通过“程序”传送数据，两者的区别是什么？\end{tangquestion}
+\begin{tangquestion}调用中断服务程序和调用子程序有何区别？\end{tangquestion}
+\begin{tangquestion}试分析\tangfref{tang_f_5_33}{5.33}所示对多个设备的查询流程，说明这种处理方式存在的问题以及如何改进。\end{tangquestion}
+\begin{tangquestion}根据以下要求设计一个产生 3 个设备向量地址的电路。

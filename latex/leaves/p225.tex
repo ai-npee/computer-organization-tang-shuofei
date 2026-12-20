@@ -1,0 +1,54 @@
+\tangpage{214}
+\begin{tangtable}{tang_t_5_2}{ASCII 码 \(b_7b_6b_5b_4b_3b_2b_1\)}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}c|*{7}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X@{}}
+\hline
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=-.08cm]
+\draw (0,.48)--(2.35,-.4);
+\node at (1.72,.33){\(b_7b_6b_5\)};
+\node at (.57,-.23){\(b_4b_3b_2b_1\)};
+\end{tikzpicture} & 000 & 001 & 010 & 011 & 100 & 101 & 110 & 111 \\
+\hline
+0\,0\,0\,0 & NUL & DLE & SP & 0 & @ & P & \textasciigrave & p \\
+0\,0\,0\,1 & SOH & DC1 & ! & 1 & A & Q & a & q \\
+0\,0\,1\,0 & STX & DC2 & " & 2 & B & R & b & r \\
+0\,0\,1\,1 & ETX & DC3 & \# & 3 & C & S & c & s \\
+0\,1\,0\,0 & EOT & DC4 & \$ & 4 & D & T & d & t \\
+0\,1\,0\,1 & ENQ & NAK & \% & 5 & E & U & e & u \\
+0\,1\,1\,0 & ACK & SYN & \& & 6 & F & V & f & v \\
+0\,1\,1\,1 & BEL & ETB & ' & 7 & G & W & g & w \\
+1\,0\,0\,0 & BS & CAN & ( & 8 & H & X & h & x \\
+1\,0\,0\,1 & HT & EM & ) & 9 & I & Y & i & y \\
+1\,0\,1\,0 & LF & SUB & * & : & J & Z & j & z \\
+1\,0\,1\,1 & VT & ESC & + & ; & K & [ & k & \{ \\
+1\,1\,0\,0 & FF & FS & , & \(<\) & L & / & l & | \\
+1\,1\,0\,1 & CR & GS & \(-\) & \(=\) & M & ] & m & \} \\
+1\,1\,1\,0 & SO & RS & . & \(>\) & N & \(\uparrow\) & n & \textasciitilde \\
+1\,1\,1\,1 & SI & VS & / & ? & O & \(-\) & o & DEL \\
+\hline
+\end{tabularx}
+\par\smallskip
+\noindent\begin{tabularx}{.935\linewidth}{@{}lXlXlX@{}}
+\multicolumn{6}{@{}l}{注：}\\
+NUL & 空行 & VT & 纵向制表 & SYN & 同步空转\\
+SOH & 标题开始 & FF & 改换格式 & ETB & 信息组传送结束\\
+STX & 文件开始 & CR & 回车 & CAN & 作废\\
+ETX & 文件结束 & SO & 移出 & EM & 记录媒体结束\\
+EOT & 传送结束 & SI & 移入 & SUB & 代替\\
+ENQ & 询问 & DEL & 删除 & ESC & 脱离\\
+ACK & 回答 & DC1 & 设备控制\,1 & FS & 字段分隔\\
+BEL & 报警 & DC2 & 设备控制\,2 & GS & 字组分隔\\
+LF & 换行 & NAK & 否定回答 & & \\
+\end{tabularx}
+\end{tangtable}
+
+\vspace{.65em}
+用 ASCII 码可方便地表示十进制数串。十进制数串在计算机内主要有两种表示形式：非压缩型和压缩型。
+\setcounter{tangtype}{0}
+\tangtypesub{非压缩型}
+非压缩型的十进制数每一个字符占一个字节，又根据符号位的不同位置，将其分为前分隔式和后嵌入式两种。
+
+前分隔式的符号位占一个字节，并且放在数字位之前，用 2B（即字符“\( + \)”的 ASCII 码）表示正号，用 2D（即字符“\( - \)”的 ASCII 码）表示负号。每个十进制位均用对应的 ASCII 码表示，例如：
+\begin{tangcodes}
+\(+427\)&表示为&2B\quad 34\quad 32\quad 37
+\end{tangcodes}

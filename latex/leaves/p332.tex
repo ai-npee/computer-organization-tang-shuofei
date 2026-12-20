@@ -1,0 +1,42 @@
+\TRLeaf{332}{321}
+\noindent 页面；\(5\sim11\) 位为地址码。
+\par\noindent\begin{minipage}[t]{.56\linewidth}
+\setlength\parindent{2em}\indent 为了扩大操作种类，对应操作码“111”又配置了辅助操作码，构成了寄存器类指令，这类指令主要对 ACC 进行各种操作，如清 A、对 A 取反、对 A 移位、对 A 加 1、根据 A 的结果是否跳转等。辅助操作码的每一位都有一个明确的操作。
+
+第三类指令是 I/O 类，用 \(0\sim2\) 位为 110 作标志，其具体操作内容由 \(9\sim11\) 位反映，\(3\sim8\) 位表示设备号，总共可选 64 种设备。
+
+PDP-8 指令格式支持间接寻址、变址寻址、相对寻址。加上操作码扩展技术，共有 35 条指令。
+\end{minipage}\hfill
+\begin{minipage}[t]{.42\linewidth}
+\vspace{0pt}
+\begin{TRFigure}{tang-p332-fig719}{7.19}{PDP-8 指令格式}
+\begin{tikzpicture}[x=.34cm,y=.61cm,font=\scriptsize]
+\foreach \y/\lbl in {2.52/访存类指令,1.29/I/O类指令,.05/寄存器类指令}{\node[anchor=east] at (0,\y+.22){\lbl};}
+\TRField{0}{2.52}{3}{.44}{操作码}\TRField{3}{2.52}{1}{.44}{间}\TRField{4}{2.52}{1}{.44}{页}\TRField{5}{2.52}{7}{.44}{地址码}
+\TRField{0}{1.29}{3}{.44}{1\quad 1\quad 0}\TRField{3}{1.29}{6}{.44}{设备}\TRField{9}{1.29}{3}{.44}{操作码}
+\TRField{0}{.05}{3}{.44}{1\quad 1\quad 1}\TRField{3}{.05}{9}{.44}{辅助操作码}
+\foreach \y/\vals in {2.52/{.25/0,2.3/2,3.5/3,4.5/4,5.5/5,11.77/11},1.29/{.25/0,2.3/2,3.5/3,8.4/8,9.48/9,11.77/11},.05/{.25/0,2.3/2,3.5/3,11.77/11}}{
+ \foreach \x/\n in \vals {\node[below,inner sep=0pt] at (\x,\y){\n};}
+}
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}
+\par
+\TRUnit{2. PDP-11}
+PDP-11 机器字长为 16 位，CPU 内设 8 个 16 位通用寄存器，其中两个通用寄存器有特殊作用，一个用做堆栈指针 SP，一个用做程序计数器 PC。
+
+PDP-11 指令字长有 16 位、32 位和 48 位三种，采用操作码扩展技术，使操作码位数不固定，指令字的地址格式有零地址、一地址、二地址等共有 13 类指令格式，\TRRef{tang-p332-fig720}{图\,7.20}列出了其中五种。
+\begin{TRFigure}{tang-p332-fig720}{7.20}{PDP-11 五种指令格式}
+\begin{tikzpicture}[x=.216cm,y=.66cm,font=\scriptsize]
+\newcommand{\IFld}[4]{\TRField{#1}{#2}{#3}{.48}{#4}\node[below,inner sep=1pt] at (#1+.5*#3,#2){#3};}
+\foreach \y/\ch in {4.4/a,3.3/b,2.2/c,1.1/d,0/e}{\node[anchor=east] at (-.55,\y+.24){(\ch)};}
+\IFld{0}{4.4}{16}{OP-CODE}
+\IFld{0}{3.3}{10}{OP-CODE}\IFld{10}{3.3}{6}{目的地址}
+\IFld{0}{2.2}{4}{OP}\IFld{4}{2.2}{6}{源地址}\IFld{10}{2.2}{6}{目的地址}
+\IFld{0}{1.1}{10}{OP}\IFld{10}{1.1}{6}{目的地址}\IFld{16}{1.1}{16}{存储器地址}
+\IFld{0}{0}{4}{OP}\IFld{4}{0}{6}{源地址}\IFld{10}{0}{6}{目的地址}\IFld{16}{0}{16}{存储器地址 1}\IFld{32}{0}{16}{存储器地址 2}
+\end{tikzpicture}
+\end{TRFigure}
+图中(a)为零地址格式；(b)为一地址格式，其中 6 位目的地址码中的 3 位为寻址特征位，另外 3 位表示 8 个寄存器中的任一个；(c)、(d)、(e)均为二地址格式指令，但操作数来源不同，有寄存器－寄存器型、寄存器－存储器型和存储器－存储器型。
+
+PDP-11 指令系统和寻址方式比较复杂，既增加了硬件的价格，又增加了编程的复杂度，但好处是能编出非常高效的程序。

@@ -1,0 +1,40 @@
+\Tleaf{106}
+\begin{Tbody}{10.28}{16.12}
+\noindent\Tcirc{1} 主存地址空间分配：
+\par\noindent 6000H～67FFH 为系统程序区。
+\par\noindent 6800H～6BFFH 为用户程序区。
+\par\noindent\Tcirc{2} 合理选用上述存储芯片，说明各选几片。
+\par\noindent\Tcirc{3} 详细画出存储芯片的片选逻辑图。
+\begin{Tsolution}
+第一步，先将十六进制地址范围写成二进制地址码，并确定其总容量。
+\begin{center}\small
+\begin{tikzpicture}[x=4.6mm,y=4.6mm,font=\small]
+\foreach \x/\s in {0/{$A_{15}$},1/{\ldots},3/{$A_{12}$},4/{$A_{11}$},5/{\ldots},7/{$A_8$},
+8/{$A_7$},9/{\ldots},11/{$A_4$},12/{$A_3$},13/{\ldots},15/{$A_0$}}{\node at (\x,1){\s};}
+\foreach \y/\bits in {0/{0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0},-2/{0,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1},
+-3/{0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0},-5/{0,1,1,0,1,0,1,1,1,1,1,1,1,1,1,1}}{
+ \foreach \d [count=\x from 0] in \bits{\node at (\x,\y){\d};}}
+\node at (0,-1){\ldots};\node at (0,-4){\ldots};
+\foreach \y/\s/\n in {0/系统程序区/2,-3/用户程序区/1}{
+ \draw[decorate,decoration={brace,amplitude=3.5pt}] (15.5,\y+.35)--(15.5,\y-2.35);
+ \node[align=left,right,inner sep=2.5pt] at (15.5,\y-1){\s\\\(\n\text{ K}\times8\) 位};}
+\end{tikzpicture}
+\end{center}
+第二步，根据地址范围的容量以及该范围在计算机系统中的作用，选择存储芯片。
+
+根据 6000H～67FFH 为系统程序区的范围，应选择 1 片 \(2\text{ K}\times8\) 位的 ROM，若选择 \(4\text{ K}\times8\) 位或 \(8\text{ K}\times8\) 位的 ROM，都超出了 \(2\text{ K}\times8\) 位的系统程序区范围。
+
+根据 6800H～6BFFH 为用户程序区的范围，选 2 片 \(1\text{ K}\times4\) 位的 RAM 芯片正好满足 \(1\text{ K}\times8\) 位的用户程序区要求。
+
+第三步，分配 CPU 的地址线。
+
+将 CPU 的低 11 位地址 \(A_{10}\sim A_0\) 与 \(2\text{ K}\times8\) 位的 ROM 地址线相连；将 CPU 的低 10 位地址 \(A_9\sim A_0\) 与 2 片 \(1\text{ K}\times4\) 位的 RAM 地址线相连。剩下的高位地址与访存控制信号 \(\overline{\mathrm{MREQ}}\) 共同产生存储芯片的片选信号。
+
+第四步，片选信号的形成。
+
+由图 \Tref{tang-p105-fig4-36}{4.36} 给出的 74138 译码器输入逻辑关系可知，必须保证控制端 \(G_1\) 为高电平，\(\overline G_{2A}\) 与 \(\overline G_{2B}\) 为低电平，才能使译码器正常工作。根据第一步写出的存储器地址范围得出，\(A_{15}\) 始终为低电平，\(A_{14}\) 始终为高电平，它们正好可分别与译码器的 \(\overline G_{2A}\)（低）和 \(G_1\)（高）对应。而访存控制信号 \(\overline{\mathrm{MREQ}}\)（低电平有效）又正好可与 \(\overline G_{2B}\)（低）对应。剩下的 \(A_{13}\)、\(A_{12}\)、\(A_{11}\) 可分别接到译码器的 C、B、A 输入端。其输出 \(\overline Y_4\) 有效时，选中 1 片 ROM；\(\overline Y_5\) 与 \(A_{10}\) 同时有效均为低电平时，与门输出选 2 片 RAM，如图 \Tref{tang-p107-fig4-37}{4.37} 所示。图中 ROM 芯片的 \(\overline{\mathrm{PD}}\)/progr 端接地，以确保在读出时低电平有效。RAM 芯片的读写控制端与 CPU 的读写命令端 \(\overline{\mathrm{WR}}\) 相连。ROM 的 8 根数据线直接与 CPU 的 8 根数据线相连，2 片 RAM 的数据线分别与 CPU 数据总线的高 4 位和低 4 位相连。
+\end{Tsolution}
+\begin{Texample}{4.2}{tang-p106-ex4-2}
+CPU 及其他芯片假设同例 \Tref{tang-p105-ex4-1}{4.1}，画出 CPU 与存储器的连接图。要求主存的地址空间满足下述条件：最小 8 K 地址为系统程序区，与其相邻的 16 K 地址为用户程序区，最大 4 K 地址空间为系统程序工作区。详细画出存储芯片的片选逻辑并指出存储芯片的种类及片数。
+\end{Texample}
+\end{Tbody}

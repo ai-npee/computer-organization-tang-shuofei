@@ -1,0 +1,52 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tangsegment}[2026/12/19 Tang 2 reconstructed leaves]
+\RequirePackage{booksemantic,geometry,fancyhdr,multirow}
+
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,decorations.pathreplacing,shapes.geometric}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[0]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\TangPartTitle}{第\,3\,篇\quad 中央处理器}
+\newcommand{\TangChapterTitle}{第\,6\,章\quad 计算机的运算方法}
+\fancyhead[CE]{\bfseries\TangPartTitle}
+\fancyhead[CO]{\bfseries\TangChapterTitle}
+\fancyhead[LE,RO]{\bfseries\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\NewDocumentCommand{\TangLeaf}{m}{\clearpage\setcounter{page}{\numexpr#1-11\relax}\phantomsection\label{tang-p#1-leaf}}
+\NewDocumentEnvironment{tangpara}{}{\par\ignorespaces}{\par}
+\NewDocumentEnvironment{tangcontinue}{}{\par\noindent\ignorespaces}{\par}
+\NewDocumentEnvironment{tangwork}{m}{\par\noindent\if\relax\detokenize{#1}\relax\else\textbf{#1}\enspace\fi\ignorespaces}{\par}
+\NewDocumentCommand{\TangHeading}{mmm}{\par\smallskip\phantomsection\label{#2}\noindent{\sffamily\bfseries#1\quad#3}\par\smallskip}
+\NewDocumentCommand{\TangLink}{mm}{\ifcsname r@#1\endcsname\hyperref[#1]{#2}\else#2\fi}
+\NewDocumentEnvironment{tangcaptioned}{mmm}{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\phantomsection\label{#2}\def\TangCap{#1\quad #3}}{\par\smallskip{\small\bfseries\TangCap}\end{minipage}\par\smallskip}
+\NewDocumentEnvironment{tanggrid}{mmm}{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\phantomsection\label{#2}{\small\bfseries #1\quad#3}\par\smallskip}{\end{minipage}\par\smallskip}
+\NewDocumentCommand{\TB}{m}{[#1]_{\text{补}}}
+\NewDocumentCommand{\TR}{m}{[#1]_{\text{原}}}
+\NewDocumentCommand{\TF}{m}{[#1]_{\text{反}}}
+\NewDocumentCommand{\TS}{m}{[#1]_{\text{移}}}
+\NewDocumentCommand{\TangMathPref}{m}{\par\noindent\hspace*{2em}#1\par}
+\NewDocumentEnvironment{tangcircled}{}{\begin{enumerate}[nosep,label=\protect\TangCirc{\arabic*},leftmargin=0pt,itemindent=2em,labelwidth=0pt,labelsep=0pt]}{\end{enumerate}}
+\NewDocumentCommand{\TangCirc}{m}{\ifcase#1\or①\or②\or③\or④\or⑤\or⑥\or⑦\or⑧\or⑨\or⑩\else\textcircled{#1}\fi}
+\NewDocumentCommand{\TangFloatBox}{mmmm}{%
+\begin{tikzpicture}[baseline=(b.base),x=1cm,y=1cm,font=\small]
+\draw (0,0) rectangle (4.28,.44);
+\draw (.44,0)--(.44,.44) (1.49,0)--(1.49,.44) (1.55,0)--(1.55,.44) (2.02,0)--(2.02,.44);
+\node at (.22,.22){#1};\node at (.965,.22){#2};\node at (1.78,.22){#3};\node (b) at (3.15,.22){#4};
+\end{tikzpicture}}
+\NewDocumentCommand{\TV}{m}{[#1]_{\text{补}'}}
+\NewDocumentEnvironment{tangexercise}{mm}{\par\phantomsection\label{#2}\noindent\textbf{#1}\enspace\ignorespaces}{\par}
+
+\NewDocumentCommand{\TangInstrFormat}{m}{\par\noindent\makebox[\linewidth][c]{%
+\begin{tikzpicture}[x=1.49cm,y=.73cm,font=\small,line width=.43pt]
+\foreach \v[count=\i from 0] in {#1}{\draw(\i,0)rectangle++(1,1)node[midway]{\v};}
+\end{tikzpicture}}\par}
+\NewDocumentCommand{\TangInstrWidths}{m}{\par\noindent\makebox[\linewidth][c]{%
+\begin{tikzpicture}[x=1.49cm,y=.73cm,font=\small,line width=.43pt]
+\newdimen\TInstrLast\TInstrLast=0pt
+\foreach \w/\v in {#1}{\pgfmathsetmacro{\tstart}{\TInstrLast/1pt}%
+ \draw(\tstart,0)rectangle++(\w,1)node[midway]{\v};%
+ \global\advance\TInstrLast by \w pt}
+\end{tikzpicture}}\par}

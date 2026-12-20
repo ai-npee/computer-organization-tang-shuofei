@@ -1,0 +1,48 @@
+\tangpage{407}
+\noindent 序控制单元就是这样，通过逐条取出微指令，发出各种微操作命令，从而实现从主存逐条取出、分析并执行机器指令，以达到运行程序的目的。
+
+由此可见，对微程序控制单元的控存而言，内部信息一旦按所设计的微程序被灌注后，在机器运行过程中，只需具有读出的性能即可，故可采用 ROM。此外，在微程序的执行过程中，关键问题是如何由微指令的操作控制字段形成微操作命令，以及如何形成下一条微指令的地址。这是微程序设计必须解决的问题，它们与微指令的编码方式和微地址的形成方式有关。
+\medskip
+\tangsubsec{微指令的编码方式}
+\medskip
+微指令的编码方式又称微指令的控制方式，它是指如何对微指令的控制字段进行编码，以形成控制信号，主要有以下几种。
+\tangnumsub{直接编码（直接控制）方式}
+在微指令的操作控制字段中，每一位代表一个微操作命令，这种编码方式即为直接编码方式。上面所述的用控制字段中的某位为“1”表示控制信号有效（如打开某个控制门），以及某位为“0”表示控制信号无效（如不打开某个控制门）就是直接控制方式，如\tangfref{tang_f_10_7}{10.7} 所示。这种方式含义清晰，而且只要微指令从控存读出，即刻可由控制字段发出命令，速度快。但由于机器中微操作命令甚多，可能使微指令操作控制字段达几百位，造成控存容量极大。
+\tangnumsub{字段直接编码方式}
+这种方式就是将微指令的操作控制字段分成若干段，将一组互斥的微操作命令放在一个字段内，通过对这个字段译码，便可对应每一个微命令，如\tangfref{tang_f_10_8}{10.8} 所示。这种方式因靠字段直接译码发出微命令，故又有显式编码之称。
+
+\noindent\begin{minipage}[b]{.50\linewidth}
+\begin{tangfigure}{tang_f_10_7}{直接编码方式}
+\begin{tikzpicture}[x=.64cm,y=.65cm,font=\small]
+ \draw (0,0) rectangle (11.8,.84);
+ \foreach \i in {1,...,11}{\draw ({.55*\i},0)--({.55*\i},.84);}
+ \foreach \x in {.27,.82,1.37,5.24,5.77}{\draw[tangsignal](\x,.84)--(\x,1.58);}
+ \node at(3.06,1.10){\(\cdots\)};
+ \node at(3.06,1.88){控制信号};
+ \node at(8.92,.42){下地址};
+ \draw(0,-.13)--(0,-.94) (6.05,-.13)--(6.05,-.94);
+ \draw[{Latex[length=3pt]}-{Latex[length=3pt]}](0,-.67)--(6.05,-.67)node[midway,above,inner sep=1pt]{操作控制};
+\end{tikzpicture}
+\end{tangfigure}
+\end{minipage}\hfill
+\begin{minipage}[b]{.45\linewidth}
+\begin{tangfigure}{tang_f_10_8}{字段直接编码方式}
+\begin{tikzpicture}[x=.64cm,y=.65cm,font=\small]
+ \draw (0,0)rectangle(10.4,.84);
+ \foreach \i in {2.6,5.2,7.8}{\draw(\i,0)--(\i,.84);}
+ \foreach \a/\b/\c in {0/2.6/1.30,2.6/5.2/3.90,5.2/7.8/6.50}{
+  \draw[decorate,decoration={brace,amplitude=3pt}](\a,.91)--({\b-.07},.91);
+  \node[tangbox,minimum width=1.18cm](dec)at(\c,1.88){译码};
+  \foreach \x in {-.64,-.29,.64}{\draw[tangsignal]({\c+\x},2.23)--({\c+\x},2.96);}
+  \node at({\c+.19},2.53){\(\cdots\)};
+ }
+ \node at(4.0,3.32){控制信号};
+ \node at(9.10,.42){下地址};
+ \draw(0,-.13)--(0,-.94) (7.8,-.13)--(7.8,-.94);
+ \draw[{Latex[length=3pt]}-{Latex[length=3pt]}](0,-.67)--(7.8,-.67)node[midway,above,inner sep=1pt]{操作控制};
+\end{tikzpicture}
+\end{tangfigure}
+\end{minipage}\par
+采用字段直接编码方法可用较少的二进制信息表示较多的微操作命令信号。例如，3 位二进制代码译码后可表示 7 个互斥的微命令，留出一种状态表示不发微命令，与直接编码用 7 位表示 7 个微命令相比，减少了 4 位，缩短了微指令的长度。但由于增加了译码电路，使微程序的执行速度稍微减慢。
+
+至于操作控制字段应分几段，与需要并行发出的微命令个数有关，若需并行发出 8 个微命

@@ -1,0 +1,45 @@
+\TangLeaf{299}
+\begin{tangpara}
+由图可见，当 $D_i$、$T_i$（$i=5\sim8$）及外来进位 $C_{-1}$ 形成后，再经过 $2.5t_y$ 便可同时产生 $C_{15}$、$C_{11}$、$C_7$、$C_3$。至于 $D_i$ 和 $T_i$ 可由式 \TangLink{tang-p298-eq-6-24}{(6.24)} 求得，它们都是由小组产生的，按其逻辑表达式可画出相应的电路。实际上只需对 \TangLink{tang-p296-fig-6-21}{图 6.21} 略作修改便可得双重分组进位链中的小组进位链线路，该线路能产生 $D_i$ 和 $T_i$，如 \TangLink{tang-p299-fig-6-25}{图 6.25} 所示。
+\end{tangpara}
+\begin{tangcaptioned}{图\,6.25}{tang-p299-fig-6-25}{双重分组跳跃进位链的小组进位线路}
+\input{figures/middle/tang-fig-6-25.tex}
+\end{tangcaptioned}
+\begin{tangpara}
+可见，每小组可产生本小组的本地进位 $D_i$ 和传送条件 $T_i$ 以及组内的各低位进位，但不能产生组内最高位进位，即第五组形成 $D_5$、$T_5$、$C_{14}$、$C_{13}$、$C_{12}$，不产生 $C_{15}$；第六组形成 $D_6$、$T_6$、$C_{10}$、$C_9$、$C_8$，不产生 $C_{11}$；第七组形成 $D_7$、$T_7$、$C_6$、$C_5$、$C_4$，不产生 $C_7$；第八组形成 $D_8$、$T_8$、$C_2$、$C_1$、$C_0$，不产生 $C_3$。
+\end{tangpara}
+\begin{tangpara}
+\TangLink{tang-p298-fig-6-24}{图 6.24} 和 \TangLink{tang-p299-fig-6-25}{图 6.25} 两种类型的线路可构成 16 位加法器的双重分组跳跃进位链框图，如 \TangLink{tang-p299-fig-6-26}{图 6.26} 所示。
+\end{tangpara}
+\begin{tangcaptioned}{图\,6.26}{tang-p299-fig-6-26}{16 位并行加法器的双重分组跳跃进位链框图}
+\begin{tikzpicture}[x=.95cm,y=.83cm,>=Latex,semithick,font=\small]
+\draw (-.17,2.36) rectangle (8.91,3.22);
+\node at (4.37,2.81){第\quad 二\quad 重\quad 进\quad 位\quad 链};
+\foreach \x/\z in {0/5,2.36/6,4.72/7,7.08/8}{
+ \pgfmathtruncatemacro{\topc}{35-4*\z}
+ \pgfmathtruncatemacro{\hc}{34-4*\z}
+ \pgfmathtruncatemacro{\lc}{32-4*\z}
+ \draw (\x,.16) rectangle ++(1.96,.64);
+ \node at (\x+.98,.48){第 \z 小组};
+ \draw[->] (\x+.33,.80)--(\x+.33,2.36);
+ \draw[->] (\x+.65,.80)--(\x+.65,2.36);
+ \node[left,inner sep=.5pt,font=\scriptsize] at (\x+.33,2.07){$D_\z$};
+ \node[right,inner sep=.5pt,font=\scriptsize] at (\x+.65,2.07){$T_\z$};
+ \foreach \k in {.98,1.30,1.62}{\draw[->] (\x+\k,.80)--(\x+\k,1.36);}
+ \node[font=\scriptsize] at (\x+1.30,1.65){$C_{\hc}\sim C_\lc$};
+ \foreach \y in {.12,.34,.56,.78,1.20,1.41,1.62,1.83}{
+  \draw[->] (\x+\y,-.42)--(\x+\y,.16);
+ }
+ \node[below,font=\scriptsize] at (\x+.46,-.43){$d_{\topc}\sim d_{\lc}$};
+ \node[below,font=\scriptsize] at (\x+1.52,-.43){$t_{\topc}\sim t_{\lc}$};
+ \draw[->] (\x+.90,3.22)--(\x+.90,4.02) node[above]{$C_{\topc}$};
+ \ifnum\z>5
+ \fill (\x+.90,3.61) circle (1.2pt);
+ \draw[->] (\x+.90,3.61)--(\x-.13,3.61)--(\x-.13,.48)--(\x-.40,.48);
+ \fi
+}
+\draw[->] (9.86,.48) node[right]{$C_{-1}$}--(9.04,.48);
+\draw[->] (9.47,.48)--(9.47,2.79)--(8.91,2.79);
+\fill (9.47,.48) circle (1.2pt);
+\end{tikzpicture}
+\end{tangcaptioned}

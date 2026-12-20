@@ -1,0 +1,45 @@
+\tangleaf{021}{10}
+\begin{tangEarlyFigure}{tang-p021-f19}{1.9}{现代计算机的组成框图}
+\begin{tikzpicture}[tg,datawire/.style={line width=.8pt,-{Triangle[open,length=4pt]}}]
+\draw (-.32,-.44) rectangle (4.99,3.08); \node at (2.34,2.81){主机};
+\draw (1.93,-.22) rectangle (4.56,2.53); \node at (3.24,2.27){CPU};
+\node[tgbox,minimum height=2.73cm,minimum width=1.24cm] (mem) at (.61,1.15){主\\[-.4ex]存\\[-.4ex]储\\[-.4ex]器};
+\node[tgbox,minimum height=3.52cm,minimum width=1.21cm] (io) at (6.65,1.32){I/O\\[1ex]设\\[2ex]备};
+\node[tgbox,minimum width=2.13cm] (alu) at (3.24,1.69){算术逻辑单元\\（ALU）};
+\node[tgbox,minimum width=2.13cm] (ctl) at (3.24,.38){控制单元\\（CU）};
+\draw[tgline] (ctl)--(alu);
+\draw[tgline] (2.17,.38)--(1.25,.38);
+\draw[line width=.8pt,{Triangle[open,length=4pt]}-{Triangle[open,length=4pt]}] (1.25,1.86)--(1.93,1.86);
+\draw[line width=.8pt,{Triangle[open,length=4pt]}-{Triangle[open,length=4pt]}] (4.99,2.22)--(6.04,2.22);
+\draw[dashed,tgline] (6.04,1.32)--(4.99,1.32);
+\draw[tgline] (4.99,.58)--(6.04,.58);
+\draw[tgline] (8.17,2.89)--(8.74,2.89) node[right]{控制线};
+\draw[dashed,tgline] (8.17,2.44)--(8.74,2.44) node[right]{反馈线};
+\draw[datawire] (8.17,1.99)--(8.74,1.99) node[right]{数据线};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+\tangEarlyXref{tang-p021-f19}{图 1.9}中的主存储器是存储器子系统中的一类，用来存放程序和数据，可以直接与CPU交换信息。另一类称为辅助存储器，简称辅存，又称外存，其功能参阅4.4节。
+
+算术逻辑单元（Arithmetic Logic Unit，ALU）简称算逻部件，用来完成算术逻辑运算。控制单元（Control Unit，CU）用来解释存储器中的指令，并发出各种操作命令来执行指令。ALU和CU是CPU的核心部件。
+
+I/O设备也受CU控制，用来完成相应的输入、输出操作。
+
+可见，计算机有条不紊地自动工作都是在控制器统一指挥下完成的。
+\end{tangparagraphs}
+\tangheading{2}{1.2.3}{tang-p021-123}{计算机的工作步骤}
+\begin{tangparagraphs}
+用计算机解决一个实际问题通常包含两大步骤。一个是上机前的各种准备，另一个是上机运行。
+\end{tangparagraphs}
+\tangheading{3}{1.}{tang-p021-prepare}{上机前的准备}
+\begin{tangparagraphs}
+在许多科学技术的实际问题中，往往会遇到许多复杂的数学方程组，而数字计算机通常只能执行加、减、乘、除四则运算，这就要求在上机解题前，先由人工完成一些必要的准备工作。这些工作大致可归纳为：建立数学模型、确定计算方法和编制解题程序3个步骤。
+\end{tangparagraphs}
+\tangheading{4}{（1）}{tang-p021-model}{建立数学模型}
+\begin{tangparagraphs}
+有许多科技问题很难直接用物理模型来模拟被研究对象的变化规律，如地球大气环流、原子反应堆的核裂变过程、航天飞行速度对飞行器的影响等。不过，通过大量的实验和分析，总能找到一系列反映研究对象变化规律的数学方程组。通常，将这类方程组称为被研究对象变化规律的数学模型。一旦建立了数学模型，研究对象的变化规律就变成了解一系列方程组的数学问题，这便可通过计算机来求解。因此，建立数学模型是用计算机解题的第一步。
+\end{tangparagraphs}
+\tangheading{4}{（2）}{tang-p021-method}{确定计算方法}
+\begin{tangparagraphs}
+由于数学模型中的数学方程式往往是很复杂的，欲将其变成适合计算机运算的加、减、乘、除四则运算，还必须确定对应的计算方法。
+\end{tangparagraphs}

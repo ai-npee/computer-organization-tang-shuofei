@@ -1,0 +1,37 @@
+\tangleaf{064}{53}
+\begin{tangEarlyFigure}{tang-p064-f37}{3.7}{双总线结构}
+\begin{tikzpicture}[tg,tgdouble,tgdevice,x=.94cm,y=.83cm]
+\draw (-.62,0)--(8.25,0) node[above,pos=.79]{主存总线};
+\draw (-.62,-.27)--(8.25,-.27);
+\foreach \x/\a/\t in {0/c/CPU,2.18/m/主存,4.35/h/通道}{\node[tgport] (\a) at (\x,-1.29){\t};\draw[tgbi] (\x,-.27)--(\a.north);}
+\draw (2.25,-2.30)--(8.25,-2.30) node[above,pos=.69]{I/O总线};
+\draw (2.25,-2.57)--(8.25,-2.57);
+\draw[tgbi] (h.south)--(4.35,-2.30);
+\foreach \x/\n in {4.35/0,7.11/n}{\node[tgport] (p\n) at (\x,-3.48){I/O接口};\node[tgport] (d\n) at (\x,-4.83){I/O设备 \n};\draw[tgbi] (\x,-2.57)--(p\n.north);\draw[tgbi] (p\n)--(d\n);}
+\node at (5.72,-3.48){$\cdots$};\node at (5.72,-4.83){$\cdots$};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+如果将速率不同的I/O设备进行分类，然后将它们连接在不同的通道上，那么计算机系统的工作效率将会更高，由此发展成多总线结构。
+
+\tangEarlyXref{tang-p064-f38}{图 3.8}是三总线结构的示意图。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p064-f38}{3.8}{三总线结构}
+\begin{tikzpicture}[tg,tgdouble,tgdevice,x=.96cm,y=.83cm]
+\node[tgport] (cpu) at (0,0){CPU}; \node[tgport] (mem) at (0,-1.38){主存};
+\draw[tgbi] (cpu)--node[left]{主存总线}(mem);
+\draw[tgone] (8.98,0)--(cpu.east) node[above,pos=.54]{I/O总线};
+\foreach \x/\n/\lab in {2.62/h/{高速 I/O设备},5.15/a/{I/O设备 1},8.12/b/{I/O设备 \emph{n}}}{
+\node[tgport] (p\n) at (\x,-1.38){I/O接口};\node[tgport] (d\n) at (\x,-2.97){\lab};
+\draw[tgbi] (\x,-.04)--(p\n.north);\draw[tgbi] (p\n)--(d\n);}
+\draw[tgbi] (mem.east)--node[below]{DMA总线}(ph.west);
+\node at (6.64,-1.38){$\cdots$}; \node at (6.64,-2.97){$\cdots$};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+\tangEarlyXref{tang-p064-f38}{图 3.8}中主存总线用于CPU与主存之间的传输；I/O总线供CPU与各类I/O设备之间传递信息；DMA总线用于高速I/O设备（磁盘、磁带等）与主存之间直接交换信息。在三总线结构中，任一时刻只能使用一种总线。主存总线与DMA总线不能同时对主存进行存取，I/O总线只有在CPU执行I/O指令时才能用到。
+
+\tangEarlyXref{tang-p065-f39}{图 3.9}是另一种三总线结构的示意图。
+
+由图可见，处理器与Cache（详见4.3节）之间有一条局部总线，它将CPU与Cache或与更多的局部设备连接。Cache的控制机构不仅将Cache连到局部总线上，而且还直接连到系统总线上，这样Cache就可通过系统总线与主存传输信息，而且I/O设备与主存之间的传输也不必通过CPU。还有一条扩展总线，它将局域网、小型计算机接口（SCSI）、调制解调器（Modem）以及串行
+\end{tangparagraphs}

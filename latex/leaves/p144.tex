@@ -1,0 +1,45 @@
+\tangleaf{144}{133}
+\begin{tangEarlyFigure}{tang-p144-f469}{4.69}{SCSI接口系统结构和接口信号线}
+\begin{tikzpicture}[tg,tgdouble,x=.83cm,y=.73cm,font=\footnotesize]
+\begin{scope}
+\node[tgbox,minimum height=.97cm] (host) at (0,0){主机};
+\node[tgbox,minimum height=.97cm] (adapter) at (0,-4.33){主机\\适配器};
+\draw[tgbi] (host)--node[fill=white,align=center,inner sep=1pt]{CPU\\总线}(adapter);
+\foreach \y/\z/\lab in {0/1/ESDI,-2.41/2/ST-506,-4.82/3/{}}{
+\node[tgbox,minimum height=.97cm] (ct\z) at (4.11,\y){磁盘\\控制器};
+\node[tgbox,minimum width=1.22cm,minimum height=.97cm] (di\z) at (7.34,\y){磁盘};
+\draw[tgbi] (ct\z.east)--node[above]{\lab}(di\z.west);
+}
+\draw[tgbi] (adapter.east)--node[above]{SCSI总线}(2.09,-4.33)--(2.09,0)--(ct1.west);
+\draw[tgone] (2.09,-2.41)--(ct2.west);
+\draw[tgone] (2.09,-4.82)--(ct3.west);
+\draw[tgone,dashed] (2.09,-4.33)--(2.09,-7.05)--(4.11,-7.05) node[right,align=left]{最多可\\接8个\\设备};
+\node at (3.57,-9.00){（a）SCSI接口系统结构图};
+\end{scope}
+\begin{scope}[xshift=7.58cm]
+\draw (0,.93) rectangle (1.03,-8.06) (5.41,.93) rectangle (6.44,-8.06);
+\node[align=center] at (.50,-3.57){主\\[-.45ex]机\\[-.45ex]适\\[-.45ex]配\\[-.45ex]器\\[-.45ex]接\\[-.45ex]口\\（50）芯};
+\node[align=center] at (5.92,-3.57){外\\[-.45ex]设\\[-.45ex]控\\[-.45ex]制\\[-.45ex]器\\[-.45ex]接\\[-.45ex]口\\（50）芯};
+\foreach \i in {0,...,7}{\draw (1.03,.68-\i*.46)--(5.41,.68-\i*.46) node[above,pos=.5,inner sep=1pt]{DB\i\ 数据总线第 \i\ 位};}
+\foreach \y/\t in {-3.00/{DBP 数据校验位},-3.47/{ACK认可（对REQ的确认）},-3.96/{REQ 请求},-4.61/{\shortstack{ATN 应答\\（对发送信息的确认）}},-5.13/{RST 复位外设},-5.64/{SEL 选择外设},-6.16/{BSY 忙},-6.67/{C/D 命令/数据},-7.18/{I/O 输入/输出},-7.69/{MSG 信息字节}}{\draw (1.03,\y)--(5.41,\y) node[above,pos=.5,inner sep=1pt]{\t};}
+\node at (3.32,-9.00){（b）SCSI接口信号线};
+\end{scope}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+盘片是存储信息的载体，随着计算机系统的不断小型化，硬盘也在朝着小体积和大容量的方向发展。十几年来商品化的硬盘盘面的记录密度已增长了10倍以上。\tangEarlyXref{tang-p144-t45}{表 4.5}列出了1991年以来正在研制或投产的各种硬盘某些主要指标所达到的水平（实际上这些指标都高于商品化硬盘指标）。
+\end{tangparagraphs}
+\begin{tangEarlyTable}{tang-p144-t45}{4.5}{几种硬盘的某些指标}
+\renewcommand{\arraystretch}{1.40}\setlength{\tabcolsep}{13pt}
+\begin{tabular}{c|cccc}\hline
+硬盘直径/英寸 & 5.25 & 3.5 & 2.5 & 1.8\\\hline
+驱动器容量 & 3.7 GB & 1.4 GB & 181.3 MB & 20 MB\\\hline
+数据传输率/MBps & 20 & 14.5 & 6 & 2\\\hline
+平均存取时间/ms & 11 & 8.5 & 14.5 & 20\\\hline
+\end{tabular}
+\end{tangEarlyTable}
+\tangheading{3}{3.}{tang-p144-development}{硬磁盘存储器的发展动向}
+\tangheading{4}{（1）}{tang-p144-ssd}{半导体盘}
+\begin{tangparagraphs}
+半导体盘是用半导体材料制成的“盘”，它既没有盘，也没有其他运动部件，它是以半导体芯片为核心，加上接口电路和其他控制电路，在功能上模拟硬盘，即按硬盘的工作方式存取数据。
+\end{tangparagraphs}

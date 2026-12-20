@@ -1,0 +1,38 @@
+\Tleaf{125}
+\begin{Tbody}{10.27}{15.95}
+\begin{Tfigure}{4.51}{tang-p125-fig4-51}{Cache 的读数操作流程}
+\begin{tikzpicture}[x=.225cm,y=.205cm,font=\small,semithick]
+\node[Tc] (start) at (13,31){开始};
+\node[Tc] (issue) at (13,26.9){CPU 发出访问地址};
+\node[Tc] (fin) at (13,5.2){结束};
+\draw (8.3,22.3)--(13,24.25)--(17.7,22.3)--(13,20.3)--cycle;
+\node at (13,22.3){命中?};
+\draw (24.95,18.4)--(31.8,20.6)--(38.65,18.4)--(31.8,16.25)--cycle;
+\node at (31.8,18.4){Cache 满?};
+\node[Tc,minimum width=10*.225cm,minimum height=3.6*.205cm] (cache) at (6.4,11.85){访问 Cache\\取出信息送 CPU};
+\node[Tc,minimum width=10*.225cm,minimum height=3.6*.205cm] (mem) at (19.9,11.85){访问主存取出\\信息送 CPU};
+\node[Tc,minimum width=10*.225cm,minimum height=3.6*.205cm] (load) at (31.8,11.85){将新的主存块\\调入 Cache 中};
+\node[Tc,minimum width=10*.225cm,minimum height=3.6*.205cm] (replace) at (44.6,11.85){执行替换算法\\腾出空位};
+\draw[Ta] (start)--(issue); \draw[Ta] (issue.south)--(13,24.25);
+\draw[Ta] (8.3,22.3)--(6.4,22.3) node[midway,above,inner sep=.5pt]{Y}--(cache.north);
+\draw[Ta] (17.7,22.3)--(19.9,22.3) node[midway,above,inner sep=.5pt]{N}--(mem.north);
+\draw[Ta] (19.9,22.3)--(31.8,22.3)--(31.8,20.6);
+\draw[Ta] (38.65,18.4)--(44.6,18.4) node[pos=.2,above,inner sep=.5pt]{Y}--(replace.north);
+\draw[Ta] (31.8,16.25)--(load.north) node[pos=.52,left,inner sep=.5pt]{N};
+\draw[Ta] (replace.south)--(44.6,8.15)--(38.95,8.15)--(38.95,11.85)--(load.east);
+\draw[Ta] (cache.south)--(6.4,8.15);
+\draw[Ta] (mem.south)--(19.9,8.15);
+\draw[Ta] (load.south)--(31.8,8.15);
+\draw[Ta] (6.4,8.15)--(31.8,8.15) (13,8.15)--(fin.north);
+\end{tikzpicture}
+\end{Tfigure}
+写回法和写直达法各有特色。在写直达法中，由于 Cache 中的数据始终和主存保持一致，在读操作 Cache 失效时，只需选择一个替换的块（主存块）调入 Cache，被替换的块（Cache 块）不必写回主存。可见读操作不涉及对主存的写操作。因此这种方法更新策略比较容易实现。但是在写操作时，既要写入 Cache 又要写入主存，因此写直达法的“写”操作时间就是访问主存的时间。
+
+在写回法中，写操作时只写入 Cache，故“写”操作时间就是访问 Cache 的时间，因此速度快。这种方法对主存的写操作只发生在块替换时，而且对 Cache 中一个数据块的多次写操作只需一次写入主存，因此可减少主存的写操作次数。但在读操作 Cache 失效时要发生数据替换，引起被替换的块写回主存的操作，增加了 Cache 的复杂性。
+
+对于有多个处理器的系统，各自都有独立的 Cache，且都共享主存，这样又出现了新问题。即当一个缓存中数据被修改时，不仅主存中相对应的字无效，连同其他缓存中相对应的字也无效（当然恰好其他缓存也有相应的字）。即使通过写直达法改变了主存的相应字，而其他缓存中数据仍然无效。显然，解决系统中 Cache 一致性的问题很重要。当今研究 Cache 一致性问题非常活跃，想进一步了解可查阅有关资料。
+\Ttopic{4.}{Cache 的改进}
+Cache 刚出现时，典型系统只有一个缓存，近年来普遍采用多个 Cache。其含义有两方面：一是增加 Cache 的级数；二是将统一的 Cache 变成分立的 Cache。
+\Ttopic{（1）}{单一缓存和两级缓存}
+所谓单一缓存，是指在 CPU 和主存之间只设一个缓存。随着集成电路逻辑密度的提高，又把这个缓存直接与 CPU 制作在同一个芯片内，故又称为片内缓存（片载缓存）。片内缓存可以提
+\end{Tbody}

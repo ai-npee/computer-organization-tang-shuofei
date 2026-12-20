@@ -1,0 +1,55 @@
+\RecoveryTangPage{205}
+\begin{sourceprose}
+利用 DMA 方式传送数据时，数据的传输过程完全由 DMA 接口电路控制，故 DMA 接口又有 DMA 控制器之称。DMA 接口应具有如下几个功能。
+\end{sourceprose}
+\begin{sourcelist}[\TangCircle{\arabic*}]
+\item 向 CPU 申请 DMA 传送。
+\item 在 CPU 允许 DMA 工作时，处理总线控制权的转交，避免因进入 DMA 工作而影响 CPU 正常活动或引起总线竞争。
+\item 在 DMA 期间管理系统总线，控制数据传送。
+\item 确定数据传送的起始地址和数据长度，修正数据传送过程中的数据地址和数据长度。
+\item 在数据块传送结束时，给出 DMA 操作完成的信号。
+\end{sourcelist}
+\begin{sourcelist}[\arabic*.]
+\item[2.] \textbf{DMA 接口基本组成}
+\end{sourcelist}
+\begin{sourceprose}
+最简单的 DMA 接口组成原理如\FigRef{tang_f_5_47}所示，它由以下几个逻辑部件组成。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_47}{简单的 DMA 接口组成原理图}
+\begin{tikzpicture}[x=.91cm,y=.75cm,font=\small,>=stealth]
+\draw[double,<->,thick,double distance=1.7pt](-.07,8.79)--(10.91,8.79);
+\draw[thick](.26,1.76)rectangle(1.54,7.21)node[midway,align=center]{主\\[5mm]存};
+\draw[thick](1.77,1.76)rectangle(3.06,7.21)node[midway]{CPU};
+\draw[double,<->,thick,double distance=1.7pt](.91,7.21)--(.91,8.79) (2.41,7.21)--(2.41,8.79);
+\draw[dash dot,thick](3.53,1.82)rectangle(10.00,6.91);
+\draw[thick](3.91,2.94)rectangle(4.87,6.56)node[midway,align=center]{DMA\\控\\制\\逻\\辑};
+\draw[thick](5.30,2.94)rectangle(6.27,6.56)node[midway,align=center]{中\\断\\机\\构};
+\draw[->](4.16,8.79)--(4.16,6.56)node[pos=.36,left]{HLDA};
+\draw[<-](4.56,8.79)--(4.56,6.56)node[pos=.36,right]{HRQ};
+\draw[<-](5.77,8.79)--(5.77,6.56)node[midway,right,align=center]{中\\断\\请\\求};
+\draw[double,<->,thick,double distance=1.55pt](6.84,8.79)--(6.84,2.65)node[pos=.13,right]{数据线};
+\draw[double,->,thick,double distance=1.55pt](8.53,6.56)--(8.53,8.79)node[pos=.55,right]{地址线};
+\foreach \y/\n in {6.27/AR,4.90/WC,3.78/DAR}{\draw[thick](7.99,\y-.29)rectangle(9.07,\y+.29)node[midway]{\n};\draw[double,->,double distance=1.30pt](6.86,\y)--(7.99,\y);}
+\node[right,inner sep=1pt]at(9.07,6.27){$+1$};\node[right,inner sep=1pt]at(9.07,4.90){$+1$};
+\draw[->](8.53,5.19)--(8.53,5.45)--(6.27,5.45)node[midway,above]{溢出信号};
+\draw[thick](6.33,2.06)rectangle(7.40,2.64)node[midway]{BR};
+\draw[thick](6.33,.44)rectangle(7.40,1.02)node[midway]{设备};
+\draw[double,<->,thick,double distance=1.5pt](6.86,1.02)--(6.86,2.05);
+\draw[->](6.33,.78)--(4.57,.78)node[midway,above]{DREQ}--(4.57,2.94);
+\draw[->](4.23,2.94)--(4.23,.55)node[left]{DACK}--(6.33,.55);
+\node[above left]at(9.99,2.20){DMA 接口};
+\foreach \x/\y/\n in {7.19/1.61/1,4.79/1.59/2,4.79/7.12/3,3.87/7.12/4,8.83/7.12/5,4.02/1.58/6,7.23/7.12/7}{\node[inner sep=0]at(\x,\y){\TangCircle{\n}};}
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourcelist}[(\arabic*)]
+\item \textbf{主存地址寄存器（AR）}
+\end{sourcelist}
+\begin{sourceprose}
+AR 用于存放主存中需要交换数据的地址。在 DMA 传送数据前，必须通过程序将数据在主存中的首地址送到主存地址寄存器。在 DMA 传送过程中，每交换一次数据，将地址寄存器内容加 1，直到一批数据传送完毕为止。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(2)] \textbf{字计数器（WC）}
+\end{sourcelist}
+\begin{sourceprose}
+WC 用于记录传送数据的总字数，通常以交换字数的补码值预置。在 DMA 传送过程中，每传送一个字，字计数器加 1，直到计数器为 0，即最高位产生进位时，表示该批数据传送完毕（若交换字数以原码值预置，则每传送一个字，字计数器减 1，直到计数器为 0 时，表示该批数据传送结
+\end{sourceprose}

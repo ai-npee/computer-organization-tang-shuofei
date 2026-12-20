@@ -1,0 +1,72 @@
+\TangLeaf{295}
+\begin{tangpara}
+并行加法器由若干个全加器组成，如 \TangLink{tang-p295-fig-6-19}{图 6.19} 所示。$n+1$ 个全加器级联就组成了一个 $n+1$ 位的并行加法器。
+\end{tangpara}
+\begin{tangcaptioned}{图\,6.19}{tang-p295-fig-6-19}{并行加法器示意图}
+\begin{tikzpicture}[x=.77cm,y=.85cm,font=\small,semithick]
+\foreach \x/\s in {0/n,1.61/{n-1},3.22/{n-2},5.67/1,7.28/0}{
+ \draw (\x,.4) rectangle ++(1.24,.55);
+ \node at (\x+.62,.69){$\mathrm{FA}_{\s}$};
+ \draw (\x+.81,.95)--++(0,.67) node[above]{$S_\s$};
+ \draw (\x+.21,.4)--++(0,-.73) (\x+.61,.4)--++(0,-.73);
+ \draw (\x+.44,.95)--++(0,.14)--++(-.53,0) node[above right,inner sep=1pt]{$C_\s$};
+}
+\draw (1.02,.4)--(1.02,-.17)--(1.43,-.17)--(1.43,1.09)--(1.52,1.09);
+\draw (2.63,.4)--(2.63,-.17)--(3.04,-.17)--(3.04,1.09)--(3.13,1.09);
+\draw (4.24,.4)--(4.24,-.17)--(4.62,-.17);
+\draw (5.33,-.17)--(5.33,1.09)--(5.58,1.09);
+\draw (6.69,.4)--(6.69,-.17)--(7.10,-.17)--(7.10,1.09)--(7.19,1.09);
+\draw (8.30,.4)--(8.30,-.17)--(8.71,-.17) node[right]{$C_{-1}$};
+\node at (4.93,.70){$\cdots$};
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}
+由于每位全加器的进位输出是高一位全加器的进位输入，因此当全加器有进位时，这种一级一级传递进位的过程将会大大影响运算速度。
+\end{tangpara}
+\begin{tangpara}由全加器的逻辑表达式可知：\end{tangpara}
+\begin{tangpara}
+和\quad $S_i=\overline A_i\overline B_iC_{i-1}+\overline A_iB_i\overline C_{i-1}+A_i\overline B_i\overline C_{i-1}+A_iB_iC_{i-1}$\par
+进位 $C_i=\overline A_iB_iC_{i-1}+A_i\overline B_iC_{i-1}+A_iB_i\overline C_{i-1}+A_iB_iC_{i-1}$\par
+\hspace*{3.55em}$=A_iB_i+(A_i+B_i)C_{i-1}$
+\end{tangpara}
+\begin{tangpara}
+可见，$C_i$ 进位由两部分组成：本地进位 $A_iB_i$，可记作 $d_i$，与低位无关；传递进位 $(A_i+B_i)C_{i-1}$，与低位有关，可称 $A_i+B_i$ 为传递条件，记作 $t_i$，则
+\end{tangpara}
+\TangMathPref{$C_i=d_i+t_iC_{i-1}$}
+\begin{tangpara}
+由 $C_i$ 的组成可以将逐级传递进位的结构转换为以进位链的方式实现快速进位。目前进位链通常采用串行和并行两种。
+\end{tangpara}
+\TangHeading{2.}{tang-p295-serial-carry}{串行进位链}
+\begin{tangpara}
+串行进位链是指并行加法器中的进位信号采用串行传递，\TangLink{tang-p295-fig-6-19}{图 6.19} 所示就是一个典型的串行进位的并行加法器。
+\end{tangpara}
+\begin{tangpara}以四位并行加法器为例，每一位的进位表达式可表示为\end{tangpara}
+\begin{equation}\tag{6.22}\label{tang-p295-eq-6-22}
+\left.\begin{aligned}
+C_0&=d_0+t_0C_{-1}\\
+C_1&=d_1+t_1C_0\\
+C_2&=d_2+t_2C_1\\
+C_3&=d_3+t_3C_2
+\end{aligned}\right\}
+\end{equation}
+\begin{tangcontinue}
+由式 \TangLink{tang-p295-eq-6-22}{(6.22)} 可见，采用与非逻辑电路可方便地实现进位传递，如 \TangLink{tang-p295-fig-6-20}{图 6.20} 所示。
+\end{tangcontinue}
+\begin{tangcaptioned}{图\,6.20}{tang-p295-fig-6-20}{四位串行进位链}
+\begin{tikzpicture}[x=.72cm,y=.77cm,font=\small,semithick]
+\foreach \x/\i/\q in {0/3/2,2.76/2/1,5.52/1/0,8.28/0/{-1}}{
+ \draw (\x,0) rectangle ++(.45,.90);
+ \node at (\x+.225,.45){\&};
+ \draw[fill=white] (\x-.075,.45) circle (.071);
+ \draw (\x+.45,.26)--(\x+.80,.26)--(\x+.80,-.20) node[below]{$\overline d_\i$};
+ \draw (\x+.45,.67)--(\x+1.15,.67);
+ \draw (\x+1.23,.24) rectangle ++(.45,.89);
+ \node at (\x+1.455,.69){\&};
+ \draw[fill=white] (\x+1.156,.67) circle (.071);
+ \draw (\x+1.68,.45)--(\x+2.00,.45)--(\x+2.00,.00) node[below]{$t_\i$};
+ \draw (\x+1.68,.91)--(\x+2.22,.91) node[above,inner sep=1pt]{$C_\q$}--(\x+2.22,.45);
+ \ifnum\i>0 \draw (\x+2.22,.45)--(\x+2.62,.45);\fi
+}
+\draw (-.14,.45)--(-.57,.45) node[left]{$C_3$};
+\end{tikzpicture}
+\end{tangcaptioned}

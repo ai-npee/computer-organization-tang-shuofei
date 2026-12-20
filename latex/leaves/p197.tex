@@ -1,0 +1,48 @@
+\RecoveryTangPage{186}
+\begin{sourceprose}
+由于多媒体计算机承担大量与数据信号处理、图像处理、压缩与解压缩以及解决多媒体之间关系等有关的问题，而且要求处理速度快，因此需研制专用芯片。一般多媒体专用芯片有两种类型：固定功能的和可编程的。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(3)] \textbf{大容量存储器}
+\end{sourcelist}
+\begin{sourceprose}
+多媒体计算机需要存储的信息量极大，因此研制大容量的存储器仍是多媒体计算机系统的关键技术。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(4)] \textbf{适用于多媒体技术的软件}
+\end{sourcelist}
+\begin{sourceprose}
+\FigRef{tang_f_5_27}示意了多媒体系统的层次结构。
+\end{sourceprose}
+\noindent\begin{minipage}[t]{.609\linewidth}\vspace{0pt}
+\begin{sourceprose}
+最底层为计算机硬件，还可配置电视机、录像机及音像设备等。其上层是多媒体实时压缩和解压缩层，它将视频和音频信号压缩后存储在磁盘上，播放时要解压缩，而且要求处理速度快，通常采用以专用芯片为基础的电路卡。
+
+多媒体输入输出控制及接口层与多媒体设备打交道，驱动控制这些硬件设备，并提供与高层软件的接口。
+\end{sourceprose}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.375\linewidth}\vspace{0pt}
+\begin{recoverytangfigure}{tang_f_5_27}{多媒体系统的层次结构}
+\begin{tikzpicture}[x=.92cm,y=.82cm,font=\small]
+\foreach \y/\s in {0/计算机硬件,.62/多媒体实时压缩与解压缩,1.24/多媒体输入输出控制及接口,1.86/多媒体核心系统,2.48/创作系统,3.10/应用系统}{\draw(0,\y)rectangle(6.18,\y+.62)node[midway]{\s};}
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}\par
+\begin{sourceprose}
+多媒体核心系统层是多媒体操作系统，Intel、IBM、Microsoft 和 Apple 等公司都开发了这层软件。
+
+创作系统层是为方便用户开发应用系统而设置的，具有编辑和播放等功能。
+
+应用系统层包括厂家或用户开发的应用软件。
+
+以上除最底层的硬件层外，其他层次都包含适用于多媒体技术的软件。
+\end{sourceprose}
+\section{I/O 接口}\label{tang_s_5_3}
+\subsection{概述}\label{tang_s_5_3_1}
+\begin{sourceprose}
+接口可以看做是两个系统或两个部件之间的交接部分，它既可以是两种硬设备之间的连接电路，也可以是两个软件之间的共同逻辑边界。I/O 接口通常是指主机与 I/O 设备之间设置的一个硬件电路及其相应的软件控制。由\FigRef{tang_f_5_13}可知，不同的 I/O 设备都有其相应的设备控制器，而它们往往都是通过 I/O 接口与主机取得联系的。主机与 I/O 设备之间设置接口的理由如下：
+\end{sourceprose}
+\begin{sourcelist}[\TangCircle{\arabic*}]
+\item 一台机器通常配有多台 I/O 设备，它们各自有其设备号（地址），通过接口可实现 I/O 设备的选择。
+\item I/O 设备种类繁多，速度不一，与 CPU 速度相差可能很大，通过接口可实现数据缓冲，达
+\end{sourcelist}

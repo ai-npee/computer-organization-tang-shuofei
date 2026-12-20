@@ -1,0 +1,33 @@
+\tangleaf{062}{51}
+\begin{tangcontinuation}
+传输。
+\end{tangcontinuation}
+\tangheading{3}{7.}{tang-p062-usb}{USB总线}
+\begin{tangparagraphs}
+USB（Universal Serial Bus）通用串行总线是Compaq、DEC、IBM、Intel、Microsoft、NEC（日本）和Northern Telecom（加拿大）等七大公司于1994年11月联合开发的计算机串行接口总线标准，1996年1月颁布了USB 1.0版本。它基于通用连接技术，实现外设的简单快速连接，达到方便用户、降低成本、扩展PC接连外设范围的目的。用户可以将几乎所有的外设装置，包括显示器、键盘、鼠标、打印机、扫描仪、数码相机、U盘、调制解调器等直接插入标准USB插口。还可以将一些USB外设进行串接，使一大串设备共用PC上的端口。它的主要特点是：
+\end{tangparagraphs}
+\begin{sourcelist}[\protect\tangEarlyCirc{\arabic*}]
+\item 具有真正的即插即用特征。用户可以在不关机的情况下很方便地对外设实行安装和拆卸，主机可按外设的增删情况自动配置系统资源，外设装置驱动程序的安装、删除均自动实现。
+\item 具有很强的连接能力。使用USB HUB（USB集线器）实现系统扩展，最多可链式连接127个外设到同一系统。\tangEarlyXref{tang-p062-f36}{图 3.6}是典型的USB系统拓扑结构。标准USB电缆长度为3 m，低速传输方式时可为5 m，通过HUB或中继器可使传输距离达30 m。
+\end{sourcelist}
+\begin{tangEarlyFigure}{tang-p062-f36}{3.6}{典型的USB系统拓扑结构}
+\begin{tikzpicture}[tg,tgus/.style={tgbox,minimum width=1.95cm,minimum height=.52cm},x=.80cm,y=.80cm]
+\foreach \yy in {-.90,-2.70,-4.44,-6.05}{\draw[dash dot,gray] (0,\yy)--(10.46,\yy);}
+\node[tgus] (root) at (4.15,.03){USB主机\\[-.12ex]\rule{1.83cm}{.35pt}\\[-.12ex]根集线器};
+\node[tgus] (d1) at (2.18,-1.91){USB设备 1};
+\node[tgus] (h1) at (5.09,-1.91){USB集线器 1};
+\node[tgus] (d2) at (3.74,-3.66){USB设备 2};
+\node[tgus] (h2) at (6.72,-3.66){USB集线器 2};
+\node[tgus] (h3) at (5.12,-5.30){USB集线器 3};
+\node[tgus] (h4) at (8.91,-5.30){USB集线器 4};
+\node[tgus] (d3) at (3.38,-6.66){USB设备 3};
+\node[tgus] (d4) at (6.24,-6.66){USB设备 4};
+\node[tgus] (d5) at (8.91,-6.66){USB设备 5};
+\foreach \x/\y in {root/d1,root/h1,h1/d2,h1/h2,h2/h3,h2/h4,h3/d3,h3/d4,h4/d5}{\draw (\x.south)--(\y.north);}
+\foreach \yy/\lev in {.10/根,-1.91/1,-3.66/2,-5.30/3,-6.66/4}{\node[right] at (10.15,\yy){\lev 层};}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{enumerate}[label=\protect\tangEarlyCirc{\arabic*},start=3,nosep]
+\item 数据传输率（USB 1.0版）有两种，即采用普通无屏蔽双绞线，速度可达1.5 Mbps；若用带屏蔽的双绞线，速度可达12 Mbps。USB 2.0版的数据传输率最高可达480 Mbps。
+\item 标准统一。USB的引入减轻了对目前PC中所有标准接口的需求，如串口的鼠标、键盘，并口的打印机、扫描仪，IDE接口的硬盘，都可以改成以统一的USB标准接入系统，从而减少了
+\end{enumerate}

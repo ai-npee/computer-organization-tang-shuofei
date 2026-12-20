@@ -1,0 +1,51 @@
+\TangLeaf{306}
+\begin{tangcontinue}
+故小数部分 $(0.6875)_{\text{十}}=(0.1011)_{\text{二}}$\par
+所以\qquad $(123.6875)_{\text{十}}=(1111011.1011)_{\text{二}}$
+\end{tangcontinue}
+\TangHeading{（2）}{tang-p306-subtractive-localization}{减权定位法}
+\begin{tangpara}当十进制数较大时，采用减权定位法可减少重复除法（或乘法）的次数。\end{tangpara}
+\begin{tangwork}{例}\phantomsection\label{tang-p306-example-weight}将十进制数 5148 转换成二进制数，可按下列步骤进行。\end{tangwork}
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.76cm,>=Latex,semithick,font=\small]
+\node at (0,4.08){十进制数};\node at (1.92,4.08){位权};\node at (7.24,4.08){转换后的结果};
+\foreach \y/\k in {3.47/5148,2.88/{-4096},2.29/1052,1.70/{-1024},1.11/28,.52/{-16},-.07/12,-.66/{-8},-1.25/4,-1.84/{-4},-2.43/0}{
+ \node[anchor=east,inner sep=0pt] at (.48,\y){$\k$};
+}
+\foreach \y in {2.60,1.42,.24,-.94,-2.12}{\draw (-.65,\y)--(.56,\y);}
+\foreach \i/\bit in {0/1,1/0,2/1,3/0,4/0,5/0,6/0,7/0,8/1,9/1,10/1,11/0,12/0}{
+ \pgfmathtruncatemacro{\pow}{12-\i}
+ \node at (3.44+.61*\i,3.47){$2^{\pow}$};
+ \node at (3.44+.61*\i,2.88){$\bit$};
+}
+\draw[->] (2.10,2.88) node[left]{$2^{12}$}--(3.24,2.88);
+\foreach \y/\x/\pow in {1.70/4.66/10,.52/8.32/4,-.66/8.93/3,-1.84/9.54/2}{
+ \draw[->] (2.10,\y) node[left]{$2^{\pow}$}--(\x,\y)--(\x,2.63);
+}
+\end{tikzpicture}
+\end{center}
+\begin{tangcontinue}即\qquad $(5148)_{\text{十}}=(1010000011100)_{\text{二}}$。\end{tangcontinue}
+\begin{tangpara}
+可见，只要从 5148 中减去所含的最大的 2 的方幂 4096，根据 $2^{12}=4096$，确定该权值对应的二进制数的位置（即数位），然后再从减得的 1052 中减去所含的最大的 2 的方幂 1024，又得该权值对应的数位，这样依次继续，直到差为 0。最后在有权值的对应数位上添 1，无权值的对应数位上添 0，便得转换结果。
+\end{tangpara}
+\TangHeading{3.}{tang-p306-binary-octal-hex}{二进制数与八、十六进制数之间的转换}
+\begin{tangpara}
+由于 $2^3=8$，$2^4=16$，故 3 位二进制数正好对应一位八进制数，4 位二进制数正好对应一位十六进制数，因此可按下述方法将二进制数转换成八、十六进制数。
+\end{tangpara}
+\begin{tangpara}例如：\end{tangpara}
+\noindent\hspace*{.7cm}
+\begin{tikzpicture}[x=.87cm,y=.79cm,>=Latex,semithick,font=\small]
+\node[anchor=east,inner sep=0pt] at (2.70,3.29){$1111000010$};
+\node[inner sep=0pt] at (2.75,3.29){.};
+\node[anchor=west,inner sep=0pt] at (2.80,3.29){$01101$};
+\draw[->] (2.75,2.50) node[below]{分组起点}--(2.75,3.05);
+\node at (1.01,1.50){高位补 0，凑足 3 位};
+\node at (6.01,1.50){低位补 0，凑足 3 位};
+\foreach \x/\b/\s in {.63/001/1,1.72/111/7,2.81/000/0,3.90/010/2,4.99/011/3,6.08/010/2}{
+ \node at (\x,.30){$\b$};\draw (\x-.31,.07)--(\x+.31,.07);
+ \node at (\x,-.21){$\s$};
+}
+\node at (4.45,.30){.};\node at (4.45,-.21){.};
+\draw[->] (.63,.63)--(.63,1.21);\draw (.40,.63) to[out=90,in=180](.54,.71)--(.72,.71)to[out=0,in=90](.86,.63);
+\draw[->] (6.08,.63)--(6.08,1.21);\draw (5.85,.63) to[out=90,in=180](5.99,.71)--(6.17,.71)to[out=0,in=90](6.31,.63);
+\end{tikzpicture}\par

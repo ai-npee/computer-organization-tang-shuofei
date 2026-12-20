@@ -1,0 +1,47 @@
+\TangLeaf{285}
+\begin{tangcontinue}
+对于两个阶码相等的数按补码浮点加法完成后，由于规格化操作可能出现的最大误差的绝对值是多少？
+\end{tangcontinue}
+\begin{tangwork}{解：}
+两个阶码相等的数按补码浮点加法完成后，仅当尾数溢出需右规时会引起误差。右规时尾数右移一位，阶码加 1，可能出现的最大误差是末尾丢 1，例如：
+\end{tangwork}
+\noindent\begin{tabular}{@{}p{.21\linewidth}l}
+结果为&$00,1110;\,01.\times\times\times\times\times\times\times\times\times1$\\
+右规后得&$00,1111;\,00.1\times\times\times\times\times\times\times\times\times1$
+\end{tabular}\par
+\begin{tangpara}考虑到最大阶码是 15，最后得最大误差的绝对值为 $(10000)_{\text{二}}=2^4$。\end{tangpara}
+\begin{tangpara}当计算机中阶码用移码表示时，移码运算规则参见浮点乘除运算。\end{tangpara}
+\begin{tangpara}最后可得浮点加减运算的流程。\end{tangpara}
+\begin{sourceexample}{6.32}{tang-p285-example-6-32}
+要求用最少的位数设计一个浮点数格式，必须满足下列要求。
+\end{sourceexample}
+\begin{tangpara}（1）十进制数的范围：负数 $-10^{38}\sim-10^{-38}$；正数 $+10^{-38}\sim10^{38}$。\end{tangpara}
+\begin{tangpara}（2）精度：7 位十进制数据。\end{tangpara}
+\begin{tangwork}{解：}（1）由\qquad $2^{10}>10^3$\end{tangwork}
+\noindent\begin{tabular}{@{}p{.10\linewidth}l}
+可得&$(2^{10})^{12}>(10^3)^{12}$，即 $2^{120}>10^{36}$\\
+又因为&$2^7>10^2$\\
+所以&$2^7\times2^{120}>10^2\times10^{36}$，即 $2^{127}>10^{38}$\\
+同理&$2^{-127}<10^{-38}$
+\end{tabular}\par
+\begin{tangcontinue}故阶码取 8 位（含 1 位阶符），当其用补码表示时，对应的数值范围为 $-128\sim+127$。\end{tangcontinue}
+\begin{tangpara}
+（2）因为 $10^7\approx2^{23}$，故尾数的数值部分可取 23 位。加上数符，最终浮点数取 32 位，其中阶码 8 位（含 1 位阶符），尾数 24 位（含 1 位数符）。
+\end{tangpara}
+\TangHeading{6.}{tang-p285-float-addition-flow}{浮点加减运算流程}
+\begin{tangpara}\TangLink{tang-p286-fig-6-15}{图 6.15} 为浮点补码加减运算的流程图。\end{tangpara}
+\bigskip
+\TangHeading{6.4.2}{tang-p285-float-mul-div}{\large 浮点乘除法运算}
+\medskip
+\begin{tangpara}
+两个浮点数相乘，乘积的阶码应为相乘两数的阶码之和，乘积的尾数应为相乘两数的尾数之积。两个浮点数相除，商的阶码为被除数的阶码减去除数的阶码，尾数为被除数的尾数除以除数的尾数所得的商，可用下式描述。
+\end{tangpara}
+\[
+\begin{aligned}
+\text{设两浮点数}\quad &x=S_x\cdot r^{j_x}\\
+&y=S_y\cdot r^{j_y}\\
+\text{则}\quad &x\cdot y=(S_x\cdot S_y)\times r^{j_x+j_y}\\
+&\frac{x}{y}=\frac{S_x}{S_y}\cdot r^{j_x-j_y}
+\end{aligned}
+\]
+\begin{tangpara}在运算中也要考虑规格化和舍入问题。\end{tangpara}

@@ -1,0 +1,75 @@
+\TangLeaf{294}
+\begin{tangcaptioned}{图\,6.18}{tang-p294-fig-6-18}{29C101 框图}
+\begin{tikzpicture}[x=1.04cm,y=.97cm,>=Latex,semithick,font=\small,
+ sym/.style={draw,minimum width=1.42cm,minimum height=.45cm},
+ port/.style={draw,rounded corners=2pt,minimum width=.30cm,minimum height=.15cm,inner sep=0pt}]
+\node[sym,minimum width=2.54cm](sh) at (0,6.1){移位器};
+\node[sym,minimum width=2.54cm,minimum height=1.27cm,align=center](ram) at (0,4.88){16 字 RAM\\（寄存器堆）};
+\node[right,font=\scriptsize,inner sep=2pt] at ([yshift=-3pt]ram.north west){$\mathrm A_i$};
+\node[left,font=\scriptsize,inner sep=2pt] at ([yshift=-3pt]ram.north east){$\mathrm B_i$};
+\node[right,font=\scriptsize,inner sep=2pt] at ([yshift=5pt]ram.south west){$\mathrm A_o$};
+\node[left,font=\scriptsize,inner sep=2pt] at ([yshift=5pt]ram.south east){$\mathrm B_o$};
+\node[sym](la) at (-1.02,3.63){锁存器};
+\node[sym](lb) at (1.02,3.63){锁存器};
+\node[sym](sa) at (-1.02,2.36){选通};
+\node[sym](sb) at (1.02,2.36){选通};
+\draw (-1.69,1.74)--(-.29,1.74)--(0,1.43)--(.29,1.74)--(1.69,1.74)--(.88,.60)--(-.88,.60)--cycle;
+\node at (0,1.16){ALU};\node at (0,.81){$\mathrm F_{15}\sim\mathrm F_0$};
+\node[font=\scriptsize] at (-1.00,1.57){$\mathrm A_{15}\sim\mathrm A_0$};\node[font=\scriptsize] at (1.00,1.57){$\mathrm B_{15}\sim\mathrm B_0$};
+\node[sym](zero) at (-1.22,-.02){ZERO};
+\node[sym](qs) at (1.82,-.62){Q 移位};
+\node[sym](qr) at (1.82,-1.52){Q 寄存器};
+\node[sym](gate) at (0,-2.71){选通};
+\draw (-.25,-3.32)--(.25,-3.32)--(0,-3.83)--cycle;
+\draw[fill=white] (-.155,-3.58) circle (.052);
+\node[port](y) at (0,-4.25){};
+\node[below] at (y.south){$\mathrm Y_{15}\sim\mathrm Y_0$};
+\draw[->] (sh)--(ram);
+\draw[->] (-1.02,4.24)--(la);\draw[->] (1.02,4.24)--(lb);
+\draw[->] (la)--(sa);\draw[->] (lb)--(sb);
+\draw[->] (sa.south)--(-1.02,1.74);\draw[->] (sb.south)--(1.02,1.74);
+\draw[->] ([xshift=-.34cm]la.west) node[left]{cp}--(la.west);
+\draw[->] ([xshift=.26cm]lb.east) node[right]{cp}--(lb.east);
+\draw[->] ([xshift=-.47cm]qr.west) node[left]{cp}--(qr.west);
+\draw[->] (qs)--(qr);\draw[->] (gate.south)--(0,-3.32);\draw (0,-3.83)--(y.north);
+\draw[->] (0,.60)--(gate.north);
+\foreach \x/\yy in {0/-.02,0/-2.10,-1.02/3.14,3.42/-.02}{\fill (\x,\yy) circle (1.1pt);}
+\draw (zero.east)--(0,-.02);
+\draw[->] (0,-.02)--(1.56,-.02)--(1.56,-.38);
+\draw[->] (3.42,-.02)--(2.08,-.02)--(2.08,-.38);
+\draw[->] (qr.south)--(1.82,-1.92)--(3.42,-1.92)--(3.42,3.14)--(1.57,3.14)--(1.57,2.60);
+\draw[->] (-1.02,3.14)--(.46,3.14)--(.46,2.60);
+\draw[->] (-1.02,3.14)--(-2.53,3.14)--(-2.53,-2.12)--(-.50,-2.12)--(-.50,-2.47);
+\draw[->] (0,-2.10)--(4.05,-2.10)--(4.05,6.83)--(0,6.83)--(sh.north);
+\node[port](ra) at (-3.70,6.10){};\node[left] at (ra.west){$\mathrm{RAM}_{15}$};
+\node[port](rb) at (2.80,6.10){};\node[right] at (rb.east){$\mathrm{RAM}_0$};
+\draw (ra.east)--(sh.west) (sh.east)--(rb.west);
+\node[port](ai) at (-3.70,5.29){};\node[left,align=center] at (ai.west){地址\\$\mathrm A_3\sim\mathrm A_0$};
+\node[port](bi) at (2.80,5.29){};\node[right,align=center] at (bi.east){地址\\$\mathrm B_3\sim\mathrm B_0$};
+\draw (ai.east)--(-1.27,5.29) (bi.west)--(1.27,5.29);
+\node[port](di) at (-3.70,2.93){};\node[left] at (di.west){$\mathrm D_{15}\sim\mathrm D_0$};
+\draw[->] (di.east)--(-1.39,2.93)--(-1.39,2.60);
+\draw (-3.65,1.67) node[left]{$\mathrm C_{n+16}$}--(-1.64,1.67);
+\foreach \xp/\yp/\xx/\lbl in {-3.48/1.41/-1.45/{\overline{\mathrm P}},-3.32/1.15/-1.26/{\overline{\mathrm G}},-3.16/.89/-1.06/{\mathrm F_{15}},-2.99/.63/-.90/{\mathrm{OVR}}}{
+ \node[port](op) at (\xp,\yp){};\node[left,inner sep=2pt] at (op.west){$\lbl$};
+ \draw (op.east)--(\xx,\yp);
+}
+\draw (1.07,.89)--(4.52,.89) node[right]{$\mathrm C_{in}$};
+\node[port](o) at (-4.03,-.02){};\node[left] at (o.west){$F=0$};\draw (o.east)--(zero.west);
+\node[port](ql) at (-4.03,-.62){};\node[left] at (ql.west){$\mathrm Q_{15}$};
+\node[port](qh) at (4.43,-.62){};\node[right] at (qh.east){$\mathrm Q_0$};
+\draw (ql.east)--(qs.west) (qs.east)--(qh.west);
+\node[port](oe) at (-2.15,-3.58){};\node[left] at (oe.west){$\overline{\mathrm{OE}}$};
+\draw (oe.east)--(-.208,-3.58);
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}
+ALU 的 $\mathrm C_{in}$ 为低位来的外来进位，$\mathrm C_{n+16}$ 为向高位的进位，可供 29C101 级联时用。ALU 结果为 0 时，$F=0$ 可直接输出，OVR 为溢出标记。而 $\overline{\mathrm P}$、$\overline{\mathrm G}$ 与 74181 的 $P$、$G$ 含义相同，它们可供先行进位方式时使用。ALU 的输出可直接通过移位器存入 RAM，也可通过选通门在 $\overline{\mathrm{OE}}$ 有效时，从 $\mathrm Y_{15}\sim\mathrm Y_0$ 输出。Q 寄存器主要为乘法和除法服务，$\mathrm D_{15}\sim\mathrm D_0$ 为 16 位立即数的输入口。
+\end{tangpara}
+\bigskip
+\TangHeading{6.5.2}{tang-p294-carry}{\large 快速进位链}
+\medskip
+\begin{tangpara}
+随着操作数位数的增加，电路中进位的速度对运算时间的影响也越来越大，为了提高运算速度，本节将通过对进位过程的分析设计快速进位链。
+\end{tangpara}
+\TangHeading{1.}{tang-p294-parallel-adder}{并行加法器}

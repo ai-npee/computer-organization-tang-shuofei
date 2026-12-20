@@ -1,0 +1,47 @@
+\tangleaf{142}{131}
+\begin{tangEarlyFigure}{tang-p142-f466}{4.66}{磁盘存储器基本结构示意}
+\begin{tikzpicture}[tg,tgdouble]
+\foreach \i/\t in {0/{主\\[1.35em]机},1/{磁\\[-.4ex]盘\\[-.4ex]控\\[-.4ex]制\\[-.4ex]器},2/{磁\\[-.4ex]盘\\[-.4ex]驱\\[-.4ex]动\\[-.4ex]器},3/{盘\\[1.35em]片}}{\node[tgbox,minimum width=.96cm,minimum height=2.41cm] (a\i) at (1.84*\i,0){\t};}
+\foreach \a/\b in {0/1,1/2,2/3}{\draw[tgbi] (a\a)--(a\b);}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangEarlyFigure}{tang-p142-f467}{4.67}{磁盘驱动器结构及定位驱动系统的示意图}
+\begin{tikzpicture}[tg,x=.90cm,y=.73cm,font=\footnotesize]
+\foreach \y in {.5,1.0,1.5,2.0,2.5,3.0}{\draw[thick] (-.20,\y)--(3.09,\y);}
+\draw[thick] (1.28,.21) rectangle (1.57,3.21);
+\draw[thick] (-.23,.23) rectangle (1.69,.42);
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (-.37,.50)--(-.37,3);
+\node[align=center,left] at (-.56,1.49){磁\\盘\\组};
+\foreach \y in {.47,.89,1.33,1.77,2.22,2.66,2.93}{\draw[thick] (3.09,\y) rectangle (3.43,\y+.13);}
+\draw[thick] (4.78,.50) rectangle (5.63,3.03);
+\foreach \y in {.77,1.26,1.75,2.24,2.70}{\draw (3.43,\y)--(3.71,\y-.11)--(4.78,\y-.11);}
+\foreach \x in {4.97,5.44}{\draw (\x,3.14) circle[radius=.092cm];\draw (\x,.38) circle[radius=.092cm];}
+\draw[thick] (4.53,3.77)--(4.53,3.27)--(5.97,3.27)--(5.97,3.77);
+\draw[thick] (4.53,-.24)--(4.53,.26)--(5.97,.26)--(5.97,-.24);
+\node[align=center,tgbox] (motor) at (6.97,1.71){音圈\\电机};\draw (5.63,1.71)--(motor.west);
+\node[draw,minimum width=5.12cm,minimum height=2.10cm] at (3.91,-2.05){};
+\node[tgbox] (position) at (2.46,-1.90){位置检测\\定位驱动};
+\node[tgbox] (model) at (4.25,-1.90){模拟控制};
+\node[tgbox] (amp) at (5.83,-1.90){放\\大};
+\draw[tgline] (position)--(model);\draw[tgline] (model)--(amp);
+\draw[tgline] (amp.east)--(8.90,-1.90)--(8.90,2.80)--(6.97,2.80)--(motor.north);
+\draw[dashed,tgline] (motor.east)--(8.06,1.71)--(8.06,-.55)--(4.25,-.55)--(model.north);
+\draw[dashed,tgline] (3.31,.37)--(3.31,-.58)--(2.46,-.58)--(position.north);
+\draw[tgline] (.67,-1.90)--(position.west);
+\node[left,align=left] at (.67,-1.90){由磁盘控制\\器送来的目\\标磁道信号};
+\node[align=center] at (3.90,-2.82){闭环自动控制系统};
+\node[align=center] at (8.43,.67){测\\速\\输\\出};
+\node at (.24,3.89){磁盘};\draw (.12,3.59)--(.71,3.59)--(1.21,3.00);
+\node at (2.19,3.89){主轴};\draw (2.43,3.60)--(1.99,3.60)--(1.52,3.25);
+\node at (3.74,3.89){磁头};\draw (4.04,3.60)--(3.63,3.60)--(3.37,3.05);
+\node at (.19,-.30){传动机构};\draw (.07,-.08)--(.38,.29);
+\node at (4.16,.11){读/写臂};\draw (3.78,.13)--(3.48,.66);
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+图中主轴上装有6片磁盘，主轴受传动机构控制，可使磁盘组作高速旋转运动。磁盘组共有10个有效记录面，每一面对应一个磁头。10个磁头分装在读/写臂上，连成一体，固定在小车上，犹如一把梳子。在音圈电机带动下，小车可以平行移动，带着磁头作盘的径向运动，以便找到目标磁道。磁头还具备浮动的特性，即当盘面作高速旋转时，依靠盘面形成的高速气流将磁头微微“托”起，使磁头与盘面不直接接触形成微小的气隙。
+
+整个驱动定位系统是一个带有速度和位置反馈的闭环调节自控系统。由位置检测电路测得磁头的即时位置，并与磁盘控制器送来的目标磁道位置进行比较，找出位差；再根据磁头即时平移的速度求出磁头正确运动的方向和速度，经放大送回给线性音圈电机，以改变小车的移动方向和速度，由此直到找到目标磁道为止。
+
+数据控制部分主要完成数据转换及读/写控制操作。在写操作时，首先接收选头选址信号，
+\end{tangparagraphs}

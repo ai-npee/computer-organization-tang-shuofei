@@ -1,0 +1,78 @@
+\TangLeaf{307}
+\begin{tangcontinue}
+故对应的八进制数为 $(1702.32)_{\text{八}}=(1111000010.01101)_{\text{二}}$。
+\end{tangcontinue}
+\par\noindent\hspace*{5mm}
+\begin{tikzpicture}[x=1.10cm,y=.78cm,font=\small]
+\foreach \x/\bits/\val in {0/0011/3,1/1100/C,2/0010/2,3/0110/6,4/1000/8}{
+\node at(\x,.55){\bits}; \draw (\x-.34,.34)--(\x+.34,.34); \node at(\x,.05){\val};}
+\node at(2.50,.55){.};\node at(2.50,.05){.};
+\foreach \x/\txt in {0/高位补 0，凑足 4 位,4/低位补 0，凑足 4 位}{
+\draw[decorate,decoration={brace,amplitude=2.5pt}](\x-.31,.95)--(\x+.31,.95);
+\draw[-Latex](\x,1.03)--(\x,1.68) node[above,xshift=.35cm]{\txt};}
+\end{tikzpicture}
+\begin{tangcontinue}
+故对应的十六进制数为 $(3\mathrm{C}2.68)_{\text{十六}}=(1111000010.01101)_{\text{二}}$。
+\end{tangcontinue}
+\begin{tangpara}
+反之，将一位八进制数用 3 位二进制数表示，或一位十六进制数用 4 位二进制数表示，便可将八进制或十六进制数转换成二进制数。
+\end{tangpara}
+\begin{tangpara}
+例如：
+\end{tangpara}
+\TangMathPref{$(247.63)_{\text{八}}=(10100111.110011)_{\text{二}}$}
+\TangMathPref{$(\mathrm{F}5\mathrm{B}.48)_{\text{十六}}=(111101011011.01001)_{\text{二}}$}
+\medskip
+\pdfbookmark[1]{附录6B 阵列乘法器和阵列除法器}{tang-p307-app6b-bookmark}
+\TangHeading{附录 6B}{tang-p307-app6b}{阵列乘法器和阵列除法器}
+\smallskip
+\begin{tangpara}
+\TangLink{tang-p307-fig6-28}{图 6.28} 是一个完成 $X(X=X_1X_2X_3X_4)\times Y(Y=Y_1Y_2Y_3Y_4)$ 绝对值相乘的阵列乘法器原理图。图中方框的排列形式与笔算乘法的位积排列相似。阵列的每一行由乘数 $Y$ 的每一位数位控制，而各行错开形成的每一斜列则由被乘数 $X$ 的每一位数位控制。图中方框内的电路由一个与门和一个一位全加器组成。由于采用阵列结构，加法器数量很多，不靠“重复加和移位”的步骤运
+\end{tangpara}
+\begin{tangcaptioned}{图 6.28}{tang-p307-fig6-28}{绝对值相乘的阵列乘法器}
+\begin{tikzpicture}[x=.91cm,y=.86cm,font=\small,line width=.5pt,ar/.style={-{Latex[length=3pt]}},blk/.style={draw,fill=white,minimum width=5.3mm,minimum height=5.4mm,inner sep=0pt}]
+\draw (1.03,5.21)rectangle(3.07,7.61);
+\node[blk,minimum width=6.8mm](and)at(2.39,6.73){\&};
+\node[blk,minimum width=11mm](add)at(2.23,5.83){全加};
+\draw[ar](1.87,8.11)node[above]{部分积入}--(1.87,5.99);
+\draw[ar](3.60,8.06)node[right]{$X_i$}--(2.80,7.39)--(1.30,7.39)--(1.30,5.27)--(.59,4.84);
+\draw[ar](3.64,7.19)node[right]{$Y_i$}--(.37,7.19);
+\fill (2.27,7.39)circle(1.1pt) (2.52,7.19)circle(1.1pt) (2.93,5.50)circle(1.1pt);
+\draw(2.27,7.39)--(2.27,6.96) (2.52,7.19)--(2.52,6.96);
+\draw[ar](and.south)--(2.39,6.08);
+\draw[ar](3.59,5.83)node[above]{进位入}--(add.east);
+\draw[ar](add.west)--(.55,5.83)node[above]{进位出};
+\draw[ar](add.south)--(2.23,4.70)node[below]{部分积出};
+\node[right]at(2.28,4.99){（和）};
+\foreach \r in {1,...,4}{%
+ \pgfmathsetmacro{\y}{.96+1.30*(\r-1)}
+ \pgfmathsetmacro{\a}{2.22+1.05*\r}
+ \foreach \c in {1,...,4}{
+ \pgfmathsetmacro{\x}{\a+1.19*(\c-1)}
+ \node[blk](b\r\c)at(\x,\y){};
+ \ifnum\c>1 \pgfmathtruncatemacro{\pc}{\c-1}
+ \draw[ar] ([yshift=1.4pt]b\r\c.west)--([yshift=1.4pt]b\r\pc.east);
+ \draw[ar] ([yshift=-1.4pt]b\r\c.west)--([yshift=-1.4pt]b\r\pc.east);
+ \fi}
+ \draw[ar]([xshift=4.6mm,yshift=1.4pt]b\r4.east)node[right]{$Y_\r$}--([yshift=1.4pt]b\r4.east);
+ \draw[ar]([xshift=4.6mm,yshift=-1.4pt]b\r4.east)node[right]{0}--([yshift=-1.4pt]b\r4.east);
+ \draw[ar]([yshift=1.4pt]b\r1.west)--++(-.50,0);
+ \ifnum\r>1\pgfmathtruncatemacro{\pr}{\r-1}
+ \draw[ar]([yshift=-1.4pt]b\r1.west)-|([xshift=-.9pt]b\pr1.north);
+ \foreach\c in {1,...,4}{\draw[ar](b\r\c.south west)--(b\pr\c.north east);}
+ \foreach\c in {1,...,3}{\pgfmathtruncatemacro{\nc}{\c+1}\draw[ar](b\r\c.south)--(b\pr\nc.north);}
+ \fi}
+\foreach \c in {1,...,4}{
+\draw[ar]([yshift=4.6mm]b4\c.north)node[above]{0}--(b4\c.north);
+\draw[ar]([xshift=3.5mm,yshift=4.6mm]b4\c.north east)node[above]{$X_\c$}--(b4\c.north east);}
+\foreach\r/\bit in {2/6,3/7,4/8}{\draw[ar](b\r4.south)--(b\r4.south|-0,.25)node[below]{\bit};}
+\foreach\c in {1,...,4}{\draw[ar](b1\c.south)--(b1\c.south|-0,.25)node[below]{\number\numexpr\c+1\relax};}
+\draw[ar]([yshift=-1.4pt]b11.west)--++(-.82,0)--++(0,-.60)node[below]{位1};
+\draw[ar](b11.south west)--++(-.28,-.48);
+\draw[ar](b14.south west)--++(-.28,-.48);
+\foreach \y/\i in {4.39/1,3.08/2,1.76/3}{\draw[dashed](\y-.27,\y)--(10.83,\y)node[right]{$P_\i$};}
+\draw[dashed](2.93,5.50)--(b31.north west);
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}](11.58,4.21)--(11.58,1.86)node[midway,right,xshift=4pt,align=center]{（各次\\部分积）};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}](2.36,-.24)--(10.01,-.24)node[midway,below=5pt]{乘积 $P=P_4$};
+\end{tikzpicture}
+\end{tangcaptioned}

@@ -1,0 +1,70 @@
+\Tleaf{088}
+\input{figures/memory/p088-transistors}
+\begin{Tbody}{10.17}{15.9}
+\begin{Tfigure}{4.11}{tang-p088-fig4-11}{静态 RAM 的基本单元电路}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\draw[dash dot] (-4,22) rectangle (58,57);
+\draw (4,30)--(4,36)--(6,36) (51,36)--(54,36)--(54,30);
+\Tmos{9.4}{36}{0}{5}\Tmos{47.6}{36}{0}{6}
+\draw (12.8,36)--(17,36)--(17,40.5) (44.2,36)--(40,36)--(40,40.5);
+\Tmos{17}{43.9}{90}{3}\Tmos{40}{43.9}{-90}{4}
+\draw (17,47.3)--(17,49.4)--(40,49.4)--(40,47.3);
+\draw (28.5,55)--(28.5,43.9) (18.9,43.9)--(38,43.9);
+\node[above right] at (28.5,52.7){\(V_{\rm CC}\)};
+\fill (28.5,43.9) circle (.43);
+\Tmos{17}{32.6}{90}{1}\Tmos{40}{32.6}{-90}{2}
+\draw (17,29.2)--(17,28.45)--(40,28.45)--(40,29.2);
+\draw (28.5,28.45)--(28.5,26.9) (27.25,26.9)--(29.75,26.9);
+\fill (28.5,28.45) circle (.43);
+\draw (19,32.6)--(23,32.6)--(35,36)--(40,36)
+ (38.05,32.6)--(34,32.6)--(22,36)--(17,36);
+\fill (17,36) circle (.43); \fill (40,36) circle (.43);
+\node[above left,inner sep=.4pt] at (17,36){\(A'\)};\node[above right,inner sep=.4pt] at (40,36){\(A\)};
+\draw (9.4,34)--(9.4,24) (47.6,34)--(47.6,24) (-10,24)--(65,24);
+\fill (9.4,24) circle (.43);\fill (47.6,24) circle (.43);
+\node[above left,inner sep=1pt] at (-4.4,24.3){行地址选择};
+\draw[Ta] (-9,39)--(3.9,31);\node[above left,inner sep=.8pt] at (-4.9,39.1){位线 \(A'\)};
+\draw[Ta] (68,39)--(54,31.5);\node[above right,inner sep=.8pt] at (65,39.1){位线 \(A\)};
+\draw (4,30)--(4,18)--(8.2,18) (54,30)--(54,18)--(49.8,18);
+\Tmos{8.2}{14.6}{90}{7}\Tmos{49.8}{14.6}{-90}{8}
+\draw (10.2,14.6)--(47.8,14.6);\draw (-10,10.5)--(28.5,10.5)--(28.5,14.6);
+\node[above left] at (-4.5,10.5){列地址选择};
+\fill (28.5,14.6) circle (.43);
+\draw (8.2,11.2)--(8.2,4)--(19.7,4);
+\draw (49.8,11.2)--(49.8,4)--(65,4);
+\draw (20.35,4) circle (.5);
+\draw (20.85,4)--(26,2.35)--(26,5.65)--cycle;
+\draw (34,2.35)--(34,5.65)--(39.2,4)--cycle;
+\draw (26,4)--(34,4) (39.2,4)--(49.8,4);
+\draw (30,4)--(30,-3) (23.5,3.1)--(23.5,-.9)--(36.7,-.9)--(36.7,3.1);
+\fill (30,4) circle (.43);\fill (49.8,4) circle (.43);
+\node[above] at (23,5){写放大器};\node[above] at (37,5){写放大器};
+\node[below] at (30,-3){写入 \(D_{\rm IN}\)};\node[right] at (36.7,-1.5){写选择};
+\draw (65,2.35)--(65,5.65)--(71,4)--cycle;
+\draw[Ta] (71,4)--(83,4);\draw[Ta] (67.4,-2.5)--(67.4,3);
+\node[above] at (68,5){读出放大器};\node[below left] at (67.4,-1.8){读选择};
+\node[below right] at (71,4){输出 \(D_{\rm OUT}\)};
+\end{tikzpicture}
+\end{Tfigure}
+写入时不论触发器原状态如何，只要将写入代码送至图 \Tref{tang-p088-fig4-11}{4.11} 的 \(D_{\rm IN}\) 端，在写选择有效时，经两个写放大器，使两端输出为相反电平。当行、列地址选择有效时，使 \(T_5\)、\(T_6\)、\(T_7\)、\(T_8\) 导通，并将 A 与 \(A'\) 点置成完全相反的电平。这样，就把欲写入的信息写入到该基本单元电路中。如欲写入“1”，即 \(D_{\rm IN}=1\)，经两个写放大器使位线 A 为高电平，位线 \(A'\) 为低电平，结果使 A 点为高、\(A'\) 点为低，即写入了“1”信息。
+\Ttopic{（2）}{静态 RAM 芯片举例}
+Intel 2114 芯片的基本单元电路由 6 个 MOS 管组成，图 \Tref{tang-p088-fig4-12}{4.12} 是一个容量为 \(1\text{ K}\times4\) 位的 2114 外特性示意图。
+\par\noindent
+\begin{minipage}[t]{.59\linewidth}\vspace{0pt}\setlength\parindent{2em}
+图中，\(A_9\sim A_0\) 为地址输入端；\(\mathrm{I/O}_1\sim\mathrm{I/O}_4\) 为数据输入/输出端；\(\overline{\mathrm{CS}}\) 为片选信号（低电平有效）；\(\overline{\mathrm{WE}}\) 为写允许信号（低电平为写，高电平为读）；\(V_{\rm CC}\) 为电源端；GND 为接地端。
+
+2114 RAM 芯片的结构示意图如图 \Tref{tang-p089-fig4-13}{4.13} 所示。图中存储矩阵由 \(64\times64\) 个基本单元电路组成，列 I/O 电路即读/写电路。10 根地址线分为行地址 \(A_8\sim A_3\) 和列地址 \(A_9\)、\(A_2\)、\(A_1\)、\(A_0\)，4 根数据线为 \(\mathrm{I/O}_4\sim\mathrm{I/O}_1\)，它们是受输入/输出三态门控制的双向
+\end{minipage}\hfill\begin{minipage}[t]{.39\linewidth}\vspace{0pt}
+\begin{Tfigure}{4.12}{tang-p088-fig4-12}{Intel 2114 外特性示意图}
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\draw (0,0) rectangle (29,21);
+\foreach \y/\i in {18/0,13.6/1,3.3/9}{\draw[Ta] (-8,\y)--(0,\y);\node[left] at (-8,\y){\(A_\i\)};}
+\node at (-6,8.2){\(\vdots\)};
+\foreach \y/\i in {18/1,13.6/2,9.2/3,4.8/4}{\draw[Tb] (29,\y)--(37,\y);\node[right] at (37,\y){\(\mathrm{I/O}_\i\)};}
+\foreach \x/\s in {8/WE,21/CS}{\draw (\x,21.55) circle (.48) (\x,22.05)--(\x,26.5);\node[above left,inner sep=.8pt] at (\x,24.2){\(\overline{\mathrm{\s}}\)};}
+\foreach \x/\s in {8/{$V_{\rm CC}$},21/GND}{\draw (\x,0)--(\x,-3.3);\node[below] at (\x,-3.3){\s};}
+\end{tikzpicture}}
+\end{Tfigure}
+\end{minipage}\par
+\noindent 总线。当 \(\overline{\mathrm{CS}}\) 和 \(\overline{\mathrm{WE}}\) 均为低电平时，输入三态门打开，\(\mathrm{I/O}_4\sim\mathrm{I/O}_1\) 上的数据即写入到指定地址单元中。当 \(\overline{\mathrm{CS}}\) 为低电平、\(\overline{\mathrm{WE}}\) 为高电平时，输出三态门打开，列 I/O 电路的输出经片内总线输出至数据线 \(\mathrm{I/O}_4\sim\mathrm{I/O}_1\) 上。
+\end{Tbody}

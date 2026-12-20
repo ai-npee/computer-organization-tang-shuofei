@@ -1,0 +1,31 @@
+\tangleaf{061}{50}
+\begin{tangcontinuation}
+钟的上、下沿双向传递数据，这样，AGP实现的传输频率为$66.7\,\mathrm{MHz}\times2$，即133 MHz，最大数据传输率可增为533 MBps。后来又依次推出了AGP2X，AGP4X，AGP8X多个版本，数据传输速率可达2.1 GBps。
+\end{tangcontinuation}
+\tangheading{3}{6.}{tang-p061-rs232}{RS-232C总线}
+\begin{tangparagraphs}
+RS-232C（RS即Recommended Standard的缩写，232为标识号，C表示修改次数）是由美国电子工业协会EIA（Electronic Industries Association）推荐的一种串行通信总线标准，它是应用于串行二进制交换的数据终端设备（DTE）和数据通信设备（DCE）之间的标准接口，如\tangEarlyXref{tang-p061-f35}{图 3.5}所示。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p061-f35}{3.5}{串行通信系统}
+\begin{tikzpicture}[tg,tgdouble,x=.97cm,y=.84cm]
+\draw (0,-1.24) rectangle (1.60,1.24); \draw[dashed] (.80,-1.24)--(.80,1.24);
+\draw (8.66,-1.24) rectangle (10.26,1.24); \draw[dashed] (9.46,-1.24)--(9.46,1.24);
+\foreach \x in {.40,9.86}{\node[align=center] at (\x,0){计\\[-.5ex]算\\[-.5ex]机};}
+\foreach \x in {1.20,9.06}{\node[align=center,font=\footnotesize] at (\x,0){并/串\\转换\\[.3ex]及\\[.3ex]串/并\\转换};}
+\node[tgbox,minimum width=1.59cm,minimum height=2.09cm] (m1) at (3.61,0){Modem};
+\node[tgbox,minimum width=1.59cm,minimum height=2.09cm] (m2) at (6.65,0){Modem};
+\draw[tgbi] (1.60,0)--node[above]{RS-232}(m1.west);
+\draw[dashed] (m1.east)--node[above]{通信线路}(m2.west);
+\draw[tgbi] (m2.east)--node[above]{RS-232}(8.66,0);
+\foreach \x/\name in {.8/DTE,3.61/DCE,6.65/DCE,9.46/DTE}{\node at (\x,-1.55){\name};}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+在\tangEarlyXref{tang-p061-f35}{图 3.5}中，DTE（Data Terminal Equipment）是数据终端设备，它是产生二进制信号的数据源，也是接收信息的目的地，是由数据发生器或接收器或兼具两者组成的设备，它可以是一台计算机。DCE（Data Communication Equipment）是数据通信设备，它实质是一个信号的匹配器，既能满足DTE的要求，又能使传输信号符合线路要求。它具有提供数据终端设备与通信线路之间通信的建立、维持和终止连接等功能，同时还执行信号变换与编码。它可以是一个Modem（调制解调器）。DTE与DCE之间传输的是“0”或“1”的数据，通过RS-232C接口规定的各种控制信号，可实现两者之间的协调配合。
+
+众所周知，计算机之间通信传送的是数字信号，它要求传送的频带很宽，而计算机远程通信通常是通过载波电话传送的，不可能有这样宽的频带。如果数字信号直接进行通信，经过传输线后，必然会产生畸变。因此在发送端必须通过调制器将数字信号转换成模拟信号，即对载波电话线上载波进行调制；而在接收端又必须用解调器检出从发送端来的模拟信号，并恢复为原来的数字信号。
+
+值得注意的是：RS-232C规定的逻辑电平与计算机系统中TTL和MOS电平不一样。在计算机系统中，以$+5$ V代表逻辑“1”，接地电压代表逻辑“0”。而RS-232C的电气特征规定低电平表示逻辑“1”，并要求低电平为$-15$～$-3$ V；用高电平表示逻辑“0”，并要求高电平为$+3$～$+15$ V，因此使用RS-232C时，必须实现两种电平的转换。
+
+随着计算机网络的发展，现代计算机之间的远距离通信可直接由网卡经网线（8根，双绞线）
+\end{tangparagraphs}

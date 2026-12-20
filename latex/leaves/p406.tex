@@ -1,0 +1,37 @@
+\TRLeaf{406}{395}\thispagestyle{empty}
+\renewcommand{\TRRunningOdd}{第\,10\,章\quad 控制单元的设计}
+\vspace*{2.9\baselineskip}
+\TRChapter{tang-p406-ch10}{第\,10\,章\quad 控制单元的设计}\label{tang-ch10}
+\vspace{1.75\baselineskip}
+本章以\,10\,条机器指令为例，介绍控制单元的两种设计方法，旨在使读者初步掌握设计控制单元的思路，为今后设计计算机打下初步基础。
+
+\vspace{.75\baselineskip}
+\TRHeading{tang-p406-sec101}{10.1\quad 组合逻辑设计}{1}
+\vspace{1.52\baselineskip}
+\TRHeading{tang-p406-sec1011}{10.1.1\quad 组合逻辑控制单元框图}{2}
+\TRRef{tang-p390-fig92}{图\,9.2} 示出了控制单元的外特性，其中指令的操作码是决定控制单元发出不同控制信号的关键。为了简化控制单元的逻辑，将存放在 IR 的 $n$ 位操作码经过一个译码电路产生 $2^n$ 个输出，这样，每对应一种操作码便有一个输出送至 CU。当然，若指令的操作码长度可变，指令译码线路将更复杂。
+
+控制单元的时钟输入实际上是一个脉冲序列，其频率即为机器的主频，它使 CU 能按一定的节拍（$T$）发出各种控制信号。节拍的宽度应满足数据信息通过数据总线从源到目的所需的时间。以时钟为计数脉冲，通过一个计数器，又称节拍发生器，便可产生一个与时钟周期等宽的节拍序列。如果将指令译码和节拍发生器从 CU 中分离出来，便可得简化的控制单元框图，如\TRRef{tang-p406-fig101}{图\,10.1} 所示。
+\begin{TRFigure}{tang-p406-fig101}{10.1}{带译码和节拍输入的控制单元框图}
+\begin{tikzpicture}[x=.84cm,y=.69cm,font=\scriptsize]
+\TRField{0}{0}{2.08}{1.78}{CU}
+\TRField{.19}{2.23}{1.69}{.48}{操作码译码}
+\TRField{.19}{3.27}{1.69}{.48}{IR}
+\draw[ar] (1.035,3.27)--(1.035,2.71)node[midway,right]{$n$ 位操作码};
+\foreach \x/\n in {.38/0,.70/1,1.77/{2^n-1}}
+ \draw[ar] (\x,2.23)--(\x,1.78)node[pos=.44,right,inner sep=.8pt]{$\n$};
+\node at (1.26,2.01){$\cdots$};
+\draw (-1.48,0) rectangle (-.73,1.78);
+\node[align=center,text width=.85em,inner sep=0pt] at (-1.105,.89){节拍发生器};
+\draw[ar] (-2.97,.88)--(-1.48,.88)node[midway,above,inner sep=1pt]{CLK}node[midway,below,inner sep=1pt]{（机器主频）};
+\foreach \y/\n in {.25/n,1.19/1,1.56/0}
+ \draw[ar] (-.73,\y)--(0,\y)node[midway,above,inner sep=.6pt]{$T_{\n}$};
+\node at (-.40,.69){$\vdots$};
+\draw[ar] (2.81,1.54)--(2.08,1.54);
+\draw[ar] (2.81,.25)--(2.08,.25);
+\node[right] at (2.60,.84){$\vdots$ 标志};
+\foreach \x/\n in {.37/0,.76/1,1.77/n}\draw[ar] (\x,0)--(\x,-.49)node[below,inner sep=.5pt]{$C_{\n}$};
+\node at (1.24,-.27){$\cdots$};
+\node[below] at (1.04,-.80){发至 CPU 内部及系统总线的控制信号};
+\end{tikzpicture}
+\end{TRFigure}

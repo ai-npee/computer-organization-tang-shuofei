@@ -1,0 +1,74 @@
+\Tleaf{090}
+\input{figures/memory/p090-timing}
+\begin{Tbody}{10.4}{16.4}
+\begin{Tfigure}{4.14}{tang-p090-fig4-14}{2114 RAM 矩阵结构示意图}
+\begin{tikzpicture}[x=.92mm,y=1.04mm,font=\small]
+\draw (0,11) rectangle (12,80) (0,35)--(12,35);
+\node[align=center] at (2.5,57){行\\地\\址\\译\\码\\器};
+\node[align=center] at (2.5,23){列\\地\\址\\译\\码\\器};
+\foreach \y/\i in {73/8,69.1/7,65.2/6,61.3/5,57.4/4,53.5/3,29/9,25.2/2,21.4/1,17.6/0}{
+ \draw[Ta] (-6.5,\y)--(0,\y);\node[left] at (-6.5,\y){\(A_\i\)};}
+\foreach \y/\s in {76/0,66.5/1,58.5/2,46.5/62,41.7/63}{
+ \draw (12,\y)--(100,\y);\node[left,inner sep=.8pt] at (11.8,\y){\s};}
+\node at (10.6,52.5){\(\vdots\)};
+\foreach \y/\s in {29/0,26.6/1,18.0/15}{
+ \draw (12,\y)--(100,\y);\node[left,inner sep=.8pt] at (11.8,\y){\s};}
+\node at (10.6,22.1){\(\vdots\)};
+\foreach \x/\r/\s in {26/0/1,43/16/2,60/32/3,77/48/4}{
+ \draw[Tb] (\x-5,78.4)--(\x+15,78.4);
+ \node[above,inner sep=.8pt] at (\x+5,78.4){第\ifcase\s\or 一\or 二\or 三\or 四\fi 组};
+ \node at (\x+8,72){\ldots};\node at (\x+8,38.45){\ldots};
+ \pgfmathtruncatemacro\endcol{\r+15}
+ \foreach \c/\v in {0/\r,5/{\ifnum\r=0 1\else{}\fi},14/\endcol}{
+  \ifnum\c=5\ifnum\r>0\relax\else
+    \draw (\x+\c,76)--(\x+\c,15); \draw[fill=white] (\x+\c-1.85,68.4) rectangle (\x+\c+1.85,74.5);
+    \draw[fill=white] (\x+\c-1.85,34.5) rectangle (\x+\c+1.85,40.6);
+    \node at (\x+\c,71.3){1};\node at (\x+\c,37.55){1};
+    \foreach \yy in {76,66.5,58.5,46.5,41.7,26.6}{\fill (\x+\c,\yy) circle (.47);}
+    \node at (\x+\c,52.5){\(\vdots\)};
+  \fi\else
+    \draw (\x+\c,76)--(\x+\c,15);
+    \draw[fill=white] (\x+\c-1.85,68.4) rectangle (\x+\c+1.85,74.5);
+    \draw[fill=white] (\x+\c-1.85,34.5) rectangle (\x+\c+1.85,40.6);
+    \node at (\x+\c,71.3){\v};\node at (\x+\c,37.55){\v};
+    \foreach \yy in {76,66.5,58.5,46.5,41.7}{\fill (\x+\c,\yy) circle (.47);}
+    \node at (\x+\c,52.5){\(\vdots\)};
+  \fi
+ }
+ \draw (\x,15)--(\x+13,15)--(\x+13,34.5);
+ \draw (\x+4.6,15)--(\x+4.6,13.7) (\x+7.4,15)--(\x+7.4,13.7);
+ \draw[fill=white] (\x+1.5,9.2) rectangle (\x+14,13.7);
+ \node[inner sep=0pt,font=\footnotesize] at (\x+7.75,11.45){读/写电路};
+ \draw[Tb] (\x+14,11.45)--(\x+18,11.45);\node[above right,inner sep=0pt,font=\footnotesize] at (\x+13,11.45){\(\mathrm{I/O}_{\s}\)};
+ \draw (\x+4.6,9.2)--(\x+4.6,5.6) (\x+7.4,9.2)--(\x+7.4,7.3);
+ \fill (\x+4.6,5.6) circle (.47); \fill (\x+7.4,7.3) circle (.47);
+}
+\draw (16,5.6)--(99,5.6) (16,7.3)--(99,7.3);
+\node[above,inner sep=.6pt] at (16,7.3){\(\overline{\mathrm{WE}}\)};
+\node[below,inner sep=.6pt] at (16,5.6){\(\overline{\mathrm{CS}}\)};
+\end{tikzpicture}
+\end{Tfigure}
+\vspace{5mm}
+\begin{Tfigure}{4.15}{tang-p090-fig4-15}{2114 RAM 的读周期时序}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\Twave{0}{7}{70}{91}{34}
+\draw (0,25)--(21,25)--(25,21)--(39,21)--(42.7,25)--(91,25);
+\draw (0,10.5)--(34.7,10.5)--(38.3,12.4)--(78.5,12.4)--(82.1,10.5)--(91,10.5)
+ (34.7,10.5)--(38.3,8.6)--(78.5,8.6)--(82.1,10.5);
+\Thatch{0}{21}{23.5}\Thatch{42.7}{91}{23.5}\Thatch{0}{34.7}{10.5}\Thatch{82.1}{91}{10.5}
+\foreach \x/\l/\h in {7/5/41,23/2/26,35/0/15,39.8/0/40,42/1/39,70/12/41,78.5/11/21.2,82.2/1/14}{\draw[thin] (\x,\l)--(\x,\h);}
+\node[above] at (7,41){地址有效};\node[above] at (70,41){地址失效};
+\foreach \y/\s in {34/A,23.5/{$\overline{\mathrm{CS}}$},10.5/{$D_{\rm OUT}$}}{\node[left] at (0,\y){\s};}
+\Tsignalscale{7}{70}{40}{\(t_{\rm RC}\)}{above}\Tsignalscale{7}{39.8}{37.15}{\(t_{\rm A}\)}{above}
+\Tsignalscale{23}{39.8}{17}{\(t_{\rm CO}\)}{above}\Tsignalscale{70}{78.5}{17.4}{\(t_{\rm OHA}\)}{above}
+\Tsignalscale{23}{35}{4.7}{\(t_{\rm CX}\)}{above}\Tsignalscale{42}{82.2}{4.7}{\(t_{\rm OTD}\)}{above}
+\draw[Ta] (50,27.2)--(42,27.2);\node[right] at (50,27.2){片选失效};
+\draw[Ta] (26,1.6)--(34.8,1.6);\node[left] at (26,1.6){数据有效};
+\draw[Ta] (48,1.6)--(40,1.6);\node[right] at (48,1.6){数据稳定};
+\node[below] at (87,8.2){高阻};
+\end{tikzpicture}
+\end{Tfigure}
+需注意一点，从片选失效到输出高阻需一段时间 \(t_{\rm OTD}\)，故地址失效后，数据线上的有效数据有一段维持时间 \(t_{\rm OHA}\)，以保证所读的数据可靠。
+\Ttopic{2）}{写周期时序}
+图 \Tref{tang-p091-fig4-16}{4.16} 是 2114 RAM 写周期时序。
+\end{Tbody}

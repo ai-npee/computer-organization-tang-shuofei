@@ -1,0 +1,75 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tangslice}[2026/12/19 Tang physical page semantic slice]
+\RequirePackage{booksemantic,geometry,fancyhdr,refcount}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,shapes.geometric,decorations.pathreplacing}
+\newcommand{\TRRunningOdd}{第\,7\,章\quad 指令系统}
+\newcommand{\TRRunningEven}{第\,3\,篇\quad 中央处理器}
+\setlength\parindent{2em}
+\setlength\parskip{0pt}
+\setlength\emergencystretch{1.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[CO]{\small\bfseries\TRRunningOdd}
+\fancyhead[CE]{\small\bfseries\TRRunningEven}
+\fancyhead[LE,RO]{\small\bfseries\thepage}
+\renewcommand\headrulewidth{.39pt}
+\newcommand{\TRLeaf}[2]{\clearpage\setcounter{page}{#2}\phantomsection\label{tang-p#1-leaf}}
+\newcommand{\TRRef}[2]{\IfRefUndefinedExpandable{#1}{#2}{\hyperref[#1]{#2}}}
+\newcommand{\TRUnit}[1]{\par\noindent\hspace{2em}\textbf{#1}\par\nointerlineskip}
+\newcommand{\TRHeading}[3]{\par\vspace{.75em}\phantomsection\label{#1}\pdfbookmark[#3]{#2}{#1-bookmark}\noindent{\sffamily\bfseries\large #2}\par\vspace{.55em}\nobreak}
+\newcommand{\TRChapter}[2]{\par\vspace{.6em}\phantomsection\label{#1}\pdfbookmark[0]{#2}{#1-bookmark}{\centering\sffamily\bfseries\LARGE #2\par}\vspace{.75em}}
+\newenvironment{TRFigure}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\phantomsection\label{#1}\def\TRCap{\textbf{图\,#2\quad #3}}}{\par\smallskip\small\TRCap\end{minipage}\par\smallskip}
+\newenvironment{TRTable}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\phantomsection\label{#1}{\small\bfseries 表\,#2\quad #3\par}\smallskip\small}{\end{minipage}\par\smallskip}
+\newenvironment{TRExample}[2]{\par\phantomsection\label{#1}\indent\textbf{例\,#2}\quad\ignorespaces}{\par}
+\newenvironment{TRItems}[1][1]{\begin{enumerate}[label=(\arabic*),leftmargin=0pt,itemindent=3.5em,labelsep=.5em,start=#1,nosep]}{\end{enumerate}}
+\newenvironment{TRCode}{\par\centering\begin{tabular}{@{}l l@{}}}{\end{tabular}\par}
+\newcommand{\TRCirc}[1]{\ifcase#1\or①\or②\or③\or④\or⑤\or⑥\or⑦\or⑧\fi}
+\tikzset{ar/.style={-{Stealth[length=3pt]},line width=.42pt},frame/.style={draw,minimum width=1.05cm,minimum height=.39cm,align=center,inner sep=2pt}}
+\newcommand{\TRField}[5]{\draw (#1,#2) rectangle ++(#3,#4) node[midway,align=center]{#5};}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\,{ }}
+\newcommand{\TRFormat}[1]{%
+ \par\begin{center}\begin{tikzpicture}[x=.224cm,y=.51cm,font=\small]
+ \xdef\TRFmtPos{0}
+ \foreach \ww/\name in {#1}{%
+  \TRField{\TRFmtPos}{0}{\ww}{.91}{\name}
+  \node[above] at (\TRFmtPos+.5*\ww,.91){\ww};
+  \pgfmathparse{\TRFmtPos+\ww}\xdef\TRFmtPos{\pgfmathresult}}
+ \end{tikzpicture}\end{center}\par}
+\newcommand{\TRTwoFormat}[2]{%
+ \par\begin{center}\begin{tikzpicture}[x=.224cm,y=.51cm,font=\small]
+ \xdef\TRFmtPos{0}
+ \foreach \ww/\name in {#1}{%
+  \TRField{\TRFmtPos}{.91}{\ww}{.91}{\name}
+  \node[above] at (\TRFmtPos+.5*\ww,1.82){\ww};
+  \pgfmathparse{\TRFmtPos+\ww}\xdef\TRFmtPos{\pgfmathresult}}
+ \TRField{0}{0}{\TRFmtPos}{.91}{#2}
+ \end{tikzpicture}\end{center}\par}
+\newcommand{\TRQ}[3]{\par\phantomsection\label{tang-p#1-q#2}\indent\textbf{#2}\quad #3\par}
+\newenvironment{TRTableCont}{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\small\renewcommand\arraystretch{1.12}}{\end{minipage}\par\smallskip}
+\newcommand{\TRCell}[1]{\begingroup\setlength\fboxsep{1pt}\fbox{\strut#1}\endgroup}
+\newenvironment{TRAsm}{\par\noindent\hspace{3em}\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}}{\end{tabular}\par}
+\newcommand{\TRPipeAxis}{%
+ \node[left] at (0,2.15){时间}; \draw[ar] (0,2.15)--(7,2.15) node[right]{$t$};
+ \node[left,align=center] at (0,1.02){时间\\单元};
+ \draw (0,1)--(14,1);
+ \foreach \x [evaluate=\x as \n using int(\x+1)] in {0,...,13}{
+  \draw (\x,1)--(\x,1.67); \node at (\x+.5,1.34){\n};}
+ \draw (14,1)--(14,1.67);
+ \foreach \x in {0,...,14}\draw[dashed] (\x,.68)--(\x,-8.58);}
+\newcommand{\TRPipeRow}[4]{%
+ \node[left] at (0,#1){指令\,#2};
+ \foreach[count=\j from 0] \n in {#4}{
+  \draw[ar] (#3+\j,#1-.29)--(#3+\j+1,#1-.29) node[midway,above,inner sep=.4pt]{\n};}}
+\newcommand{\TRExerciseDiagram}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering #1\end{minipage}\par\smallskip}
+\newcommand{\TRSmallAxis}[4]{%
+ \draw[ar] (0,0)--(#1,0) node[right,inner sep=1pt]{#2};
+ \draw[ar] (0,0)--(0,#3) node[above,inner sep=1pt]{#4};}
+\newcommand{\TRTimeTick}[2]{\draw (#1,0)--++(0,.18);\node[below,inner sep=1pt] at (#1,0){#2};}
+\newcommand{\TRRequestAt}[3][0]{%
+ \draw[ar] (#2,-.99)--(#2,-.54);
+ \node[below,inner sep=1pt,xshift=#1pt,align=center]at (#2,-1.02){#3};}
+\newcommand{\TRMicro}[1]{\ensuremath{\mathrm{#1}}}
+\newenvironment{TRMicroList}{\par\noindent\hspace{3.3em}\begin{tabular}{@{}p{11.0em}@{\hspace{1.18em}}p{.54\linewidth}@{}}}{\end{tabular}\par}
+\newenvironment{TRTickOps}{\par\noindent\hspace{3.6em}\begin{tabular}{@{}l@{\qquad}l@{}}}{\end{tabular}\par}
+\RequirePackage{multirow}
+\newenvironment{TRWideMicroList}{\par\noindent\hspace{3.3em}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{15.8em}@{\hspace{.65em}}>{\raggedright\arraybackslash}p{.48\linewidth}@{}}}{\end{tabular}\par}

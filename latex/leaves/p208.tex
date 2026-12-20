@@ -1,0 +1,49 @@
+\RecoveryTangPage{197}
+\noindent\begin{minipage}[b]{.469\linewidth}
+\begin{recoverytangfigure}{tang_f_5_39}{中断向量地址形成部件框图}
+\begin{tikzpicture}[x=.94cm,y=.81cm,font=\small,>=stealth]
+\draw[thick](0,.78)rectangle(2.49,2.19)node[midway,align=center]{中断向量地址\\形成部件};
+\draw[double,->,thick,double distance=1.65pt](1.26,2.19)--(1.26,3.24)node[midway,right]{中断向量};
+\draw[->](.25,.14)node[below]{$\mathrm{INTP}_1$}--(.25,.78);
+\draw[->](2.25,.14)node[below]{$\mathrm{INTP}_n$}--(2.25,.78);
+\node at(1.26,.44){$\cdots$};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}\hfill%
+\begin{minipage}[b]{.51\linewidth}
+\begin{recoverytangfigure}{tang_f_5_40}{通过向量地址寻找入口地址}
+\begin{tikzpicture}[x=.87cm,y=.75cm,font=\small]
+\draw[thick](2.58,0)rectangle(5.39,7.02);
+\node[above]at(3.98,7.02){主存};
+\foreach \y/\s in {0/$\vdots$,1.17/显示器服务程序,1.76/$\vdots$,3.02/打印机服务程序,3.62/$\vdots$,4.43/{JMP\quad400},5.03/{JMP\quad300},5.63/{JMP\quad200},6.24/$\vdots$}{
+\draw(2.58,\y)--(5.39,\y);\node at(3.98,\y+.26){\s};}
+\foreach \y/\s in {1.43/300,3.28/200,4.69/14H,5.29/13H,5.89/12H}{\node[left,inner sep=1pt]at(2.56,\y){\s};}
+\node[left]at(1.42,1.43){入口地址};\node[left]at(1.42,3.28){入口地址};
+\draw[decorate,decoration={brace}](1.83,4.60)--(1.83,6.00)node[midway,left=4pt]{向量地址};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}
+\begin{sourceprose}
+这里必须分清向量地址和中断服务程序的入口地址是两个不同的概念，\FigRef{tang_f_5_40}是通过向量地址寻找入口地址的一种方案。其中 12H、13H、14H 是向量地址，200、300 分别是打印机服务程序和显示器服务程序的入口地址。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[4.] \textbf{程序中断方式接口电路的基本组成}
+\end{sourcelist}
+\begin{sourceprose}
+综合\TangSrcRef{187}{5.3.2 节}对一般接口电路的分析以及上述对实现程序中断方式所需增设硬件的介绍，以输入设备为例，程序中断方式接口电路的基本组成如\TangExistingFigure{tang_f_5_41}{图 5.41}所示。
+\end{sourceprose}
+\begin{sourceexample}{5.2}{tang_ex_5_2}
+现有 3 个设备 A、B、C，它们的优先级按降序排列。此 3 个设备的向量地址分别是 001010、001011、001100。设计一个链式排队线路和产生 3 个向量地址的设备编码器。
+\end{sourceexample}
+\begin{sourcesolution}
+链式排队线路和设备编码器如\TangExistingFigure{tang_f_5_42}{图 5.42}所示。图中 $\mathrm{INTR}_i$（$i=\mathrm{A,B,C}$）为中断请求信号，有请求时 $\mathrm{INTR}_i=1$（即 $\overline{\mathrm{INTR}_i}=0$），$\mathrm{INTP}_i$（$i=\mathrm{A,B,C}$）为排队器输出，INTA 为中断响应信号。点画线框内为设备编码器。当中断响应信号 INTA 有效时，被选中的排队信号 $\mathrm{INTP}_i$ 通过设备编码器形成的向量地址可通过数据总线送至 CPU。
+\end{sourcesolution}
+\subsection{I/O 中断处理过程}\label{tang_s_5_5_4}
+\begin{sourcelist}[\arabic*.]
+\item \textbf{CPU 响应中断的条件和时间}
+\end{sourcelist}
+\begin{sourceprose}
+CPU 响应 I/O 设备提出中断请求的条件是必须满足 CPU 中的允许中断触发器 EINT 为“1”。该触发器可用开中断指令置位（称为开中断）；也可用关中断指令或硬件自动使其复位（称为关中断）。
+
+由\FigRef{tang_f_5_37}分析可知，I/O 设备准备就绪的时间（即 $\mathrm D=1$）是随机的，而 CPU 是在统一的时刻
+\end{sourceprose}

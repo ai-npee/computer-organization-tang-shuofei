@@ -1,0 +1,49 @@
+\TangLeaf{281}
+\begingroup\fontsize{10.35bp}{14bp}\selectfont
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\TangHeading{1.}{tang-p281-exponent-equalization}{对阶}
+\begin{tangpara}
+对阶的目的是使两操作数的小数点位置对齐，即使两数的阶码相等。为此，首先要求出阶差，再按小阶向大阶看齐的原则，使阶小的尾数向右移位，每右移一位，阶码加 1，直到两数的阶码相等为止。右移的次数正好等于阶差。尾数右移时可能会发生数码丢失，影响精度。
+\end{tangpara}
+\begin{tangpara}例如，两浮点数 $x=0.1101\times2^{01}$，$y=(-0.1010)\times2^{11}$，求 $x+y$。\end{tangpara}
+\begin{tangpara}首先写出 $x$、$y$ 在计算机中的补码表示。\end{tangpara}
+\TangMathPref{$\TB{x}=00,01;\,00.1101$，$\TB{y}=00,11;\,11.0110$}
+\begin{tangpara}在进行加法前，必须先对阶，故先求阶差：\end{tangpara}
+\[\TB{\Delta_j}=\TB{j_x}-\TB{j_y}=00,01+11,01=11,10\]
+\begin{tangcontinue}
+即 $\Delta_j=-2$，表示 $x$ 的阶码比 $y$ 的阶码小，再按小阶向大阶看齐的原则，将 $x$ 的尾数右移两位，其阶码加 2，
+\end{tangcontinue}
+\noindent 得\hfill$\TB{x}'=00,11;\,00.0011$\hfill\strut\par
+\begin{tangcontinue}此时，$\Delta_j=0$，表示对阶完毕。\end{tangcontinue}
+\TangHeading{2.}{tang-p281-mantissa-sum}{尾数求和}
+\begin{tangpara}将对阶后的两个尾数按定点加（减）运算规则进行运算。\end{tangpara}
+\begin{tangpara}如上例中的两数对阶后得\end{tangpara}
+\[
+\begin{aligned}
+\TB{x}'&=00,11;\,00.0011\\
+\TB{y}&=00,11;\,11.0110
+\end{aligned}
+\]
+\begin{tangcontinue}则 $\TB{S_x+S_y}$ 为\end{tangcontinue}
+\[
+\begin{array}{r@{\qquad}l}
+00.0011&\TB{S_x}'\\
++11.0110&\TB{S_y}\\\cline{1-1}
+11.1001&\TB{S_x+S_y}'
+\end{array}
+\]
+\noindent 即\hfill$\TB{x+y}=00,11;\,11.1001$\hfill\strut\par
+\TangHeading{3.}{tang-p281-normalization}{规格化}
+\begin{tangpara}由 \TangLink{tang-p240-subsec-6-2-2}{6.2.2 节}可知，当基值 $r=2$ 时，尾数 $S$ 的规格化形式为\end{tangpara}
+\begin{equation}\tag{6.19}\label{tang-p281-eq-6-19}\frac12\leq |S|<1\end{equation}
+\begin{tangcontinue}如果采用双符号位的补码，则\par 当 $S>0$ 时，其补码规格化形式为\end{tangcontinue}
+\begin{equation}\tag{6.20}\label{tang-p281-eq-6-20}\TB{S}=00.1\times\times\cdots\times\end{equation}
+\begin{tangcontinue}当 $S<0$ 时，其补码规格化形式为\end{tangcontinue}
+\begin{equation}\tag{6.21}\label{tang-p281-eq-6-21}\TB{S}=11.0\times\times\cdots\times\end{equation}
+\begin{tangpara}
+可见，当尾数的最高数值位与符号位不同时，即为规格化形式，但对 $S<0$ 时，有两种情况需特殊处理。
+\end{tangpara}
+\begin{tangcircled}
+\item $S=-\dfrac12$，则 $\TB{S}=11.100\cdots0$。此时对于真值 $-\dfrac12$ 而言，它满足式 \TangLink{tang-p281-eq-6-19}{(6.19)}，对于补码
+\end{tangcircled}
+\endgroup

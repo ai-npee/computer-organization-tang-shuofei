@@ -1,0 +1,48 @@
+\TangLeaf{237}
+\begin{tangpara}
+由此可得出一个结论：由于“零”在补码中只有一种表示形式，故补码比原码和反码可以多表示一个负数。
+\end{tangpara}
+\begin{sourceexample}{6.2}{tang-p237-example-6-2}
+已知 $\TB{y}$，求 $\TB{-y}$。
+\end{sourceexample}
+\begin{tangwork}{解：}设 $\TB{y}=y_0.y_1y_2\cdots y_n$。\end{tangwork}
+\begin{align}
+&\text{第一种情况}\qquad &\TB{y}&=0.y_1y_2\cdots y_n \tag{6.4}\label{tang-p237-eq-6-4}\\
+&\text{所以}&y&=0.y_1y_2\cdots y_n \notag\\
+&\text{故}&-y&=-0.y_1y_2\cdots y_n\notag\\
+&\text{则}&\TB{-y}&=1.\overline{y}_1\,\overline{y}_2\cdots\overline{y}_n+2^{-n}\tag{6.5}\label{tang-p237-eq-6-5}
+\end{align}
+\begin{tangpara}
+比较式（\TangLink{tang-p237-eq-6-4}{6.4}）和式（\TangLink{tang-p237-eq-6-5}{6.5}），发现由 $\TB{y}$ 连同符号位在内每位取反，末位加 1，即可得 $\TB{-y}$。
+\end{tangpara}
+\begin{align}
+&\text{第二种情况}\qquad&\TB{y}&=1.y_1y_2\cdots y_n \tag{6.6}\label{tang-p237-eq-6-6}\\
+&\text{所以}&\TR{y}&=1.\overline{y}_1\,\overline{y}_2\cdots\overline{y}_n+2^{-n}\notag\\
+&\text{得}&y&=-(0.\overline{y}_1\,\overline{y}_2\cdots\overline{y}_n+2^{-n})\notag\\
+&\text{故}&-y&=0.\overline{y}_1\,\overline{y}_2\cdots\overline{y}_n+2^{-n}\notag\\
+&\text{则}&\TB{-y}&=0.\overline{y}_1\,\overline{y}_2\cdots\overline{y}_n+2^{-n}\tag{6.7}\label{tang-p237-eq-6-7}
+\end{align}
+\begin{tangpara}
+比较式（\TangLink{tang-p237-eq-6-6}{6.6}）、式（\TangLink{tang-p237-eq-6-7}{6.7}），发现由 $\TB{y}$ 连同符号位在内每位取反，末位加 1，即可得 $\TB{-y}$。
+\end{tangpara}
+\begin{tangpara}
+可见，不论真值是正（第一种情况）或负（第二种情况），由 $\TB{y}$ 求 $\TB{-y}$ 都是采用“连同符号位在内，每位取反，末位加 1”的规则。这一结论在补码减法运算时将经常用到（详见 \TangLink{tang-p245-sec-6-3}{6.3 节}有关内容）。
+\end{tangpara}
+\begin{tangpara}
+有符号数在计算机中除了用原码、补码和反码表示外，在一些通用计算机中还用另一种机器数——移码——表示，由于一些突出的优点，目前它已被广泛采用。
+\end{tangpara}
+\TangHeading{5.}{tang-p237-biased-code}{移码表示法}
+\begin{tangpara}
+当真值用补码表示时，由于符号位和数值部分一起编码，与习惯上的表示法不同，因此人们很难从补码的形式上直接判断其真值的大小，例如：
+\end{tangpara}
+\begin{tangpara}十进制数 $x=21$，对应的二进制数为 $+10101$，则 $\TB{x}=0,10101$\end{tangpara}
+\begin{tangpara}十进制数 $x=-21$，对应的二进制数为 $-10101$，则 $\TB{x}=1,01011$\end{tangpara}
+\begin{tangpara}十进制数 $x=31$，对应的二进制数为 $+11111$，则 $\TB{x}=0,11111$\end{tangpara}
+\begin{tangpara}十进制数 $x=-31$，对应的二进制数为 $-11111$，则 $\TB{x}=1,00001$\end{tangpara}
+\begin{tangpara}
+上述补码表示中“,”在计算机内部是不存在的，因此，从代码形式看，符号位也是一位二进制数。按这 6 位二进制代码比较大小的话，会得出 $101011>010101,100001>011111$，其实恰恰相反。
+\end{tangpara}
+\begin{tangpara}如果对每个真值加上一个 $2^n$（$n$ 为整数的位数），情况就发生了变化。例如：\end{tangpara}
+\begin{tangpara}$x=10101$ 加上 $2^5$ 可得 $10101+100000=110101$\end{tangpara}
+\begin{tangpara}$x=-10101$ 加上 $2^5$ 可得 $-10101+100000=001011$\end{tangpara}
+\begin{tangpara}$x=11111$ 加上 $2^5$ 可得 $11111+100000=111111$\end{tangpara}

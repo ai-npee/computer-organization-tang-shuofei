@@ -1,0 +1,47 @@
+\TangLeaf{244}
+\begin{tangcontinue}全零表示有利于简化机器中判“0”电路。\end{tangcontinue}
+\TangHeading{\large 6.2.5}{tang-p244-subsec-6-2-5}{\large IEEE 754 标准}
+\begin{tangpara}现代计算机中，浮点数一般采用 IEEE 制定的国际标准，这种标准形式如下：\end{tangpara}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\draw (0,0) rectangle (5.57,.56);
+\draw (.59,0)--(.59,.56) (2.80,0)--(2.80,.56);
+\node at (.29,.28){$S$};
+\node at (1.70,.28){阶码（含阶符）};
+\node at (4.18,.28){尾\qquad 数};
+\draw[->] (.29,-.61) node[below]{数符}--(.29,-.02);
+\draw[->] (2.80,-.61) node[below]{小数点位置}--(2.80,-.02);
+\end{tikzpicture}
+\end{center}
+\begin{tangpara}按 IEEE 标准，常用的浮点数有三种：\end{tangpara}
+\begin{center}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{lcccc}
+&符号位 $S$&阶码&尾数&总位数\\
+短实数&1&8&23&32\\
+长实数&1&11&52&64\\
+临时实数&1&15&64&80
+\end{tabular}
+\end{center}
+\begin{tangcontinue}
+其中，$S$ 为数符，它表示浮点数的正负，但与其有效位（尾数）是分开的。阶码用移码表示，阶码的真值都被加上一个常数（偏移量），如短实数、长实数和临时实数的偏移量用十六进制数表示分别为 7FH、3FFH 和 3FFFH（见\TangLink{tang-p304-base-correspondence}{附录 6A.1}）。尾数部分通常都是规格化表示，即非“0”的有效位最高位总是“1”，但在 IEEE 标准中，有效位呈如下形式。
+\end{tangcontinue}
+\[
+1_{\blacktriangle}\mathrm{ffff}\cdots\mathrm{fff}
+\]
+\begin{tangcontinue}
+其中 $\blacktriangle$ 表示假想的二进制小数点。在实际表示中，对短实数和长实数，这个整数位的 1 省略，称隐藏位；对于临时实数不采用隐藏位方案，\TangLink{tang-p244-table-6-3}{表 6.3} 列出了十进制数 178.125 的实数表示。
+\end{tangcontinue}
+\begin{tanggrid}{表\,6.3}{tang-p244-table-6-3}{实数 178.125 的几种不同表示}
+\renewcommand{\arraystretch}{1.28}
+\noindent\begin{tabularx}{\linewidth}{c|c|c|>{\centering\arraybackslash}X}
+\hline
+实数表示 & \multicolumn{3}{c}{数\qquad 值}\\\hline
+原始十进制数 & \multicolumn{3}{c}{$178.125$}\\\hline
+二进制数 & \multicolumn{3}{c}{$10110010.001$}\\\hline
+二进制浮点表示 & \multicolumn{3}{c}{$1.0110010001\times2^{111}$}\\\hline
+\multirow{3}{*}{短实数表示}&符号&偏移的阶码&有效值\\\cline{2-4}
+&\multirow{2}{*}{0}&$00000111+01111111$&$01100100010000000000000$\\
+&&$=10000110$&$\uparrow1_{\blacktriangle}$（隐含的）\\\hline
+\end{tabularx}
+\end{tanggrid}

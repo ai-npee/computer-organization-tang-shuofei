@@ -1,0 +1,45 @@
+\TangLeaf{234}
+\begin{tangpara}当 $x=-1101$ 时，\end{tangpara}
+\TangMathPref{$\TB{x}=2^{n+1}+x=100000-1101=1\underset{\uparrow}{,}0011$\quad 用逗号将符号位和数值部分隔开}
+\begin{tangpara}小数补码的定义为\end{tangpara}
+\[
+\TB{x}=\begin{cases}x & 1>x\geqslant0,\\ 2+x & 0>x\geqslant-1\quad(\bmod 2)\end{cases}
+\]
+\begin{tangcontinue}式中，$x$ 为真值。\end{tangcontinue}
+\begin{tangpara}例如：\end{tangpara}
+\begin{tangpara}当 $x=0.1001$ 时，\end{tangpara}
+\[
+\TB{x}=0.1001
+\]
+\begin{tangpara}当 $x=-0.0110$ 时，\end{tangpara}
+\[
+\TB{x}=2+x=10.0000-0.0110=1.1010
+\]
+\begin{tangpara}当 $x=0$ 时，\end{tangpara}
+\[
+\begin{aligned}\TB{+0.0000}&=0.0000\\
+\TB{-0.0000}&=2+(-0.0000)=10.0000-0.0000=0.0000\end{aligned}
+\]
+\begin{tangpara}显然 $\TB{+0}=\TB{-0}=0.0000$，即补码中的“零”只有一种表示形式。\end{tangpara}
+\begin{tangpara}
+对于小数，若 $x=-1$，则根据小数补码定义，有 $\TB{x}=2+x=10.0000-1.0000=1.0000$。可见，$-1$ 本不属于小数范围，但却有 $\TB{-1}$ 存在（其实在小数补码定义中已指明），这是由于补码中的零只有一种表示形式，故它比原码能多表示一个“$-1$”。此外，根据补码定义，已知补码还可以求真值，例如：
+\end{tangpara}
+\begin{tangpara}若 $\TB{x}=1.0101$\end{tangpara}
+\begin{tangcontinue}则\qquad $x=\TB{x}-2=1.0101-10.0000=-0.1011$\end{tangcontinue}
+\begin{tangpara}若 $\TB{x}=1,1110$\end{tangpara}
+\begin{tangcontinue}则\qquad $x=\TB{x}-2^{4+1}=1,1110-100000=-0010$\end{tangcontinue}
+\begin{tangpara}若 $\TB{x}=0.1101$\end{tangpara}
+\begin{tangcontinue}则\qquad $x=\TB{x}=0.1101$\end{tangcontinue}
+\begin{tangpara}同理，当模数为 4 时，形成了双符号位的补码。如 $x=-0.1001$，对 $(\bmod 2^2)$ 而言\end{tangpara}
+\[
+\TB{x}=2^2+x=100.0000-0.1001=11.0111
+\]
+\begin{tangpara}
+这种双符号位的补码又称为变形补码，它在阶码运算和溢出判断中有其特殊作用，后面有关章节中将详细介绍。
+\end{tangpara}
+\begin{tangpara}
+由上述讨论可知，引入补码的概念是为了消除减法运算，但是根据补码的定义，在形成补码的过程中又出现了减法。例如：
+\end{tangpara}
+\begin{equation}\tag{6.1}\label{tang-p234-eq-6-1}
+\begin{aligned}x&=-1011\\\TB{x}&=2^{4+1}+x=100000-1011=1,0101\end{aligned}
+\end{equation}

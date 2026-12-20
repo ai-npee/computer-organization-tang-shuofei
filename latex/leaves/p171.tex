@@ -1,0 +1,34 @@
+\RecoveryTangPage{160}
+\begin{recoverytangfigure}{tang_f_5_5}{具有通道的 I/O 系统}
+\begin{tikzpicture}[x=.86cm,y=.70cm,>=Latex,font=\small,b/.style={draw,minimum width=1.75cm,minimum height=.54cm,align=center,inner sep=2pt}]
+\node[b](m)at(2.59,0){主存};\node[b](c)at(2.59,-1.22){存控};\draw(m)--(c);
+\foreach \x/\i in {-1.44/1,1.25/2,3.94/3,6.63/4}{
+\node[b](p\i)at(\x,-2.94){处理机 \i\\（或通道 \i）};\draw[<->](c.south)--(p\i.north);}
+\node[b](t0)at(-4.12,-4.66){磁带控制器};\node[b](t1)at(-1.44,-4.66){磁带控制器};
+\node[b](q)at(1.25,-5.1){打印机和\\卡片阅读机\\的控制器};\node[b](d)at(3.94,-4.66){磁盘控制器};
+\draw[<->](p1.south)--(t1.north);\draw[<->](p2.south)--(q.north);\draw[<->](p3.south)--(d.north);\draw[<->](p4.south)--(6.63,-4.17);
+\draw[<->] (t0.north) to[out=18,in=160](t1.north);
+\foreach \x/\i in {-4.12/0,-1.44/1}{
+\draw[->](\x-.87,-5.37)--(t\i.south west); \draw(\x-.87,-5.37)--(\x-.87,-8.31) (\x-.87,-9.03)--(\x-.87,-10.04); \node at(\x-.87,-8.53){\Large$\vdots$};
+\foreach \y/\k in {-6.9/1,-7.93/2,-10.04/n}{\node[b,minimum width=1.3cm](t\i d\k)at(\x+.29,\y){磁带机 $\k$};\draw[->](\x-.87,\y)--(t\i d\k.west);}
+}
+\draw[->](.38,-6.22)--(q.south west);\draw(.38,-6.22)--(.38,-8.34) (.38,-9.03)--(.38,-10.04);\node at(.38,-8.55){\Large$\vdots$};
+\foreach \y/\i in {-6.9/1,-7.93/2}{\node[b](o\i)at(1.89,\y){行式打印机 \i};\draw[->](.38,\y)--(o\i.west);}
+\node[b](r)at(1.89,-10.04){卡片阅读机};\draw[->](.38,-10.04)--(r.west);
+\draw[->](3.24,-6.22)--(d.south west);\draw(3.24,-6.22)--(3.24,-8.34) (3.24,-9.03)--(3.24,-10.04);\node at(3.24,-8.55){\Large$\vdots$};
+\foreach \y in {-7.59,-7.93,-8.27}{\draw[->](3.24,\y)--(3.83,\y);}
+\draw[decorate,decoration={brace,amplitude=2pt}](3.87,-7.54)--(3.87,-8.32);\node[right]at(3.94,-7.92){去磁盘};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\subsection{I/O 设备与主机的联系方式}
+\begin{sourceprose}
+I/O 设备与主机交换信息和 CPU 与主存交换信息相比，有许多不同点。例如，CPU 如何对 I/O 设备编址；如何寻找 I/O 设备号；信息传送是逐位串行还是多位并行；I/O 设备与主机以什么方式进行联络，使它们彼此都知道对方处于何种状态；I/O 设备与主机是怎么连接的，等等。这一系列问题统称为 I/O 设备与主机的联系方式。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item \textbf{I/O 设备编址方式}
+\end{sourcelist}
+\begin{sourceprose}
+通常将 I/O 设备码看做地址码，对 I/O 地址码的编址可采用两种方式：统一编址或不统一编址。统一编址就是将 I/O 地址看做是存储器地址的一部分。例如，在 64 K 地址的存储空间中，划出 8 K 地址作为 I/O 设备的地址，凡是在这 8 K 地址范围内的访问，就是对 I/O 设备的访问，所用的指令与访存指令相似。不统一编址就是指 I/O 地址和存储器地址是分开的，所有对 I/O 设备的访问必须有专用的 I/O 指令。显然统一编址占用了存储空间，减少了主存容量，但无须专用的 I/O 指令。不统一编址由于不占用主存空间，故不影响主存容量，但需设 I/O 专用指令。因此，设计机器时，需根据实际情况权衡考虑选取何种编址方式。
+
+当设备通过接口与主机相连时，CPU 可以通过接口地址来访问 I/O 设备。
+\end{sourceprose}

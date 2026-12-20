@@ -1,0 +1,60 @@
+\RecoveryTangPage{181}
+\begin{sourceprose}
+\noindent 留有残余的碳粉，故先要除去鼓面上的电荷，经清扫系统将残余碳粉全部清除，然后重复上述充电、曝光、显形、转印、定影等一系列过程。
+
+激光打印机可以使用普通纸张打印，输出速度高，一般可达 10\,000 行/分（高速的可达 70\,000 行/分），印字质量好，普通激光打印机的印字分辨率可达 300 dpi（每英寸 300 个点）或 400 dpi。字体字形可任意选择，还可打印图形、图像、表格、各种字母、数字和汉字等字符。
+
+激光打印机是非击打式硬拷贝输出设备，是逐页输出的，故又有“页式输出设备”之称。普通击打式打印机是逐字或逐行输出的。页式输出设备的速度以每分钟输出的页数（Pages Per Minute，PPM）来描述。高速激光打印机的速度在 100 ppm 以上，中速为 30～60 ppm，它们主要用于大型计算机系统。低速激光打印机的速度为 10～20 ppm 或 10 ppm 以下，主要用于办公室自动化系统和文字编辑系统。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(4)] \textbf{喷墨打印机}
+\end{sourcelist}
+\begin{sourceprose}
+喷墨打印机是串行非击打式打印机，印字原理是将墨水喷射到普通打印纸上。若采用红、绿、蓝三色喷墨头，便可实现彩色打印。随着喷墨打印技术的不断提高，使其输出效果接近于激光打印机，而价格又与点阵针式打印机相当，因此，也得到广泛应用。
+
+\FigRef{tang_f_5_25}（a）是一种电荷控制式喷墨打印机的原理框图，主要由喷头、充电电极、墨水供应、过滤回收系统及相应的控制电路组成。
+
+喷墨头后部的压电陶瓷受振荡脉冲激励，使喷墨头喷出具有一定速度的一串不连续、不带电的墨水滴。墨水滴通过充电电极时被充上电荷，其电荷量的大小由字符发生器控制。字符发生器可将字符编码转换成字符点阵信息。由于各点的位置不同，充电电极所加的电压也不同，电压越高，充电电荷越多，墨滴经偏转电极后偏移的距离也越大，最后墨滴落在印字纸上。图中只有一对垂直方向的偏转电极，因此墨滴只能在垂直方向偏移。若垂直线段上某处不需喷点（对应字符在此处无点阵信息），则相应墨滴不充电，在偏转电场中不发生偏转，而射入回收器中。横
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_25}{电荷控制式喷墨打印机原理框图}
+\begin{tikzpicture}[x=.76cm,y=.73cm,font=\small,>=stealth,b/.style={draw,thick,align=center,inner sep=3pt}]
+\node[b](o)at(.60,2.92){振荡\\发生器};
+\draw[thick](1.72,2.45)rectangle(3.28,3.42);\path[pattern=north east lines](1.72,2.45)rectangle(3.28,3.42);
+\fill(1.82,2.66)--(3.32,2.86)--(3.32,3.05)--(1.82,3.23)--cycle;
+\draw(1.81,3.33)--(1.38,4.04)node[above left,inner sep=0]{压电陶瓷};
+\draw(2.01,3.41)--(2.31,4.04)node[above,inner sep=0]{喷墨头};
+\draw(4.12,3.19)--(3.74,3.98)node[above,inner sep=0]{充电电极};
+\draw[thick](4.06,3.24)--(4.91,3.24) (4.06,2.66)--(4.91,2.66);
+\draw[thick](5.06,3.76)--(6.67,3.76) (5.06,2.74)--(6.67,2.74);
+\draw(5.74,3.77)--(5.39,4.50)node[above,inner sep=0]{偏转电极};
+\draw(6.11,3.76)--(6.11,4.50)--(6.44,4.50)--(6.44,4.28);
+\draw(6.31,4.28)--(6.59,4.28) (6.35,4.20)--(6.54,4.20) (6.40,4.12)--(6.49,4.12);
+\foreach \i in {0,...,14}{\ifnum\i=2 \draw[fill=white]({3.34+.29*\i},2.98)circle(2.25pt);\else\fill({3.34+.29*\i},2.98)circle(2.25pt);\fi}
+\foreach \i in {0,...,7}{\fill({5.82+.28*\i},{3.24+.18*\i})circle(2pt);}
+\draw[thick](8.04,2.41)--(8.04,5.04);\draw(8.04,4.06)--(8.38,4.32)node[right]{纸};
+\draw[thick](7.45,2.43)rectangle(7.84,2.88);\node[right,align=center,inner sep=0]at(8.10,2.90){回\\收\\器};
+\node[b](p)at(1.90,1.64){墨水泵};\node[b](t)at(1.90,.13){墨水槽};
+\node[b](g)at(4.49,1.14){字符\\发生器};\node[b](v)at(6.00,2.01){高压电源};
+\node[b](c)at(7.67,1.18){收集槽};\node[b](f)at(5.39,.13){过滤器};
+\draw[->](t.north)--(p.south);\draw[->](p.north)--(1.90,2.45);
+\draw(g.north)--(4.49,2.66);\draw(v.north)--(6.00,2.74);
+\draw[->](7.67,2.43)--(c.north);\draw[->](c.south)--(7.67,.13)--(f.east);\draw[->](f.west)--(t.east);
+\node at(4.07,-.87){(a) 印刷原理};
+\begin{scope}[shift={(10.50,-.07)}]
+\draw[->](0,0)--(4.44,0)node[midway,below]{喷墨头移动方向};
+\draw[->](0,0)--(0,5.11);
+\node[left,align=center]at(-.39,2.62){墨\\滴\\偏\\转\\方\\向};
+\foreach \i in {0,...,7}{\pgfmathsetmacro\yy{.45+.58*\i}\draw(-.07,\yy)--(.07,\yy)node[left=2pt]{\i};}
+\foreach \i in {1,...,7}{
+\pgfmathsetmacro\xx{.75+.085*\i}\pgfmathsetmacro\yy{.45+.58*\i}
+\draw(\xx,\yy)circle(.255) ({\xx+2.23},\yy)circle(.255);
+\node[left,inner sep=0]at(\xx-.25,\yy){\i};
+\pgfmathtruncatemacro\v{28+\i}\node[right,inner sep=0]at(\xx+2.50,\yy){\v};}
+\foreach \x/\j in {1.63/11,2.17/18,2.71/25}{\draw(\x,2.77)circle(.255);\node[above]at(\x,3.03){\j};}
+\draw[thin](.83,1.03)--(1.31,4.51)--(1.47,1.10)--(1.90,4.61)--(2.02,1.13)--(2.43,4.65)--(2.54,1.13)--(2.97,4.66)--(3.02,1.03)--(3.57,4.51);
+\draw[dashed](.84,1.03)--(.87,.44);\draw(.87,.44)circle(.255);
+\node[right,align=center]at(1.12,.43){不带电墨滴\\射入回收器中};
+\node at(2.13,-.91){(b) 字符形成过程};
+\end{scope}
+\end{tikzpicture}
+\end{recoverytangfigure}

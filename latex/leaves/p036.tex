@@ -1,0 +1,20 @@
+\tangleaf{036}{25}
+\begin{tangcontinuation}
+设计复杂度大幅增加，正确性验证变得越来越困难。人们开始寻找新的体系结构来适应新的市场和不断变化的应用需要。
+\end{tangcontinuation}
+\begin{tangparagraphs}
+从20世纪微处理器的发展来看，几乎每3年处理器的性能就能提高4～5倍，但是计算机中一些其他部件性能的提高速度达不到这个水平。因此，必须不断调整计算机的组成和结构，以弥补不同部件性能的不匹配问题。影响它们之间不匹配的主要因素是处理器与主存之间的接口和处理器与外设之间的接口。
+
+处理器与主存之间的接口是整个计算机最重要的通路，因为它要负责在主存与处理器之间传送指令和数据，如果主存或主存与处理器之间的传送跟不上处理器的要求，就会使处理器处于等待的状态。为此，可加宽数据总线的宽度，在主存和处理器之间设置高速缓冲存储器（Cache）并发展成片内Cache和分级Cache，采用高速总线和分层总线来缓冲和分流数据，从而提高处理器和存储器之间的连接带宽。
+
+处理器和外设之间也存在大量的数据传输要求，可通过各种缓冲机制、加上高速互连总线以及更精致的总线结构来解决它们之间传输速率的不匹配问题。
+
+因此，计算机的设计者们必须不断平衡处理器、主存、I/O设备和互连结构之间的数据吞吐率和数据处理的需要，使计算机的性能越来越好。
+
+从21世纪初来看，当前通用微处理器的发展重点将在以下几方面。
+\end{tangparagraphs}
+\begin{sourcelist}[\protect\tangEarlyCirc{\arabic*}]
+\item 进一步提高复杂度来提高处理器性能。这种方法沿袭传统的指令级并行方法加速单线程应用，组织更宽的超标量，采用更多的功能部件、多级Cache和激进的数据、控制以及指令轨迹预测，达到使用尽可能多的指令级并行（Instruction-Level Parallelism，ILP）。例如，先进超标量处理器（Advanced Superscalar Processor）、超前瞻处理器（Superspeculative Processor）、多标量处理器（Multiscalar Processor）、数据标量处理器（Datascalar Processor）和踪迹处理器（Trace Processor）等。
+\item 通过线程/进程级并行性的开发提高处理器的性能，即通过开发线程级并行性（Thread-Level Parallelism，TLP）或进程级并行性（Process-Level Parallelism，PLP）来提高性能，简化硬件设计。例如，多处理器（Multiprocessor）、单芯片处理器CMP（On-chip Multiprocessor）、多线程处理器（Multi-Threaded Processor）以及同时多线程处理器（Simultaneous Multi-Threading Processor）、动态多线程处理器（Dynamic-Multithreaded Processor）和多路径多线程处理器（Threaded Multipath Processor）等。
+\item 将存储器集成到处理器芯片内来提高处理器性能。采用ILP、TLP、PLP能大大提高处理器内部指令执行的并行度，而指令和数据的供应是充分发挥这些技术的关键问题。传统上以处理器为中心的设计思想导致处理器把大量的复杂性花在解决访存延迟的问题上。然而处理器和存储器性能的差距仍在以每年50\%的速度增大，使得访存速度将成为未来提高处理器性能的主要瓶颈。基于此，PIM（Processor In Memory）技术提出将处理器和存储器集成在同一个芯片上，这样可使访存延时减少5～10倍以上，存储器带宽可增加50～100倍以上。大多数情况下，整个应用在运行期间都可放到片上存储器里。将存储器集成到处理器芯片上后，原来用于增加处理
+\end{sourcelist}

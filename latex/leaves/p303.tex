@@ -1,0 +1,47 @@
+\TangLeaf{303}
+\begin{tangpara}（3）详细画出最低位全加器的输入电路。\end{tangpara}
+\begin{tangpara}（4）描述 Booth 算法重复加和移位的过程。\end{tangpara}
+\begin{tangexercise}{6.24}{tang-p303-ex-6-24}
+画出实现补码加减交替法的运算器框图。要求如下：\par
+（1）寄存器和全加器均用方框表示，指出寄存器和全加器的位数。\par
+（2）说明加和移位的次数。\par
+（3）详细画出第 5 位（设 $n$ 为最低位）全加器的输入电路。\par
+（4）画出上商的输入电路。\par
+（5）描述商符的形成过程。
+\end{tangexercise}
+\begin{tangexercise}{6.25}{tang-p303-ex-6-25}
+对于尾数为 40 位的浮点数（不包括符号位在内），若采用不同的机器数表示，试问当尾数左规或右规时，最多移位次数各为多少？
+\end{tangexercise}
+\begin{tangexercise}{6.26}{tang-p303-ex-6-26}
+按机器补码浮点运算步骤计算 $\TB{x\pm y}$。\par
+（1）$x=2^{-011}\times0.101100$，$y=2^{-010}\times(-0.011100)$。\par
+（2）$x=2^{-011}\times(-0.100010)$，$y=2^{-010}\times(-0.011111)$。\par
+（3）$x=2^{101}\times(-0.100101)$，$y=2^{100}\times(-0.001111)$。
+\end{tangexercise}
+\begin{tangexercise}{6.27}{tang-p303-ex-6-27}
+假设阶码取 3 位，尾数取 6 位（均不包括符号位），计算下列各题。\par
+（1）$\left[2^5\times\dfrac{11}{16}\right]+\left[2^4\times\left(-\dfrac9{16}\right)\right]$。\par
+（2）$\left[2^{-3}\times\dfrac{13}{16}\right]-\left[2^{-4}\times\left(-\dfrac58\right)\right]$。\par
+（3）$\left[2^3\times\dfrac{13}{16}\right]\times\left[2^4\times\left(-\dfrac9{16}\right)\right]$。\par
+（4）$\left[2^6\times\left(-\dfrac{11}{16}\right)\right]\div\left[2^3\times\left(-\dfrac{15}{16}\right)\right]$。\par
+（5）$[2^3\times(-1)]\times\left[2^{-2}\times\dfrac{57}{64}\right]$。\par
+（6）$[2^{-6}\times(-1)]\div\left[2^7\times\left(-\dfrac12\right)\right]$。\par
+（7）$3.3125+6.125$。\par
+（8）$14.75-2.4375$。
+\end{tangexercise}
+\begin{tangexercise}{6.28}{tang-p303-ex-6-28}
+如何判断定点和浮点补码加减运算结果是否溢出，如何判断原码和补码定点除法运算结果是否溢出？
+\end{tangexercise}
+\begin{tangexercise}{6.29}{tang-p303-ex-6-29}
+设浮点数阶码取 3 位，尾数取 6 位（均不包括符号位），要求阶码用移码运算，尾数用补码运算，计算 $x\cdot y$，且结果保留 1 倍字长。\par
+（1）$x=2^{-100}\times0.101101$，$y=2^{-011}\times(-0.110101)$。\par
+（2）$x=2^{-011}\times(-0.100111)$，$y=2^{101}\times(-0.101011)$。
+\end{tangexercise}
+\begin{tangexercise}{6.30}{tang-p303-ex-6-30}
+机器数格式同上题，要求阶码用移码运算，尾数用补码运算，计算 $x\div y$。\par
+（1）$x=2^{101}\times0.100111$，$y=2^{011}\times(-0.101011)$。\par
+（2）$x=2^{110}\times(-0.101101)$，$y=2^{011}\times(-0.111100)$。
+\end{tangexercise}
+\begin{tangexercise}{6.31}{tang-p303-ex-6-31}
+设机器字长为 32 位，用与非门和与或非门设计一个并行加法器（假设与非门的延迟时间为 $30\,\mu$s，与或非门的延迟时间为 $45\,\mu$s），要求完成 32 位加法时间不得超过 $0.6\,\mu$s。画出进位链及加法器逻辑框图。
+\end{tangexercise}

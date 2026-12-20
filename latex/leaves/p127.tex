@@ -1,0 +1,56 @@
+\Tleaf{127}
+\begin{Tbody}{10.27}{16.05}
+\begin{Tfigure}{4.52}{tang-p127-fig4-52}{Pentium 4 处理器框图}
+\begin{tikzpicture}[x=.174cm,y=.188cm,semithick,font=\small]
+\node[Tc,minimum width=10*.174cm,minimum height=5*.188cm] (oo) at (16,40){无序执行逻辑};
+\node[Tc,minimum width=12*.174cm,minimum height=5*.188cm] (ic) at (32.3,40){L1 指令 Cache\\(12 KB \(\mu\)ops)};
+\node[Tc,minimum width=10*.174cm,minimum height=5*.188cm] (dec) at (48.5,40){指令取/\\译码单元};
+\node[Tc,minimum width=10*.174cm,minimum height=7.7*.188cm] (l2) at (63.4,21){L2 Cache\\(256 KB)};
+\draw (1,29.85) rectangle (35.95,27.22);
+\node at (18.48,28.54){整数寄存器组};
+\draw (40.9,29.85) rectangle (55.9,27.22);
+\node at (48.4,28.54){浮点寄存器组};
+\draw (1,10) rectangle (53.5,5.25);
+\node at (27.25,7.63){L1 数据 Cache(8 KB)};
+\foreach \x/\n/\t in {3.5/ld/{装入\\地址\\单元},11.0/st/{存储\\地址\\单元},18.5/a/{简单\\整数\\ALU},26.0/b/{简单\\整数\\ALU},33.5/c/{复杂\\整数\\ALU},43.5/f/{FP/\\MMX\\单元},51.0/m/{FP\\传送\\单元}}{
+\node[Tc,minimum width=5*.174cm,minimum height=7.7*.188cm] (\n) at (\x,19.25){\t};
+\draw[Ta] (\x,27.22)--(\n.north);}
+\foreach \x in {3.5,11.0}{\draw[Ta] (\x,15.4)--(\x,10);}
+\foreach \x/\dx in {18.5/-3.75,26/-3.75,33.5/-3.75,43.5/3.78,51/3.78}{
+\draw[Ta] (\x,15.4)--(\x,12.6)--(\x+\dx,12.6)--(\x+\dx,27.22);}
+\draw[Ta] (49.5,15.4)--(49.5,10);
+\draw[Tb] (35.95,28.54)--(40.9,28.54);
+\draw[Ta] (38.4,10)--(38.4,28.54);
+\draw[Ta] (dec.west)--(ic.east) (ic.west)--(oo.east);
+\draw[Ta] (13.55,37.5)--(13.55,29.85);
+\draw[Ta] (18.4,37.5)--(18.4,33.78)--(48.4,33.78)--(48.4,29.85);
+\draw[Ta] (61.05,24.85)--(61.05,40)--(dec.east);
+\draw[Tb] (65.8,24.85)--(65.8,39.35);
+\node[above,inner sep=1pt] at (65.8,39.55){系统总线};
+\draw (60.05,32.94)--(62.05,34.94);
+\node[anchor=east,inner sep=1pt] at (60.65,33.1){64 位};
+\draw[Tb] (53.5,7.63)--(63.4,7.63)--(l2.south);
+\draw (57.45,6.63)--(59.45,8.63);
+\node[below,inner sep=1pt] at (60,7.3){256 位};
+\end{tikzpicture}
+\end{Tfigure}
+图 \Tref{tang-p127-fig4-53}{4.53} 是 PowerPC 620 处理器的示意图。
+\begin{Tfigure}{4.53}{tang-p127-fig4-53}{PowerPC 620 处理器框图}
+\begin{tikzpicture}[x=.172cm,y=.19cm,semithick,font=\small]
+\node[Tc,minimum height=5*.19cm] (bus) at (6.8,19.4){128 位\\L2/总线接口};
+\node[Tc,minimum width=8.2*.172cm,minimum height=3.9*.19cm] (ic) at (43.65,27.3){指令 Cache\\32 KB};
+\node[Tc,minimum width=7.1*.172cm] (i) at (43.1,21.7){指令单元};
+\node[Tc,minimum width=8*.172cm,minimum height=3.9*.19cm] (dc) at (43.65,4.95){数据 Cache\\32 KB};
+\foreach \x/\t in {21.4/{整数\\ALU},25.8/{整数\\ALU},30.2/{整数\\ALU},37.28/{整数\\寄存器},43.1/{存/取\\单元},48.92/{浮点\\寄存器},54.74/{浮点\\ALU}}{
+\node[Tc,font=\footnotesize,minimum width=4.4*.172cm,minimum height=4.2*.19cm,inner xsep=.4pt] (f) at (\x,12.25){\t};
+\draw (\x,16.9)--(\x,14.35);}
+\draw (0,19.4)--(bus.west) (bus.east)--(16,19.4) node[midway,above,inner sep=1pt]{128 位};
+\draw (ic.west)--(16,27.3)--(16,4.95)--(dc.west);
+\draw (21.4,16.9)--(54.74,16.9);
+\draw (43.1,25.35)--(43.1,22.9) node[midway,right,inner sep=1pt]{128 位};
+\draw (i.south)--(43.1,16.9) node[midway,right,inner sep=1pt]{64 位};
+\draw (43.1,10.15)--(43.1,6.9) node[midway,right,inner sep=1pt]{64 位};
+\end{tikzpicture}
+\end{Tfigure}
+图中也有两个 Cache。数据 Cache 通过存/取单元支持整数和浮点操作；指令 Cache 为只读存储器，支持指令单元。执行部件是 3 个可并行操作的整数 ALU 和一个浮点运算部件（有独立的寄存器和乘、加、除部件）。
+\end{Tbody}

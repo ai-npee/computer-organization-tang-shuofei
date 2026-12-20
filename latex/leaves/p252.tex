@@ -1,0 +1,43 @@
+\TangLeaf{252}
+\begin{sourceexample}{6.15}{tang-p252-example-6-15}
+设 $x=+\dfrac{11}{16},y=+\dfrac{7}{16}$，试用变形补码计算 $x+y$。
+\end{sourceexample}
+\begin{tangwork}{解：}因为\quad $x=+\dfrac{11}{16}=0.1011,y=+\dfrac{7}{16}=0.0111$\end{tangwork}
+\begin{tangcontinue}所以\qquad $\TV{x}=00.1011,\TV{y}=00.0111$\end{tangcontinue}
+\begin{tangcontinue}则\qquad $\TV{x}+\TV{y}=00.1011$\end{tangcontinue}
+\[
+\begin{array}{r} +00.0111\\\hline\text{第 1 位符号位}\,\rightarrow\underset{\rightarrow\text{溢出}}{\boxed{01}}.0010\end{array}
+\]
+\begin{tangpara}
+此时，符号位为“01”，表示溢出，又因第 1 位符号位为“0”，表示结果的真正符号为正，故“01”表示正溢出。
+\end{tangpara}
+\begin{sourceexample}{6.16}{tang-p252-example-6-16}
+设 $x=-\dfrac{11}{16},y=-\dfrac{7}{16}$，用变形补码计算 $x+y$。
+\end{sourceexample}
+\begin{tangwork}{解：}因为\quad $x=-\dfrac{11}{16}=-0.1011,y=-\dfrac{7}{16}=-0.0111$\end{tangwork}
+\begin{tangcontinue}所以\qquad $\TV{x}=11.0101,\TV{y}=11.1001$\end{tangcontinue}
+\begin{tangcontinue}则\qquad $\TV{x}+\TV{y}=11.0101$\end{tangcontinue}
+\[
+\begin{array}{r}+11.1001\\\hline\underset{\text{丢掉}\leftarrow}{\boxed{1}}10.1110\end{array}
+\]
+\begin{tangcontinue}符号位为“10”，表示溢出。由于第 1 位符号位为 1，则表示负溢出。\end{tangcontinue}
+\begin{tangpara}
+上述结论对于整数也同样适用。在浮点机中，当阶码用两位符号位表示时，判断溢出的原则与小数的完全相同。
+\end{tangpara}
+\begin{tangpara}
+这里需要说明一点，采用双符号位方案时，寄存器或主存中的操作数只需保存一位符号位即可。因为任何正确的数，两个符号位的值总是相同的，而双符号位在加法器中又是必要的，故在相加时，寄存器中一位符号的值要同时送到加法器的两位符号位的输入端。
+\end{tangpara}
+\TangHeading{3.}{tang-p252-add-hardware}{补码定点加减法所需的硬件配置}
+\begin{tangpara}
+\TangLink{tang-p253-fig-6-5}{图 6.5} 是实现补码定点加减法的基本硬件配置框图。
+\end{tangpara}
+\begin{tangpara}
+图中寄存器 A、X、加法器的位数相等，其中 A 存放被加数（或被减数）的补码，X 存放加数（或减数）的补码。当作减法时，由“求补控制逻辑”将 $\overline{\mathrm X}$ 送至加法器，并使加法器的最末位外来进位为 1，以达到对减数求补的目的。运算结果溢出时，通过溢出判断电路置“1”溢出标记 V。$\mathrm G_{\mathrm A}$ 为加法标记，$\mathrm G_{\mathrm S}$ 为减法标记。
+\end{tangpara}
+\TangHeading{4.}{tang-p252-add-control-sequence}{补码加减运算控制流程}
+\begin{tangpara}
+补码加减运算控制流程如\TangLink{tang-p253-fig-6-6}{图 6.6} 所示。
+\end{tangpara}
+\begin{tangpara}
+由图可见，加（减）法运算前，被加（减）数的补码在 A 中，加（减）数的补码在 X 中。若是加
+\end{tangpara}

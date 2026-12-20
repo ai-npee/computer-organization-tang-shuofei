@@ -1,0 +1,51 @@
+\TRLeaf{363}{352}
+\noindent\begin{minipage}[t]{.595\linewidth}
+\noindent （Read After Write，RAW）、读后写相关（Write After Read，WAR）和写后写相关（Write After Write，WAW）。例如，有 $i$ 和 $j$ 两条指令，$i$ 指令在前，$j$ 指令在后，则三种不同类型的数据相关含义如下。
+
+\TRCirc{1}\ 写后读相关：指令 $j$ 试图在指令 $i$ 写入寄存器前就读出该寄存器内容，这样，指令 $j$ 就会错误地读出该寄存器旧的内容。
+
+\TRCirc{2}\ 读后写相关：指令 $j$ 试图在指令 $i$ 读出寄存器之前就写入该寄存器，这样，指令 $i$ 就错误地读出该寄存器新的内容。
+
+\TRCirc{3}\ 写后写相关：指令 $j$ 试图在指令 $i$ 写入寄存器之前就写入该寄存器，这样，两次写的先后次序被颠倒，就会
+\end{minipage}\hfill\begin{minipage}[t]{.392\linewidth}\vspace{0pt}
+\begin{TRFigure}{tang-p363-fig816}{8.16}{带有旁路技术的 ALU 部件}
+\begin{tikzpicture}[font=\scriptsize,x=.73cm,y=.66cm]
+\node[frame] (rf) at (2.16,4.25){寄存器堆 RF};
+\node[frame] (ml) at (1.25,3.10){多路开关};
+\node[frame] (mr) at (3.06,3.10){多路开关};
+\node at (2.16,1.81){ALU};
+\draw (.97,2.35)--(1.89,2.35)--(2.16,1.98)--(2.43,2.35)--(3.34,2.35)--(2.77,1.68)--(1.54,1.68)--cycle;
+\TRField{1.55}{.82}{1.22}{.37}{暂存器\,1}
+\TRField{1.55}{.45}{1.22}{.37}{暂存器\,2}
+\draw[ar] (1.62,4)--(1.62,3.40);
+\draw[ar] (2.70,4)--(2.70,3.40);
+\draw[ar] (1.25,2.82)--(1.25,2.35);
+\draw[ar] (3.06,2.82)--(3.06,2.35);
+\draw[ar] (2.16,1.68)--(2.16,1.19);
+\draw[ar] (2.13,.45)--(2.13,.18)--(-.49,.18)--(-.49,4.75)--(2.13,4.75)--(2.13,4.52);
+\draw[ar] (1.55,.65)--(-.07,.65)--(-.07,3.88)--(1.23,3.88)--(1.23,3.40);
+\draw[ar] (1.55,1.00)--(.35,1.00)--(.35,3.67)--(.90,3.67)--(.90,3.40);
+\draw[ar] (2.77,1.00)--(4.02,1.00)--(4.02,3.67)--(3.42,3.67)--(3.42,3.40);
+\draw[ar] (2.77,.65)--(4.38,.65)--(4.38,3.88)--(3.09,3.88)--(3.09,3.40);
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\par\noindent 错误地使由指令 $i$ 写入的值成为该寄存器内的内容。
+
+上述三种数据相关在按序流动的流水线中，只可能出现 RAW 相关。在非按序流动的流水线中，由于允许后进入流水线的指令超过先进入流水线的指令而先流出流水线，则既可能发生 RAW 相关，还可能发生 WAR 和 WAW 相关。
+\TRUnit{3.\ 控制相关}
+控制相关主要是由转移指令引起的。统计表明，转移指令约占总指令的\,1/4\,左右，比起数据相关来，它会使流水线丧失更多的性能。当转移发生时，将使流水线的连续流动受到破坏。当执行转移指令时，根据是否发生转移，它可能将程序计数器 PC 内容改变成转移目标地址，也可能只是使 PC 加上一个增量，指向下一条指令的地址。\TRRef{tang-p363-fig817}{图\,8.17} 示意了条件转移的效果。这里使用
+\begin{TRFigure}{tang-p363-fig817}{8.17}{条件转移对指令流水操作的影响}
+\begin{tikzpicture}[x=.42cm,y=.40cm,font=\scriptsize]
+\TRPipeAxis
+\TRPipeRow{0}{1}{0}{FI,DI,CO,FO,EI,WO}
+\TRPipeRow{-1}{2}{1}{FI,DI,CO,FO,EI,WO}
+\TRPipeRow{-2}{3}{2}{FI,DI,CO,FO,EI,WO}
+\TRPipeRow{-3}{4}{3}{FI,DI,CO,FO}
+\TRPipeRow{-4}{5}{4}{FI,DI,CO}
+\TRPipeRow{-5}{6}{5}{FI,DI}
+\TRPipeRow{-6}{7}{6}{FI}
+\TRPipeRow{-7}{15}{7}{FI,DI,CO,FO,EI,WO}
+\TRPipeRow{-8}{16}{8}{FI,DI,CO,FO,EI,WO}
+\draw[<->] (8.1,-9.20)--(12,-9.20)node[midway,above]{转移损失};
+\end{tikzpicture}
+\end{TRFigure}

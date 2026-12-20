@@ -1,0 +1,49 @@
+\TRLeaf{328}{317}
+有的机器(如 Intel 8086、VAX-11)的变址寻址具有自动变址的功能，即每存取一个数据，根据数据长度(即所占字节数)，变址寄存器能自动增量或减量，以便形成下一个数据的地址。
+
+变址寻址还可以与其他寻址方式结合使用。例如，变址寻址可与基址寻址合用，此时有效地址 EA 等于指令字中的形式地址 A 和变址寄存器 IX 的内容(IX)及基址寄存器 BR 中的内容(BR)相加之和，即
+\[
+\mathrm{EA}=\mathrm A+(\mathrm{IX})+(\mathrm{BR})
+\]
+变址寻址还可与间接寻址配合用，形成先变址后间址或先间址再变址等寻址方式，读者在使用各类机器时可注意分析。
+\TRUnit{9. 相对寻址}
+相对寻址的有效地址是将程序计数器 PC 的内容(即当前指令的地址)与指令字中的形式地址 A 相加而成，即
+\[
+\mathrm{EA}=(\mathrm{PC})+\mathrm A
+\]
+\TRRef{tang-p328-fig717}{图\,7.17}示意了相对寻址的过程，由图中可见，操作数的位置与当前指令的位置有一段距离 A。
+\begin{TRFigure}{tang-p328-fig717}{7.17}{相对寻址示意图}
+\begin{tikzpicture}[x=.80cm,y=.62cm,font=\small]
+\TRField{.52}{3.35}{.82}{.45}{OP}\draw[pattern=north east lines] (1.34,3.35) rectangle (1.98,3.80);
+\TRField{1.98}{3.35}{.95}{.45}{A}
+\node[above] at (1.66,3.80){寻址特征};
+\TRField{.12}{2.48}{1.51}{.44}{1000}\node[anchor=east] at (.12,2.70){PC};
+\draw (1.51,1.79)--(2.68,1.79)--(2.37,1.18)--(1.82,1.18)--cycle;
+\node at (2.10,1.48){ALU};
+\draw[ar] (.83,2.48)--(.83,2.17)--(1.78,2.17)--(1.78,1.79);
+\draw[ar] (2.46,3.35)--(2.46,1.79);
+\draw[ar] (2.10,1.18)--(2.10,.78)--(4.30,.78);
+\draw (4.31,0) rectangle (6.68,2.98);
+\foreach \y in {.48,1.07,2.02,2.52}{\draw (4.31,\y)--(6.68,\y);}
+\draw (5.11,2.02)--(5.11,2.52) (5.74,2.02)--(5.74,2.52);
+\draw[pattern=north east lines] (5.11,2.02) rectangle (5.74,2.52);
+\node[above] at (5.49,2.98){主存};\node[anchor=east] at (4.30,2.27){1\,000};
+\node at (4.71,2.27){OP};\node at (6.20,2.27){A};\node at (5.40,1.54){\(\vdots\)};\node at (5.40,.78){操作数};
+\draw[decorate,decoration={brace,amplitude=2.5pt}] (6.69,1.07)--(6.69,2.02) node[midway,right=3pt]{相对距离A};
+\draw[ar] (5.45,2.53) to[out=140,in=31] (2.48,3.83);
+\end{tikzpicture}
+\end{TRFigure}
+相对寻址常被用于转移类指令，转移后的目标地址与当前指令有一段距离，称为相对位移量，它由指令字的形式地址 A 给出，故 A 又称位移量。位移量 A 可正可负，通常用补码表示。倘若位移量为 8 位，则指令的寻址范围在 (PC)\(+127\sim\)(PC)\(-128\) 之间。
+
+相对寻址的最大特点是转移地址不固定，它可随 PC 值的变化而变，因此，无论程序在主存的哪段区域，都可正确运行，对于编写浮动程序特别有利。例如，\TRRef{tang-p327-tab72}{表\,7.2}中有一条转移指令“BNE M”，它存于 \(\mathrm M+3\) 单元内，也即
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.43cm,font=\small]
+\node at (0,.30){\(\vdots\)};
+\foreach \y/\ad/\ins in {-.45/M/{ADD X,D},-1.12/{M+1}/INX,-1.79/{M+2}/CPX \#N,-2.46/{M+3}/BNE M}{
+ \node[anchor=west] at (0,\y){\ad};
+}
+\node[anchor=west] at (1.8,-.45){ADD\quad X,D};\node[anchor=west] at (1.8,-1.12){INX};
+\node[anchor=west] at (1.8,-1.79){CPX\quad \#N};\node[anchor=west] at (1.8,-2.46){BNE\quad M};
+\draw[ar] (0,-2.46)--(-.63,-2.46)--(-.63,-.45)--(0,-.45);
+\end{tikzpicture}
+\end{center}

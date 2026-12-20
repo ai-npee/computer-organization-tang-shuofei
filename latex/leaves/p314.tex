@@ -1,0 +1,38 @@
+\TangLeaf{314}
+\begin{tangcontinue}
+址，又有计数功能，因此它能自动形成下一条指令的地址。这样，指令字中的第四地址字段 $\mathrm{A}_4$ 便可省去，即得三地址指令格式。
+\end{tangcontinue}
+\begin{tangpara}（2）三地址指令\end{tangpara}
+\begin{tangpara}三地址指令中只有 3 个地址，其格式如下：\end{tangpara}
+\TangInstrWidths{1.25/OP,1.25/$\mathrm{A}_1$,1.25/$\mathrm{A}_2$,1.25/$\mathrm{A}_3$}
+\begin{tangpara}
+它可完成 $(\mathrm{A}_1)\text{OP}(\mathrm{A}_2)\to\mathrm{A}_3$ 的操作，后续指令的地址隐含在程序计数器 PC 之中。如果指令字长不变，设 OP 仍为 8 位，则 3 个地址字段各占 8 位，故三地址指令操作数的直接寻址范围可达 $2^8=256$。同理，若地址字段均为主存地址，则完成一条三地址指令也需访问 4 次存储器。
+\end{tangpara}
+\begin{tangpara}
+机器在运行过程中，没有必要将每次运算结果都存入主存，中间结果可以暂时存放在 CPU 的寄存器（如 ACC）中，这样又可省去一个地址字段 $\mathrm{A}_3$，从而得出二地址指令。
+\end{tangpara}
+\begin{tangpara}（3）二地址指令\end{tangpara}
+\begin{tangpara}二地址指令中只含两个地址字段，其格式如下：\end{tangpara}
+\TangInstrWidths{1/OP,2/$\mathrm{A}_1$,2/$\mathrm{A}_2$}
+\begin{tangpara}
+它可完成 $(\mathrm{A}_1)\text{OP}(\mathrm{A}_2)\to\mathrm{A}_1$ 的操作，即 $\mathrm{A}_1$ 字段既代表源操作数的地址，又代表存放本次运算结果的地址。有的机器也可以表示 $(\mathrm{A}_1)\text{OP}(\mathrm{A}_2)\to\mathrm{A}_2$ 的操作，此时 $\mathrm{A}_2$ 除了代表源操作数的地址外，还代表中间结果的存放地址。这两种情况完成一条指令仍需访问 4 次存储器。如果使其完成 $(\mathrm{A}_1)\text{OP}(\mathrm{A}_2)\to\text{ACC}$，此时，它完成一条指令只需 3 次访存，它的含义是中间结果暂存于累加器 ACC 中。在不改变指令字长和操作码的位数前提下，二地址指令操作数的直接寻址范围为 $2^{12}=4$ K。
+\end{tangpara}
+\begin{tangpara}
+如果将一个操作数的地址隐含在运算器的 ACC 中，则指令字中只需给出一个地址码，构成一地址指令。
+\end{tangpara}
+\begin{tangpara}（4）一地址指令\end{tangpara}
+\begin{tangpara}一地址指令的地址码字段只有一个，其格式如下：\end{tangpara}
+\TangInstrWidths{1/OP,4/$\mathrm{A}_1$}
+\begin{tangpara}
+它可完成 $(\text{ACC})\text{OP}(\mathrm{A}_1)\to\text{ACC}$ 的操作，ACC 既存放参与运算的操作数，又存放运算的中间结果，这样，完成一条一地址指令只需两次访存。在指令字长仍为 32 位、操作码位数仍固定为 8 位时，一地址指令操作数的直接寻址范围达 $2^{24}$，即 16 M。
+\end{tangpara}
+\begin{tangpara}
+在指令系统中，还有一种指令可以不设地址字段，即所谓零地址指令。
+\end{tangpara}
+\begin{tangpara}（5）零地址指令\end{tangpara}
+\begin{tangpara}
+零地址指令在指令字中无地址码，例如，空操作（NOP）、停机（HLT）这类指令只有操作码。而子程序返回（RET）、中断返回（IRET）这类指令没有地址码，其操作数的地址隐含在堆栈指针 SP 中（有关堆栈的概念详见\TangLink{tang-p321-sub7-3-2}{7.3.2 节}）。
+\end{tangpara}
+\begin{tangpara}
+通过上述介绍可见，用一些硬件资源（如 PC、ACC）承担指令字中需指明的地址码，可在不改
+\end{tangpara}

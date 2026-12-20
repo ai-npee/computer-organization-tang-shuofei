@@ -1,0 +1,45 @@
+\tangleaf{068}{57}
+\begin{tangparagraphs}
+当PCI总线驱动能力不足时，可采用多层结构，如\tangEarlyXref{tang-p068-f314}{图 3.14}所示。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p068-f314}{3.14}{多层PCI总线结构}
+\begin{tikzpicture}[tg,tgdevice,x=.88cm,y=.83cm]
+\node[tgport,minimum width=1.07cm] (cpu) at (0,0){CPU};
+\node[tgport] (mem) at (7.57,0){存储器};
+\draw (cpu.east)--node[above]{存储器总线}(mem.west);
+\node[tgport,minimum width=1.07cm] (br0) at (2.18,-1.10){桥 0};
+\node[tgport,minimum width=1.07cm] (br4) at (3.85,-1.10){桥 4};
+\draw (2.18,0)--(br0.north); \draw (3.85,0)--(br4.north);
+\node[left] at (.76,-1.10){第一级桥};
+\node[left] at (.76,-3.57){第二级桥};
+\node[left] at (.76,-6.02){第三级桥};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (2.01,-1.74)--(2.01,-5.06);
+\draw (br4.south)|-(8.42,-2.04) node[right]{PCI总线 4};
+\node[tgport] (dev) at (5.13,-2.99){PCI设备};
+\node[tgport,minimum width=1.07cm] (br5) at (6.89,-2.99){桥 5};
+\draw (5.13,-2.04)--(dev.north); \draw (6.89,-2.04)--(br5.north);
+\draw (br5.south)|-(8.42,-3.70) node[right]{PCI总线 5};
+\draw (br0.south)|-(8.42,-4.13) node[right]{PCI总线 0};
+\foreach \x/\id/\tag in {3.07/std/总线桥,4.68/b1/{桥 1},6.29/b3/{桥 3},7.92/dev2/设备}{
+\node[tgport,minimum width=1.08cm] (\id) at (\x,-4.98){\tag};
+\draw (\x,-4.13)--(\id.north); \fill (\x,-4.13) circle[radius=1.4pt];}
+\draw (std.south)|-(5.04,-6.61) node[below,pos=.78]{标准总线};
+\draw (b3.south)|-(8.42,-5.76) node[right]{PCI总线 3};
+\draw (b1.south)|-(8.42,-6.11) node[right]{PCI总线 1};
+\node[tgport,minimum width=1.07cm] (br2) at (6.29,-6.78){桥 2};
+\draw (6.29,-6.11)--(br2.north); \draw (br2.south)|-(8.42,-7.43) node[right]{PCI总线 2};
+\foreach \x/\y in {2.18/0,3.85/0,5.13/-2.04,6.89/-2.04,6.29/-6.11}{\fill (\x,\y) circle[radius=1.4pt];}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\tangheading{1}{3.5}{tang-p068-35}{总线控制}
+\begin{tangparagraphs}
+由于总线上连接着多个部件，什么时候由哪个部件发送信息，如何给信息传送定时，如何防止信息丢失，如何避免多个部件同时发送，如何规定接收信息的部件等一系列问题都需要由总线控制器统一管理。它主要包括判优控制（或称仲裁逻辑）和通信控制。
+\end{tangparagraphs}
+\tangheading{2}{3.5.1}{tang-p068-arbitration}{总线判优控制}
+\begin{tangparagraphs}
+总线上所连接的各类设备，按其对总线有无控制功能可分为主设备（模块）和从设备（模块）两种。主设备对总线有控制权，从设备只能响应从主设备发来的总线命令，对总线没有控制权。总线上信息的传送是由主设备启动的，如某个主设备欲与另一个设备（从设备）进行通信时，首先由主设备发出总线请求信号，若多个主设备同时要使用总线时，就由总线控制器的判优、仲裁逻辑按一定的优先等级顺序确定哪个主设备能使用总线。只有获得总线使用权的主设备才能开始传送数据。
+
+总线判优控制可分集中式和分布式两种，前者将控制逻辑集中在一处（如在CPU中），后者将控制逻辑分散在与总线连接的各个部件或设备上。
+
+常见的集中控制优先权仲裁方式有以下三种。
+\end{tangparagraphs}

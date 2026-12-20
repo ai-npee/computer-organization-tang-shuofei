@@ -1,0 +1,55 @@
+\tangleaf{150}{139}
+\begin{tangEarlyFigure}{tang-p150-f474}{4.74}{软磁盘盘片及外形}
+\begin{tikzpicture}[tg,x=.82cm,y=.81cm,font=\footnotesize]
+\begin{scope}
+\draw[thick] (0,0)--(0,5.60)--(5.60,5.60)--(5.60,0)--(4.92,0) arc (0:180:.29cm)--(3.83,0) arc (0:180:.29cm)--(2.25,0) arc (0:180:.29cm)--(0,0);
+\draw[thick] (.68,4.53) rectangle (2.22,5.24) (3.05,4.53) rectangle (4.98,5.24);
+\node at (1.45,4.88){永久标签};\node at (4.01,4.88){用户标签};
+\draw[thick] (2.80,2.94) circle[radius=.94cm];\draw[thick] (2.80,2.94) circle[radius=.64cm];
+\draw[thick] (3.61,4.21) circle[radius=.16cm];
+\draw[thick] (2.62,.51) rectangle (3.10,1.55);
+\draw (3.08,2.90)--(4.07,2.38) node[right]{中心孔};
+\draw (2.81,1.00)--(1.58,1.52) node[left]{腰型读/写孔};
+\draw (4.55,.06)--(4.32,.79) node[above]{写保护缺口};
+\draw[|<->|] (-.28,0)--node[left,rotate=90,anchor=south]{8英寸（200 mm）}(-.28,5.60);
+\draw (0,0)--(0,-.89) (5.60,0)--(5.60,-.89);
+\draw[|<->|] (0,-.65)--node[above]{8英寸（200 mm）}(5.60,-.65);
+\draw (3.61,4.21)--(3.61,6.16) (5.60,5.60)--(5.60,6.16);
+\draw[|<->|] (3.61,5.85)--node[above]{$X=96.5$ mm}(5.60,5.85);
+\draw (3.61,4.21)--(6.35,4.21) (5.60,0)--(6.35,0);
+\draw[|<->|] (6.17,0)--node[right,rotate=90,anchor=south]{$Y=135.95$ mm}(6.17,4.21);
+\node at (2.80,-1.35){（a）8英寸单面软盘外形};
+\end{scope}
+\begin{scope}[shift={(10.27,2.64)}]
+\draw[thick] (0,0) circle[radius=2.05cm] (0,0) circle[radius=.85cm];
+\draw[dashed] (0,0) circle[radius=1.90cm] (0,0) circle[radius=1.23cm];
+\draw[thick,fill=white] (.86,.85) circle[radius=.15cm];
+\fill (0,0) circle[radius=1.1pt];
+\draw (134:1.90)--(-1.83,2.28)--(-2.95,2.28) node[above,right,inner sep=1pt]{00道};
+\draw (217:1.23)--(-2.25,-1.79)--(-3.06,-1.79) node[above,right,inner sep=1pt]{76道};
+\draw (.93,.99)--(1.92,2.23)--(2.93,2.23) node[above,left,inner sep=1pt]{索引孔};
+\draw (0,0)--(1.35,-2.57)--(2.32,-2.57) node[above,left,inner sep=1pt]{中心};
+\node at (0,-3.99){（b）8英寸软磁盘片};
+\end{scope}
+\begin{scope}[shift={(3.84,-6.12)}]
+\draw[thick] (0,0)--(0,4.46)--(4.44,4.46)--(4.44,3.89)--(4.24,3.89)--(4.24,3.45)--(4.44,3.45)--(4.44,0)--(3.43,0) arc (0:180:.25cm)--(1.85,0) arc (0:180:.25cm)--(0,0);
+\draw[thick] (.86,3.65) rectangle (3.59,4.11) (2.04,.34) rectangle (2.51,1.25);
+\draw[thick] (2.28,2.39) circle[radius=.86cm] (2.28,2.39) circle[radius=.49cm] (3.37,1.62) circle[radius=.14cm];
+\fill (4.30,3.68) circle[radius=1.1pt];\draw (4.30,3.68)--(5.50,3.16)--(7.16,3.16) node[above,left,inner sep=1pt]{允许写缺口};
+\draw (0,0)--(0,-.76) (4.44,0)--(4.44,-.76);
+\draw[|<->|] (0,-.57)--node[above]{5.25英寸（130 mm）}(4.44,-.57);
+\node at (2.22,-1.10){（c）5.25英寸软盘外形};
+\end{scope}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+索引孔可作为旋转一圈开始或结束的标志，通常在盘片和保护套上各打有小孔。当盘片上的小孔转到与保护套上的小孔位置重合时，通过光电检测元件测出信号，即标志磁道已到起点或已为结束点。
+
+3.5英寸盘的盘片装在硬塑料封套内，它们的基本结构与8英寸盘和5.25英寸盘类似。
+
+按软盘驱动器的性能区分，有单面盘和双面盘。前者驱动器只有一个磁头，盘片只有一个面可以记录信息。双面盘的驱动器有两个磁头，盘片有两个记录面。
+
+按记录密度区分，有单密度和双密度两种。前者采用FM记录方式，后者采用MFM记录方式。
+
+综上所述，软盘分为单面单密度（SS、SD）、双面单密度（DS、SD）、单面双密度（SS、DD）、双面
+\end{tangparagraphs}

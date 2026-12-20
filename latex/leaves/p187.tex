@@ -1,0 +1,37 @@
+\RecoveryTangPage{176}
+\begin{sourcelist}[(\arabic*)]
+\item[(4)] \textbf{图像显示器}
+\end{sourcelist}
+\begin{sourceprose}
+图形显示器所显示的图形是由计算机用一定的算法形成的点、线、面、阴影等，来自主观世界，故又称为主观图像或计算机图像。
+
+图像显示器所显示的图像（如遥感图像、医学图像、自然景物、新闻照片等）通常来自客观世界，故又称为客观图像。图像显示器是把由计算机处理后的图像（称为数字图像）以点阵的形式显示出来。通常采用光栅扫描方式，其分辨率为 $256\times256$ 像素或 $512\times512$ 像素，也可与图形显示器兼容，其分辨率可达 $1\,024\times1\,024$ 像素，灰度等级可达 64 至 256 级。
+
+图像显示器除了能存储从计算机输入的图像并在显示屏幕上显示外，还具有灰度变换、窗口技术、真彩色和伪彩色显示等图像增强技术功能。
+\end{sourceprose}
+\begin{sourcebullets}
+\item 灰度变换：可使原始图像的对比度增强或改变。
+\item 窗口技术：在图像存储器中，每个像素有 2\,048 级灰度值，而人的肉眼只能分辨到 40 级。如果从 2\,048 级中开一个小窗口，并把这窗口范围内的灰度级取出，使之变换为 64 级显示灰度，就可以使原来被掩盖的灰度细节充分显示出来。
+\item 真彩色和伪彩色：真彩色是指真实图像色彩显示，采用色还原技术，如彩色电视；伪彩色处理是一种图像增强技术。通常肉眼能分辨黑白色只有几十级灰度，但却能分辨出上千种色彩。利用伪彩色技术可以人为地对黑白图像进行染色，例如，把水的灰度染成蓝色，把植物的灰度染成绿色，把土地的灰度染成黄色等。
+\end{sourcebullets}
+\begin{sourceprose}
+此外，图像显示器还具有几何处理功能，如图像放大（按 2、4、8 倍放大）、图像分割或重叠、图像滚动等。
+
+\FigRef{tang_f_5_21} 示意了一种简单的图像显示器原理框图。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_21}{简单的图像显示器原理框图}
+\begin{tikzpicture}[>=Latex,font=\small,b/.style={draw,align=center,minimum width=1.15cm,minimum height=.6cm}]
+\node[b,minimum width=.63cm,minimum height=1.65cm](a) at (0,0){主\\机};\node[b,minimum width=.63cm,minimum height=1.65cm](b) at (1.17,0){接\\口};
+\node[b,minimum height=1.65cm](c) at (2.62,0){刷新\\存储器};\node[b](d) at (4.3,.5){A/D};\node[b](e) at (4.3,-.5){D/A};
+\node[b,minimum width=1.29cm](f) at (6.12,.5){摄像机};\node[b,minimum width=1.29cm,minimum height=1.08cm](g) at (6.12,-.55){监视器};
+\draw[rounded corners=3pt] (5.59,-.96) rectangle (6.65,-.14);
+\draw (f.east)--(7.21,.69)--(7.21,.31)--cycle;
+\draw[<->] (a)--(b);\draw[<->] (b)--(c);
+\draw[->] (f)--(d);\draw[->] (d.west)--(3.5,.5)--(c.east |- d);
+\draw[->] (c.east |- e)--(e.west);\draw[->] (e)--(g);
+\draw[dash dot] (.57,-1.37) rectangle (5.24,1.03);\node at (2.9,-1.1){视频数字化仪};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+简单的图像显示器只显示由计算机送来的数字图像，图像处理操作在主机中完成，显示器不做任何处理。其中 I/O 接口、刷新存储器、A/D、D/A 转换等组成单独的一部分，称为视频数字化仪（Video Digitizer）或图像输入控制板（简称图像板），其功能是实现连续的视频信号与离散的数字量之间的转换。视频数字化仪接收摄像机的视频输入信号，经 A/D 变换为数字量存入刷新存储器用于显示，并可传送到主机进行图像处理操作。操作后的结果送回刷新存储器，又经 D/A 变为视频信号输出，由监视器（Monitor）显示输出。监视器只包括扫描、视频放大等有关的显示电路和显像管。也可接至电视机的视频输入端，用电视机代替监视器。一般通用计算机配置一
+\end{sourceprose}

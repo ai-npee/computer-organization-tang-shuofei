@@ -1,0 +1,48 @@
+\TangLeaf{249}
+\begin{tangpara}按模 2 的意义，最左边的 1 丢掉，故 $\TB{A+B}=0.0110$，结果正确。\end{tangpara}
+\begin{sourceexample}{6.9}{tang-p249-example-6-9}
+已知 $A=-1001,B=-0101$，求 $\TB{A+B}$。
+\end{sourceexample}
+\begin{tangwork}{解：}因为\quad $A=-1001,B=-0101$\end{tangwork}
+\begin{tangcontinue}所以\qquad $\TB{A}=1,0111,\TB{B}=1,1011$\end{tangcontinue}
+\begin{tangcontinue}则\qquad $\TB{A}+\TB{B}=1,0111$\end{tangcontinue}
+\[
+\begin{array}{r@{}l}
++1,1011&\\\cline{1-1}
+{\underset{\text{丢掉}\leftarrow}{\boxed{1}}}\quad 1,0010&=\TB{A+B}
+\end{array}
+\]
+\begin{tangpara}按模 $2^{4+1}$ 的意义，最左边的 1 丢掉。\end{tangpara}
+\begin{sourceexample}{6.10}{tang-p249-example-6-10}
+设机器数字长为 8 位（含 1 位符号位），若 $A=+15,B=+24$，求 $\TB{A-B}$ 并还原成真值。
+\end{sourceexample}
+\begin{tangwork}{解：}因为\quad $A=+15=+0001111,B=+24=+0011000$\end{tangwork}
+\begin{tangcontinue}所以\qquad $\TB{A}=0,0001111,\TB{B}=0,0011000,\TB{-B}=1,1101000$\end{tangcontinue}
+\begin{tangcontinue}则\qquad $\TB{A-B}=\TB{A}+\TB{-B}=0,0001111$\end{tangcontinue}
+\[
+\begin{array}{r}+1,1101000\\\hline 1,1110111\end{array}
+\]
+\begin{tangcontinue}所以\qquad $\TB{A-B}=1,1110111$\end{tangcontinue}
+\begin{tangcontinue}故\qquad $A-B=-0001001=-9$\end{tangcontinue}
+\begin{tangpara}
+可见，不论操作数是正还是负，在做补码加减法时，只需将符号位和数值部分一起参加运算，并且将符号位产生的进位自然丢掉即可。
+\end{tangpara}
+\begin{sourceexample}{6.11}{tang-p249-example-6-11}
+设机器数字长为 8 位，其中 1 位为符号位，令 $A=-93,B=+45$，求 $\TB{A-B}$。
+\end{sourceexample}
+\begin{tangwork}{解：}由 $A=-93=-1011101$，得 $\TB{A}=1,0100011$\end{tangwork}
+\begin{tangpara}
+由 $B=+45=+0101101$，得 $\TB{B}=0,0101101,\TB{-B}=1,1010011$
+\end{tangpara}
+\[
+\begin{array}{r@{}l}
+\TB{A}=&\quad 1,0100011\\
++\TB{-B}=&\quad 1,1010011\\\hline
+\TB{A}+\TB{-B}=&{\underset{\text{丢掉}\leftarrow}{\boxed{1}}}\;0,1110110=\TB{A-B}
+\end{array}
+\]
+\begin{tangpara}
+按模 $2^{n+1}$ 的意义，最左边的“1”自然丢掉，故 $\TB{A-B}=0,1110110$，还原成真值得 $A-B=118$，结果出错，这是因为 $A-B=-138$ 超出了机器字长所能表示的范围。在计算机中，这种超出机器字长的现象叫溢出。为此，在补码定点加减运算过程中，必须对结果是否溢出做出明确的判断。
+\end{tangpara}
+\TangHeading{2.}{tang-p249-overflow-detection}{溢出判断}
+\begin{tangpara}补码定点加减运算判断溢出有两种方法。\end{tangpara}

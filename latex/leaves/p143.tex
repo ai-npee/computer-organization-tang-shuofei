@@ -1,0 +1,31 @@
+\tangleaf{143}{132}
+\begin{tangcontinuation}
+用以确定道地址和扇段地址。再根据写命令和写数据选定的磁记录方式，并将其转化为按一定变化规律的驱动电流注入磁头的写线圈中。按\tangEarlyXref{tang-p136-442}{4.4.2节}所述的工作原理，便可将数据写入到指定磁道上。读操作时，首先也要接收选头选址信号，然后通过读放大器以及译码电路，将数据脉冲分离出来。
+\end{tangcontinuation}
+\tangheading{4}{（2）}{tang-p143-controller}{磁盘控制器}
+\begin{tangparagraphs}
+磁盘控制器通常制作成一块电路板，插在主机总线插槽中。其作用是接收由主机发来的命令，将它转换成磁盘驱动器的控制命令，实现主机和驱动器之间的数据格式转换和数据传送，并控制驱动器的读/写。可见，磁盘控制器是主机与磁盘驱动器之间的接口。其内部又包含两个接口，一个是对主机的接口，称为系统级接口，它通过系统总线与主机交换信息；另一个是对硬盘（设备）的接口，称为设备级接口，又称为设备控制器，它接收主机的命令以控制设备的各种操作。一个磁盘控制器可以控制一台或几台驱动器。\tangEarlyXref{tang-p143-f468}{图 4.68}是磁盘控制器接口的示意图。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p143-f468}{4.68}{磁盘控制器接口的示意图}
+\begin{tikzpicture}[tg,x=.96cm,y=.78cm,font=\footnotesize]
+\foreach \x/\y/\id/\t in {0.2/2.34/a/{读放\\大器},2.55/2.34/b/{读时钟\\产生器},4.65/2.34/c/{数据\\译码},6.37/2.34/d/{串/并\\转换},9.23/2.34/f/{DMA\\控制},.2/0/g/{写放\\大器},3.05/0/h/{数据编码器},6.37/0/i/{串/并\\转换}}{\node[tgbox] (\id) at (\x,\y){\t};}
+\node[tgbox,minimum height=2.79cm] (fmt) at (7.99,1.17){格\\[-.35ex]式\\[-.35ex]控\\[-.35ex]制};
+\node[tgbox,minimum height=2.03cm] (buffer) at (9.23,.25){数\\[-.35ex]据\\[-.35ex]缓\\[-.35ex]冲};
+\draw[tgline] (-.99,2.34)--(a); \draw[tgline] (a)--(b); \draw[tgline] (b)--(c); \draw[tgline] (c)--(d);
+\draw[tgline] (d.east)--(7.62,2.34);\draw[tgline] (8.36,2.34)--(f.west); \draw[tgline] (f.east)--(10.76,2.34);
+\draw[tgline] (7.62,0)--(i.east);\draw[tgline] (i)--(h); \draw[tgline] (h)--(g); \draw[tgline] (g.west)--(-.99,0);
+\draw[<->] (8.36,0)--(buffer.west); \draw[<->] (buffer.east)--(10.76,0);
+\foreach \x/\q/\name in {1.22/A/{ST506接口},5.49/B/{ESDI接口\\SMD接口},10.76/C/{SCSI接口}}{
+\draw[dashed] (\x,3.49)--(\x,-1.40);
+\node[align=center,above] at (\x,3.49){\name};
+\node[draw,circle,fill=white,inner sep=1.7pt] at (\x,-1.78){\q};}
+\node at (.26,-1.37){驱动器};\node at (3.16,-1.37){数据分离器};
+\node at (8.44,-1.37){磁盘数据控制器};\node[right] at (10.78,1.22){主机};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+磁盘控制器与主机之间的界面比较清晰，只与主机的系统总线打交道，即数据的发送或接收都是通过总线完成的。磁盘存储器属快速外部设备，它与主机交换信息通常采用直接存储器访问（DMA）的控制方式（详见5.6节），图中所示的SCSI标准接口即可与系统总线相连。
+
+磁盘控制器与驱动器的界面可设在\tangEarlyXref{tang-p143-f468}{图 4.68}的A处，则驱动器只完成读写和放大，如ST506接口就属于这种类型。如果将界面设在B处，则将数据分离电路和编码、解码电路划入驱动器内，磁盘控制器仅完成串/并（或并/串）转换、格式控制和DMA控制等逻辑功能，如SMD和ESDI等接口就属于这种类型。如果界面设在C处，则磁盘控制器的功能全部转入到设备之中，主机与设备之间便可采用标准通用接口，如SCSI接口。现在的发展趋势是后两类，增强了设备的功能，使设备相对独立，\tangEarlyXref{tang-p144-f469}{图 4.69（a）}是采用了SCSI接口的系统结构示意图。其接口信号线如\tangEarlyXref{tang-p144-f469}{图 4.69（b）}所示。
+\end{tangparagraphs}
+\tangheading{4}{（3）}{tang-p143-platter}{盘片}

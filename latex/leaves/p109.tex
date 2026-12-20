@@ -1,0 +1,62 @@
+\Tleaf{109}
+\begin{Tbody}{10.27}{15.7}
+\noindent 令，\(\overline{\mathrm{WR}}\) 为写命令。CPU 可通过 BHE 和 \(A_0\) 来控制按字节或字两种形式访存（如表 \Tref{tang-p109-tab4-1}{4.1} 所示）。要求采用图 \Tref{tang-p109-fig4-39}{4.39} 所示的芯片，门电路自定。试回答：
+\begin{Tlist}
+\item CPU 按字节访问和按字访问的地址范围各是多少？
+\item CPU 按字节访问时需分奇偶体，且最大 64 KB 为系统程序区，与其相邻的 64 KB 为用户程序区。写出每片存储芯片所对应的二进制地址码。
+\item 画出对应上述地址范围的 CPU 与存储芯片的连接图。
+\end{Tlist}
+\begin{Ttable}{4.1}{tang-p109-tab4-1}{例 4.3 CPU 访问形式与 BHE 和 \(A_0\) 的关系}
+\renewcommand\arraystretch{1.16}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{.33\linewidth}|>{\centering\arraybackslash}p{.33\linewidth}|>{\centering\arraybackslash}p{.25\linewidth}@{}}
+\hline BHE&\(A_0\)&访问形式\\\hline
+0&0&字\\0&1&奇字节\\1&0&偶字节\\1&1&不访问\\\hline
+\end{tabular}
+\end{Ttable}
+\begin{Tfigure}{4.39}{tang-p109-fig4-39}{例 4.3 芯片}
+\begin{tikzpicture}[x=.21cm,y=.17cm,font=\small,semithick]
+\foreach \x/\t in {0/ROM,21/RAM}{
+\draw (\x,16) rectangle ++(11.6,-9);
+\node at (\x+5.8,11.4){\t};
+\foreach \y/\d in {16/4.1,7/-4.1}{
+\draw (\x+3.55,\y)--++(0,\d) (\x+8.4,\y)--++(0,\d);
+\node at (\x+5.8,\y+.55*\d){\(\cdots\)};}
+\foreach \a/\y/\l in {3.55/14.85/{A_i},8.4/14.85/{A_0},3.55/8.2/{D_j},8.4/8.2/{D_0}}
+{\node[inner sep=1pt] at (\x+\a,\y){\(\l\)};}
+\foreach \a/\y/\d/\l in {0/10/-1/{\overline{\mathrm{OE}}},11.6/13/1/{\overline{\mathrm{CE}}}}
+{\draw[fill=white] (\x+\a+.42*\d,\y) circle (.42);
+\draw (\x+\a+.84*\d,\y)--++(3.1*\d,0);
+\node[anchor=west,inner sep=0.5pt] at ({\x+\a-2.8*(1+\d)/2+.1},{\y-.5}){\(\l\)};}
+\node[align=left] at (\x+6.6,-.8){\(64\text{ K}\times 8\) 位\\\(32\text{ K}\times 8\) 位\\\(32\text{ K}\times16\) 位};}
+\draw[fill=white] (-.42,13) circle(.42) (33.02,10) circle (.42);
+\draw (-.84,13)--(-3.8,13) (33.44,10)--(36.6,10);
+\node[anchor=west,inner sep=.6pt] at (0,12.5){\(\overline{\mathrm{PGM}}\)};
+\node[anchor=east,inner sep=.6pt] at (32.6,9.6){\(\overline{\mathrm{WE}}\)};
+\draw (42,17.5) rectangle (51,3);
+\foreach \y/\l in {15.8/{G_1},14/{\overline G_{2A}},12.2/{\overline G_{2B}},8.5/C,6.7/B,4.9/A}
+{\draw (38.8,\y)--({(\y==14||\y==12.2)?41.16:42},\y);
+\node[anchor=west,inner sep=.5pt] at (42.1,\y){\(\l\)};}
+\foreach \y in {14,12.2}{\draw[fill=white] (41.58,\y) circle (.42);}
+\foreach \y/\r in {15.8/7,14/6,4.9/0}{
+\draw[fill=white] (51.42,\y) circle (.42); \draw (51.84,\y)--(55,\y);
+\node[anchor=east,inner sep=.5pt] at (50.9,\y){\(\overline Y_{\r}\)};}
+\node at (52.45,9.7){\(\vdots\)};
+\node at (46.5,1.4){74138};
+\end{tikzpicture}
+\end{Tfigure}
+\begin{Tsolution}
+（1）CPU 按字节访问的地址范围为 1 M，CPU 按字访问的地址范围是 512 K。
+
+（2）由于 CPU 按字节访存时需区分奇偶体，并且还可以按字访问，因此如果选择 \(64\text{ K}\times8\) 位的芯片，按字节访问时体现不出奇偶分体；如果选择 \(32\text{ K}\times16\) 位的芯片，虽然能按字访问，但不能满足以字节为最小单位。故一律选择 \(32\text{ K}\times8\) 位的存储芯片，其中系统程序区 64 KB 选择 2 片 \(32\text{ K}\times8\) 位 ROM，用户程序区 64 KB 选择 2 片 \(32\text{ K}\times8\) 位 RAM。它们对应的二进制地址范围如下：
+\begin{center}
+\begin{tikzpicture}[x=.355cm,y=.445cm,font=\small]
+\foreach \x/\v in {0/{A_{19}},1.4/{\cdots},3/{A_{16}},4.25/{A_{15}},5.6/{\cdots},7/{A_{12}},8.25/{A_{11}},9.5/{\cdots},11/{A_8},12.25/{A_7},13.5/{\cdots},15/{A_4},16.25/{A_3},17.5/{\cdots},19/{A_0}}
+{\node[inner sep=1pt] at (\x,1){\(\v\)};}
+\foreach \y in {0,-2}{\foreach \x in {0,...,19}{\node at (\x,\y){\ifnum\y=0 1\else\ifnum\x<4 1\else 0\fi\fi};}}
+\node at (.2,-1){\ldots};
+\draw[decorate,decoration={brace,amplitude=3pt}] (19.45,.12)--(19.45,-2.12);
+\node[right,align=left,inner sep=4pt] at (19.52,-1){\(64\text{ K}\times8\) 位 ROM，\\其中 1 片 \(32\text{ K}\times8\) 位（奇）\\\hspace{2em}1 片 \(32\text{ K}\times8\) 位（偶）};
+\end{tikzpicture}
+\end{center}
+\end{Tsolution}
+\end{Tbody}

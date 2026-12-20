@@ -1,0 +1,29 @@
+\tangpage{426}
+\begin{tangcircle}
+\setcounter{tangclist}{4}
+\tangcircitem PCI 总线的类型，是 32 位还是 64 位，同存储器总线速度是同步还是异步，是否支持 PCI-Express。
+\tangcircitem 支持几个 CPU。
+\tangcircitem 对内置 PCI、EIDE 控制的支持。
+\tangcircitem 内置 PS/2 鼠标和键盘控制器、BIOS 以及实时时钟电路。
+\end{tangcircle}
+芯片组一旦选定，系统的上述特征就被确定，在使用过程中，芯片组是无法升级的。
+
+\tangapphead{2}{2.2}{芯片组的组成}
+不同时代的 PC 有不同的芯片组，随着 ISA、EISA、PCI 总线的出现，所推出的芯片组与总线标准有关，如 82350 EISA 芯片组、PCI 芯片组等。
+
+基于 Pentium（包括 Pentium Pro）处理器系列和 PCI 总线的芯片组，通常称为 PCI 芯片组，如 Intel 430 系列。
+
+\setcounter{subsubsection}{0}
+\tangnumsub{Intel 430 系列}
+430 系列芯片组适用于 Pentium 和 PCI 总线。\tangfref{tang_f_10_19}{10.19} 是 Pentium 计算机主板结构示意图。图中的 PCI 芯片组包括主存与 Cache 控制器芯片，CPU 总线—PCI 总线桥（又称北桥）芯片，PCI 总线—ISA 总线桥（又称南桥）芯片。主存与 Cache 控制芯片用来管理 CPU 对主存和 Cache 的存取操作，并提供在 CPU、Cache、主存和 PCI 局部总线之间传送的总线控制。北桥芯片将 CPU 总线和 PCI 总线相连，实现 CPU、主存和 PCI 之间的通路。南桥芯片将 PCI 总线和 ISA 总线相连。通过两个“桥”芯片将 CPU 总线、PCI 总线和 ISA 总线连成整体。桥芯片在此起到了速度缓冲、电平转换和控制协议的转换作用。当 CPU 芯片需要升级时，只需改变 CPU 总线和北桥芯片，全部已有的外部设备可继续工作。
+
+\tangfref{tang_f_10_19}{10.19} 中的 CPU 总线是一个 64 位数据线和 32 位地址线的同步总线。总线时钟频率为 66.6 MHz（或 60 MHz），CPU 内部时钟是此时钟频率的倍频。此总线可与 4～128 MB 的主存相连。需要扩充主存容量时，可以内存条的形式插入主板的内存条插槽内。CPU 总线还接有 L2 级 Cache。CPU 对主存和 Cache 的存取由主存与 Cache 控制器芯片完成。
+
+PCI 总线用于连接高速的 I/O 设备，它是 32 位（或 64 位）的同步总线，地址线、数据线共用一组，分时复用。它采用集中式仲裁方式，有专用的 PCI 总线仲裁器。主板上还有 3 个 PCI 总线扩展插槽，可作为 PC 扩充外设使用。
+
+ISA 总线可与低速 I/O 设备连接，主板上配有 3～4 个 ISA 总线扩展插槽，以便使用 16 位/8 位的接口（适配器）卡。ISA 总线控制逻辑还可以通过主板上的板级总线与实时时钟/日历、ROM、键盘和鼠标控制器（8042 微处理器）等芯片相连接。
+
+Pentium Ⅱ 处理器推出后，为适应这一高频 CPU 芯片的需要，又推出了满足 AGP 加速图形端口要求的 Intel 440 芯片组。
+
+\tangnumsub{Intel 440 BX 芯片组}
+Intel 440 BX 是专用于 Pentium Ⅱ 的芯片组，它把系统总线的频率提高到 100 MHz，同时还支持 66 MHz 的系统总线，保护了以前的投资。它使 100 MHz 的 SDRAM 的使用成为可能。它提高

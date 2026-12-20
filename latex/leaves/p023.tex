@@ -1,0 +1,38 @@
+\tangleaf{023}{12}
+\begin{tangEarlyTable}{tang-p023-t11}{1.1}{操作码与操作性质的对应表}
+\renewcommand{\arraystretch}{1.39}
+\begin{tabular}{c|c|p{.63\linewidth}} \hline
+\textbf{操作码} & \textbf{操作性质} & \multicolumn{1}{c}{\textbf{具 体 内 容}}\\\hline
+000001 & 取数 & 将指令地址码指示的存储单元中的操作数取到运算器的累加器ACC中\\\hline
+000010 & 存数 & 将ACC中的数存至指令地址码指示的存储单元中\\\hline
+000011 & 加 & 将ACC中的数与指令地址码指示的存储单元中的数相加，结果存于ACC中\\\hline
+000100 & 乘 & 将ACC中的数与指令地址码指示的存储单元中的数相乘，结果存于ACC中\\\hline
+000101 & 打印 & 将指令地址码指示的存储单元中的操作数打印输出\\\hline
+000110 & 停机 & \\\hline
+\end{tabular}
+\end{tangEarlyTable}
+\begin{tangparagraphs}
+此例中所用到的数$a,b,c,x$，事先需存入存储器的相应单元内。
+
+按$ax^2+bx+c$的运算分解，可用上述机器指令编写出一份运算的程序清单，如\tangEarlyXref{tang-p023-t12}{表 1.2}所列。
+\end{tangparagraphs}
+\begin{tangEarlyTable}{tang-p023-t12}{1.2}{计算$ax^2+bx+c$程序清单}
+\renewcommand{\arraystretch}{1.40}
+\begin{tabular}{c|c|c|p{.40\linewidth}}\hline
+\multirow{2}{*}{\shortstack{指令和数据存于\\主存单元的地址}} & \multicolumn{2}{c|}{指\quad 令} & \multirow{2}{*}{注\quad 释}\\\cline{2-3}
+& 操作码 & 地址码 & \\\hline
+0 & 000001 & 0000001000 & 取数$x$至ACC\\\hline
+1 & 000100 & 0000001001 & 乘$a$得$ax$，存于ACC中\\\hline
+2 & 000011 & 0000001010 & 加$b$得$ax+b$，存于ACC中\\\hline
+3 & 000100 & 0000001000 & 乘$x$得$(ax+b)x$，存于ACC中\\\hline
+4 & 000011 & 0000001011 & 加$c$得$ax^2+bx+c$，存于ACC中\\\hline
+5 & 000010 & 0000001100 & 存数，将$ax^2+bx+c$存于主存单元\\\hline
+6 & 000101 & 0000001100 & 打印\\\hline
+7 & 000110 & & 停机\\\hline
+8 & \multicolumn{2}{c|}{$x$} & 原始数据$x$\\\hline
+9 & \multicolumn{2}{c|}{$a$} & 原始数据$a$\\\hline
+10 & \multicolumn{2}{c|}{$b$} & 原始数据$b$\\\hline
+11 & \multicolumn{2}{c|}{$c$} & 原始数据$c$\\\hline
+12 & \multicolumn{2}{c|}{} & 存放结果\\\hline
+\end{tabular}
+\end{tangEarlyTable}

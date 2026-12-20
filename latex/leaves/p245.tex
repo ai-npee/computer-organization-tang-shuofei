@@ -1,0 +1,36 @@
+\TangLeaf{245}
+\vspace*{4mm}
+\TangHeading{\Large 6.3}{tang-p245-sec-6-3}{\Large 定点运算}
+\vspace{5mm}
+\begin{tangpara}定点运算包括移位、加、减、乘、除几种。\end{tangpara}
+\vspace{3mm}
+\TangHeading{\large 6.3.1}{tang-p245-subsec-6-3-1}{\large 移位运算}
+\TangHeading{1.}{tang-p245-shift-meaning}{移位的意义}
+\begin{tangpara}
+移位运算在日常生活中常见。例如，15 m 可写成 1\,500 cm，单就数字而言，1\,500 相当于数 15 相对于小数点左移了两位，并在小数点前面添了两个 0；同样 15 也相当于 1\,500 相对于小数点右移了两位，并删去了小数点后面的两个 0。可见，当某个十进制数相对于小数点左移 $n$ 位时，相当于该数乘以 $10^n$；右移 $n$ 位时，相当于该数除以 $10^n$。
+\end{tangpara}
+\begin{tangpara}
+计算机中小数点的位置是事先约定的，因此，二进制表示的机器数在相对于小数点作 $n$ 位左移或右移时，其实质就是该数乘以或除以 $2^n$（$n=1,2,\cdots,n$）。
+\end{tangpara}
+\begin{tangpara}
+移位运算称为移位操作，对计算机来说，有很大的实用价值。例如，当某计算机没有乘（除）法运算线路时，可以采用移位和加法相结合，实现乘（除）运算。
+\end{tangpara}
+\begin{tangpara}
+计算机中机器数的字长往往是固定的，当机器数左移 $n$ 位或右移 $n$ 位时，必然会使其 $n$ 位低位或 $n$ 位高位出现空位。那么，对空出的空位应该添补 0 还是 1 呢？这与机器数采用有符号数还是无符号数有关。对有符号数的移位称为算术移位。
+\end{tangpara}
+\TangHeading{2.}{tang-p245-arithmetic-shift-rule}{算术移位规则}
+\begin{tangpara}
+对于正数，由于 $\TR{x}=\TB{x}=\TF{x}=$ 真值，故移位后出现的空位均以 0 添之。对于负数，由于原码、补码和反码的表示形式不同，故当机器数移位时，对其空位的添补规则也不同。\TangLink{tang-p245-table-6-4}{表 6.4} 列出了三种不同码制的机器数（整数或小数均可），分别对应正数或负数移位后的添补规则。必须注意的是：不论是正数还是负数，移位后其符号位均不变，这是算术移位的重要特点。
+\end{tangpara}
+\begin{tanggrid}{表\,6.4}{tang-p245-table-6-4}{不同码制机器数算术移位后的空位添补规则}
+\renewcommand{\arraystretch}{1.32}
+\noindent\begin{tabularx}{\linewidth}{*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline
+真值&码\quad 制&添补代码\\\hline
+正数&原码、补码、反码&0\\\hline
+\multirow{4}{*}{负数}&原\quad 码&0\\\cline{2-3}
+&\multirow{2}{*}{补\quad 码}&左移添 0\\\cline{3-3}
+&&右移添 1\\\cline{2-3}
+&反\quad 码&1\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangpara}由\TangLink{tang-p245-table-6-4}{表 6.4} 可得出如下结论。\end{tangpara}

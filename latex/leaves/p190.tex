@@ -1,0 +1,46 @@
+\RecoveryTangPage{179}
+\begin{sourceprose}
+针式打印机由打印头、横移机构、输纸机构、色带机构和相应的控制电路组成，如\FigRef{tang_f_5_23}所示。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_23}{针式打印机的组成}
+\begin{tikzpicture}[x=.91cm,y=.72cm,font=\small,>=stealth,b/.style={draw,thick,minimum height=7mm,align=center}]
+\begin{scope}[shift={(.85,5.09)}]
+\draw[thick](.30,.51)rectangle(.87,2.48)node[midway,align=center]{主\\[2mm]机};
+\draw[thick](1.85,.51)rectangle(2.45,2.48)node[midway,align=center]{接\\[2mm]口};
+\draw[->](.87,2.34)--(1.85,2.34);\draw[->](.87,1.62)--(1.85,1.62)node[midway,above]{选通};\draw[<-](.87,1.29)--(1.85,1.29)node[midway,below]{回答};
+\draw[dash dot,thick](2.95,-.10)rectangle(7.39,3.05);
+\draw[thick](3.44,.16)rectangle(4.33,2.86)node[midway,align=center]{控\\制\\电\\路};
+\draw[->](2.45,1.90)--(3.44,1.90);
+\foreach \y/\s in {2.26/打印头,1.56/横移机构,.86/输纸机构,.16/色带机构}{\draw[thick](5.01,\y)rectangle(7.00,\y+.59)node[midway]{\s};}
+\node at(3.75,-.63){(a) 针式打印机结构框图};
+\end{scope}
+\draw[thick](.28,.56)rectangle(.89,4.17)node[midway,align=center]{接\\收\\代\\码\\时\\序\\器};
+\node[b,minimum width=24mm](ram)at(2.93,3.70){缓冲存储器\\（RAM）};
+\node[b,minimum width=24mm](ra)at(2.93,2.43){缓存地址寄存器};
+\node[b,minimum width=24mm](fn)at(2.93,1.01){功能码\\判别电路};
+\node[b,minimum width=19mm](rom)at(5.91,3.70){字符发生器\\（ROM）};
+\node[b,minimum width=19mm](counter)at(5.91,2.43){列计数器};
+\node[b,minimum width=19mm](timing)at(5.91,1.01){打印\\时序器};
+\node[b,minimum width=15mm](driver)at(8.41,3.70){驱动器};
+\node[b,minimum width=15mm](print)at(8.41,2.53){印字定时\\电路};
+\draw[->](.89,3.72)--(ram.west);\draw[->](.89,2.43)--(ra.west);\draw[->](.89,1.01)--(fn.west);
+\draw[->](ram.east)--(rom.west);\draw[->](rom.east)--(driver.west);\draw[->](driver.east)--(10.00,3.70)node[right]{打印头};
+\draw[->](ra.north)--(ram.south);\draw[->](counter.north)--(rom.south);
+\draw[->](timing.north)--(counter.south);\draw[->](print.north)--(driver.south);
+\draw[->](fn.south)--(2.93,.05)--(5.91,.05)--(timing.south);
+\draw[->](2.25,.09)node[left,align=center]{来自\\接口电路}--(2.25,.51);
+\draw[->](8.41,1.02)node[below]{列同步脉冲}--(print.south);
+\draw[->](8.41,1.77)--(6.49,1.77)--(6.49,2.11);\fill(8.41,1.77)circle(1.22pt);
+\draw[->](5.36,1.41)--(5.36,1.79)--(3.49,1.79)--(3.49,2.11);
+\draw[->](4.24,2.43)--(4.46,2.43)--(4.46,1.17)--(timing.west);
+\draw[->](4.80,2.43)--(4.58,2.43)--(4.58,1.43)--(4.92,1.43)--(4.92,1.13);
+\node at(5.12,-.66){(b) 针式打印机控制电路框图};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+打印机被 CPU 启动后，在接收代码时序器控制下，功能码判别电路开始接收从主机送来的欲打印字符的字符代码（ASCII 码）。首先判断该字符是打印字符码还是控制功能码（如回车、换行、换页等），若是打印字符码，则送至缓冲存储器，直到把缓冲存储器装满为止；若是控制功能码，则打印控制器停止接收代码并转入打印状态。打印时首先启动打印时序器，并在它控制下，从缓冲存储器中逐个读出打印字符码，再以该字符码作为字符发生器 ROM 的地址码，从中选出对应的字符点阵信息（字符发生器可将 ASCII 码转换成打印字符的点阵信息）。然后在列同步脉冲计数器控制下，将一列列读出的字符点阵信息送至打印驱动电路，驱动电磁铁带动相应的钢针进行打印。每打印一列，固定钢针的托架就要横移一列距离，直到打印完最后一列，形成 $n\times m$ 点阵字符。当一行字符打印结束或换行打印或缓存内容已全部打印完毕时，托架就返回到起始位置，并向主机报告，请求打印新的数据。
+
+\FigRef{tang_f_5_23}（a）中的输纸机构受步进电机驱动，每打印完一行字符，按给定要求走纸。色带的作用是供给色源，如同复写纸的作用。如\FigRef{tang_f_5_22}（a）所示，钢针撞击在色带上，就可将颜色印在纸上，色带机构可使色带不断移动，以改变受击打的位置，避免色带的破损。
+
+有的点阵针式打印机内部配有一个独立的微处理器，用来产生各种控制信号，完成复杂的打
+\end{sourceprose}

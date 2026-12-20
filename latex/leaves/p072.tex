@@ -1,0 +1,51 @@
+\tangleaf{072}{61}
+\begin{tangEarlyFigure}{tang-p072-f317}{3.17}{同步式数据输出传输}
+\begin{tikzpicture}[tg,x=.97cm,y=.74cm]
+\node[left] at (0,.12){时钟};\node[left] at (0,-1.02){地址};
+\node[left] at (0,-2.03){数据};\node[left] at (0,-3.18){写命令};
+\draw[thick] (0,0)--(.7,0);
+\foreach \x[evaluate=\x as \a using \x+.65,evaluate=\x as \b using \x+1.30] in {.7,2,3.3,4.6,5.9}{\draw[thick] (\x,0)--(\x,.59)--(\a,.59)--(\a,0)--(\b,0);}
+\draw[|<->|] (.7,.91)--node[above]{总线传输周期}(5.9,.91);
+\foreach \i/\x in {1/.7,2/2,3/3.3,4/4.6}{\draw[|<->|] (\x,-.52)--node[above]{$T_\i$}(\x+1.3,-.52);}
+\foreach \x/\y in {.7/-.82,1.35/-2.05,2/-3.56,4.6/-3.59,5.9/-.80}{\draw[dashed,gray] (\x,0)--(\x,\y);}
+\draw[pattern=north east lines] (0,-1.30) rectangle (.41,-.80);
+\draw[pattern=north east lines] (5.90,-1.30) rectangle (7.10,-.80);
+\draw[thick,fill=white] (.30,-1.05)--(.58,-.80)--(5.62,-.80)--(5.90,-1.05)--(5.62,-1.30)--(.58,-1.30)--cycle;
+\draw[pattern=north east lines] (0,-2.40) rectangle (1.13,-1.89);
+\draw[pattern=north east lines] (4.60,-2.40) rectangle (7.10,-1.89);
+\draw[thick,fill=white] (1.13,-2.14)--(1.42,-1.89)--(4.33,-1.89)--(4.60,-2.14)--(4.33,-2.40)--(1.42,-2.40)--cycle;
+\draw[thick,pattern=north east lines] (0,-3.53)--(0,-3.11)--(1.69,-3.11)--(1.98,-3.53)--cycle;
+\draw[thick,pattern=north east lines] (4.23,-3.53)--(4.62,-3.11)--(7.10,-3.11)--(7.10,-3.53)--cycle;
+\draw[thick] (1.98,-3.53)--(4.23,-3.53);
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+这种通信的优点是规定明确、统一，模块间的配合简单一致。其缺点是主、从模块时间配合属于强制性“同步”，必须在限定时间内完成规定的要求。并且对所有从模块都用同一限时，这就势必造成，对各不相同速度的部件而言，必须按最慢速度的部件来设计公共时钟，严重影响总线的工作效率，也给设计带来了局限性，缺乏灵活性。
+
+同步通信一般用于总线长度较短、各部件存取时间比较一致的场合。
+
+在同步通信的总线系统中，总线传输周期越短，数据线的位数越多，直接影响总线的数据传输率。
+\end{tangparagraphs}
+\begin{tangEarlyExample}{tang-p072-ex31}{3.1}
+假设总线的时钟频率为100 MHz，总线的传输周期为4个时钟周期，总线的宽度为32位，试求总线的数据传输率。若想提高一倍数据传输率，可采取什么措施？
+\end{tangEarlyExample}
+\begin{tangEarlySolution}
+根据总线时钟频率为100 MHz，得
+
+1个时钟周期为$1/100\,\mathrm{MHz}=0.01\,\mu\mathrm{s}$
+
+总线传输周期为$0.01\,\mu\mathrm{s}\times4=0.04\,\mu\mathrm{s}$
+
+由于总线的宽度为32位$=4$ B（字节）
+
+故总线的数据传输率为$4\,\mathrm B/(0.04\,\mu\mathrm s)=100$ MBps
+
+若想提高一倍数据传输率，可以在不改变总线时钟频率的前提下，将数据线的宽度改为64位，也可以仍保持数据宽度为32位，但使总线的时钟频率增加到200 MHz。
+\end{tangEarlySolution}
+\tangheading{3}{2.}{tang-p072-async}{异步通信}
+\begin{tangparagraphs}
+异步通信克服了同步通信的缺点，允许各模块速度的不一致性，给设计者充分的灵活性和选择余地。它没有公共的时钟标准，不要求所有部件严格的统一操作时间，而是采用应答方式（又称握手方式），即当主模块发出请求（Request）信号时，一直等待从模块反馈回来“响应”（Acknowledge）信号后，才开始通信。当然，这就要求主、从模块之间增加两条应答线（握手交互信号线Handshaking）。
+
+异步通信的应答方式又可分为不互锁、半互锁和全互锁三种类型，如\tangEarlyXref{tang-p073-f318}{图 3.18}所示。
+\end{tangparagraphs}
+\tangheading{4}{（1）}{tang-p072-nointerlock}{不互锁方式}

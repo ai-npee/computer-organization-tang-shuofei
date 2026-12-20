@@ -1,0 +1,57 @@
+\TangLeaf{266}
+\begin{tanggrid}{表\,6.17}{tang-p266-table-6-17}{\TangLink{tang-p265-example-6-22}{例 6.22} 求 $\TB{x\cdot y}$ 的过程}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.24\linewidth}|>{\centering\arraybackslash}p{.14\linewidth}|>{\centering\arraybackslash}p{.15\linewidth}|X}\hline
+部分积&乘 数 $y_n$&附加位 $y_{n+1}$&\centering\arraybackslash 说\qquad 明\\\hline
+$00.0000$&$1001\underline1$&$\underline0$&\\
+$+00.1011$&&&$y_ny_{n+1}=10$，部分积加 $\TB{-x}$\\\hline
+$00.1011$&&&\\
+$00.0101$&$1100\underline1$&$\underline1$&$\rightarrow1$ 位，得 $\TB{z_1}$\\
+$00.0010$&$1110\underline0$&$\underline1$&$y_ny_{n+1}=11$，部分积 $\rightarrow1$ 位，得 $\TB{z_2}$\\
+$+11.0101$&&&$y_ny_{n+1}=01$，部分积加 $\TB{x}$\\\hline
+$11.0111$&$11$&&\\
+$11.1011$&$1111\underline0$&$\underline0$&$\rightarrow1$ 位，得 $\TB{z_3}$\\
+$11.1101$&$1111\underline1$&$\underline0$&$y_ny_{n+1}=00$，部分 $\rightarrow1$ 位，得 $\TB{z_4}$\\
+$+00.1011$&&&$y_ny_{n+1}=10$，部分积加 $\TB{-x}$\\\hline
+$00.1000$&$1111$&&最后一步不移位，得 $\TB{x\cdot y}$\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangcontinue}故 $\TB{x\cdot y}=0.10001111$\end{tangcontinue}
+\begin{tangpara}
+由于比较法的补码乘法运算规则不受乘数符号的约束，因此，控制线路比较简明，在计算机中普遍采用。
+\end{tangpara}
+\TangHeading{（2）}{tang-p266-booth-hardware}{补码比较法（Booth 算法）所需的硬件配置}
+\begin{tangpara}
+\TangLink{tang-p266-fig-6-9}{图 6.9} 是实现补码一位乘比较法乘法运算的基本硬件配置框图。
+\end{tangpara}
+\begin{tangcaptioned}{图\,6.9}{tang-p266-fig-6-9}{补码比较法运算基本硬件配置}
+\begin{tikzpicture}[x=0.9cm,y=0.83cm,font=\small,>=Latex,thick]
+\draw (0,4.8) rectangle (3.1,5.45) (4.0,4.8) rectangle (7.1,5.45);
+\draw (5.9,4.8)--(5.9,5.45) (6.45,4.8)--(6.45,5.45);
+\node at (.35,5.12){0};\node at (1.5,5.12){A};\node at (2.65,5.12){$n+1$};
+\node at (4.36,5.12){0};\node at (5.45,5.12){Q};\node at (6.18,5.12){$n$};\node at (6.78,5.12){$n+1$};
+\draw[->] (3.1,5.12)--(4,5.12);
+\draw (0,3.5) rectangle (3.1,4.15);\node at (1.55,3.82){$n+2$ 位加法器};
+\draw (0,2.2) rectangle (3.1,2.85);\node at (1.55,2.52){控制门};
+\draw (0,.91) rectangle (3.1,1.56);
+\node at (.35,1.24){0};\node at (1.55,1.24){X};\node at (2.63,1.24){$n+1$};
+\draw[->,double,double distance=1.3pt] (.79,4.8)--(.79,4.15);
+\draw[->,double,double distance=1.3pt] (1.55,4.15)--(1.55,4.8);
+\draw[->,double,double distance=1.3pt] (1.55,2.85)--(1.55,3.5);
+\draw[->,double,double distance=1.3pt] (1.55,1.56)--(1.55,2.2);
+\draw (4.45,2.07) rectangle (6.65,3.27);
+\node[align=center] at (5.55,2.65){移位和加\\控制逻辑};
+\draw[->] (5.12,3.27)--(5.12,3.82)--(3.1,3.82);
+\draw[->] (5.55,3.27)--(5.55,4.45)--(2.15,4.45)--(2.78,4.8);
+\draw[->] (4.08,4.45)--(4.75,4.8);
+\node[right] at (5.55,4.45){右移};
+\foreach \y/\d in {2.82/{00,11},2.54/01,2.26/10}{\draw[->] (4.45,\y)--(3.1,\y) node[midway,above,inner sep=.1pt,font=\scriptsize]{$\d$};}
+\draw[->] (6.78,5.45)--(6.78,5.71)--(7.4,5.71)--(7.4,2.83)--(6.65,2.83);
+\draw[->] (6.18,5.45)--(6.18,6.0)--(7.77,6.0)--(7.77,2.46)--(6.65,2.46);
+\draw (4.26,.91) rectangle (5.89,1.56) (6.53,.91) rectangle (7.39,1.56);
+\node at (5.075,1.24){计数器 C};\node at (6.96,1.24){$\mathrm{G_M}$};
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}
+图中 A、X、Q 均为 $n+2$ 位寄存器，其中 X 存放被乘数的补码（含两位符号位），Q 存放乘数的补码（含最高 1 位符号位和最末 1 位附加位），移位和加控制逻辑受 Q 寄存器末 2 位乘数控制。当其为 01 时，A、X 内容相加后 A、Q 右移一位；当其为 10 时，A、X 内容相减后 A、Q 右移一
+\end{tangpara}

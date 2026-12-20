@@ -1,0 +1,61 @@
+\RecoveryTangPage{198}
+\begin{recoverytangfigure}{tang_f_5_41}{程序中断方式接口电路的基本组成}
+\begin{tikzpicture}[x=.89cm,y=.73cm,font=\small,>=stealth,cc/.style={draw,thick,align=center}]
+\draw[dash dot,thick](.65,.04)rectangle(6.90,9.57);
+\node[cc,minimum width=1.85cm,minimum height=6.2mm](enc)at(4.87,8.15){设备编码器};
+\node[cc,minimum width=1.85cm,minimum height=6.2mm](pri)at(4.87,7.08){排队器};
+\node[cc,minimum width=1.12cm,minimum height=11mm](ir)at(3.92,5.93){$\mathrm Q\quad\overline{\mathrm Q}$\\INTR\\D\quad$\triangle$};
+\node[cc,minimum width=1.13cm,minimum height=9mm](mask)at(5.72,5.56){$\overline{\mathrm Q}$\\MASK};
+\node[cc,minimum width=.59cm](not)at(3.61,4.85){1};
+\node[cc,minimum width=.59cm](add)at(3.61,4.16){\&};
+\node[cc,minimum width=1.04cm](d)at(3.92,3.28){Q D};
+\node[cc,minimum width=1.04cm](b)at(5.84,3.28){Q B};
+\node[cc,minimum width=2.36cm,minimum height=6.2mm](sel)at(4.62,1.58){设备选择电路};
+\node[cc,minimum width=2.87cm,minimum height=6.2mm](buf)at(4.87,.70){数据缓冲寄存器};
+\draw[thick](.98,2.08)rectangle(2.84,3.59);\node at(1.91,3.33){命令译码};
+\node[cc,inner sep=1pt](cmd)at(2.30,2.91){\&};
+\draw[->,double,thick,double distance=1.55pt](4.87,8.47)--(4.87,9.01)--(.03,9.01)node[left]{向量地址};
+\draw[->](.01,7.62)node[left,align=center]{中断响应\\INTA}--(4.35,7.62)--(4.35,7.83);
+\draw[->](pri.north)--(enc.south);
+\draw[->](pri.east)--(7.59,7.08)node[above right,align=left,inner sep=0]{至低一级\\的排队器};
+\draw[<-](5.47,6.75)--(5.47,6.52)--(7.59,6.52)node[below right,align=left,inner sep=0]{来自高一级\\的排队器};
+\draw[->](3.58,6.47)--(3.58,6.58)--(.03,6.58)node[left]{中断请求};
+\draw(4.23,6.47)--(4.23,6.68)circle(.067)--(4.23,6.75);
+\draw[<-](4.22,5.40)--(4.22,4.93)--(7.59,4.93)node[right]{中断查询};
+\draw(3.61,5.39)--(3.61,5.12)circle(.067)--(not.north);
+\draw(not.south)--(3.61,4.47)circle(.067)--(add.north);
+\draw(3.62,3.95)--(3.62,3.61);\draw(3.76,3.95)--(3.76,3.78)--(4.83,3.78)--(4.83,6.25)--(6.06,6.25)--(6.06,6.08)circle(.06)--(6.06,6.02);
+\draw[->](5.55,3.58)--(5.55,3.84)--(7.59,3.84)node[right]{启动设备};
+\draw[<-](3.35,3.28)--(3.14,3.28)--(3.14,2.48)--(7.59,2.48)node[right]{设备工作结束};
+\draw(6.55,2.48)--(6.55,3.28)--(6.44,3.28)circle(.066)--(b.east);
+\draw(d.east)--(4.57,3.28)circle(.063)--(5.19,3.28)circle(.063)--(b.west);
+\draw(cmd.east)--(2.55,2.91)circle(.063)--(4.78,2.91)--(4.78,3.28);
+\fill(4.78,3.28)circle(1pt);\fill(6.55,2.48)circle(1pt);
+\draw(sel.north)--(3.99,2.32)node[right,inner sep=1pt]{SEL}--(1.96,2.32)--(1.96,2.74)--(cmd.west);
+\draw[->](.02,2.89)node[left]{启动命令}--(cmd.west);
+\draw[double,->,thick,double distance=1.5pt](.02,1.58)node[left]{地址线}--(sel.west);
+\draw[double,->,thick,double distance=1.5pt](buf.west)--(.02,.70)node[left]{数据线};
+\draw[double,->,thick,double distance=1.5pt](7.59,.70)node[right]{输入数据}--(buf.east);
+\foreach \x/\y/\n in {.47/3.12/1,7.12/4.06/2,7.12/.99/3,7.12/2.73/4,7.12/5.17/5,.47/6.86/6,.47/7.88/7,.44/9.35/8,.44/1.03/9}{\node[inner sep=0]at(\x,\y){\TangCircle{\n}};}
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+\noindent （每条指令执行阶段结束前）向接口发中断查询信号，以获取 I/O 的中断请求。因此，CPU 响应中断的时间一定是在每条指令执行阶段的结束时刻。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[2.] \textbf{I/O 中断处理过程}
+\end{sourcelist}
+\begin{sourceprose}
+下面以输入设备为例，结合\FigRef{tang_f_5_41}，说明 I/O 中断处理的全过程。当 CPU 通过 I/O 指令的地址码选中某设备后，则
+\end{sourceprose}
+\begin{sourcelist}[\TangCircle{\arabic*}]
+\item 由 CPU 发启动 I/O 设备命令，将接口中的 B 置“1”，D 置“0”。
+\item 接口启动输入设备开始工作。
+\item 输入设备将数据送入数据缓冲寄存器。
+\item 输入设备向接口发出“设备工作结束”信号，将 D 置“1”，B 置“0”，标志设备准备就绪。
+\item 当设备准备就绪（$\mathrm D=1$），且本设备未被屏蔽（$\mathrm{MASK}=0$）时，在指令执行阶段的结束时刻，由 CPU 发出中断查询信号。
+\item 设备中断请求触发器 INTR 被置“1”，标志设备向 CPU 提出中断请求。与此同时，INTR 送至排队器，进行中断判优。
+\item 若 CPU 允许中断（$\mathrm{EINT}=1$），设备又被排队选中，即进入中断响应阶段，由中断响应信号 INTA 将排队器输出送至编码器形成向量地址。
+\item 向量地址送至 PC，作为下一条指令的地址。
+\item 由于向量地址中存放的是一条无条件转移指令（参见\FigRef{tang_f_5_40}），故这条指令执行结束后，
+\end{sourcelist}

@@ -1,0 +1,56 @@
+\TangLeaf{243}
+\begin{sourceexample}{6.4}{tang-p243-example-6-4}
+将十进制数 $-54$ 表示成二进制定点数和浮点数，并写出它在定点机和浮点机中的机器数形式（其他要求同\TangLink{tang-p242-example-6-3}{上例}）。
+\end{sourceexample}
+\begin{tangwork}{解：}令 $x=-54$\end{tangwork}
+\noindent\begin{tabular}{@{}l@{\hspace{3em}}l}
+其二进制形式&$x=-110110$\\
+定点数表示&$x=-0000110110$\\
+浮点数规格化表示&$x=-(0.1101100000)\times2^{110}$
+\end{tabular}\par
+\begin{tangcontinue}定点机中\end{tangcontinue}
+\[
+\begin{aligned}
+\TR{x}&=1,0000110110\\
+\TB{x}&=1,1111001010\\
+\TF{x}&=1,1111001001
+\end{aligned}
+\]
+\begin{tangcontinue}浮点机中\end{tangcontinue}
+\[
+\begin{aligned}
+\TR{x}&=0,0110;\ 1.1101100000\\
+\TB{x}&=0,0110;\ 1.0010100000\\
+\TF{x}&=0,0110;\ 1.0010011111
+\end{aligned}
+\]
+\begin{sourceexample}{6.5}{tang-p243-example-6-5}
+写出对应\TangLink{tang-p241-fig-6-2}{图 6.2} 所示的浮点数的补码形式。设图中 $n=10,m=4$，阶符、数符各取 1 位。
+\end{sourceexample}
+\noindent\hspace*{2em}\begin{tabular}{@{}lcl@{}}
+\textbf{解：}&真值&\hphantom{$0,1111;$}补码\\
+最大正数&$2^{15}\times(1-2^{-10})$&$0,1111;\ 0.1111111111$\\
+最小正数&$2^{-15}\times2^{-10}$&$1,0001;\ 0.0000000001$\\
+最大负数&$-2^{-15}\times2^{-10}$&$1,0001;\ 1.1111111111$\\
+最小负数&$-2^{15}\times(1-2^{-10})$&$0,1111;\ 1.0000000001$
+\end{tabular}\par
+\begin{tangpara}
+计算机中浮点数的阶码和尾数可以采用同一种机器数表示，也可采用不同的机器数表示。
+\end{tangpara}
+\begin{sourceexample}{6.6}{tang-p243-example-6-6}
+设浮点数字长为 16 位，其中阶码为 5 位（含 1 位阶符），尾数为 11 位（含 1 位数符），写出 $-\dfrac{53}{512}$ 对应的浮点规格化数的原码、补码、反码和阶码用移码，尾数用补码的形式。
+\end{sourceexample}
+\begin{tangwork}{解：}
+设 $x=-\dfrac{53}{512}=-0.000110101=2^{-11}\times(-0.1101010000)$
+\end{tangwork}
+\[
+\begin{aligned}
+\TR{x}&=1,0011;\ 1.1101010000\\
+\TB{x}&=1,1101;\ 1.0010110000\\
+\TF{x}&=1,1100;\ 1.0010101111\\
+[x]_{\text{阶移,尾补}}&=0,1101;\ 1.0010110000
+\end{aligned}
+\]
+\begin{tangpara}
+值得注意的是，当一个浮点数尾数为 0 时，不论其阶码为何值；或阶码等于或小于它所能表示的最小数时，不管其尾数为何值，机器都把该浮点数作为零看待，并称之为“机器零”。如果浮点数的阶码用移码表示，尾数用补码表示，则当阶码为它所能表示的最小数 $2^{-m}$（式中 $m$ 为阶码的位数）且尾数为 0 时，其阶码（移码）全为 0，尾数（补码）也全为 0，这样的机器零为 $000\cdots0000$，
+\end{tangpara}

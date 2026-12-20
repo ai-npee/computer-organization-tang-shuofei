@@ -1,0 +1,51 @@
+\TangLeaf{251}
+\begin{tangcontinue}两操作数符号均为 1，结果的符号为 0，故为溢出。\end{tangcontinue}
+\begin{sourceexample}{6.13}{tang-p251-example-6-13}
+已知 $A=-0.1000,B=-0.1000$，求 $\TB{A+B}$。
+\end{sourceexample}
+\begin{tangwork}{解：}由 $A=-0.1000,B=-0.1000$\end{tangwork}
+\begin{tangcontinue}得\qquad $\TB{A}=1.1000,\TB{B}=1.1000$\end{tangcontinue}
+\begin{tangcontinue}所以\qquad $\TB{A+B}=\TB{A}=1.1000$\end{tangcontinue}
+\[
+\begin{array}{r}+\TB{B}=1.1000\\\hline\underset{\text{丢掉}\leftarrow}{\boxed{1}}\;1.0000\end{array}
+\]
+\begin{tangpara}
+结果的符号同原操作数符号，故未溢出。
+\end{tangpara}
+\begin{tangpara}
+由 $\TB{A+B}=1.0000$，得 $A+B=-1$，由此可见，用补码表示定点小数时，它能表示 $-1$ 的值。
+\end{tangpara}
+\begin{tangpara}
+计算机中采用 1 位符号位判断时，为了节省时间，通常用符号位产生的进位与最高有效位产生的进位异或操作后，按其结果进行判断。若异或结果为 1，即为溢出；异或结果为 0，则无溢出。\TangLink{tang-p250-example-6-12}{例 6.12} 中符号位有进位，最高有效位无进位，即 $1\oplus0=1$，故溢出。\TangLink{tang-p251-example-6-13}{例 6.13} 中符号位有进位，最高有效位也有进位，即 $1\oplus1=0$，故无溢出。
+\end{tangpara}
+\TangHeading{（2）}{tang-p251-overflow-two-signs}{用两位符号位判断溢出}
+\begin{tangpara}
+在 6.1.2 节中已提到过 2 位符号位的补码，即变形补码，它是以 4 为模的，其定义为
+\end{tangpara}
+\[
+\TV{x}=\begin{cases}
+x &1>x\geqslant0\\
+4+x &0>x\geqslant-1\quad(\bmod 4)
+\end{cases}
+\]
+\begin{tangpara}
+在用变形补码作加法时，2 位符号位要连同数值部分一起参加运算，而且高位符号位产生的进位自动丢失，便可得正确结果，即
+\end{tangpara}
+\[
+\TV{x}+\TV{y}=\TV{x+y}\pmod 4
+\]
+\begin{tangpara}
+变形补码判断溢出的原则是：当 2 位符号位不同时，表示溢出，否则，无溢出。不论是否发生溢出，高位（第 1 位）符号位永远代表真正的符号。
+\end{tangpara}
+\begin{sourceexample}{6.14}{tang-p251-example-6-14}
+设 $x=+\dfrac{11}{16},y=+\dfrac{3}{16}$，试用变形补码计算 $x+y$。
+\end{sourceexample}
+\begin{tangwork}{解：}因为\quad $x=+\dfrac{11}{16}=0.1011,y=+\dfrac{3}{16}=0.0011$\end{tangwork}
+\begin{tangcontinue}所以\qquad $\TV{x}=00.1011,\TV{y}=00.0011$\end{tangcontinue}
+\medskip
+\begin{tangcontinue}则\qquad $\TV{x}+\TV{y}=00.1011$\end{tangcontinue}
+\[
+\begin{array}{r}+00.0011\\\hline 00.1110\end{array}
+\]
+\TangMathPref{故\qquad $\TV{x+y}=00.1110$}
+\TangMathPref{\phantom{故\qquad} $x+y=0.1110$}

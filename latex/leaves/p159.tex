@@ -1,0 +1,57 @@
+% Source physical leaf 159; printed folio 148.
+\RecoveryTangPage{148}
+\begin{sourceprose}
+\noindent 实现信息的读/写。由于光学读/写头和介质保持较大的距离，因此，它是非接触型读/写的存储器。
+
+对于只读型和只写一次型光盘而言，写入时，将光束聚焦成直径为小于 $1\,\mu$m 的微小光点，使其能量高度集中，在记录的介质上发生物理或化学变化，从而存储信息。例如，激光束以其热作用熔化盘表面的光存储介质薄膜，在薄膜上形成小凹坑，有坑的位置表示记录“1”，没坑的位置表示“0”。又比如，有些光存储介质在激光照射下，使照射点温度升高，冷却后晶体结构或晶粒大小会发生变化，从而导致介质膜光学性质发生变化（如折射率和反射率），利用这一现象便可记录信息。
+
+读出时，在读出光束的照射下，在有凹处和无凹处反射的光强是不同的，利用这种差别，可以读出二进制信息。由于读出光束的功率只有写入光束的 $1/10$，因此不会使盘面熔出新的凹坑。
+
+可擦写光盘利用激光在磁性薄膜上产生热磁效应来记录信息（称为磁光存储）。其原理是：在一定温度下，对磁介质表面加一个强度高于该介质矫顽力的磁场，就会发生磁通翻转，便可用于记录信息。矫顽力的大小是随温度而变的。倘若设法控制温度，降低介质的矫顽力，那么外加磁场强度便很容易高于此矫顽力，使介质表面磁通发生翻转。磁光存储就是根据这一原理来存储信息的。它利用激光照射磁性薄膜，使其被照处温度升高，矫顽力下降，在外磁场 HR 作用下，
+\end{sourceprose}
+\noindent\begin{minipage}[t]{.66\linewidth}
+\begin{sourceprose}
+\noindent 该处发生磁通翻转，并使其磁化方向与外磁场 HR 一致，就可视为寄存“1”。不被照射处或 HR 小于矫顽力处可视为寄存“0”。通常把这种磁记录材料因受热而发生磁性变化的现象称为热磁效应。
+
+\TangExistingFigure{tang_f_4_79}{图~4.79(a)} 表示在记录方向外加一个小于矫顽力的磁场 HR，其介质表面不发生翻转；\TangExistingFigure{tang_f_4_79}{图~4.79(b)} 表示激光照射处温度上升，外加的磁场 HR 大于矫顽力，而使其发生磁通翻转；\TangExistingFigure{tang_f_4_79}{图~4.79(c)} 表示照射后，将磁通翻转保持下来，即写入了信息。
+
+擦除信息和记录信息原理一样，擦除时外加一个和记录方向相反的磁场 HR，对已写入的信息用激光束照射，并使 HR 大于矫顽力，那么，被照射处又发生反方向磁化，使之恢复为记录前的状态。
+
+这种利用激光的热作用改变磁化方向来记录信息的光盘称为磁光盘。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[3.] \textbf{光盘存储器的组成}
+\end{sourcelist}
+\begin{sourceprose}
+光盘存储器与磁盘存储器很相似，它也由盘片、驱动器和控制器组成。驱动器同样有读/写头、寻道定位机构、主轴驱动机构等。除了机械电子机构外，还有光学机构。\FigRef{tang_f_4_80} 是写一次型光盘的光学系统的示意图。
+\end{sourceprose}
+\end{minipage}\hfill\begin{minipage}[t]{.31\linewidth}
+\vspace{0pt}
+\begin{recoverytangfigure}{tang_f_4_79}{磁光记录原理}
+\begin{tikzpicture}[x=.66cm,y=.65cm,>=Latex,font=\small]
+\newcommand\CoatingLayer{\draw[thick](0,0)rectangle(3.11,.61) (0,.61)--(1,1.57) (3.11,.61)--(4.07,1.57) (3.11,0)--(4.07,.95);}
+\newcommand\CoatingCoil{%
+\draw (1.83,1.65) ellipse (1.01 and .27) (1.83,1.88) ellipse (1.01 and .27);
+\draw(.88,1.59)--(-.12,1.05) (.84,1.99)--(.55,2.02);\draw(-.2,1.05)circle(.075) (.48,2.03)circle(.075);
+\draw[dashed,->](.67,.06)to[out=53,in=-77](1.34,1.33)to[out=92,in=-41](.59,2.79);
+\draw[dashed,->](1.66,.58)--(1.66,2.84);
+\draw[dashed,->](2.62,.06)to[out=132,in=-105](2.03,1.34)to[out=91,in=-129](2.71,2.83);
+\node[right]at(2.43,2.3){HR};}
+\CoatingLayer\CoatingCoil
+\foreach \x in {.47,1.06,1.65,2.24,2.83}{\draw[->](\x,.5)--(\x,.1);}
+\node[below]at(1.65,-.05){(a)};
+\begin{scope}[yshift=-3.5cm]
+\CoatingLayer\CoatingCoil
+\foreach \x in {.47,1.06,2.24,2.83}{\draw[->](\x,.5)--(\x,.1);}
+\draw[->](1.65,.1)--(1.65,.53);
+\draw(1.48,2.9)rectangle(1.83,3.15) (1.83,3.025)--(2.4,3.025);\node[right,inner sep=1pt]at(2.4,3.025){激光光源};
+\node[below]at(1.65,-.05){(b)};
+\end{scope}
+\begin{scope}[yshift=-5.38cm]
+\CoatingLayer
+\foreach \x in {.47,1.06,2.24,2.83}{\draw[->](\x,.5)--(\x,.1);}
+\draw[->](1.65,.1)--(1.65,.53);\node[below]at(1.65,-.05){(c)};
+\end{scope}
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}

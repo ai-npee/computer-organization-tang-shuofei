@@ -1,0 +1,55 @@
+\TangLeaf{283}
+\begingroup\fontsize{10.35bp}{14bp}\selectfont
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\[\TB{x+y}=00,11;\,00.1001\]
+\noindent 则\hfill$x+y=0.1001\times2^{11}$\hfill\strut\par
+\TangHeading{4.}{tang-p283-rounding}{舍入}
+\begin{tangpara}
+在对阶和右规的过程中，可能会将尾数的低位丢失，引起误差，影响精度。为此可用舍入法来提高尾数的精度。常用的舍入方法有以下两种。
+\end{tangpara}
+\TangHeading{（1）}{tang-p283-half-up-rounding}{“0 舍 1 入”法}
+\begin{tangpara}
+“0 舍 1 入”法类似于十进制数运算中的“四舍五入”法，即在尾数右移时，被移去的最高数值位为 0，则舍去；被移去的最高数值位为 1，则在尾数的末位加 1。这样做可能使尾数又溢出，此时需再做一次右规。
+\end{tangpara}
+\TangHeading{（2）}{tang-p283-rounding-force-one}{“恒置 1”法}
+\begin{tangpara}
+尾数右移时，不论丢掉的最高数值位是“1”或“0”，都使右移后的尾数末位恒置“1”。这种方法同样有使尾数变大和变小的两种可能。
+\end{tangpara}
+\begin{tangpara}
+综上所述，浮点加减运算经过对阶、尾数求和、规格化和舍入等步骤。与定点加减运算相比，显然要复杂得多。
+\end{tangpara}
+\begin{sourceexample}{6.30}{tang-p283-example-6-30}
+设 $x=2^{-101}\times(-0.101000)$，$y=2^{-100}\times(+0.111011)$，并假设阶符取 2 位，阶码的数值部分取 3 位，数符取 2 位，尾数的数值部分取 6 位，求 $x-y$。
+\end{sourceexample}
+\begin{tangwork}{解：}由\qquad $x=2^{-101}\times(-0.101000)$，\quad $y=2^{-100}\times(+0.111011)$\end{tangwork}
+\begin{tangcontinue}得\qquad $\TB{x}=11,011;\,11.011000$，$\TB{y}=11,100;\,00.111011$\end{tangcontinue}
+\begin{tangcircled}\item 对阶：\end{tangcircled}
+\[\TB{\Delta_j}=\TB{j_x}-\TB{j_y}=11,011+00,100=11,111\]
+\begin{tangpara}即 $\Delta_j=-1$，则 $x$ 的尾数向右移一位，阶码相应加 1，即\end{tangpara}
+\[\TB{x}'=11,100;\,11.101100\]
+\begin{tangcircled}\setcounter{enumi}{1}\item 求和：\end{tangcircled}
+\[
+\begin{aligned}
+\TB{S_x}'-\TB{S_y}'&=\TB{S_x}'+\TB{-S_y}\\
+&=11.101100+11.000101\\
+&=10.110001
+\end{aligned}
+\]
+\begin{tangcontinue}即\qquad $\TB{x-y}=11,100;\,10.110001$\end{tangcontinue}
+\begin{tangpara}尾数符号位出现“10”，需右规。\end{tangpara}
+\begin{tangcircled}\setcounter{enumi}{2}
+\item 规格化：
+\end{tangcircled}
+\begin{tangpara}右规后得\quad $\TB{x-y}=11,101;\,11.011000\ \boxed{1}$\end{tangpara}
+\begin{tangcircled}\setcounter{enumi}{3}
+\item 舍入处理：
+\end{tangcircled}
+\begin{tangpara}采用“0 舍 1 入”法，其尾数右规时末位丢 1，则有\end{tangpara}
+\[
+\begin{array}{@{}lr@{}}
+&11.011000\\
++&1\\\hline
+&11.011001
+\end{array}
+\]
+\endgroup

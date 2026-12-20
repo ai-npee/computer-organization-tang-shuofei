@@ -1,0 +1,32 @@
+\RecoveryTangPage{190}
+\begin{recoverytangfigure}{tang_f_5_31}{I/O 接口的基本组成}
+\begin{tikzpicture}[x=.93cm,y=.76cm,font=\small,>=stealth]
+\draw[thick](0,.29)rectangle(1.08,5.91)node[midway]{CPU};
+\draw[thick](10.77,.29)rectangle(11.85,5.91)node[midway,align=center]{I/O\\设\\备};
+\draw[dash dot,thick](2.52,.45)rectangle(9.39,5.59);
+\node at(5.92,5.21){I/O 接口};
+\draw[thick](2.81,3.42)rectangle(5.29,4.83)node[midway,align=center]{数据缓冲\\寄存器 DBR};
+\draw[thick](2.81,1.17)rectangle(5.29,2.60)node[midway,align=center]{设备状态\\标记};
+\draw[thick](5.64,1.12)rectangle(6.25,4.87)node[midway,align=center]{控\\制\\逻\\辑\\电\\路};
+\draw[thick](6.56,3.42)rectangle(9.06,4.83)node[midway,align=center]{设备选择\\电路};
+\draw[thick](6.56,1.17)rectangle(9.06,2.60)node[midway,align=center]{命令寄存器\\和命令译码器};
+\draw[double,<->,thick,double distance=1.5pt](1.08,4.12)--(2.52,4.12)node[midway,above]{数据线};
+\draw[double,->,thick,double distance=1.5pt](1.08,3.20)--(2.52,3.20)node[midway,above]{地址线};
+\draw[double,->,thick,double distance=1.5pt](1.08,2.28)--(2.52,2.28)node[midway,above]{命令线};
+\draw[double,<- ,thick,double distance=1.5pt](1.08,1.35)--(2.52,1.35)node[midway,above]{状态线};
+\draw[double,<->,thick,double distance=1.5pt](9.39,4.12)--(10.77,4.12)node[midway,above]{数据线};
+\draw[->](9.39,2.94)--(10.77,2.94)node[midway,above]{命令};
+\draw[<-](9.39,1.87)--(10.77,1.87)node[midway,above]{状态};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourcelist}[\TangCircle{\arabic*}]
+\item 按数据传送方式分类，有并行接口和串行接口两类。并行接口是将一个字节（或一个字）的所有位同时传送（如 Intel 8255）；串行接口是在设备与接口间一位一位传送（如 Intel 8251）。由于接口与主机之间是按字节或字并行传送，因此对串行接口而言，其内部还必须设有串-并转换装置。
+\item 按功能选择的灵活性分类，有可编程接口和不可编程接口两种。可编程接口的功能及操作方式可用程序来改变或选择（如 Intel 8255、Intel 8251）；不可编程接口不能由程序来改变其功能，但可通过硬连线逻辑来实现不同的功能（如 Intel 8212）。
+\item 按通用性分类有通用接口和专用接口。通用接口可供多种 I/O 设备使用，如 Intel 8255、Intel 8212；专用接口是为某类外设或某种用途专门设计的，如 Intel 8279 可编程键盘/显示器接口；Intel 8275 可编程 CRT 控制器接口等。
+\item 按数据传送的控制方式分类，有程序型接口和 DMA 型接口。程序型接口用于连接速度较慢的 I/O 设备，如显示终端、键盘、打印机等。现代计算机一般都可采用程序中断方式实现主机与 I/O 设备之间的信息交换，故都配有这类接口，如 Intel 8259。DMA 型接口用于连接高速 I/O 设备，如磁盘、磁带等，如 Intel 8257。有关这两类接口，将在\TangSrcRef{194}{5.5} 和 \TangSrcRef{202}{5.6 节}中讲述它们的基本组成原理。
+\end{sourcelist}
+\section{程序查询方式}\label{tang_s_5_4}
+\subsection{程序查询流程}\label{tang_s_5_4_1}
+\begin{sourceprose}
+由\TangSrcRef{162}{5.1.4 节}已知，程序查询方式的核心问题在于每时每刻需不断查询 I/O 设备是否准备就绪。\linebreak\FigRef{tang_f_5_32}是单个 I/O 设备的查询流程。
+\end{sourceprose}

@@ -1,0 +1,66 @@
+\TangLeaf{297}
+\begin{tangcaptioned}{图\,6.22}{tang-p297-fig-6-22}{单重分组跳跃进位链框图}
+\begin{tikzpicture}[x=.97cm,y=.88cm,>=Latex,semithick,font=\small]
+\foreach \x/\z in {0/1,3.25/2,6.50/3,9.75/4}{
+ \pgfmathtruncatemacro{\high}{19-4*\z}\pgfmathtruncatemacro{\low}{16-4*\z}
+ \draw (\x,0) rectangle ++(2.63,1.52);
+ \node[align=center] at (\x+1.315,.76){第 \z 组\\第 \high$\sim$\low 并行};
+ \foreach \j in {0,1,2,3}{
+  \pgfmathtruncatemacro{\n}{\high-\j}
+  \draw[->] (\x+.47+.56*\j,1.52)--++(0,.85) node[above]{$C_\n$};
+  \draw (\x+.14+.67*\j,0)--++(0,-1.01) node[below]{$d_\n$};
+  \draw (\x+.47+.67*\j,0)--++(0,-.45) node[below]{$t_\n$};
+ }
+ \ifnum\z>1
+ \fill (\x+.47,1.91) circle (1.0pt);
+ \draw[->] (\x+.47,1.91)--(\x-.18,1.91)--(\x-.18,.76)--(\x-.62,.76);
+ \fi
+}
+\draw[->] (12.83,1.91) node[above]{$C_{-1}$}--(12.83,.76)--(12.38,.76);
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangcontinue}
+间有 16 位串行进位，在 $d_i$、$t_i$ 形成后，还需经 $40t_y$ 才能产生全部进位，显然进位时间太长。如果能使组间进位也同时产生，必然会更大地提高进位速度，这就是组内、组间均为并行进位的方案。
+\end{tangcontinue}
+\TangHeading{（2）}{tang-p297-double-group-carry}{双重分组跳跃进位}
+\begin{tangpara}
+双重分组跳跃进位就是将 $n$ 位全加器分成若干大组，每个大组中又包含若干小组，而每个大组内所包含的各个小组的最高位进位是同时产生的，大组与大组间采用串行进位。因各小组最高位进位是同时形成的，小组内的其他进位也是同时形成的（注意：小组内的其他进位与小组的最高位进位并不是同时产生的），故又有组（小组）内并行、组（小组）间并行之称。\TangLink{tang-p297-fig-6-23}{图 6.23} 是一个 32 位并行加法器双重分组跳跃进位链的框图。
+\end{tangpara}
+\begin{tangcaptioned}{图\,6.23}{tang-p297-fig-6-23}{32 位并行加法器双重分组跳跃进位链框图}
+\begin{tikzpicture}[x=.86cm,y=.88cm,>=Latex,semithick,font=\scriptsize]
+\draw (-.3,2.60) rectangle (5.63,3.43) (6.28,2.60) rectangle (12.21,3.43);
+\node at (2.65,3.015){第\qquad 一\qquad 大\qquad 组};
+\node at (9.24,3.015){第\qquad 二\qquad 大\qquad 组};
+\foreach \x/\z in {0/1,1.64/2,3.28/3,4.92/4,6.58/5,8.22/6,9.86/7,11.50/8}{
+ \pgfmathtruncatemacro{\hi}{35-4*\z}
+ \pgfmathtruncatemacro{\hii}{34-4*\z}
+ \pgfmathtruncatemacro{\lo}{32-4*\z}
+ \draw (\x,.38) rectangle ++(.99,.60);
+ \node at (\x+.495,.68){\z};
+ \draw[->] (\x+.07,.98)--(\x+.07,2.60);
+ \draw[->] (\x+.28,.98)--(\x+.28,2.60);
+ \node[left,inner sep=.7pt] at (\x+.07,2.31){$D_\z$};
+ \node[right,inner sep=.7pt] at (\x+.28,2.31){$T_\z$};
+ \foreach \d in {.46,.65,.84}{\draw[->] (\x+\d,.98)--(\x+\d,1.48);}
+ \node at (\x+.65,1.71){$C_{\hii}\sim C_\lo$};
+ \draw[->] (\x+.24,3.43)--++(0,.78) node[above]{$C_\hi$};
+ \ifnum\z>1
+ \fill (\x+.24,3.81) circle (1.15pt);
+ \draw[->] (\x+.24,3.81)--(\x-.10,3.81)--(\x-.10,.66)--(\x-.65,.66);
+ \fi
+ \draw[->] (\x+.13,-.36)--(\x+.13,.38);
+ \draw[->] (\x+.86,-.36)--(\x+.86,.38);
+ \node at (\x+.49,-.10){$\cdots$};
+ \node[below] at (\x+.13,-.36){$d_i$};
+ \node[below] at (\x+.86,-.36){$t_i$};
+}
+\draw[->] (6.48,3.015)--(5.63,3.015);
+\fill (6.48,3.015) circle (1.15pt);
+\draw[->] (12.79,.19) node[below]{$C_{-1}$}--(12.79,3.015)--(12.21,3.015);
+\fill (12.79,.66) circle (1.15pt);
+\draw[->] (12.79,.66)--(12.49,.66);
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}
+图中共分两大组，每个大组内包含 4 个小组，第一大组内的 4 个小组的最高位进位 $C_{31}$、$C_{27}$、$C_{23}$、$C_{19}$ 是同时产生的；第二大组内 4 个小组的最高位进位 $C_{15}$、$C_{11}$、$C_7$、$C_3$ 也是同时产生的，而第二大组向第一大组的进位 $C_{15}$ 采用串行进位方式。
+\end{tangpara}

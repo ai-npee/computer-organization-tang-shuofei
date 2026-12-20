@@ -1,0 +1,56 @@
+\TangLeaf{305}
+\TangHeading{1.}{tang-p305-binary-decimal}{二进制数转换成十进制数}
+\TangHeading{（1）}{tang-p305-expand-weight}{按“权”展开法}
+\noindent 例如 $\begin{aligned}[t]
+(11011.1)_{\text{二}}&=1\times2^4+1\times2^3+0\times2^2+1\times2^1+1\times2^0+1\times2^{-1}\\
+ &=27.5
+\end{aligned}$\par
+\TangHeading{（2）}{tang-p305-repeated-multiply-divide}{按基值重复相乘（除）法}
+\TangHeading{•}{tang-p305-integer-binary-decimal}{整数部分采用基值重复相乘法}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.73cm,>=Latex,font=\normalsize]
+\node[anchor=west,inner sep=0](i) at (0,0){例如 $(101001)_{\text{二}}=((((1\times2+0)\times2+1)\times2+0)\times2+0)\times2+1=41$};
+\draw[->] (.94,.24)--(.94,.67)--(3.79,.67)--(3.79,.24);
+\draw[->] (1.86,-.25)--(1.86,-.70)--(10.96,-.70)--(10.96,-.24);
+\end{tikzpicture}
+\end{center}
+\TangHeading{•}{tang-p305-fractional-binary-decimal}{小数部分采用基值重复相除}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.73cm,>=Latex,font=\normalsize]
+\node[anchor=west,inner sep=0](i) at (0,0){例如 $(0.1011)_{\text{二}}=((((1\div2)+1)\div2+0)\div2+1)\div2+0=0.6895$};
+\draw[->] (1.87,.23)--(1.87,.66)--(3.79,.66)--(3.79,.24);
+\draw[->] (.91,-.25)--(.91,-.70)--(9.66,-.70)--(9.66,-.24);
+\end{tikzpicture}
+\end{center}
+\TangHeading{2.}{tang-p305-decimal-binary}{十进制数转换成二进制数}
+\TangHeading{（1）}{tang-p305-repeat-div-mul}{重复相除（乘）法}
+\begin{tangpara}
+这种方法的规则是整数部分除以 2 取余数，直到商为 0 止；小数部分乘以 2 取整数，直到小数部分为 0 止（或按精度要求确定位数）。
+\end{tangpara}
+\begin{tangwork}{例}\phantomsection\label{tang-p305-example-decimal-binary}将十进制数 123.6875 转换成二进制数。\end{tangwork}
+\begin{tangwork}{解：}整数部分\end{tangwork}
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{c@{\qquad\quad}c@{\qquad\quad}c@{\enspace}l}
+重复除以 2&得商&取余数&\\
+$123\div2$&61&1&最低位\\
+$61\div2$&30&1&\\
+$30\div2$&15&0&\\
+$15\div2$&7&1&\\
+$7\div2$&3&1&\\
+$3\div2$&1&1&\\
+$1\div2$&0&1&最高位
+\end{tabular}
+\end{center}
+\begin{tangcontinue}故整数部分 $(123)_{\text{十}}=(1111011)_{\text{二}}$。\end{tangcontinue}
+\begin{tangpara}小数部分\end{tangpara}
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{c@{\qquad\quad}c@{\qquad}c@{\quad}l}
+重复乘以 2&得小数部分&取整数&\\
+$0.6875\times2$&0.3750&1&最高位\\
+$0.3750\times2$&0.7500&0&\\
+$0.7500\times2$&0.5000&1&\\
+$0.5000\times2$&0.0000&1&最低位
+\end{tabular}
+\end{center}

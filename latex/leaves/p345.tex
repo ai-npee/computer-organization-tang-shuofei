@@ -1,0 +1,27 @@
+\TRLeaf{345}{334}
+\noindent 的操作，使编译程序的代码优化效率提高。例如，IBM 的研究人员发现，IBM 801(RISC 机)产生的代码大小是 IBM S/370(CISC 机)的 90\%。
+
+有些 RISC 机(如 Sun 公司的 SPARC)采用寄存器窗口重叠技术，使过程间的参数传送加快，且不必保存与恢复现场，能直接支持调用子程序和过程的高级语言程序。\TRRef{tang-p345-tab78}{表\,7.8}列出了一些 CISC 与 RISC 微处理器的特征。
+\begin{TRTable}{tang-p345-tab78}{7.8}{一些 CISC 与 RISC 微处理器的特征}
+\renewcommand\arraystretch{1.18}
+\setlength\tabcolsep{3pt}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}m{10.1em}|*{5}{>{\centering\arraybackslash}X|}}
+\toprule
+特\quad 征&\multicolumn{3}{c|}{CISC}&\multicolumn{2}{c}{RISC}\\\cline{2-6}
+&IBM370/168&VAX11/780&Intel 80486&Motorola 88000&MIPS R4000\\\midrule
+开发年份&1973&1978&1989&1988&1991\\\hline
+指令数&208&303&235&51&94\\\hline
+指令字长/B&\(2\sim6\)&\(2\sim57\)&\(1\sim11\)&4&32\\\hline
+寻址方式&4&22&11&3&1\\\hline
+通用寄存器数&16&16&8&32&32\\\hline
+控制存储器容量/Kb&420&480&246&—&—\\\hline
+Cache 容量/Kb&64&64&8&16&128\\\bottomrule
+\end{tabularx}
+\end{TRTable}
+此外，从指令系统兼容性看，CISC 大多能实现软件兼容，即高档机包含了低档机的全部指令，并可加以扩充。但 RISC 机简化了指令系统，指令数量少，格式也不同于老机器，因此大多数 RISC 机不能与老机器兼容。
+
+PowerPC 是 IBM、Apple、Motorola 三家公司于 1991 年联合，用 Motorola 的芯片制造经验、Apple 的微型计算机软件支持、IBM 的体系结构及其世界计算机市场霸主的地位，向长期被 Intel 占据的微处理器市场挑战而开发的 RISC 产品。
+
+PowerPC 中的“PC”意为“Powerful Chip”，其中“Power”基于 20 世纪 80 年代后期，IBM 在其 801 小型机的基础上开发的工作站和服务器中的 Power 体系，意为“Performance Optimization With Enhanced RISC(性能优化的增强型 RISC)”。PowerPC 具有高超的性能、价廉、易仿真 CISC 指令集、可运行大量的现代 CISC 计算机应用软件，即集工作站的卓越性能、PC 机的低成本及运行众多的软件等优点于一身。此外，Power PC 扩展性强，可覆盖 PDA(个人数字助理)到多处理、超并行的中大型机，用单芯片提供整个解决方案。
+
+多年来计算机体系结构和组织发展的趋势是增加 CPU 的复杂性，即使用更多的寻址方式及更加专门的寄存器等。RISC 的出现象征着与这种趋势根本决裂，自然地引起了 RISC 与 CISC 的争端。随着技术不断发展，RISC 与 CISC 还不能说是截然不同的两大体系，很难对它们做出明确的评价。最近几年，RISC 与 CISC 的争端已减少了很多。原因在于这两种技术已逐渐融合。特别是芯片集成度和硬件速度的增大，RISC 系统也越来越复杂。与此同时，在努力挖掘最大性能的过程中，CISC 的设计已集中到和 RISC 相关联的主题上来，例如增加通用寄存器数以及更加强

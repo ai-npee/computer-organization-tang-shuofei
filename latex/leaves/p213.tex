@@ -1,0 +1,38 @@
+\RecoveryTangPage{202}
+\section{DMA 方式}\label{tang_s_5_6}
+\subsection{DMA 方式的特点}\label{tang_s_5_6_1}
+\begin{sourceprose}
+\FigRef{tang_f_5_45}示意了 DMA 方式与程序中断方式的数据通路。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_45}{DMA 和程序中断两种方式的数据通路}
+\begin{tikzpicture}[x=.90cm,y=.78cm,font=\small,>=stealth]
+\draw[thick](0,1.4)rectangle(1.60,4.06)node[midway,align=center]{主\\[3mm]存};
+\draw[thick](2.19,1.86)rectangle(4.48,3.60);
+\draw[thick](2.60,2.45)rectangle(4.09,3.03)node[midway]{ACC};
+\draw[thick](5.72,3.17)rectangle(7.52,3.75)node[midway]{中断接口};
+\draw[thick](5.72,1.80)rectangle(7.52,2.40)node[midway]{DMA 接口};
+\draw[thick](8.52,1.77)rectangle(9.49,3.82)node[midway,align=center]{I/O\\设\\备};
+\draw[double,<->,double distance=1.55pt,thick](1.60,2.74)--(2.60,2.74);
+\draw[double,<->,double distance=1.55pt,thick](7.52,3.46)--(8.52,3.46);
+\draw[double,<->,double distance=1.55pt,thick](7.52,2.10)--(8.52,2.10);
+\draw[double,->,double distance=1.55pt,thick](6.62,3.75)--(6.62,4.69)--(3.33,4.69)node[midway,above]{输入指令}--(3.33,3.03);
+\draw[double,->,double distance=1.55pt,thick](3.33,2.45)--(3.33,1.45)--(5.06,1.45)node[midway,below]{输出指令}--(5.06,2.76)--(6.62,2.76)--(6.62,3.17);
+\draw[double,<->,double distance=2.1pt,thick](.81,1.40)--(.81,.51)--(6.62,.51)node[midway,below]{DMA 方式数据传送通路}--(6.62,1.80);
+\node[above,anchor=south west]at(0,4.95){中断方式数据传送通路};
+\draw(.05,4.95)--(3.60,4.95)--(5.80,2.76) (1.57,4.95)--(2.09,2.74) (2.08,4.95)--(3.33,3.86);
+\foreach \x/\y in {2.09/2.74,3.33/3.86,5.80/2.76}{\fill(\x,\y)circle(1.1pt);}
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+由图中可见，由于主存和 DMA 接口之间有一条数据通路，因此主存和设备交换信息时，不通过 CPU，也不需要 CPU 暂停现行程序为设备服务，省去了保护现场和恢复现场，因此工作速度比程序中断方式的工作速度高。这一特点特别适合于高速 I/O 或辅存与主存之间的信息交换。因为高速 I/O 设备若每次申请与主机交换信息时，都要等待 CPU 做出中断响应后再进行，很可能因此使数据丢失。
+
+值得注意的是，若出现高速 I/O（通过 DMA 接口）和 CPU 同时访问主存，CPU 必须将总线（如地址线、数据线）占有权让给 DMA 接口使用，即 DMA 采用周期窃取的方式占用一个存取周期。
+
+在 DMA 方式中，由于 DMA 接口与 CPU 共享主存，这就有可能出现两者争用主存的冲突。为了有效地分时使用主存，通常 DMA 与主存交换数据时采用如下三种方法。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item \textbf{停止 CPU 访问主存}
+\end{sourcelist}
+\begin{sourceprose}
+当外设要求传送一批数据时，由 DMA 接口向 CPU 发一个停止信号，要求 CPU 放弃地址线、数据线和有关控制线的使用权。DMA 接口获得总线控制权后，开始进行数据传送，在数据传送结束后，DMA 接口通知 CPU 可以使用主存，并把总线控制权交回给 CPU，\FigRef{tang_f_5_46}（a）是该方式的时间示意图。
+\end{sourceprose}

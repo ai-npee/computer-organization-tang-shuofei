@@ -1,0 +1,23 @@
+\newcommand{\TRMicroFlow}[2]{%
+\begin{tikzpicture}[x=.83cm,y=.64cm,font=\scriptsize]
+\foreach[count=\i from 0] \oper/\sig in {
+ {PC\to Bus\to MAR}/{{PC}_o,{MAR}_i},
+ {M(MAR)\to MDR}/{{MAR}_o,R/\overline W=R,{MDR}_i},
+ {MDR\to Bus\to IR}/{{MDR}_o,{IR}_i},
+ {(PC)+1\to PC}/{+1}}{
+ \TRField{0}{-.86*\i}{3.25}{.52}{\TRMicro{\oper}}
+ \node[right] at (3.58,-.86*\i+.26){\TRMicro{\sig}};
+ \ifnum\i<3\draw[ar] (1.625,-.86*\i)--(1.625,-.86*\i-.34);\fi
+}
+\draw (0,0) (1.625,-2.58)--(1.625,-2.96);
+\draw (-.37,.53)--(-.91,.53) (-.37,-2.59)--(-.91,-2.59);
+\draw[<->] (-.55,.53)--(-.55,-2.59)node[midway,left,text width=.8em]{取指};
+\foreach[count=\i from 0] \oper/\sig in {#2}{
+ \TRField{0}{-3.56-.86*\i}{3.25}{.52}{\TRMicro{\oper}}
+ \node[right] at (3.58,-3.56-.86*\i+.26){\TRMicro{\sig}};
+ \xdef\TRLast{\i}
+ \ifnum\i>0\draw[ar] (1.625,-3.56-.86*\i+.86)--(1.625,-3.56-.86*\i+.52);\fi
+}
+\draw (-.37,-3.03)--(-.91,-3.03) (-.37,-3.56-.86*\TRLast)--(-.91,-3.56-.86*\TRLast);
+\draw[<->] (-.55,-3.03)--(-.55,-3.56-.86*\TRLast)node[midway,left,rotate=-90,anchor=south]{#1指令执行周期};
+\end{tikzpicture}}

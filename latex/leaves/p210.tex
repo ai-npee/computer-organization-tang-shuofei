@@ -1,0 +1,52 @@
+\RecoveryTangPage{199}
+\begin{recoverytangfigure}{tang_f_5_42}{\hyperref[tang_ex_5_2]{例 5.2} 电路图}
+\begin{tikzpicture}[x=.83cm,y=.70cm,font=\small,>=stealth]
+\draw[dash dot,thick](.18,3.00)rectangle(13.53,5.94);
+\node[align=center]at(13.26,4.54){设\\备\\编\\码\\器};
+\foreach \j in {0,...,5}{\draw(.22,{8.50-.365*\j})--(13.04,{8.50-.365*\j});}
+\node[align=center,right]at(13.05,7.64){数\\据\\总\\线};
+\draw(.22,1.10)--(1.04,1.10);\node[left,align=center]at(1.05,.54){来自高一级\\的排队器};
+\foreach \shift/\tag/\code in {0/A/001010,4.11/B/001011,8.22/C/001100}{
+\begin{scope}[shift={(\shift,0)}]
+\node at(2.40,8.77){\code};
+\foreach \j in {0,...,5}{
+\pgfmathsetmacro\x{.87+.62*\j}
+\draw(\x,5.24)--(\x,{8.50-.365*\j});\fill(\x,{8.50-.365*\j})circle(1.25pt);
+\draw[thick](\x,5.20)--(\x-.175,4.86)--(\x+.175,4.86)--cycle;
+\pgfmathtruncatemacro\isone{\j==2 || ((\j==4) && (\shift<7)) || ((\j==5) && (\shift>3) && (\shift<7)) || ((\j==3) && (\shift>7))}
+\ifnum\isone=0\draw(\x,5.27)circle(.061);\fi
+\draw(\x,4.86)--(\x,4.13) (\x-.175,5.00)--(\x-.29,5.00)--(\x-.29,4.55)--(\x,4.55);
+\fill(\x,4.55)circle(1.0pt);\fill(\x,4.13)circle(1.0pt);}
+\draw(.87,4.13)--(3.97,4.13);
+\draw(2.42,4.13)--(2.42,2.74);
+\node[right]at(2.98,4.31){$\mathrm{INTP}_{\tag}$};
+\draw[thick](1.76,2.10)rectangle(3.06,2.74)node[midway]{\&};
+\draw[thick](1.04,.68)rectangle(1.55,1.51)node[midway]{1};
+\draw[thick](3.55,.68)rectangle(4.04,1.51)node[midway]{\&};
+\draw(1.62,1.10)circle(.067)--(3.55,1.10);
+\draw(4.11,1.10)circle(.067)--(5.15,1.10);
+\draw(2.42,1.10)--(2.42,2.10);\fill(2.42,1.10)circle(1.1pt);
+\draw(2.04,2.10)--(2.04,1.66);\fill(2.04,1.66)circle(1.12pt);
+\draw(2.78,2.10)--(2.78,1.54)--(3.24,1.54)node[above right,font=\footnotesize,inner sep=.4pt]{$\mathrm{INTR}_{\tag}$};
+\draw(3.55,.93)--(3.28,.93)--(3.28,.02)node[below]{$\overline{\mathrm{INTR}_{\tag}}$};
+\end{scope}}
+\draw(.22,1.66)node[above right]{INTA}--(10.26,1.66);
+\node[right,align=left]at(12.94,1.54){至低一级\\的排队器};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+\noindent 即无条件转至该设备的服务程序入口地址，开始执行中断服务程序，进入中断服务阶段，通过输入指令将数据缓冲寄存器的输入数据送至 CPU 的通用寄存器，再存入主存相关单元。
+\end{sourceprose}
+\begin{sourcelist}[\TangCircle{\arabic*}]
+\item[\TangCircle{10}] 中断服务程序的最后一条指令是中断返回指令，当其执行结束时，即中断返回至原程序的断点处。至此，一个完整的程序中断处理过程即告结束。
+\end{sourcelist}
+\begin{sourceprose}
+综上所述，可将一次中断处理过程简单地归纳为中断请求、中断判优、中断响应、中断服务和中断返回 5 个阶段。至于为什么能准确返回至原程序断点，CPU 在中断响应阶段除了将向量地址送至 PC 外，还做了什么其他操作等问题，将在\TangSrcRef{358}{8.4 节}详细介绍。
+\end{sourceprose}
+\subsection{中断服务程序的流程}\label{tang_s_5_5_5}
+\begin{sourceprose}
+不同设备的服务程序是不相同的，可它们的程序流程又是类似的，一般中断服务程序的流程分四大部分：保护现场、中断服务、恢复现场和中断返回。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item \textbf{保护现场}
+\end{sourcelist}

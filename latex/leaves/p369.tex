@@ -1,0 +1,35 @@
+\TRLeaf{369}{358}
+\noindent 果存入锁存器，便又可进入下一条指令的对阶运算。
+\par\noindent\begin{minipage}[b]{.49\linewidth}
+\begin{TRFigure}{tang-p369-fig821}{8.21}{指令流水线结构框图}
+\begin{tikzpicture}[x=.68cm,y=.71cm,font=\scriptsize]
+\foreach[count=\i from 0] \n in {取指令部件,指令译码部件,地址形成部件,取操作数部件,操作执行部件,回写结果部件,修改指令指针部件}{
+ \draw (\i,-1.19) rectangle ++(.52,2.38);
+ \node[text width=.84em,inner sep=0pt,align=center] at (\i+.26,0){\n};
+ \ifnum\i<6\draw[ar] (\i+.52,0)--(\i+1,0);\fi
+}
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\hfill\begin{minipage}[b]{.49\linewidth}
+\begin{TRFigure}{tang-p369-fig822}{8.22}{浮点加运算操作流水线}
+\begin{tikzpicture}[x=.68cm,y=.71cm,font=\scriptsize]
+\foreach[count=\i from 0] \n in {对阶功能部件,锁存器,尾数加部件,锁存器,规格化部件,锁存器}{
+ \draw (\i,-.84) rectangle ++(.52,2.38);
+ \node[text width=.84em,inner sep=0pt,align=center] at (\i+.26,.35){\n};
+ \ifnum\i<5\draw[ar] (\i+.52,.35)--(\i+1,.35);\fi
+}
+\foreach \x in {0,1.76,3.76,5.52}\draw (\x,-1.02)--(\x,-1.59);
+\foreach \x/\w/\n in {0/1.76/第一段,1.76/2/第二段,3.76/1.76/第三段}
+ \draw[<->] (\x,-1.38)--++(\w,0)node[midway,above,inner sep=.2pt]{\n};
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\par
+若执行浮点乘运算也按浮点加运算那样分段，即分成阶码运算、尾数乘和结果规格化三级流水线，就不够合理。因为尾数乘所需的时间比阶码运算和规格化操作长得多，而且尾数乘可以和阶码运算同时进行，因此，尾数乘本身就可以用流水线。
+
+由\TRRef{tang-p369-fig822}{图\,8.22} 可见，流水线相邻两段在执行不同的操作，因此在相邻两段之间必须设置锁存器或寄存器，以保证在一个时钟周期内流水线的输入信号不变。这一指导思想也适用于指令流水。此外，只有当流水线各段工作饱满时，才能发挥最大作用。上例中如果浮点运算没有足够的数据来源，那么流水线中的某些段甚至全部段都处于空闲状态，使流水线的作用没有充分发挥。因此具体是否采用流水线技术以及在计算机的哪一部分采用流水线技术需根据情况而定。
+
+\TRHeading{tang-p369-sec84}{8.4\quad 中断系统}{1}
+第\,5\,章已经介绍了有关中断的一些概念，特别对 I/O 中断做了较详细的讨论。实际上 I/O 中断只是 CPU 众多中断中的一种，引起中断的因素很多，为了处理各种中断，CPU 内通常设有处理中断的机构——中断系统，以解决各种中断的共性问题。本节进一步分析中断系统的功能，以便更深入地了解中断系统在 CPU 中的作用和地位。
+
+\TRHeading{tang-p369-sec841}{8.4.1\quad 概述}{2}
+从前面分析可知，采用中断方式实现主机与 I/O 交换信息可使 CPU 和 I/O 并行工作，提高 CPU 的效率。其实，计算机在运行过程中，除了会遇到 I/O 中断外，还有许多意外事件发生，如电源突然掉电，机器硬件突然出现故障，人们在机器运行过程中想随机抽查计算的中间结果，实现人机联系等。此外，在实时处理系统中，必须及时处理某个事件或现象，例如，在过程控制系统中，当突然出现温度过高、电压过大等情况时，必须及时将这些信息送至计算机，由计算机暂时中

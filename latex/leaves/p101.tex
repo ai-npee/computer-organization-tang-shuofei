@@ -1,0 +1,62 @@
+\Tleaf{101}
+\begin{Tbody}{10.27}{16.1}
+\Ttopic{3.}{EPROM}
+EPROM 是一种可擦除可编程只读存储器。它可以由用户对其所存信息作任意次的改写。目前用得较多的 EPROM 是由浮动栅雪崩注入型 MOS 管构成，又称 FAMOS 型 EPROM，如图 \Tref{tang-p101-fig4-30}{4.30} 所示。
+\begin{Tfigure}{4.30}{tang-p101-fig4-30}{N 型沟道浮动栅 MOS 电路}
+\begin{tikzpicture}[x=1.07mm,y=1.05mm,font=\small]
+\draw[fill=black!24] (0,8) -- (0,24)--(4.8,24)
+to[out=0,in=100] (8,18)--(11.2,18) to[out=75,in=180] (16,24)--(32,24)
+to[out=0,in=103] (36.7,18)--(41.1,18) to[out=75,in=180] (45.5,24)--(48,24)--(48,8)--cycle;
+\draw (0,0) rectangle (48,8);
+\draw (0,4.5)--(10,4.5) to[out=0,in=270] (14.6,8)
+ (33.2,8) to[out=270,in=180] (38.8,4.5)--(48,4.5);
+\draw[fill=white] (23.9,11.9) ellipse[x radius=6.3,y radius=1.2];
+\fill (8,18) rectangle (12,20.7) (21.4,21.2) rectangle (26,24) (37.1,18) rectangle (41.3,20.65);
+\foreach \x/\s in {10/S,23.8/G,39.2/D}{\draw (\x,21)--(\x,30);\node[above] at (\x,30){\s};}
+\draw[Ta] (-5.5,26.8)--(1,26.8)--(4.7,17.1);\node[above] at (-3.7,26.8){\(\mathrm{SiO}_2\)};
+\draw[Ta] (57.2,31)--(47.1,31)--(24,13.1); \node[above] at (51.3,31){浮动栅};
+\draw[Ta] (57.2,31)--(61.4,19.3);
+\node at (24,2.65){P 基片};
+\foreach \x/\d in {8.4/-1,39.3/1}{\fill (\x,6.2) circle (.49);\draw (\x,6.2)--(\x+\d*1.9,3.2);
+\node[below,inner sep=.1pt] at (\x+\d*2.3,3.3){\(\mathrm{N}^+\)};}
+\draw (60,14.3)--(60,18.8) (56.7,16.6)--(60,16.6) (63.6,13.2)--(63.6,20);
+\draw[dashed] (61.7,12.5)--(61.7,20.35);
+\draw (63.6,18.15)--(67,18.15)--(67,24) (63.6,15.05)--(67,15.05)--(67,9.7);
+\node[left] at (56.7,16.6){G};\node[above] at (67,24){D};\node[below] at (67,9.7){S};
+\end{tikzpicture}
+\end{Tfigure}
+图中所示的 N 型沟道浮动栅 MOS 电路，在漏端 D 加上正电压（如 25 V、50 ms 宽的正脉冲），便会形成一个浮动栅，它阻止源 S 与漏 D 之间的导通，致使此 MOS 管处于“0”状态。若对 D 端不加正电压，则不能形成浮动栅，此 MOS 管便能正常导通，呈“1”状态。由此，用户可按需要对不同位置的 MOS 管 D 端施正电压或不施正电压，便制成了用户所需的 ROM。一旦用户需重新改变其状态，可用紫外线照射，驱散浮动栅，再按需要将不同位置的 MOS 管 D 端重新置于正电压，又得出新状态的 ROM，故称之为 EPROM。
+
+图 \Tref{tang-p101-fig4-31}{4.31} 为 2716 型 EPROM 的逻辑图和引脚图。
+\begin{Tfigure}{4.31}{tang-p101-fig4-31}{2716 型 EPROM 逻辑图及引脚图}
+\begin{tikzpicture}[x=1.02mm,y=1.06mm,font=\small]
+\draw (0,28) rectangle (15,36.5) (2,15.6) rectangle (14,25.5) (2,-2.3) rectangle (14,13)
+ (18,29.5) rectangle (49,35.5) (18,15.8) rectangle (49,25) (18,.8) rectangle (49,12);
+\node at (7.5,32.3){控制逻辑};\node at (8,20.5){Y 译码};
+\node[align=center] at (8,5.5){X\\译\\码};
+\node at (33.5,32.5){数据缓冲区};\node at (33.5,20.4){Y 控制};
+\node[align=center] at (33.5,6.2){\(128\times128\)\\存储矩阵};
+\foreach \y/\s in {34/{$\overline{\mathrm{PD}}$/Progr},30/{$\overline{\mathrm{CS}}$},
+24/{$A_{10}$},17.1/{$A_7$},12.1/{$A_6$},.1/{$A_0$}}{\draw (-4.6,\y)--(\ifdim\y pt>26pt 0\else 2\fi,\y);\node[left,inner sep=.55pt] at (-4.6,\y){\s};}
+\draw (15,32.5)--(18,32.5);
+\foreach \y in {23.4,21.75,17.9,10.7,8.35,3.8}{\draw (14,\y)--(18,\y);}
+\foreach \x in {21.5,25.2,29.1,31.9,43.3,46.4}{\draw (\x,12)--(\x,15.8);}
+\foreach \x in {21,25,46.2}{\draw (\x,25)--(\x,29.5);}
+\foreach \x/\s in {22/{$\mathrm{DO}_0$},45.5/{$\mathrm{DO}_7$}}{\draw (\x,35.5)--(\x,40.2);\node[above] at (\x,40.2){\s};}
+\foreach \x/\y in {-5.55/20.5,-5.55/6.7,16.1/19.6,16.1/5.9}{\node at (\x,\y){\(\vdots\)};}
+\foreach \y in {14,27,41.2}{\node at (33.5,\y){\ldots};}
+\node[below] at (17,-3.2){(a) 逻辑图};
+\draw (66,-1.6) rectangle (85.5,43.8);
+\node at (75.75,21){2716};
+\foreach \x/\y/\s in {67.5/40.1/1,68.7/1.4/12,83.2/40.1/24,83.6/1.4/13}{\node at (\x,\y){\s};}
+\foreach \y/\s in {40/{$A_7$},20.6/{$A_1$},16.7/{$A_0$},12.9/{$\mathrm{DO}_0$},9/{$\mathrm{DO}_1$},5/{$\mathrm{DO}_2$},1.2/{$V_{\rm SS}$}}{
+ \draw (61.6,\y)--(66,\y);\node[left,inner sep=.7pt] at (61.6,\y){\s};}
+\foreach \y/\s in {40/{$V_{\rm CC}$},36.3/{$A_8$},32.5/{$A_9$},28.5/{$V_{\rm PP}$},24.5/{$\overline{\mathrm{CS}}$},
+20.6/{$A_{10}$},16.7/{$\overline{\mathrm{PD}}$/Progr},12.9/{$\mathrm{DO}_7$},1.2/{$\mathrm{DO}_3$}}{
+ \draw (85.5,\y)--(90,\y);\node[right,inner sep=.7pt] at (90,\y){\s};}
+\foreach \x/\y in {59.1/29.8,68/20.5,83.5/20.5,93.4/7.3}{\node at (\x,\y){\(\vdots\)};}
+\node[below] at (75.75,-3.2){(b) 引脚图};
+\end{tikzpicture}
+\end{Tfigure}
+这类芯片的外引脚除地址线、数据线外，还有两个电源引出头 \(V_{\rm CC}\) 和 \(V_{\rm PP}\)。其中 \(V_{\rm CC}\) 接 \(+5\) V；\(V_{\rm PP}\) 平时接 \(+5\) V，当其接 \(+25\) V 时用来完成编程。\(V_{\rm SS}\) 为地。\(\overline{\mathrm{CS}}\) 为片选端，读出时为低电平，编
+\end{Tbody}

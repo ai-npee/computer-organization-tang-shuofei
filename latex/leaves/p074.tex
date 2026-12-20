@@ -1,0 +1,62 @@
+\tangleaf{074}{63}
+\begin{tangEarlyFigure}{tang-p074-f319}{3.19}{两种传输率的异步串行传送字符格式}
+\begin{tikzpicture}[tg,x=.56cm,y=.67cm,font=\footnotesize]
+\draw (0,0)--(1,0)--(1,-.87)--(11,-.87)--(11,0)--(13.7,0)--(13.7,-.87)--(14.7,-.87)--(14.7,0)--(15.7,0)--(15.7,-.87)--(14.7,-.87);
+\draw (1,0)--(11,0);
+\foreach \x in {2,...,10}{\draw (\x,0)--(\x,-.87);\node at (\x+.5,-.43){0/1};}
+\node at (1.5,-.43){0};\node at (15.2,-.43){0/1};\node[right] at (15.8,-.43){$\cdots$};
+\draw (1,0)--(1,3.30) (12,0)--(12,3.30) (13.7,0)--(13.7,3.30);
+\draw[<->] (1,2.61)--node[above]{一帧，第$n$个字符}(12,2.61);
+\draw[->] (17.64,2.61)--node[above]{第$(n+1)$个字符}node[below]{下一个字符}(13.7,2.61);
+\foreach \x/\lab in {-1.1/{MARK\\终止位或\\空闲位},1.5/{起\\始\\位},10.5/{奇偶\\校验位},11.53/{终\\止\\位},12.86/{空闲位},14.16/{起\\始\\位}}{\node[align=center] at (\x,1.45){\lab};}
+\draw[decorate,decoration={brace,amplitude=4pt}] (2,.05)--node[above=.21cm]{8位数据}(10,.05);
+\draw[|<->|] (1,-1.55)--(2,-1.55);
+\node[align=center] at (.56,-2.73){一位时间取\\决于波特率};
+\draw[->] (2.52,-2.02) node[below,align=center]{低位\\（先）}--(2.52,-.88);
+\draw[->] (9.46,-2.02) node[below,align=center]{高位\\（后）}--(9.46,-.88);
+\draw[->] (14.16,-.87)--(14.16,-1.91) node[below,align=center,xshift=.34cm]{下降沿指出下\\一字符的开始};
+\node at (8.40,-4.10){（a）小于最高数据传送率};
+\begin{scope}[yshift=-5.24cm]
+\draw (0,0)--(2,0)--(2,-.87)--(0,-.87)--cycle;\draw (1,0)--(1,-.87);
+\foreach \x in {0,1}{\node at (\x+.5,-.43){0/1};}
+\draw (2,0)--(3,0)--(3,-.87)--(13,-.87)--(13,0)--(3,0);
+\node at (2.50,-.43){1};\node at (3.50,-.43){0};
+\foreach \x in {4,...,12}{\draw (\x,0)--(\x,-.87);\node at (\x+.5,-.43){0/1};}
+\draw (13,0)--(14,0)--(14,-.87)--(18,-.87)--(18,0)--(14,0);
+\foreach \x in {15,16,17}{\draw (\x,0)--(\x,-.87);\node at (\x+.5,-.43){0/1};}
+\node[right] at (18.12,-.43){$\cdots$};
+\draw (3,0)--(3,3.18) (14,0)--(14,3.18);
+\draw[<->] (3,2.45)--node[above]{第$n$个字符}(14,2.45);
+\draw[->] (-.44,2.45)--node[above]{第$(n-1)$个字符}(3,2.45);
+\draw[->] (17.66,2.45)--node[above]{第$(n+1)$个字符}(14,2.45);
+\foreach \x/\lab in {1.30/{奇偶\\校验位},2.52/{终\\止\\位},3.52/{起\\始\\位},12.25/{奇偶\\校验位},13.51/{终\\止\\位},14.50/{起\\始\\位}}{\node[align=center] at (\x,1.31){\lab};}
+\draw[decorate,decoration={brace,amplitude=4pt}] (4,.05)--node[above=.21cm]{8位数据}(12,.05);
+\draw[decorate,decoration={brace,amplitude=4pt}] (15,.05)--node[above=.21cm]{8位数据}(18.8,.05);
+\draw[->] (4.46,-1.99) node[below]{低位}--(4.46,-.88);
+\draw[->] (11.48,-1.99) node[below]{高位}--(11.48,-.88);
+\draw[->] (14.48,-.87)--(14.48,-2.00) node[below,align=center,xshift=.34cm]{下降沿指出下\\一字符的开始};
+\node at (8.56,-3.65){（b）最高数据传送率};
+\end{scope}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangEarlySolution}
+根据题目给出的字符格式，一帧包含$1+7+1+1=10$位
+
+故波特率为$(1+7+1+1)\times120=1\,200$ bps$=1\,200$波特
+\end{tangEarlySolution}
+\begin{tangEarlyExample}{tang-p074-ex33}{3.3}
+画图说明用异步串行传输方式发送8位十六进制数据95H。要求字符格式为：1位起始位、8位数据位、1位偶校验位、1位终止位。
+\end{tangEarlyExample}
+\begin{tangEarlySolution}
+异步串行传送在起始位之后传输的是数据位的最低位（95H的最低位$\mathrm{D}_0=1$），而且数据位的最高位（95H的最高位$\mathrm{D}_7=1$）传输之后传输校验位，最后是终止位。数据95H的偶校验位为0，其波形如\tangEarlyXref{tang-p074-f320}{图 3.20}所示。
+\end{tangEarlySolution}
+\begin{tangEarlyFigure}{tang-p074-f320}{3.20}{数据95H的传送波形}
+\begin{tikzpicture}[tg,x=.50cm,y=.86cm,font=\small]
+\draw[thick] (-1,1)--(0,1)--(0,0)--(1,0)--(1,1)--(2,1)--(2,0)--(3,0)--(3,1)--(4,1)--(4,0)--(5,0)--(5,1)--(6,1)--(6,0)--(8,0)--(8,1)--(9,1)--(9,0)--(10,0)--(10,1)--(11.08,1);
+\foreach \i in {0,...,11}{\draw (\i,1.64)--(\i,2.34);}
+\node[align=center,font=\footnotesize] at (.5,1.98){起\\[-.4ex]始\\[-.4ex]位};
+\foreach \i in {0,...,7}{\node at (\i+1.5,1.98){$\mathrm D_\i$};}
+\node[align=center,font=\footnotesize] at (9.50,1.98){校\\[-.4ex]验\\[-.4ex]位};
+\node[align=center,font=\footnotesize] at (10.5,1.98){停\\[-.4ex]止\\[-.4ex]位};
+\end{tikzpicture}
+\end{tangEarlyFigure}

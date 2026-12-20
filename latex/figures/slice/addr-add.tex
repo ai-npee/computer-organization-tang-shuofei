@@ -1,0 +1,31 @@
+% Reusable semantic diagram: dedicated and general-purpose address registers.
+\begin{tikzpicture}[x=.8cm,y=.61cm,font=\scriptsize]
+ \foreach \dx/\sym/\lbl in {0/\TRAddrSym/\TRAddrDedicated,6.15/\TRAddrGen/\TRAddrGeneral}{
+  \begin{scope}[xshift=\dx cm]
+   \TRField{.5}{2.85}{.71}{.52}{OP}
+   \draw[pattern=north east lines] (1.21,2.85) rectangle (1.79,3.37);
+   \node[above] at (1.50,3.37){寻址特征};
+   \ifdim\dx pt>0pt \TRField{1.79}{2.85}{.48}{.52}{\(\TRAddrSelect\)}\TRField{2.27}{2.85}{.72}{.52}{A}
+    \draw[ar] (2.0,2.85)--(2,2.62)--(-.38,2.62)--(-.38,1.69)--(.02,1.69);
+    \draw (0,-.06) rectangle (1.35,1.90);
+    \foreach \y/\name in {1.71/{R_0},1.37/{R_1},.99/{R_2},.08/{R_{n-1}}}{\draw (0,\y-.14)--(1.35,\y-.14);\node[anchor=east] at (-.04,\y){\(\name\)};}
+    \node at (.67,.46){通用寄存器}; 
+    \draw[ar] (1.06,\TRAddrY)--(1.62,\TRAddrY)--(1.62,1.23);
+    \fill (1.06,\TRAddrY) circle[radius=1.14pt];
+    \draw[ar] (2.64,2.85)--(2.64,1.23);
+   \else
+    \TRField{1.79}{2.85}{1.0}{.52}{A}
+    \TRField{-.27}{1.30}{1.18}{.5}{\(\sym\)}
+    \draw[ar] (.32,1.30)--(.32,.93)--(1.29,.93)--(1.29,2.10)--(1.71,2.10)--(1.71,1.23);
+    \draw[ar] (2.35,2.85)--(2.35,1.23);
+   \fi
+   \draw (1.52,1.24)--(2.79,1.24)--(2.45,.63)--(1.86,.63)--cycle;
+   \node at (2.15,.95){ALU};
+   \draw[ar] (2.15,.63)--(2.15,.35)--(3.03,.35);
+   \draw (3.03,-.28) rectangle (4.75,1.96);
+   \foreach \y in {.08,.63}{\draw (3.03,\y)--(4.75,\y);}
+   \node[above] at (3.89,1.96){主存};\node at (3.89,.35){操作数};
+   \node at (2.3,-.74){\lbl};
+  \end{scope}
+ }
+\end{tikzpicture}

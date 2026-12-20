@@ -1,0 +1,43 @@
+\TangLeaf{302}
+\begin{tangpara}（1）无符号数。\end{tangpara}
+\begin{tangpara}（2）原码表示的定点小数。\end{tangpara}
+\begin{tangpara}（3）补码表示的定点小数。\end{tangpara}
+\begin{tangpara}（4）补码表示的定点整数。\end{tangpara}
+\begin{tangpara}（5）原码表示的定点整数。\end{tangpara}
+\begin{tangpara}（6）浮点数的格式为：阶码 6 位（含 1 位阶符），尾数 10 位（含 1 位数符）。分别写出正数和负数的表示范围。\end{tangpara}
+\begin{tangpara}（7）浮点数格式同（6），机器数采用补码规格化形式，分别写出其对应的正数和负数的真值范围。\end{tangpara}
+\begin{tangexercise}{6.17}{tang-p302-ex-6-17}
+设机器数字长为 8 位（含 1 位符号位），对下列各机器数进行算术左移一位、两位，算术右移一位、两位，讨论结果是否正确。\par
+\quad $\TR{x}=0.0011010$；$\TB{x}=0.1010100$；$\TF{x}=1.0101111$；\par
+\quad $\TR{x}=1.1101000$；$\TB{x}=1.1101000$；$\TF{x}=1.1101000$；\par
+\quad $\TR{x}=1.0011001$；$\TB{x}=1.0011001$；$\TF{x}=1.0011001$。
+\end{tangexercise}
+\begin{tangexercise}{6.18}{tang-p302-ex-6-18}试比较逻辑移位和算术移位。\end{tangexercise}
+\begin{tangexercise}{6.19}{tang-p302-ex-6-19}
+设机器数字长为 8 位（含 1 位符号位），用补码运算规则计算下列各题。\par
+（1）$A=\dfrac9{64}$，$B=-\dfrac{13}{32}$，求 $A+B$。\par
+（2）$A=\dfrac{19}{32}$，$B=-\dfrac{17}{128}$，求 $A-B$。\par
+（3）$A=-\dfrac3{16}$，$B=\dfrac9{32}$，求 $A+B$。\par
+（4）$A=-87$，$B=53$，求 $A-B$。\par
+（5）$A=115$，$B=-24$，求 $A+B$。
+\end{tangexercise}
+\begin{tangexercise}{6.20}{tang-p302-ex-6-20}
+用原码一位乘、两位乘和补码一位乘（Booth 算法）、两位乘计算 $x\cdot y$。\par
+（1）$x=0.110111$，$y=-0.101110$。\par
+（2）$x=-0.010111$，$y=-0.010101$。\par
+（3）$x=19$，$y=35$。\par
+（4）$x=0.11011$，$y=-0.11101$。
+\end{tangexercise}
+\begin{tangexercise}{6.21}{tang-p302-ex-6-21}
+用原码加减交替法和补码加减交替法计算 $x\div y$。\par
+（1）$x=0.100111$，$y=0.101011$。\par
+（2）$x=-0.10101$，$y=0.11011$。\par
+（3）$x=0.10100$，$y=-0.10001$。\par
+（4）$x=\dfrac{13}{32}$，$y=-\dfrac{27}{32}$。
+\end{tangexercise}
+\begin{tangexercise}{6.22}{tang-p302-ex-6-22}设机器数字长为 16 位（含 1 位符号位），若一次移位需 $1\,\mu$s，一次加法需 $1\,\mu$s，试问原码一位乘、补码一位乘、原码加减交替除和补码加减交替法最多各需多少时间？\end{tangexercise}
+\begin{tangexercise}{6.23}{tang-p302-ex-6-23}
+画出实现 Booth 算法的运算器框图。要求如下：\par
+（1）寄存器和全加器均用方框表示，指出寄存器和全加器的位数。\par
+（2）说明加和移位的次数。
+\end{tangexercise}

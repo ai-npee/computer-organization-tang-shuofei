@@ -1,0 +1,51 @@
+\tangpage{422}
+\noindent 试问微指令中的 3 个字段分别为多少位？
+\begin{tangquestion}
+试比较静态微程序设计和动态微程序设计。
+\end{tangquestion}
+\begin{tangquestion}
+解释机器指令、微指令、微程序、毫微指令和毫微程序以及它们之间的对应关系。
+\end{tangquestion}
+\begin{tangquestion}
+毫微程序设计的特点是什么？与微程序设计相比，其硬件组成有何不同？
+\end{tangquestion}
+\begin{tangquestion}
+假设机器的主要部件有程序计数器 PC，指令寄存器 IR，通用寄存器 $\mathrm{R}_0$、\allowbreak $\mathrm{R}_1$、\allowbreak $\mathrm{R}_2$、\allowbreak $\mathrm{R}_3$，暂存器 C、D，ALU，移位器，存储器地址寄存器 MAR，存储器数据寄存器 MDR 及存储矩阵 M。
+\begin{tangsubquestions}
+\item 要求采用单总线结构画出包含上述部件的硬件框图，并注明数据流动方向。
+\item 画出“ADD（$\mathrm{R}_1$），（$\mathrm{R}_2$）”指令在取指阶段和执行阶段的信息流程图。$\mathrm{R}_1$ 寄存器存放源操作数地址，$\mathrm{R}_2$ 寄存器存放目的操作数的地址。
+\item 写出对应该流程图所需的全部微操作命令。
+\end{tangsubquestions}
+\end{tangquestion}
+\begin{tangquestion}
+假设机器的主要部件同\tangxref{tang_q_10_19}{上题}，外加一个控制门 G。
+\begin{tangsubquestions}
+\item 要求采用双总线结构（每组总线的数据流动方向是单向的）画出包含上述部件的硬件框图，并注明数据流动方向。
+\item 画出“SUB $\mathrm{R}_1$，$\mathrm{R}_3$”指令完成（$\mathrm{R}_1$）$-$（$\mathrm{R}_3$）$\to\mathrm{R}_1$ 操作的指令周期信息流程图（假设指令地址已放在 PC 中），并列出相应的微操作控制信号序列。
+\end{tangsubquestions}
+\end{tangquestion}
+\begin{tangquestion}
+下表给出 8 条微指令 $\mathrm{I}_1\sim\mathrm{I}_8$ 及所包含的微命令控制信号，设计微指令操作控制字段格式，要求所使用的控制位最少，而且保持微指令本身内在的并行性。
+\par\noindent
+{\renewcommand{\arraystretch}{1.32}\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.412\linewidth}|>{\centering\arraybackslash}X}
+\hline 微指令 & 所含的微命令\\ \hline
+$\mathrm{I}_1$ & a\quad b\quad c\quad d\quad e\\
+$\mathrm{I}_2$ & a\quad d\quad f\quad g\hphantom{\quad e}\\
+$\mathrm{I}_3$ & b\quad h\hphantom{\quad c\quad d\quad e}\\
+$\mathrm{I}_4$ & c\hphantom{\quad b\quad c\quad d\quad e}\\
+$\mathrm{I}_5$ & c\quad e\quad g\quad i\hphantom{\quad e}\\
+$\mathrm{I}_6$ & a\quad h\quad j\hphantom{\quad d\quad e}\\
+$\mathrm{I}_7$ & c\quad d\quad h\hphantom{\quad d\quad e}\\
+$\mathrm{I}_8$ & a\quad b\quad h\hphantom{\quad d\quad e}\\ \hline
+\end{tabularx}}
+\end{tangquestion}
+\medskip
+\begin{tangquestion}
+设有一运算器通路如\tangxref{tang_d_10_22}{下图}所示，假设操作数 $a$ 和 $b$（均为补码）分别放在通用寄存器 $\mathrm{R}_2$ 和 $\mathrm{R}_3$ 中，ALU 有 $+$、$-$、M（传送）三种操作功能，移位器可实现左移、右移和直送功能。
+\begin{tangsubquestions}
+\item 指出相容性微操作和相斥性微操作。
+\item 采用字段直接编码方式设计适合于此运算器的微指令格式。
+\item 画出计算 $2(a+b)\to\mathrm{R}_3$ 的微程序流程图，试问执行周期需用几条微指令？
+\item 按设计的微指令格式，写出满足（3）要求的微代码。
+\end{tangsubquestions}
+\end{tangquestion}

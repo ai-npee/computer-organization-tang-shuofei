@@ -1,0 +1,28 @@
+\Tleaf{081}
+\begin{Tbody}{10.3}{16.3}
+如果对存储单元进行读/写操作时，需按其物理位置的先后顺序寻找地址，则这种存储器称为串行访问存储器。显然这种存储器由于信息所在位置不同，使得读/写时间均不相同。例如，磁带存储器，不论信息处在哪个位置，读/写时必须从其介质的始端开始按顺序寻找，故这类串行访问的存储器又称为顺序存取存储器。还有一种属于部分串行访问的存储器，如磁盘。在对磁盘读/写时，首先直接指出该存储器中的某个小区域（磁道），然后再顺序寻访，直至找到位置。故其前段是直接访问，后段是串行访问，称为直接存取存储器。
+\Ttopic{3.}{按在计算机中的作用分类}
+按在计算机系统中的作用不同，存储器主要分为主存储器、辅助存储器、缓冲存储器。
+
+主存储器（简称主存）的主要特点是它可以和 CPU 直接交换信息。辅助存储器（简称辅存）是主存储器的后援存储器，用来存放当前暂时不用的程序和数据，它不能与 CPU 直接交换信息。两者相比，主存速度快、容量小、每位价格高；辅存速度慢、容量大、每位价格低。缓冲存储器（简称缓存）用在两个速度不同的部件之中，例如，CPU 与主存之间可设置一个快速缓存（有关内容将在 \Tref{tang-p120-sec4-3}{4.3} 节中讲述），起到缓冲作用。
+
+综上所述，存储器分类如图 \Tref{tang-p081-fig4-1}{4.1} 所示。
+\begin{Tfigure}{4.1}{tang-p081-fig4-1}{存储器分类}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\node[left] at (0,23){存储器};
+\draw[decorate,decoration={brace,amplitude=4pt}] (4,3)--(4,43);
+\node[right] at (4,43){主存};\node[right] at (4,25){闪速存储器（Flash Memory）};
+\node[right] at (4,16){辅存};\node[right] at (4,3){缓存（Cache）};
+\draw[decorate,decoration={brace,amplitude=4pt}] (21,34)--(21,50);
+\node[right] at (21,50){随机存储器（RAM）};\node[right] at (21,34){只读存储器（ROM）};
+\draw[decorate,decoration={brace,amplitude=4pt}] (52,46.5)--(52,53.5);
+\node[right] at (52,53.5){静态 RAM};\node[right] at (52,46.5){动态 RAM};
+\draw[decorate,decoration={brace,amplitude=4pt}] (52,25.5)--(52,43);
+\foreach \y/\s in {43/MROM,37/PROM,31/EPROM,25.5/EEPROM}{\node[right] at (52,\y){\s};}
+\draw[decorate,decoration={brace,amplitude=4pt}] (21,10.5)--(21,21.5);
+\foreach \y/\s in {21.5/磁盘,16/磁带,10.5/光盘}{\node[right] at (21,\y){\s};}
+\end{tikzpicture}
+\end{Tfigure}
+\Tsub{4.1.2}{tang-p081-sec4-1-2}{存储器的层次结构}
+存储器有 3 个主要性能指标：速度、容量和每位价格（简称位价）。一般来说，速度越高，位价就越高；容量越大，位价就越低，而且容量越大，速度必越低。人们追求大容量、高速度、低位价的存储器，可惜这是很难达到的。图 \Tref{tang-p082-fig4-2}{4.2} 形象地反映了上述三者的关系。图中由上至下，位价越来越低，速度越来越慢，容量越来越大，CPU 访问的频度也越来越少。最上层的寄存器通常都制作在 CPU 芯片内。寄存器中的数直接在 CPU 内部参与运算，CPU 内可以有十
+\end{Tbody}

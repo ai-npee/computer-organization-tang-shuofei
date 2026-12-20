@@ -1,0 +1,66 @@
+\TRLeaf{367}{356}
+\noindent 法、重新组织指令执行顺序、降低相关带来的干扰以及优化编译外，还可开发流水线中的多发技术，设法在一个时钟周期（机器主频的倒数）内，产生更多条指令的结果。常见的多发技术有超标量技术、超流水线技术和超长指令字技术。假设处理一条指令分\,4\,个阶段：取指（FI）、译码（ID）、执行（EX）和回写（WR）。\TRRef{tang-p367-fig820}{图\,8.20} 是三种多发技术与普通四级流水线的比较，其中\TRRef{tang-p367-fig820}{图\,8.20(a)} 为普通四级流水线，一个时钟周期出一个结果。
+\begin{TRFigure}{tang-p367-fig820}{8.20}{四种流水技术的比较}
+\newcommand{\TRMultiAxis}{%
+  \draw[ar] (0,0)--(13.78,0) node[below left,yshift=-1.2em]{时钟周期};
+  \draw[ar] (0,8.9)--(0,0);
+  \node[above right,inner sep=1pt] at (0,8.92){指令序列};
+  \foreach \x in {0,...,13}{\draw (\x,0)--++(0,.29);\node[below,inner sep=1pt] at (\x,0){\x};}}
+\newcommand{\TRMultiInstruction}[2]{%
+  \fill[pattern=north east lines] (#1+2,#2) rectangle ++(1,.72);
+  \foreach \x in {0,1,2,3}{\draw (#1+\x,#2) rectangle ++(1,.72);}}
+\newcommand{\TRMultiKey}[1]{%
+  \TRMultiInstruction{9}{7.25}
+  \foreach[count=\x from 0] \n in {IF,ID,EX,WR}{\node[below,inner sep=.4pt] at (9.5+\x,7.25){\n};}
+  \ifnum#1=1 \foreach \y in {6.53,5.81}{\fill[pattern=north east lines] (11,\y) rectangle ++(1,.72);\draw (11,\y) rectangle ++(1,.72);}\fi}
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}[font=\tiny,x=.32cm,y=.31cm]
+\TRMultiAxis
+\TRMultiKey{0}
+\foreach \n in {0,...,9}\TRMultiInstruction{\n}{7.94-.81*\n}
+\node at (6.78,-2.37){(a)\quad 普通流水};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}[font=\tiny,x=.32cm,y=.31cm]
+\TRMultiAxis
+\TRMultiKey{0}
+\foreach \n in {0,...,8}{\pgfmathtruncatemacro{\shiftpos}{floor(\n/3)}\TRMultiInstruction{\shiftpos}{7.94-.81*\n}}
+\node at (6.78,-2.37){(b)\quad 超标量流水};
+\end{tikzpicture}
+\end{minipage}\par\smallskip
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}[font=\tiny,x=.32cm,y=.31cm]
+\TRMultiAxis
+\TRMultiKey{0}
+\foreach \n in {0,...,10}\TRMultiInstruction{.29*\n}{7.94-.69*\n}
+\node at (6.78,-2.37){(c)\quad 超流水线};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}[font=\tiny,x=.32cm,y=.31cm]
+\TRMultiAxis
+\TRMultiKey{1}
+\foreach \n in {0,1,2}{
+ \TRMultiInstruction{\n}{7.94-2.22*\n}
+ \foreach \o in {.72,1.44}{
+  \fill[pattern=north east lines] (\n+2,7.94-2.22*\n-\o) rectangle ++(1,.72);
+  \draw (\n+2,7.94-2.22*\n-\o) rectangle ++(1,.72);
+ }}
+\node at (6.78,-2.37){(d)\quad 超长指令字};
+\end{tikzpicture}
+\end{minipage}
+\end{TRFigure}
+
+\TRUnit{1.\ 超标量技术}
+超标量（Super Scalar）技术如\TRRef{tang-p367-fig820}{图\,8.20(b)} 所示。它是指在每个时钟周期内可同时并发多条独立指令，即以并行操作方式将两条或两条以上（图中所示为\,3\,条）指令编译并执行。
+
+要实现超标量技术，要求处理机中配置多个功能部件和指令译码电路，以及多个寄存器端口和总线，以便能实现同时执行多个操作，此外还要编译程序决定哪几条相邻指令可并行执行。
+
+例如，下面两个程序段：
+\par\noindent\hspace{3em}
+\begin{tabular}{@{}l@{\hspace{6.0em}}l@{}}
+程序段\,1 & 程序段\,2\\
+MOV BL,8 & INC AX\\
+ADD AX,1756H & ADD AX,BX\\
+\end{tabular}\par

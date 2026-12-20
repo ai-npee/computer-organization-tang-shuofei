@@ -1,0 +1,54 @@
+\RecoveryTangPage{188}
+\begin{sourceprose}
+\noindent 的输入和输出功能，而双向数据总线只需一组即可。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(2)] \textbf{设备选择线}
+\end{sourcelist}
+\begin{sourceprose}
+设备选择线是用来传送设备码的，它的根数取决于 I/O 指令中设备码的位数。如果把设备码看做是地址号，那么设备选择线又可称为地址线。设备选择线可以有一组，也可以有两组，其中一组用于主机向 I/O 设备发送设备码，另一组用于 I/O 设备向主机回送设备码。当然设备选择线也可采用一组双向总线代替两组单向总线。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(3)] \textbf{命令线}
+\end{sourcelist}
+\begin{sourceprose}
+命令线主要用以传输 CPU 向设备发出的各种命令信号，如启动、清除、屏蔽、读、写等。它是一组单向总线，其根数与命令信号多少有关。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(4)] \textbf{状态线}
+\end{sourcelist}
+\begin{sourceprose}
+状态线是将 I/O 设备的状态向主机报告的信号线，例如，设备是否准备就绪，是否向 CPU 发出中断请求等。它也是一组单向总线。
+
+现代计算机中大多采用三态逻辑电路来构成总线。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[2.] \textbf{接口的功能和组成}
+\end{sourcelist}
+\begin{sourceprose}
+根据上述设置接口的理由，可归纳出接口通常应具有以下几个功能以及相应的硬件配置。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item \textbf{选址功能}
+\end{sourcelist}
+\begin{sourceprose}
+由于 I/O 总线与所有设备的接口电路相连，但 CPU 究竟选择哪台设备，还得通过设备选择线上的设备码来确定。该设备码将送至所有设备的接口，因此，要求每个接口都必须具有选址功能，即当设备选择线上的设备码与本设备码相符时，应发出设备选中信号 SEL，这种功能可通过接口内的设备选择电路来实现。
+
+\TangExistingFigure{tang_f_5_29}{图 5.29}所示为接口 1 和接口 2 的设备选择电路。这两个电路的具体线路可以不同，它们分别能识别出自身的设备码，一旦某接口设备选择电路有输出时，它便可控制这个设备通过命令线、状态线和数据线与主机交换信息。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(2)] \textbf{传送命令的功能}
+\end{sourcelist}
+\begin{sourceprose}
+当 CPU 向 I/O 设备发出命令时，要求 I/O 设备能做出响应，如果 I/O 接口不具备传送命令信息的功能，那么设备将无法响应，故通常在 I/O 接口中设有存放命令的命令寄存器以及命令译码器，如\TangExistingFigure{tang_f_5_30}{图 5.30}所示。
+
+命令寄存器用来存放 I/O 指令中的命令码，它受设备选中信号控制。命令线和所有接口电路的命令寄存器相连，只有被选中设备的 SEL 信号有效，命令寄存器才可接受命令线上的命令码。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(3)] \textbf{传送数据的功能}
+\end{sourcelist}
+\begin{sourceprose}
+既然接口处于主机与 I/O 设备之间，因此数据必须通过接口才能实现主机与 I/O 设备之间的传送。这就要求接口中具有数据通路，完成数据传送。这种数据通路还应具有缓冲能力，即能将数据暂存在接口内。接口中通常设有数据缓冲寄存器（Data Buffer Register，DBR），它用来暂存 I/O 设备与主机准备交换的信息，与 I/O 总线中的数据线是相连的。
+
+每个接口中的数据缓冲寄存器的位数可以各不相同，这取决于各类 I/O 设备的不同需要。
+\end{sourceprose}

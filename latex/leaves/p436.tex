@@ -1,0 +1,25 @@
+\tangpage{425}
+\noindent 线及接口，增加了 USB 接口的数量，使外设的接插更为简化。
+
+在高性能的 PC 系统中，主板上还采用了一些提高系统性能的新技术，例如：
+\begin{tangcircle}
+\tangcircitem 采用集成的数据捕获芯片，构成硬件监控系统，增加系统的监测能力，以提高系统的稳定性。
+\tangcircitem 支持 Ultra DMA/33、DMA/66 芯片，使硬盘的数据传输率比原来提高了 1～2 倍。在多任务环境中执行数据传输，或在单任务环境中进行大批量数据传输时；采用 DMA 方式，允许数据直接从硬盘传输到主存，而不占用 CPU 资源，使 CPU 从频繁的数据传输中脱离出来去执行其他任务，从而提高整机系统的性能，这一点对多任务环境特别有用。
+\tangcircitem 除了采用 USB 接口外，Apple 公司和 TI（Texas Instrument）公司又开发了一种高速数据传输的串行接口 IEEE 1394，有了 USB 和 IEEE 1394，使 PC 的使用简化到同家电一样容易。
+\tangcircitem 为了解决 PCI 总线无法执行实时 3D 图形处理，Intel 公司又开发了 AGP（Accelerated Graphics Port）加速图形端口，可获得高的 3D 图形显示性能，增加了可用的带宽，其最高传输率可达 266 MBps 和 533 MBps，而采用 AGP 2.0 版本，最大数据传输率可达 1 GBps。
+\end{tangcircle}
+
+\tangapphead{1}{2}{芯片组}
+\tangapphead{2}{2.1}{芯片组的功能}
+
+CPU 芯片是 PC 的核心器件，但 CPU 要完成信息处理功能还必须有一系列的“接口电路”和“支持电路”。例如，CPU 要向外设输入/输出信息，必须有并行接口电路和串行接口电路；CPU 要与主存进行数据传送，必须有主存控制电路；CPU 要具有中断处理功能，必须有中断控制电路；CPU 要支持 DMA 功能，必须有 DMA 控制电路；CPU 要通过系统总线与其他部件联系，必须有总线控制电路等；此外要向 CPU 及系统中其他部件提供时钟信号，必须有“时钟发生器（电路）”。所有这些电路在早期的 PC 中都是由一些中、小规模集成电路和成千上万个电阻、电容组成的。这不仅占用了主板中的很多位置，而且给维修带来很大困难。
+
+在 PC 286 以上的微型计算机系统中，为了简化硬件部分的设计，减少主板上芯片的数量，增加硬件的可靠性；大部分厂商采用芯片组（Chipe\kern0pt st）技术来设计 PC 主板。随着超大规模集成电路的发展，采用 VLSI 技术，把主板上众多的接口芯片和支持芯片按不同功能分别集成到一块集成芯片中。这样，用少量几片 VLSI 芯片的组合，即“控制芯片组”（简称“芯片组”）来代替众多的接口芯片和支持芯片，可以简化主板的设计，降低系统的成本，提高系统的可靠性，有利于测试、维护和维修。
+
+在 PC 中，整个系统的有效运行都由芯片组来控制和协调，芯片组决定了系统的如下特征。
+\begin{tangcircle}
+\tangcircitem CPU 的类型（是 Pentium、Pentium Pro、Pentium MMX，还是 Pentium Ⅱ、Pentium Ⅲ 和 Penti\-um 4）和芯片的主频范围。
+\tangcircitem {\XeTeXlinebreakskip=0pt plus .45pt minus .30pt 内存条的类型，是快速页面模式、扩展数据输出、突发式，还是同步 DRAM\allowbreak（SDRAM）、带 Cache 的 DRAM、双数据速率的 SDRAM（DDR SRDAM），是支持一种，还是几种等。\par}
+\tangcircitem 提供 USB 接口以及 IEEE 1394 接口的数目。
+\tangcircitem 存储器总线的最大频率。
+\end{tangcircle}

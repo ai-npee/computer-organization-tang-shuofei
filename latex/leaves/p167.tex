@@ -1,0 +1,29 @@
+\RecoveryTangChapter{156}{输入输出系统}
+\begin{sourceprose}
+除了 CPU 和存储器两大模块外，计算机硬件系统的第三个关键部分是输入输出模块，又称输入输出系统。随着计算机系统的不断发展，应用范围的不断扩大，I/O 设备的数量和种类也越来越多，它们与主机的联络方式及信息的交换方式也各不相同。因此，输入输出系统涉及的内容极其繁杂，既包括具体的各类 I/O 设备，又包括各种不同的 I/O 设备如何与主机交换信息。本章重点分析 I/O 设备与主机交换信息的三种控制方式（程序查询、中断和 DMA）及其相应的接口功能和组成，对几种常用的 I/O 设备也进行简单介绍，旨在使读者对输入输出系统有一个较清晰的认识，进一步加深对整机工作的理解。
+\end{sourceprose}
+\section{概述}
+\subsection{输入输出系统的发展概况}
+\begin{sourceprose}
+输入输出系统的发展大致可分为 4 个阶段。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item \textbf{早期阶段}
+\end{sourcelist}
+\begin{sourceprose}
+早期的 I/O 设备种类较少，I/O 设备与主存交换信息都必须通过 CPU，如\FigRef{tang_f_5_1} 所示。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_1}{I/O 设备通过 CPU 与主存交换信息}
+\begin{tikzpicture}[>=Latex,font=\small,b/.style={draw,minimum width=1.38cm,minimum height=.88cm}]
+\node[b](a)at(0,0){主存};\node[b](b)at(2.1,0){CPU};\node[b](c)at(4.2,0){I/O 设备};
+\draw[<->,double,double distance=1.3pt](a)--(b);\draw[<->,double,double distance=1.3pt](b)--(c);
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+这种交换方式延续了相当长的时间。当时的 I/O 设备具有以下几个特点。
+\end{sourceprose}
+\begin{sourcebullets}
+\item 每个 I/O 设备都必须配有一套独立的逻辑电路与 CPU 相连，用来实现 I/O 设备与主机之间的信息交换，因此线路十分散乱、庞杂。
+\item 输入输出过程是穿插在 CPU 执行程序过程之中进行的，当 I/O 设备与主机交换信息时，CPU 不得不停止各种运算，因此，I/O 设备与 CPU 是按串行方式工作的，极浪费时间。
+\item 每个 I/O 设备的逻辑控制电路与 CPU 的控制器紧密构成一个不可分割的整体，它们彼此依赖，相互牵连，因此，欲增添、撤减或更换 I/O 设备是非常困难的。
+\end{sourcebullets}

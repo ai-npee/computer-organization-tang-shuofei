@@ -1,0 +1,53 @@
+\TangLeaf{317}
+\medskip
+\begin{tangcaptioned}{图 7.3}{tang-p317-fig7-3}{存储器中数据的存放}
+\begin{tikzpicture}[x=1.91cm,y=-.63cm,font=\small,line width=.48pt]
+\node[above]at(2,0){存储器};\node[above]at(4.30,0){地址（十进制）};
+\draw(0,0)rectangle(4,10);
+\foreach \y in {1,...,9}{\draw(0,\y)--(4,\y);}
+\foreach \y in {0,...,9}{\node at(4.31,\y+.5){\number\numexpr\y*4\relax};}
+\foreach \y/\l in {.5/字（地址 0）,1.5/字（地址 4）,6.5/双字（地址 24）,7.5/双字,8.5/双字（地址 32）,9.5/双字}{\node at(2,\y){\l};}
+\draw(1,2)--(1,4) (2,2)--(2,6) (3,2)--(3,4);
+\foreach \x in {0,...,3}{\node[inner sep=0pt]at(\x+.5,2.5){字节（地址 \number\numexpr11-\x\relax）};
+\node[inner sep=0pt]at(\x+.5,3.5){字节（地址 \number\numexpr15-\x\relax）};}
+\foreach \y/\a/\b in {4.5/18/16,5.5/22/20}{\node at(1,\y){半字（地址 \a）};\node at(3,\y){半字（地址 \b）};}
+\node[below]at(2,10){（a）对准边界};
+\begin{scope}[shift={(0,12.2)}]
+\node[above]at(2,0){存储器};\node[above]at(4.30,0){地址（十进制）};
+\fill[black!20](0,0)rectangle(2,1)(2,1)rectangle(4,2);
+\draw(0,0)rectangle(4,3) (0,1)--(4,1) (0,2)--(4,2) (2,0)--(2,3) (1,1)--(1,2);
+\node at(1,.5){字（地址 2）};\node at(3,.5){半字（地址 0）};
+\node[inner sep=0pt]at(.5,1.5){字节（地址 7）};\node[inner sep=0pt]at(1.5,1.5){字节（地址 6）};
+\node at(3,1.5){字（地址 4）};
+\node at(1,2.5){半字（地址 10）};\node at(3,2.5){半字（地址 8）};
+\foreach \y/\a in {.5/0,1.5/4,2.5/8}{\node at(4.31,\y){\a};}
+\node[below]at(2,3){（b）不对准边界};
+\end{scope}
+\end{tikzpicture}
+\end{tangcaptioned}
+
+\medskip
+\begin{tangcaptioned}{图 7.4}{tang-p317-fig7-4}{两种字节次序}
+\begin{tikzpicture}[x=.76cm,y=-.54cm,font=\small,line width=.48pt]
+\foreach \j/\x/\txt in {0/0/{（a）低字节为低地址},1/5.5/{（b）高字节为低地址}}{
+\begin{scope}[shift={(\x,0)}]
+\node[above left]at(.74,0){字地址}; \node[left]at(0,.5){0}; \node[left]at(0,1.5){4};
+\draw(0,0)rectangle(4,2) (0,1)--(4,1);
+\foreach \i in {1,2,3}{\draw(\i,0)--(\i,2);}
+\foreach \i in {0,...,3}{\pgfmathtruncatemacro{\n}{ifthenelse(\j==0,3-\i,\i)}
+\node at(\i+.5,.5){\n}; \node at(\i+.5,1.5){\number\numexpr\n+4\relax};}
+\node[below]at(2,2){\txt};
+\end{scope}}
+\end{tikzpicture}
+\end{tangcaptioned}
+
+\medskip
+\pdfbookmark[2]{7.2.3 操作类型}{tang-p317-7-2-3-bookmark}
+\TangHeading{7.2.3}{tang-p317-sub7-2-3}{\large 操作类型}
+\begin{tangpara}
+不同的机器，操作类型也是不同的，但几乎所有的机器都有以下几类通用的操作。
+\end{tangpara}
+\begin{tangpara}\textbf{1. 数据传送}\end{tangpara}
+\begin{tangpara}
+数据传送包括寄存器与寄存器、寄存器与存储单元、存储单元与存储单元之间的传送。如从源到目的之间的传送、对存储器读（LOAD）和写（STORE）、交换源和目的的内容、置 1、清零、进栈、出栈等。
+\end{tangpara}

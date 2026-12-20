@@ -1,0 +1,20 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tangtail}[2026/12/19 Tang tail additional compatible semantics]
+\RequirePackage{tangback}
+\providecommand{\tangxref}[2]{\ifcsname r@#1\endcsname\hyperref[#1]{#2}\else#2\fi}
+\newcounter{tangexample}[chapter]
+\NewDocumentEnvironment{tangexample}{}{\par\refstepcounter{tangexample}\label{tang_ex_\arabic{chapter}_\arabic{tangexample}}\textbf{例\,\thechapter.\arabic{tangexample}}\quad\ignorespaces}{\par}
+\providecommand{\tangtightskips}{\setlength{\abovedisplayskip}{.23\baselineskip}\setlength{\belowdisplayskip}{.23\baselineskip}\setlength{\abovedisplayshortskip}{.2\baselineskip}\setlength{\belowdisplayshortskip}{.2\baselineskip}}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\NewDocumentEnvironment{tangmicrosequence}{}{%
+\par\noindent\hspace*{4.15em}\begin{tabular}{@{}l@{\qquad}l@{\qquad}l@{}}}{\end{tabular}\par}
+\newcommand{\tangapphead}[3]{\par\phantomsection\label{tang_app_10A_#2}\pdfbookmark[#1]{10A.#2 #3}{tang-app-10A-#2}\textbf{10A.#2\quad #3}\par\nobreak}
+\newcounter{tangbibn}
+\NewDocumentEnvironment{tangbiblist}{}{%
+\begin{list}{}{%
+\usecounter{tangbibn}\setlength{\leftmargin}{.8em}\setlength{\rightmargin}{.5em}%
+\setlength{\labelwidth}{1.65em}\setlength{\labelsep}{.25em}%
+\setlength{\itemindent}{3.9em}\setlength{\itemsep}{0pt}%
+\setlength{\topsep}{0pt}\setlength{\parsep}{0pt}}}{\end{list}}
+\newcommand{\tangbibitem}[1]{\item[\protect\stepcounter{tangbibn}[\arabic{tangbibn}]]\phantomsection\label{tang_bib_#1}}
+\usetikzlibrary{decorations.text}

@@ -1,0 +1,68 @@
+\Tleaf{107}
+\begin{Tbody}{10.27}{15.9}
+\begin{Tfigure}{4.37}{tang-p107-fig4-37}{例 4.1 CPU 与存储芯片的连接图}
+\begin{tikzpicture}[x=.126cm,y=.124cm,font=\small,semithick]
+\draw (0,77) rectangle (17,7);
+\draw (26,74.5) rectangle (36,55);
+\node[anchor=west] at (.5,64.7){\(\overline{\mathrm{MREQ}}\)};
+\draw (0,65)--(-3,65)--(-3,82)--(21,82)--(21,66.4)--(25.5,66.4);
+\foreach \y/\l/\r in {72.6/14/{G_1},69.5/15/{\overline G_{2A}},63.2/13/C,60.1/12/B,57/11/A}{
+\node[anchor=east,inner sep=1pt] at (16.6,\y){\(A_{\l}\)};
+\draw (17,\y)--({(\l==15)?25.5:26},\y);
+\node[anchor=west,inner sep=1pt] at (26.1,\y){\(\r\)};}
+\node[anchor=west,inner sep=1pt] at (26.1,66.4){\(\overline G_{2B}\)};
+\foreach \y in {66.4,69.5}{\draw[fill=white] (25.6,\y) circle (.47);}
+\foreach \y/\d/\h in {71.6/5/73,66.6/4/64.9}{
+ \draw[fill=white] (36.47,\y) circle (.47);
+ \node[anchor=west,inner sep=0pt] at (36.7,\h){\(\overline Y_{\d}\)};}
+\draw (37,71.6)--(55.8,71.6); \draw (56.2,73) rectangle (59.6,68);
+\node at (57.9,70.4){\&};\foreach \x/\y in {55.8/71.6,55.8/69.3,60/70.5}{\draw[fill=white] (\x,\y) circle (.4);}
+\draw (17,50.6)--(52,50.6)--(52,69.3)--(55.4,69.3);
+\draw (17,47.6)--(81,47.6) (17,41.7)--(81,41.7);
+\foreach \a/\y in {10/50.6,9/47.6,0/41.7}{\node[anchor=east,inner sep=1pt] at (16.6,\y){\(A_{\a}\)};}
+\node at (15,44.55){\(\vdots\)};
+\foreach \x/\n/\t in {27/{2\text{ K}\times8}/ROM,47/{1\text{ K}\times4}/RAM,67/{1\text{ K}\times4}/RAM}{
+\draw (\x,37.6) rectangle ++(11.2,-6);
+\node[align=center] at (\x+5.6,34.6){\(\n\) 位\\\t};}
+\foreach \x/\y in {29/50.6,49.3/47.6,69.2/47.6,35.3/41.7,55.4/41.7,75.4/41.7}
+{\draw (\x,\y)--(\x,37.6);\fill (\x,\y) circle (.4);}
+\foreach \x/\l/\r in {27/10/0,47/9/0,67/9/0}{
+\node[font=\footnotesize] at (\x+.6,39){\(A_{\l}\)};
+\node[font=\footnotesize] at (\x+5.5,39){\(\ldots\)};
+\node[font=\footnotesize] at (\x+9.7,39){\(A_{\r}\)};}
+\draw (37,66.6)--(44.5,66.6)--(44.5,36)--(38.2,36)
+(60.4,70.5)--(64.5,70.5)--(64.5,36.1)--(58.2,36.1)
+(64.5,36.1)--(67,36.1);
+\fill (64.5,36.1) circle (.4);
+\draw (27,33.3)--(21.4,33.3)--(21.4,28.5) (20.3,28.5)--(22.5,28.5);
+\node[anchor=east,inner sep=1pt,font=\footnotesize] at (27,34.8){\(\overline{\mathrm{PD}}\)/Progr};
+\foreach \b/\y/\end in {7/26.8/60,4/22.55/60,3/18.3/83,0/14/83}{
+\draw (17,\y)--(\end,\y);
+\node[anchor=east,inner sep=1pt] at (16.7,\y){\(D_{\b}\)};}
+\foreach \y in {24.85,16.3}{\node at (15, \y){\(\vdots\)};}
+\foreach \x/\y/\b/\s in {29/26.8/7/-1.6,35.5/14/0/1.6,49.4/26.8/7/-1.6,55.6/22.55/4/1.6,69.45/18.3/3/-1.6,75.6/14/0/1.6}{
+\draw (\x,31.6)--(\x,\y);\fill (\x,\y) circle (.4);
+\node[font=\footnotesize] at (\x+\s,28.25){\(D_{\b}\)};}
+\foreach \x in {32.2,52.4,72.5}{\node at (\x,28.25){\(\ldots\)};}
+\draw (17,9.9)--(61.4,9.9)--(61.4,33.3)--(67,33.3)
+(41.3,9.9)--(41.3,33.3)--(47,33.3);
+\node[anchor=east,inner sep=1pt] at (16.6,9.9){\(\overline{\mathrm{WR}}\)};
+\end{tikzpicture}
+\end{Tfigure}
+\begin{Tsolution}
+第一步，根据题目的地址范围写出相应的二进制地址码。
+\begin{center}
+\begin{tikzpicture}[x=.425cm,y=.50cm,font=\small]
+\foreach \x/\v in {0/{A_{15}},1.75/{\cdots},3/{A_{12}},4.35/{A_{11}},6/{\cdots},7/{A_8},8/{A_7},9.5/{\cdots},11/{A_4},12/{A_3},13.5/{\cdots},15/{A_0}}
+{\node at (\x,1){\(\v\)};}
+\foreach \y/\bits in {0/{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},-2/{0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1},-3/{0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0},-5/{0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1},-6/{0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0},-8/{0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1}}{
+\foreach \d [count=\x from 0] in \bits{\node at (\x,\y){\d};}}
+\foreach \y in {-1,-4,-7}{\node at (.2,\y){\ldots};}
+\draw[decorate,decoration={brace,amplitude=3pt}] (15.45,.14)--(15.45,-2.17);
+\draw[decorate,decoration={brace,amplitude=3pt}] (15.45,-2.84)--(15.45,-8.17);
+\node[right,align=left,inner sep=4pt] at (15.55,-1){最小 \(8\text{ K}\times8\) 位\\系统程序区};
+\node[right,align=left,inner sep=4pt] at (15.55,-5.5){相邻 \(16\text{ K}\times8\) 位\\用户程序区};
+\end{tikzpicture}
+\end{center}
+\end{Tsolution}
+\end{Tbody}

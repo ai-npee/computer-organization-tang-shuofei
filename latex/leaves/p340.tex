@@ -1,0 +1,33 @@
+\TRLeaf{340}{329}
+\noindent \(7\sim10\) MIPS。1988 年 Apollo 公司推出 Series 10000 个人超级计算机，称为并行精简指令系统多处理机 PRISM(Parallel Reduced Instruction Set Multiprocessor)，单机系统速度达 \(15\sim25\) MIPS，四处理机则可达 \(60\sim100\) MIPS，后来 HP 合并了 Apollo 公司，继续发展工作站。
+
+较为著名的第三代 RISC 机的有关性能指标如\TRRef{tang-p340-tab75}{表\,7.5}所示。
+\begin{TRTable}{tang-p340-tab75}{7.5}{第三代 RISC 处理器的性能比较}
+\fontsize{8.65bp}{12bp}\selectfont
+\setlength\tabcolsep{2.6pt}
+\renewcommand\arraystretch{1.22}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}m{5em}|*{7}{>{\centering\arraybackslash}X|}}
+\toprule
+机\quad 种&R4000&Alpha&\shortstack{Motorola\\88110}&\shortstack{Super\\SPARC}&RS/6000&i860&C400\\\hline
+公司名称&MIPS&DEC&Motorola&Sun/TI&IBM&Intel&Intergraph\\\hline
+\shortstack{时钟频率\\(MHz)}&50/75&150/200&50&50/100&33&25/40/50&50\\\hline
+\shortstack{集成度\\(万晶体管)}&110&168&130&310&120&255&30\\\hline
+结构形式&超流水线&超标量&超标量&超标量&超标量&超长指令&超标量\\\hline
+寄存器集&\shortstack{\(32\times64\)\\\(16\times64\) 浮}&\shortstack{\(32\times64\)\\\(32\times64\) 浮}&\shortstack{\(32\times64\)\\\(32\times64\)\\(\(32\times80\))}&\(32\times32\)&\shortstack{\(32\times64\)\\\(32\times64\)}&\shortstack{\(32\times32\)\\\(16\times64\)}&\shortstack{\(32\times32\)\\\(16\times64\)}\\\hline
+片上 Cache&16 KB&16 KB&16 KB&36 KB&8 KB&32 KB&\\\hline
+片外 Cache&\shortstack{128 KB\\～1 MB}&\shortstack{最大可达\\8 MB}&\shortstack{256 KB\\～1 MB}&2 MB&&&128 KB\\\hline
+工艺&\shortstack{\(0.8\,\mu\mathrm m\)\\CMOS}&\shortstack{\(0.75\,\mu\mathrm m\)\\CMOS}&\shortstack{\(1\,\mu\mathrm m\)\\CMOS}&\shortstack{\(0.8\,\mu\mathrm m\)\\CMOS}&&&\\\hline
+功耗&&23 W&&8 W&4 W&&7 W\\\hline
+SPEC 分&\shortstack{63\\(50 MHz)}&100(估计)&63.7(估计)&75(估计)&25.9&42&42\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\noindent\makebox[\linewidth][l]{注：表中空项待查。}
+\end{TRTable}
+\TRHeading{tang-p340-sub752}{7.5.2\quad RISC 的主要特征}{2}
+由上分析可知，RISC 技术是用 20\% 的简单指令的组合来实现不常用的 80\% 的那些指令功能，但这不意味着 RISC 技术就是简单地精简其指令集。在提高性能方面，RISC 技术还采取了许多有效措施，最有效的方法就是减少指令的执行周期数。
+
+计算机执行程序所需的时间 \(P\) 可用下式表达：
+\[
+P=I\times C\times T
+\]
+\noindent 其中，\(I\) 是高级语言程序编译后在机器上运行的机器指令数；\(C\) 为执行每条机器指令所需的平均

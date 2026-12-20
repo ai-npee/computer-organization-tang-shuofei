@@ -1,0 +1,59 @@
+\TRLeaf{354}{343}
+此外，当遇到间接寻址的指令时，由于指令字中只给出操作数有效地址的地址，因此，为了取出操作数，需先访问一次存储器，取出有效地址，然后再访问存储器，取出操作数，如\TRRef{tang-p323-fig711}{图\,7.11(a)} 所示。这样，间接寻址的指令周期就包括取指周期、间址周期和执行周期\,3\,个阶段，其中间址周期用于取操作数的有效地址，因此间址周期介于取指周期和执行周期之间，如\TRRef{tang-p354-fig87}{图\,8.7} 所示。
+
+\par\noindent\begin{minipage}[t]{.595\linewidth}
+\indent 由第\,5\,章可知，当 CPU 采用中断方式实现主机与 I/O 设备交换信息时，CPU 在每条指令执行阶段结束前，都要发中断查询信号，以检测是否有某个 I/O 设备提出中断请求。如果有请求，CPU 则要进入中断响应阶段，又称中断周期。在此阶段，CPU 必须将程序断点保存到存储器中。
+\end{minipage}\hfill\begin{minipage}[t]{.386\linewidth}\vspace{0pt}
+\begin{TRFigure}{tang-p354-fig87}{8.7}{具有间址周期的指令周期}
+\begin{tikzpicture}[font=\scriptsize,x=.66cm,y=.81cm]
+\draw (0,0)--(0,1.10) (1.43,.61)--(1.43,1.10) (2.86,.61)--(2.86,1.10) (4.29,0)--(4.29,1.10);
+\foreach \x/\n in {0/取指周期,1.43/间址周期,2.86/执行周期}{\draw[<->] (\x,.72)--++(1.43,0) node[midway,above]{\n};}
+\draw[<->] (0,.14)--(4.29,.14)node[midway,above]{指令周期};
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\par\noindent
+这样，一个完整的指令周期应包括取指、间址、执行和中断\,4\,个子周期，如\TRRef{tang-p354-fig88}{图\,8.8} 所示。由于间址周期和中断周期不一定包含在每个指令周期内，故图中用菱形框判断。
+
+总之，上述\,4\,个周期都有 CPU 访存操作，只是访存的目的不同。取指周期是为了取指令，间址周期是为了取有效地址，执行周期是为了取操作数（当指令为访存指令时），中断周期是为了保存程序断点。这\,4\,个周期又可称为 CPU 的工作周期，为了区别它们，在 CPU 内可设置\,4\,个标志触发器，如\TRRef{tang-p354-fig89}{图\,8.9} 所示。
+
+\par\noindent\begin{minipage}[b]{.495\linewidth}
+\begin{TRFigure}{tang-p354-fig88}{8.8}{指令周期流程}
+\begin{tikzpicture}[x=.73cm,y=.68cm,font=\scriptsize,wide/.style={frame,minimum width=1.3cm}]
+\node[wide] (fe) at (1.83,4.50){取指周期};
+\node[draw,diamond,aspect=3.5,inner sep=1pt] (indq) at (1.83,3.54){有间接寻址吗?};
+\node[wide] (ind) at (4.06,2.96){间址周期};
+\node[wide] (ex) at (1.83,1.9){执行周期};
+\node[draw,diamond,aspect=3.2,inner sep=1pt] (intq) at (1.83,1.0){有中断吗?};
+\node[wide] (int) at (4.06,.44){中断周期};
+\draw[ar] (1.83,5.24)--(fe);
+\draw[ar] (fe)--(indq);
+\draw[ar] (indq.east) node[above right]{Y} -| (ind);
+\draw[ar] (indq.south) node[below right]{N} -- (ex);
+\draw[ar] (ind.south) |- (1.83,2.35);
+\draw[ar] (ex)--(intq);
+\draw[ar] (intq.east) node[above right]{Y} -| (int);
+\draw[ar] (intq.south) node[below right]{N} --(1.83,-.19);
+\draw (int.south) |- (0,-.19)--(0,5.08);
+\draw[ar] (0,5.08)--(1.83,5.08);
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\hfill\begin{minipage}[b]{.495\linewidth}
+\begin{TRFigure}{tang-p354-fig89}{8.9}{CPU 工作周期的标志}
+\begin{tikzpicture}[x=.71cm,y=.73cm,font=\scriptsize]
+\node[left,inner sep=1pt] at (.1,0){CLK};
+\draw (.10,0)--(5.7,0);
+\foreach \x/\n in {1/FE,2.42/IND,3.84/EX,5.26/INT}{
+ \draw (\x-.44,.30) rectangle ++(.95,.72);
+ \node at (\x+.035,.77){\n};
+ \node at (\x-.26,.45){D};
+ \draw (\x+.21,.30)--++(.12,.16)--++(.12,-.16) (\x+.33,.30)--(\x+.33,0) (\x-.26,.30)--(\x-.26,-.35);
+ \fill (\x+.33,0) circle (1pt);
+ \node[below,inner sep=1pt] at (\x-.23,-.35){$1\to$\n};
+}
+\vspace{0pt}
+\end{tikzpicture}\par\vspace{1.12cm}
+\end{TRFigure}
+\end{minipage}\par
+\TRRef{tang-p354-fig89}{图\,8.9} 所示的 FE、IND、EX 和 INT 分别对应取指、间址、执行和中断\,4\,个周期，并以“1”状态表示有效，它们分别由 $1\to\mathrm{FE}$、$1\to\mathrm{IND}$、$1\to\mathrm{EX}$ 和 $1\to\mathrm{INT}$ 这\,4\,个信号控制。
+
+设置 CPU 工作周期标志触发器对设计控制单元十分有利。例如，在取指阶段，只要设置取指周期标志触发器 FE 为\,1，由它控制取指阶段的各个操作，便获得对任何一条指令的取指命令序列。又如，在间接寻址时，间址次数可由间址周期标志触发器 IND 确定，当它为“0”状态时，表示间接寻址结束。再如，对于一些执行周期不访存的指令（如转移指令、寄存器类型指令），同样可以用它们的操作码与取指周期标志触发器的状态相“与”，作为相应微操作的控制条件。这些

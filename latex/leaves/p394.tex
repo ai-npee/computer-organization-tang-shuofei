@@ -1,0 +1,50 @@
+\TRLeaf{394}{383}
+\begin{TRMicroList}
+\TRMicro{1\to R} & 命令存储器读\\
+\TRMicro{M(MAR)\to MDR} & 现行指令从存储器中读至 MDR\\
+\TRMicro{MDR\to IR} & 现行指令\TRMicro{\to IR}\\
+\TRMicro{OP(IR)\to CU} & 指令的操作码\TRMicro{\to CU} 译码\\
+\TRMicro{(PC)+1\to PC} & 形成下一条指令的地址\\
+\end{TRMicroList}
+\begin{TRItems}[2]
+\item \TRCirc{1}\ 取数指令“LDA M”执行阶段所需的全部微操作如下：
+\begin{TRMicroList}
+\TRMicro{Ad(IR)\to MAR} & 指令的地址码字段\TRMicro{\to MAR}\\
+\TRMicro{1\to R} & 命令存储器读\\
+\TRMicro{M(MAR)\to MDR} & 操作数从存储器中读至 MDR\\
+\TRMicro{MDR\to ACC} & 操作数\TRMicro{\to ACC}\\
+\end{TRMicroList}
+\TRCirc{2}\ 存数指令“STA M”执行阶段所需的全部微操作如下：
+\begin{TRMicroList}
+\TRMicro{Ad(IR)\to MAR} & 指令的地址码字段\TRMicro{\to MAR}\\
+\TRMicro{1\to W} & 命令存储器写\\
+\TRMicro{ACC\to MDR} & 欲写入的数据\TRMicro{\to MDR}\\
+\TRMicro{MDR\to M(MAR)} & 数据写至存储器中\\
+\end{TRMicroList}
+\TRCirc{3}\ 加法指令“ADD M”执行阶段所需的全部微操作如下：
+\begin{TRMicroList}
+\TRMicro{Ad(IR)\to MAR} & 指令的地址码字段\TRMicro{\to MAR}\\
+\TRMicro{1\to R} & 命令存储器读\\
+\TRMicro{M(MAR)\to MDR} & 操作数从存储器中读至 MDR\\
+\TRMicro{(ACC)+(MDR)\to ACC} & 两数相加结果送 ACC\\
+\end{TRMicroList}
+\item 当上述指令为间接寻址时，需增加间址周期的微操作。这\,3\,条指令在间址周期的微操作是相同的，即
+\begin{TRMicroList}
+\TRMicro{Ad(IR)\to MAR} & 指令的地址码字段\TRMicro{\to MAR}\\
+\TRMicro{1\to R} & 命令存储器读\\
+\TRMicro{M(MAR)\to MDR} & 有效地址从存储器中读至 MDR\\
+\end{TRMicroList}
+进入执行周期，3\,条指令的第一个微操作均为 \TRMicro{MDR\to MAR}（有效地址送 MAR），其余微操作不变。
+\item \TRCirc{1}\ 无条件转移指令“JMP Y”执行阶段的微操作如下：
+\begin{TRMicroList}
+\TRMicro{Ad(IR)\to PC} & 转移（目标）地址 \TRMicro{Y\to PC}\\
+\end{TRMicroList}
+\TRCirc{2}\ 结果为零则转指令“BAZ Y”执行阶段的微操作如下：
+\begin{TRMicroList}
+\TRMicro{Z\cdot Ad(IR)\to PC} & 当 $Z=1$ 时，转移（目标）地址 \TRMicro{Y\to PC}\\
+ & （Z 为标记触发器，结果为\,0\,时 $Z=1$）\\
+\end{TRMicroList}
+\end{TRItems}
+\begin{TRExample}{tang-p394-ex92}{9.2}
+已知单总线计算机结构如\TRRef{tang-p395-fig95}{图\,9.5} 所示，其中 M 为主存，XR 为变址寄存器，EAR 为有效地址寄存器，LATCH 为锁存器。图中各寄存器的输入和输出均受控制信号控制，例如，$\mathrm{PC}_i$
+\end{TRExample}

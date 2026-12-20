@@ -1,0 +1,50 @@
+\TangLeaf{311}
+\thispagestyle{empty}
+\renewcommand{\TangChapterTitle}{第\,7\,章\quad 指令系统}
+\phantomsection\label{tang-p311-chapter7}
+\pdfbookmark[0]{第 7 章 指令系统}{tang-p311-ch7-bookmark}
+\vspace*{14mm}
+\begin{center}
+{\sffamily\bfseries\fontsize{21bp}{26bp}\selectfont 第\,7\,章\qquad 指\enspace 令\enspace 系\enspace 统}
+\end{center}
+\vspace{10mm}
+\begin{tangpara}
+本章主要介绍机器指令系统的分类、常见的寻址方式、指令格式以及设计指令系统时应考虑的各种因素。此外对 RISC 技术也进行简要的介绍，希望读者进一步体会指令系统与机器的主要功能以及与硬件结构之间存在的密切关系。
+\end{tangpara}
+
+\bigskip
+\pdfbookmark[1]{7.1 机器指令}{tang-p311-7-1-bookmark}
+\TangHeading{7.1}{tang-p311-sec7-1}{\Large 机器指令}
+\medskip
+\begin{tangpara}
+由\TangLink{tang_ch_1}{第 1 章}可知，计算机能解题是由于机器本身存在一种语言，它既能理解人的意图，又能被机器自身识别。机器语言是由一条条语句构成的，每一条语句又能准确表达某种语义。例如，它可以命令机器做某种操作，指出参与操作的数或其他信息在什么地方等。计算机就是连续执行每一条机器语句而实现全自动工作的。人们习惯把每一条机器语言的语句称为机器指令，而又将全部机器指令的集合称为机器的指令系统。因此机器的指令系统集中反映了机器的功能。
+\end{tangpara}
+\begin{tangpara}
+计算机设计者主要研究如何确定机器的指令系统，如何用硬件电路、芯片、设备来实现机器指令系统的功能。计算机的使用者则是依据机器提供的指令系统，使用汇编语言来编制各种程序。计算机使用者根据机器指令系统所描述的机器功能，能很清楚地了解计算机内部寄存器—存储器的结构，以及计算机能直接支持的各种数据类型。
+\end{tangpara}
+
+\medskip
+\pdfbookmark[2]{7.1.1 指令的一般格式}{tang-p311-7-1-1-bookmark}
+\TangHeading{7.1.1}{tang-p311-sub7-1-1}{\large 指令的一般格式}
+\begin{tangpara}
+指令是由操作码和地址码两部分组成的，其基本格式如\TangLink{tang-p311-fig7-1}{图 7.1} 所示。
+\end{tangpara}
+\par\noindent
+\begin{minipage}[t]{.66\linewidth}
+\setlength{\parindent}{2em}
+\begin{tangpara}\textbf{1. 操作码}\end{tangpara}
+\begin{tangpara}
+操作码用来指明该指令所要完成的操作，如加法、减法、传送、移位、转移等。通常，其位数反映了机器的操作种类，也即机器允许的指令条数，如操作码占 7 位，则该机器最多包含 $2^7=128$ 条指令。
+\end{tangpara}
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+\begin{tangcaptioned}{图 7.1}{tang-p311-fig7-1}{指令的一般格式}
+\begin{tikzpicture}[x=8mm,y=7mm,font=\small]
+\draw (0,0)rectangle(5.9,.94)(2.37,0)--(2.37,.94);
+\node at(1.18,.47){操作码字段};\node at(4.13,.47){地址码字段};
+\end{tikzpicture}
+\end{tangcaptioned}
+\end{minipage}\par
+\begin{tangpara}
+操作码的长度可以是固定的，也可以是变化的。前者将操作码集中放在指令字的一个字段内，如\TangLink{tang-p311-fig7-1}{图 7.1} 所示。这种格式便于硬件设计，指令译码时间短，广泛用于字长较长的、大中型计算机和超级小型计算机以及 RISC（Reduced Instruction Set Computer）中。例如，IBM 370 和 VAX-11 系列机，操作码长度均为 8 位。
+\end{tangpara}

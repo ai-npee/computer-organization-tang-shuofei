@@ -1,0 +1,28 @@
+\tangleaf{059}{48}
+\begin{tangcontinuation}
+采用总线标准可以为计算机接口的软硬件设计提供方便。对硬件设计而言，使各个模块的接口芯片设计相对独立；对软件设计而言，更有利于接口软件的模块化设计。
+\end{tangcontinuation}
+\begin{tangparagraphs}
+目前流行的总线标准有以下几种。
+\end{tangparagraphs}
+\tangheading{3}{1.}{tang-p059-isa}{ISA总线}
+\begin{tangparagraphs}
+ISA（Industrial Standard Architecture）总线是IBM为了采用全16位的CPU而推出的，又称AT总线，它使用独立于CPU的总线时钟，因此CPU可以采用比总线频率更高的时钟，有利于CPU性能的提高。由于ISA总线没有支持总线仲裁的硬件逻辑，因此它不能支持多台主设备（不支持多台具有申请总线控制权的设备）系统，而且ISA上的所有数据的传送必须通过CPU或DMA（直接存储器存取）接口来管理，因此使CPU花费了大量时间来控制与外部设备交换数据。ISA总线时钟频率为8 MHz，最大传输率为16 MBps，数据线为16位，地址线为24位。
+\end{tangparagraphs}
+\tangheading{3}{2.}{tang-p059-eisa}{EISA总线}
+\begin{tangparagraphs}
+EISA（Extended Industrial Standard Architecture）是一种在ISA基础上扩充开放的总线标准，与ISA可以完全兼容，从CPU中分离出了总线控制权，是一种具有智能化的总线，能支持多个总线主控器和突发方式（总线上可进行成块的数据传送）的传输。EISA总线的时钟频率为8 MHz，最大传输率可达33 MBps，数据总线为32位，地址总线为32位，扩充DMA访问范围达$2^{32}$。
+\end{tangparagraphs}
+\tangheading{3}{3.}{tang-p059-vesa}{VESA（VL-BUS）总线}
+\begin{tangparagraphs}
+VESA总线是由VESA（Video Electronic Standard Association，视频电子标准协会）提出的局部总线标准，又称为VL-BUS（Local BUS）总线。所谓局部总线，是指在系统外为两个以上模块提供的高速传输信息通道。VL-BUS是由CPU总线演化而来的，采用CPU的时钟频率达33 MHz、数据线为32位，可通过扩展槽扩展到64位，配有局部控制器，最大传输率达133 MBps。通过局部总线控制器，将高速I/O设备直接挂在CPU上，实现CPU与高速I/O设备之间的高速数据交换（参见\tangEarlyXref{tang-p067-f312}{图 3.12}）。
+\end{tangparagraphs}
+\tangheading{3}{4.}{tang-p059-pci}{PCI总线}
+\begin{tangparagraphs}
+随着图形用户接口（Graphical User Interface，GUI）和多媒体技术在PC系统中的广泛应用，ISA总线和EISA总线由于受带宽的限制，已不能适应系统工作的要求，成为整个系统的主要瓶颈。因此对总线提出了更高的性能要求，促使总线技术进一步发展。
+
+1991年下半年，Intel公司首先提出PCI（Peripheral Component Interconnect，外围部件互连）总线的概念，并联合IBM、COMPAQ、APPLE、DEC、AST、HP等计算机业界大户，成立了PCI集团PCISIG（PCI Special Interest Group，PCI专门权益组织），于1992年6月22日推出了PCI 1.0版，1995年和1999年又先后推出了2.1版和2.2版，PCI总线已成为现代计算机中最常用的总线之一，它的主要特点如下所述。
+\end{tangparagraphs}
+\begin{sourcelist}[\protect\tangEarlyCirc{\arabic*}]
+\item 高性能。PCI总线是一种不依附于某个具体处理器的局部总线。它为系统提供了一个高速的数据传输通道，与CPU时钟频率无关，自身采用33 MHz和66 MHz的总线时钟，数据线为32位，可扩展到64位，传输速率从132 MBps（33 MHz时钟，32位数据通路）可升级到528 MBps（66 MHz时钟，64位数据通路）。它支持突发工作方式，这种方式是指若被传送的数据在主存中
+\end{sourcelist}

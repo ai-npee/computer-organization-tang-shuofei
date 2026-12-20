@@ -1,0 +1,42 @@
+% Source physical leaf 157, printed folio 146.
+\RecoveryTangPage{146}
+\begin{sourceprose}
+\noindent 由 \hspace{.29\linewidth} $G(x)=1011=x^3+x+1$\\
+得 \hspace{.379\linewidth} $k+1=4$\\
+所以 \hspace{.377\linewidth} $k=3$
+
+将有效信息左移 3 位后再被 $G(x)$ 模 2 除，即
+\begin{gather*}
+M(x)\cdot x^3=1100000=x^6+x^5\\
+\frac{M(x)x^3}{G(x)}=\frac{1100000}{1011}=1110+\frac{010}{1011}\text{（模 2 除）}
+\end{gather*}
+所以 $M(x)\cdot x^3+R(x)=1100000+010=1100010$ 为 CRC 码。
+
+总的信息位为 7 位，有效信息位为 4 位，故上述 1100010 码又称 $(7,4)$ 码。这里的 $(7,4)$ 码即为码制，还可以有 $(7,3)$ 码制和 $(7,6)$ 码制等。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[2.] \textbf{CRC 码的译码和纠错}
+\end{sourcelist}
+\begin{sourceprose}
+将收到的循环校验码用约定的生成多项式 $G(x)$ 去除，如果无错，则余数应为 0，如果某一位出错，则余数不为 0。不同的出错位其余数也不同，\TabRef{tang_t_4_6} 列出了对应 $G(x)=1011$ 的出错模式。
+\end{sourceprose}
+\begin{recoverytangtable}{tang_t_4_6}{对应 $G(x)=1011$ 的 $(7,4)$ 循环的出错模式}
+\renewcommand\arraystretch{1.2}
+\begin{tabular}{@{}p{.09\linewidth}|>{\centering\arraybackslash}p{.366\linewidth}|>{\centering\arraybackslash}p{.25\linewidth}|>{\centering\arraybackslash}p{.19\linewidth}@{}}
+\hline
+\centering 序号& $N_1\quad N_2\quad N_3\quad N_4\quad N_5\quad N_6\quad N_7$&余数&出错位\\ \hline
+\centering 正确& $1\quad1\quad0\quad0\quad0\quad1\quad0$&000&无\\ \hline
+\multirow{7}{*}{\hspace{1.1em}\shortstack{错\\误}}& $1\quad1\quad0\quad0\quad0\quad1\quad1$&001&7\\ \cline{2-4}
+& $1\quad1\quad0\quad0\quad0\quad0\quad0$&010&6\\ \cline{2-4}
+& $1\quad1\quad0\quad0\quad1\quad1\quad0$&100&5\\ \cline{2-4}
+& $1\quad1\quad0\quad1\quad0\quad1\quad0$&011&4\\ \cline{2-4}
+& $1\quad1\quad1\quad0\quad0\quad1\quad0$&110&3\\ \cline{2-4}
+& $1\quad0\quad0\quad0\quad0\quad1\quad0$&111&2\\ \cline{2-4}
+& $0\quad1\quad0\quad0\quad0\quad1\quad0$&101&1\\ \hline
+\end{tabular}
+\end{recoverytangtable}
+\begin{sourceprose}
+可以证明，更换不同的待测码字，余数和出错位的对应关系不变，只与码制和生成多项式有关。\TabRef{tang_t_4_6} 给出的关系只对应 $G(x)=1011$ 的 $(7,4)$ 码，对于其他码制或选用其他生成多项式，出错模式将发生变化。
+
+如果循环码有一位出错，被 $G(x)$ 模 2 除将得到一个不为 0 的余数。如果对余数补 0 继续除下去，将发现各次所得余数将按\TabRef{tang_t_4_6} 顺序循环。例如，第 7 位出错，其余数为 001，补 0 后再除，第二次余数为 010，以后依次为 100，011$\cdots$，反复循环，这就是“循环码”的名称由来。这个特点正好用来纠错，即当出现不为零的余数后，一方面对余数补 0 继续作模 2 除，另一方面将被检测的校验码字循环左移。由\TabRef{tang_t_4_6} 可知，当出现余数为 101 时，出错位也移到了 $N_1$ 位置。可通过异
+\end{sourceprose}

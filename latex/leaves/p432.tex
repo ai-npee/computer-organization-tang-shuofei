@@ -1,0 +1,70 @@
+\tangpage{421}
+\begin{tangquestion}
+在单总线结构的计算机中，用该总线连接了指令寄存器 IR、程序计数器 PC、存储器地址寄存器 MAR、存储器数据寄存器 MDR、通用寄存器 $\mathrm{R}_{0}\sim\mathrm{R}_{7}$ 的输入和输出端。ALU 的两个输入端分别与总线和寄存器 Y 的输出端相连，ALU 的输出端与寄存器 Z 的输入端相连。Y 的输入端与总线连接，Z 的输出端与总线连接。该机有下列指令：
+\begin{tangmicrosequence}
+ADD & $\mathrm{R}_{1},\mathrm{R}_{2},\mathrm{R}_{3}$ & ；（$\mathrm{R}_{2}$）$+$（$\mathrm{R}_{3}$）$\to\mathrm{R}_{1}$\\
+JMP & $*$ K & ；（PC）$+$（K$-1$）$\to$PC\\
+LOAD & $\mathrm{R}_{1}$，mem & ；（mem）$\to\mathrm{R}_{1}$\\
+STORE & mem，$\mathrm{R}_{2}$ & ；$\mathrm{R}_{2}\to$mem
+\end{tangmicrosequence}
+\noindent 写出控制器执行上述指令的微操作及节拍安排。
+\end{tangquestion}
+\begin{tangquestion}
+假设 CPU 在中断周期用堆栈保存程序断点，而且进栈时指针减 1（具体操作是先修改栈指针后存数），出栈时指针加 1。分别写出组合逻辑控制和微程序控制在完成中断返回指令时，取指阶段和执行阶段所需的全部微操作命令及节拍安排。
+\end{tangquestion}
+\begin{tangquestion}
+已知带返转指令的含义如下图所示，写出机器在完成带返转指令时，取指阶段和执行阶段所需的全部微操作及节拍安排。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.83cm,font=\small,line width=.45pt]
+\draw (0,3.30)..controls(.69,3.83)and(.98,2.86)..(1.61,3.30)--(1.61,.53)
+..controls(.91,-.03)and(.75,1.26)..(0,.53)--cycle;
+\foreach \y in {2.02,1.59,1.15}{\draw(0,\y)--(1.61,\y);}
+\draw (3.42,.58)rectangle(5.13,3.31);
+\foreach \y in {1.02,2.46,2.89}{\draw(3.42,\y)--(5.13,\y);}
+\draw(4.29,.58)--(4.29,1.02) (4.71,.58)--(4.71,1.02);
+\node at(.81,3.76){主程序};\node at(4.29,3.76){子程序};
+\node[left]at(0,1.81){$M$};\node[left]at(0,1.38){$M+1$};
+\node[left]at(3.42,3.22){$K$};\node[left]at(3.42,2.63){$K+1$};
+\node at(.80,1.80){带返转 $K$};\node at(3.88,.80){JMP};\node at(4.50,.80){I};\node at(4.93,.80){$K$};
+\draw[tangsignal](1.61,1.80)--(3.42,3.31);
+\draw[tangsignal](3.42,.78)--(1.61,1.38);
+\draw(4.50,.58)--(4.50,.10)--(5.17,.10)node[right]{间址特征};
+\end{tikzpicture}
+\end{center}
+\end{tangquestion}
+\begin{tangquestion}
+画出组合逻辑控制单元的组成框图，根据指令处理过程，结合有关部件说明其工作原理。
+\end{tangquestion}
+\begin{tangquestion}
+画出微程序控制单元的组成框图，根据指令处理过程，结合有关部件说明其工作原理。
+\end{tangquestion}
+\begin{tangquestion}
+试比较组合逻辑设计和微程序设计的设计步骤和硬件组成，说明哪一种控制速度更快，为什么？
+\end{tangquestion}
+\begin{tangquestion}
+微指令的操作控制有几种编码方式？各有何特点？哪一种控制速度最快？
+\end{tangquestion}
+\begin{tangquestion}
+什么是垂直型微指令？什么是水平型微指令？各有何特点？
+\end{tangquestion}
+\begin{tangquestion}
+能否说水平型微指令就是直接编码的微指令，为什么？
+\end{tangquestion}
+\begin{tangquestion}
+微指令的地址有几种形成方式？各有何特点？
+\end{tangquestion}
+\begin{tangquestion}
+微指令操作控制字段采用直接编码或显式编码时，其微指令字长如何确定？
+\end{tangquestion}
+\begin{tangquestion}
+设控制存储器的容量为 $512\times48$ 位，微程序可在整个控存空间实现转移，而控制微程序转移的条件共有 4 个（采用直接控制），微指令格式如下：
+\begin{center}
+\begin{tikzpicture}[x=19mm,y=7mm,font=\small]
+\draw(0,.70)rectangle(3,1.34) (1,.70)--(1,1.34) (2,.70)--(2,1.34);
+\node at (1.5,1.02){转移条件}; \node at (2.5,1.02){下地址};
+\foreach \x in {0,1,3}{\draw(\x,.03)--(\x,.66);}
+\draw[<->](0,.16)--node[above]{操作控制}(1,.16);
+\draw[<->](1,.16)--node[above]{顺序控制}(3,.16);
+\end{tikzpicture}
+\end{center}
+\end{tangquestion}

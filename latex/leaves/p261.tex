@@ -1,0 +1,60 @@
+\TangLeaf{261}
+\enlargethispage{40pt}
+\begingroup\fontsize{10.35bp}{14bp}\selectfont
+\setlength{\abovedisplayskip}{5pt plus 1pt}\setlength{\belowdisplayskip}{5pt plus 1pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\TangHeading{（1）}{tang-p261-complement-one-bit-rule}{补码一位乘运算规则}
+\TangMathPref{设被乘数\quad $\TB{x}=x_0.x_1x_2\cdots x_n$}
+\TangMathPref{乘数\qquad $\TB{y}=y_0.y_1y_2\cdots y_n$}
+\TangHeading{1）}{tang-p261-multiplier-positive}{被乘数 $x$ 符号任意，乘数 $y$ 符号为正}
+\[
+\begin{aligned}
+\TB{x}&=x_0.x_1x_2\cdots x_n=2+x=2^{n+1}+x\quad(\bmod 2)\\
+\TB{y}&=0.y_1y_2\cdots y_n=y
+\end{aligned}
+\]
+\begin{tangcontinue}则\qquad $\TB{x}\cdot\TB{y}=\TB{x}\cdot y=(2^{n+1}+x)\cdot y=2^{n+1}\cdot y+xy$\end{tangcontinue}
+\begin{tangpara}
+由于 $y=0.y_1y_2\cdots y_n=\displaystyle\sum_{i=1}^{n}y_i2^{-i}$，则 $2^{n+1}\cdot y=2\displaystyle\sum_{i=1}^{n}y_i2^{n-i}$，且 $\displaystyle\sum_{i=1}^{n}y_i2^{n-i}$ 是一个大于或等于 1 的正整数，根据模运算的性质，有 $2^{n+1}\cdot y=2\pmod 2$，故
+\end{tangpara}
+\[
+\TB{x}\cdot\TB{y}=2^{n+1}\cdot y+xy=2+xy=\TB{x\cdot y}\pmod 2
+\]
+\begin{tangcontinue}即\qquad $\TB{x\cdot y}=\TB{x}\cdot\TB{y}=\TB{x}\cdot y$\end{tangcontinue}
+\begin{tangpara}
+对照原码乘法式（\TangLink{tang-p256-eq-6-9}{6.9}）和式（\TangLink{tang-p256-eq-6-10}{6.10}）可见，当乘数 $y$ 为正数时，不管被乘数 $x$ 符号如何，都可按原码乘法的规则运算，即
+\end{tangpara}
+\begin{equation}\tag{6.11}\label{tang-p261-eq-6-11}
+\left.
+\begin{aligned}
+\TB{z_0}&=0\\
+\TB{z_1}&=2^{-1}(y_n\TB{x}+\TB{z_0})\\
+\TB{z_2}&=2^{-1}(y_{n-1}\TB{x}+\TB{z_1})\\
+&\;\vdots\\
+\TB{z_i}&=2^{-1}(y_{n-i+1}\TB{x}+\TB{z_{i-1}})\\
+&\;\vdots\\
+\TB{x\cdot y}&=\TB{z_n}=2^{-1}(y_1\TB{x}+\TB{z_{n-1}})
+\end{aligned}
+\right\}
+\end{equation}
+\begin{tangpara}当然这里的加和移位都必须按补码规则运算。\end{tangpara}
+\TangHeading{2）}{tang-p261-multiplier-negative}{被乘数 $x$ 符号任意，乘数 $y$ 符号为负}
+\[
+\begin{aligned}
+\TB{x}&=x_0.x_1x_2\cdots x_n\\
+\TB{y}&=1.y_1y_2\cdots y_n=2+y\pmod 2
+\end{aligned}
+\]
+\begin{tangcontinue}则\qquad $y=\TB{y}-2=1.y_1y_2\cdots y_n-2=0.y_1y_2\cdots y_n-1$\end{tangcontinue}
+\[
+\begin{aligned}x\cdot y&=x(0.y_1y_2\cdots y_n-1)\\&=x(0.y_1y_2\cdots y_n)-x\end{aligned}
+\]
+\begin{tangcontinue}故\qquad $\TB{x\cdot y}=\TB{x(0.y_1y_2\cdots y_n)}+\TB{-x}$\end{tangcontinue}
+\begin{tangpara}将上式 $0.y_1y_2\cdots y_n$ 视为一个正数，正好与上述情况相同。\end{tangpara}
+\begin{tangcontinue}则 $\TB{x(0.y_1y_2\cdots y_n)}=\TB{x}(0.y_1y_2\cdots y_n)$\end{tangcontinue}
+\begin{equation}\tag{6.12}\label{tang-p261-eq-6-12}
+\text{所以}\quad \TB{x\cdot y}=\TB{x}(0.y_1y_2\cdots y_n)+\TB{-x}
+\end{equation}
+\begin{tangpara}
+由此可得，当乘数为负时是把乘数的补码 $\TB{y}$ 去掉符号位，当成一个正数与 $\TB{x}$ 相乘，然后加上 $\TB{-x}$ 进行校正，也称校正法，用递推公式表示如下：
+\end{tangpara}
+\endgroup

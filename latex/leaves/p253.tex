@@ -1,0 +1,50 @@
+\TangLeaf{253}
+\begin{tangcaptioned}{图 6.5}{tang-p253-fig-6-5}{补码定点加减法硬件配置}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small,line width=.5pt]
+\draw (.2,2.9) rectangle (3.76,3.68) (.2,-.32) rectangle (3.76,.46);
+\node at (.58,3.29){0};\node at (1.98,3.29){A};\node at (3.38,3.29){$n$};
+\node at (.58,.07){0};\node at (1.98,.07){X};\node at (3.38,.07){$n$};
+\node[draw,minimum width=3.56cm,minimum height=.78cm] (add) at (1.98,1.70){加法器（$n+1$ 位）};
+\node[draw,align=center,minimum width=1.30cm,minimum height=1.16cm] (ov) at (-1.31,1.70){溢出\\判断};
+\node[draw,minimum width=.92cm,minimum height=.78cm] (v) at (-1.31,3.29){V};
+\node[draw,minimum width=.92cm,minimum height=.78cm] at (5.22,3.29){$\mathrm G_{\mathrm A}$};
+\node[draw,minimum width=.92cm,minimum height=.78cm] (s) at (6.88,3.29){$\mathrm G_{\mathrm S}$};
+\node[draw,align=center,minimum width=1.98cm,minimum height=1.16cm] (neg) at (5.75,1.70){求补控制\\逻辑};
+\foreach \x/\y/\z in {.78/2.10/2.89,2.96/2.90/2.11,1.98/.48/1.30}{\draw[->,double,double distance=2pt] (\x,\y)--(\x,\z);}
+\draw[->] (add.west)--(ov.east);
+\draw[->] (ov.north)--(v.south);
+\draw[->] (s.north)--++(0,.40)--++(.81,0)|-(neg.east);
+\draw[->] (neg.west)--(add.east);
+\fill (4.26,1.70) circle (1.35pt);
+\draw[->] (4.26,1.70)--(4.26,-.73)--(2.96,-.73)--(2.96,-.34);
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangcaptioned}{图 6.6}{tang-p253-fig-6-6}{补码加减运算控制流程}
+\begin{tikzpicture}[x=1cm,y=.89cm,>=Latex,font=\small,line width=.52pt]
+\node[draw,rounded corners=2.8mm,minimum width=1.26cm,minimum height=.54cm] (start) at (0,8.75){开始};
+\node[draw,align=center,minimum width=3.75cm,minimum height=1.0cm] (prep) at (0,7.27){被加（减）数（补码）$\rightarrow$A\\加（减）数（补码）$\rightarrow$X};
+\node[left] at (-1.93,7.27){准备};
+\draw (0,6.02)--(.95,5.51)--(0,4.98)--(-.95,5.51)--cycle;
+\node at (0,5.51){加法吗？};
+\node[draw,minimum width=2.17cm,minimum height=.58cm] (neg) at (2.96,4.70){减数求补};
+\node[draw,align=center,minimum width=3.75cm,minimum height=.98cm] (sum) at (0,3.14){$(\mathrm A)+(\mathrm X)\rightarrow\mathrm A$\\（mod 2 或 mod $2^{n+1}$）};
+\node[left] at (-1.93,3.14){相加};
+\draw (0,1.77)--(.95,1.26)--(0,.73)--(-.95,1.26)--cycle;
+\node at (0,1.26){溢出吗？};
+\node[left] at (-1.67,1.26){判溢出};
+\node[draw,minimum width=2.2cm,minimum height=.58cm] (flag) at (2.96,1.26){置溢出标志};
+\node[draw,rounded corners=2.8mm,minimum width=1.26cm,minimum height=.54cm] (stop) at (0,-.37){结束};
+\draw[->] (start.south)--(prep.north);
+\draw[->] (prep.south)--(0,6.02);
+\draw[->] (.95,5.51)--(2.96,5.51)--(neg.north);
+\node[above] at (1.52,5.51){N};
+\draw[->] (neg.south)--(2.96,4.00)--(.03,4.00);
+\draw[->] (0,4.98)--(sum.north) node[pos=.31,right]{Y};
+\draw[->] (sum.south)--(0,1.77);
+\draw[->] (.95,1.26)--(flag.west) node[pos=.48,above]{Y};
+\draw[->] (0,.73)--(stop.north) node[pos=.40,right]{N};
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangcontinue}
+法，直接完成 $(\mathrm A)+(\mathrm X)\rightarrow\mathrm A$（mod 2 或 mod $2^{n+1}$）的运算；若是减法，则需对减数求补，再和 A 寄存器的内容相加，结果送 A。最后完成溢出判断。
+\end{tangcontinue}

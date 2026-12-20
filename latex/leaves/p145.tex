@@ -1,0 +1,39 @@
+\tangleaf{145}{134}
+\begin{tangcontinuation}
+如EEPROM，它可用电信号改写，断电时其原存信息也不被丢失，因此，它就可以做成半导体盘，其存取速度比硬盘要快得多，大约在0.1 ms以下。
+\end{tangcontinuation}
+\begin{tangparagraphs}
+Flash Memory是在EPROM和EEPROM基础上产生的一种新型的、具有性能价格比和可靠性更高的可擦写、非易失性的存储器。大容量的Flash Memory既能长期反复使用，又不丢失信息，因此它可以用来替代磁盘。2006年韩国三星电子公司开发的Flash存储芯片的容量已达32 GB。
+\end{tangparagraphs}
+\tangheading{4}{（2）}{tang-p145-density}{提高磁盘记录密度}
+\begin{tangparagraphs}
+为提高磁盘记录密度，通常可采用以下技术。
+\end{tangparagraphs}
+\begin{sourcebullets}
+\item 采用高密度记录磁头。
+\item 采用先进的信息处理技术，克服由高密度带来的读出信号减弱和信号干扰比下降的缺点。
+\item 降低磁头浮动高度和采用高性能磁头浮动块。
+\item 改进磁头伺服跟踪技术。
+\item 采用高性能介质和基板的磁盘。
+\item 改进编码方式。
+\end{sourcebullets}
+\tangheading{4}{（3）}{tang-p145-acceleration}{提高磁盘的数据传输率和缩短平均存取时间}
+\begin{tangparagraphs}
+为实现磁盘高速化，可采用如下措施。
+\end{tangparagraphs}
+\begin{sourcebullets}
+\item 提高主轴转速，从过去的2 400 rpm、3 600 rpm提高到4 400 rpm、4 500 rpm、5 400 rpm和6 300 rpm。例如，美国Maxtor Corp开发的MXT-1240S型的3.5英寸硬盘，主轴转速为6 300 rpm，旋转等待时间为4.76 ms，平均存取时间为8.5 ms。
+\item 采用超高速缓冲存储器Cache芯片作为读/写操作控制电路。例如，IBM 3990型14英寸硬盘以及Quamtum、Conner、日立制作所的3.5英寸硬盘的Cache容量已达256 KB。
+\end{sourcebullets}
+\tangheading{4}{（4）}{tang-p145-raid}{采用磁盘阵列RAID}
+\begin{tangparagraphs}
+尽管磁盘存储器的速度有了很大的提高，但与处理器相比，差距仍然很大。这种状态使磁盘存储器成了整个计算机系统功能提高的瓶颈。于是又出现了磁盘阵列RAID（Redundant Array of Independent Disks）。它的基本原理是将并行处理技术引入到磁盘系统。使用多台小型温盘构成同步化的磁盘阵列，将数据展开分放在多台盘上，而这些盘又能像一台盘那样操作，使数据传输时间为单台盘的$1/n$（$n$为并行驱动器个数）。有关RAID的内容，读者可在“计算机体系结构”课程中重点学习。
+\end{tangparagraphs}
+\tangheading{3}{4.}{tang-p145-format}{硬磁盘的磁道记录格式}
+\begin{tangparagraphs}
+盘面的信息串行排列在磁道上，以字节为单位，若干相关的字节组成记录块，一系列的记录块又构成一个“记录”，一批相关的“记录”组成了文件。为了便于寻址，数据块在盘面上的分布遵循一定规律，称为磁道记录格式。常见的有定长记录格式和不定长记录格式两种。
+\end{tangparagraphs}
+\tangheading{4}{（1）}{tang-p145-fixed}{定长记录格式}
+\begin{tangparagraphs}
+一个具有$n$个盘片的磁盘组，可将其$n$个面上同一半径的磁道看成一个圆柱面，这些磁道存储的信息称为柱面信息。在移动磁头组合盘中，磁头定位机构一次定位的磁道集合正好是一个
+\end{tangparagraphs}

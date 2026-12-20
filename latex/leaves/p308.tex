@@ -1,0 +1,70 @@
+\TangLeaf{308}
+\begin{tangcontinue}
+算，因此可大大提高乘法速度。该方案中虽然加法器数量多，但内部结构规则，标准化程度高，适于用超大规模集成电路实现。
+\end{tangcontinue}
+\begin{tangpara}
+\TangLink{tang-p308-fig6-29}{图 6.29} 是一个完成 $X(X=X_1X_2X_3X_4X_5X_6)\div Y(Y=Y_1Y_2Y_3)$ 绝对值相除的不恢复余数除法器原理图。图中的每一个方框为一个可控加法/减法（CAS）单元，当输入控制 $P=0$ 时，CAS 作加法运算；当 $P=1$ 时，CAS 作减法运算。被除数 $X_1\sim X_6$ 由顶部一行和最右边对角线（斜列）上各 CAS 的垂直输入端提供；除数 $Y_1\sim Y_3$ 则沿对角线方向进入阵列，其作用是使余数固定（不左移）而除数右移，类似笔算除法；商 $Q_1Q_2Q_3$ 由阵列每一行最左边的 CAS 的进位输出 $C_{i+1}$ 产生；余数 $R_3\sim R_6$ 在阵列的最下行产生。由于绝对值除和\TangLink{tang-p269-division}{6.3.4 节}所述的原码除中数值部分的运算完全相同，故运算过程中需作 $X+Y$ 和 $X-Y$ 操作，而减法均用 $\TB{|X|}+\TB{-|Y|}$ 实现，因此阵列除法器中必有一些 CAS 单元用于对应符号位的运算，例如\TangLink{tang-p308-fig6-29}{图 6.29} 中每行最左边的小方框（共 4 个 CAS）。
+\end{tangpara}
+
+\medskip
+\begin{tangcaptioned}{图 6.29}{tang-p308-fig6-29}{绝对值相除的阵列除法器}
+\begin{tikzpicture}[x=.99cm,y=.87cm,font=\small,line width=.48pt,ar/.style={-{Latex[length=2.7pt]}},blk/.style={draw,fill=white,minimum width=5.6mm,minimum height=5.9mm,inner sep=.5pt}]
+\foreach\r in {1,...,4}{\pgfmathsetmacro{\xx}{.80+1.06*(\r-1)}\pgfmathsetmacro{\yy}{5.64-1.24*(\r-1)}
+ \foreach\c in {1,...,4}{\pgfmathsetmacro{\x}{\xx+1.07*(\c-1)}
+ \ifnum\c=4\node[blk,font=\footnotesize](c\r\c)at(\x,\yy){CAS};\else\node[blk](c\r\c)at(\x,\yy){};\fi
+ \ifnum\c>1\pgfmathtruncatemacro{\j}{\c-1}
+ \draw[ar]([yshift=1.6pt]c\r\j.east)--([yshift=1.6pt]c\r\c.west);
+ \draw[ar]([yshift=-1.6pt]c\r\c.west)--([yshift=-1.6pt]c\r\j.east);
+ \fi}
+ \draw[ar]([yshift=1.6pt]c\r4.east)--++(.47,0);
+ \draw[ar]([yshift=1.6pt]c\r4.east)++(.47,0)--++(0,-.125)--([yshift=-1.6pt]c\r4.east);
+ \ifnum\r>1\pgfmathtruncatemacro{\p}{\r-1}
+ \pgfmathtruncatemacro{\bit}{\r+2}
+ \draw[ar] (c\r4.north)++(0,.47)node[above]{$X_\bit$}--(c\r4.north);
+ \foreach\c in {1,...,4}{\draw[ar](c\p\c.south east)--(c\r\c.north west);}
+ \foreach\c in {2,...,4}{\pgfmathtruncatemacro{\j}{\c-1}\draw[ar](c\p\c.south)--(c\r\j.north);}
+ \draw[ar](c\p1.south)--++(0,-.57);
+ \draw[ar]([yshift=-1.6pt]c\r1.west)--++(-\xx+.12,0)node[left]{$Q_{\p}$};
+ \draw[ar]([yshift=-1.6pt]c\p1.west)++(-.74,0)|-([yshift=1.6pt]c\r1.west);
+ \fi}
+\foreach\c/\xx/\yy in {1/0/0,2/$X_1$/$Y_1$,3/$X_2$/$Y_2$,4/$X_3$/$Y_3$}{
+\draw[ar](c1\c.north)++(0,.49)node[above]{\xx}--(c1\c.north);
+\draw[ar](c1\c.north west)++(-.25,.40)node[above]{\yy}--(c1\c.north west);}
+\draw[ar]([yshift=1.6pt]c11.west)++(-.58,0)node[left]{1}--([yshift=1.6pt]c11.west);
+\draw[ar]([yshift=-1.6pt]c11.west)--++(-.58,0)node[left]{0};
+\foreach\c/\r in {1/余数 $R=R_3$,2/$R_4$,3/$R_5$,4/$R_6$}{\draw[ar](c4\c.south)--++(0,-.66)node[below]{\r};}
+\node at(4.36,.18){（a）4 位不恢复余数阵列除法器};
+\begin{scope}[shift={(7.26,4.77)}]
+\draw[dash dot] (0,0)rectangle(3.58,2.91);
+\draw[dashed] (.12,.11)rectangle(3.45,2.13);
+\node[blk,minimum width=6.8mm](eq1)at(1.95,2.40){$=1$};
+\node[blk,minimum width=6.8mm](eq2)at(2.90,1.68){$=1$};
+\node[blk](a)at(1.08,1.27){\&};
+\node[blk](b)at(1.77,1.22){$\geq 1$};
+\node[blk](c)at(1.77,.44){\&};
+\node[blk](d)at(2.91,.44){\&};
+\node[blk](e)at(.42,.55){$\geq 1$};
+\draw[ar](-.54,2.70)node[left]{$P$}--(3.96,2.70)node[right]{$P$};
+\draw[ar](-.30,3.26)node[left]{$Y_i$}--(.09,2.82)--(3.50,2.82)--(3.50,.18)--(3.90,-.27)node[right]{$Y_i$};
+\draw(1.83,2.82)--(1.83,2.58) (2.09,2.70)--(2.09,2.58);
+\draw[ar](3.06,3.34)node[above]{$X_i$}--(3.06,1.91);
+\draw(eq1.south)--(1.95,2.05)-|(2.77,1.91) (1.95,2.05)--(1.40,2.05)--(1.40,1.41)--(a.east);
+\draw(a.east)--(b.west) (b.east)--(2.34,1.22)--(2.34,.57)--(c.east);
+\draw[ar](e.west)--(-.30,.55)node[left]{$C_{i+1}$};
+\draw(c.west)--(e.east) (a.west)--(.75,1.27)--(.75,.67)--(e.east);
+\draw (3.91,1.29)node[right]{$C_i$}--(2.16,1.29)--(2.16,.72)--(c.north);
+\draw(eq2.south)--(2.92,1.07)--(2.23,1.07)--(2.23,.40)--(d.west);
+\draw (3.06,2.05)--(3.30,2.05)--(3.30,.44)--(d.east);
+\draw[ar](d.south)--++(0,-.51)node[below]{$\Sigma_i$};
+\foreach \p in {(1.95,2.05),(1.83,2.82),(2.09,2.70),(3.06,2.05),(2.16,1.29),(2.23,1.07)}{\fill\p circle(1.05pt);}
+\node at(2,-.90){（b）可控加法/减法（CAS）单元};
+\draw[dashed](1.06,2.38)--(c14.north east);
+\end{scope}
+\end{tikzpicture}
+\par\noindent\begin{tabular}{@{}r@{\enskip}l@{}}
+被除数 & $X=0.X_1X_2X_3X_4X_5X_6$\\
+除\quad 数 & $Y=0.Y_1Y_2Y_3$\\
+商 & $Q=0.Q_1Q_2Q_3$\\
+余\quad 数 & $R=0.00R_3R_4R_5R_6$
+\end{tabular}\hspace*{.49\linewidth}
+\end{tangcaptioned}

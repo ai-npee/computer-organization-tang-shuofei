@@ -1,0 +1,51 @@
+\tangpage{420}
+\noindent 方式设计微指令的控制字段，要求其位数最少，而且保持微指令本身的并行性。
+
+\begin{tangtable}{tang_t_10_4}{\tangxref{tang_ex_10_7}{例 10.7} 表格}
+\begin{tikzpicture}[x=12.95mm,y=5.5mm,font=\small,line width=.4pt]
+\draw(-2,0)--(10,0) (-2,7)--(10,7) (0,6)--(10,6) (0,0)--(0,7);
+\foreach \x in {1,...,9}{\draw(\x,0)--(\x,6);}
+\foreach \y in {1,...,5}{\draw(-2,\y)--(10,\y);}
+\node at(-1,6){微指令};\node at(5,6.5){激活的控制信号};
+\foreach \lab [count=\x from 0] in {a,b,c,d,e,f,g,h,i,j}{\node at(\x+.5,5.5){\lab};}
+\def\tangtickrow#1#2{\node at(-1,5.5-#1){$\mathrm{I}_{#1}$};\foreach \x in {#2}{\node at(\x+.5,5.5-#1){$\checkmark$};}}
+\tangtickrow{1}{0,2,4,6,8}
+\tangtickrow{2}{0,1,3,5,7,9}
+\tangtickrow{3}{0,3,4,5}
+\tangtickrow{4}{0}
+\tangtickrow{5}{0,3,9}
+\end{tikzpicture}
+\end{tangtable}
+
+\medskip
+\textbf{解：}由\tangtref{tang_t_10_4}{10.4} 可见，控制信号 c、g、i 仅在微指令 $\mathrm{I}_{1}$ 同时出现，可合并用 1 位控制字段表示。控制信号 b、h 仅在微指令 $\mathrm{I}_{2}$ 中同时出现，也可合并用 1 位控制字段表示。这样 10 个控制信号 a～j 可压缩到 7 个，其格式如\tangfref{tang_f_10_18}{10.18} 所示。
+\begin{tangfigure}{tang_f_10_18}{\tangxref{tang_ex_10_7}{例 10.7} 压缩后的微指令控制字段}
+\begin{tikzpicture}[x=10mm,y=8mm,font=\small]
+\foreach \lab [count=\x from 0] in {a,bh,cgi,d,e,f,j}{\draw (\x,0) rectangle ++(1,1) node[midway]{\lab}; \pgfmathtruncatemacro{\bit}{\x+1}\node[below] at(\x+.5,0){\bit};}
+\end{tikzpicture}
+\end{tangfigure}
+
+\vspace{.55em}
+\pdfbookmark[1]{思考题与习题}{tang-exercises-10}
+\tangcenter{思考题与习题}
+\begin{tangquestion}
+假设响应中断时，要求将程序断点存在堆栈内，并且采用软件方法寻找中断服务程序的入口地址，试写出中断隐指令的微操作及节拍安排。
+\end{tangquestion}
+\begin{tangquestion}
+写出完成下列指令的微操作及节拍安排（包括取指操作）。
+\begin{tangsubquestions}
+\item 指令“ADD $\mathrm{R}_1$，X”完成将 $\mathrm{R}_1$ 寄存器的内容和主存 X 单元的内容相加结果存于 $\mathrm{R}_1$ 的操作。
+\item 指令“ISZ X”完成将主存 X 单元的内容增 1，并根据其结果若为 0，则跳过下一条指令执行。
+\end{tangsubquestions}
+\end{tangquestion}
+\begin{tangquestion}
+按序写出下列程序所需的全部微操作命令及节拍安排。
+\par\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.41\linewidth}|>{\centering\arraybackslash}X}
+\hline 指令地址 & 指\qquad 令\\ \hline
+300 & LDA\quad 306\\
+301 & ADD\quad 307\\
+302 & BAN\quad 304\\
+303 & STA\quad 305\\
+304 & STP\phantom{\quad 000}\\ \hline
+\end{tabularx}
+\end{tangquestion}

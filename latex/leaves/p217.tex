@@ -1,0 +1,52 @@
+\RecoveryTangPage{206}
+\begin{sourceprose}
+\noindent 束）。于是 DMA 接口向 CPU 发中断请求信号。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(3)] \textbf{数据缓冲寄存器（BR）}
+\end{sourcelist}
+\begin{sourceprose}
+BR 用于暂存每次传送的数据。通常 DMA 接口与主存之间采用字传送，而 DMA 与设备之间可能是字节或位传送。因此 DMA 接口中还可能包括有装配或拆卸字信息的硬件逻辑，如数据移位缓冲寄存器、字节计数器等。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(4)] \textbf{DMA 控制逻辑}
+\end{sourcelist}
+\begin{sourceprose}
+DMA 控制逻辑负责管理 DMA 的传送过程，由控制电路、时序电路及命令状态控制寄存器等组成。每当设备准备好一个数据字（或一个字传送结束），就向 DMA 接口提出申请（DREQ），DMA 控制逻辑便向 CPU 请求 DMA 服务，发出总线使用权的请求信号（HRQ）。待收到 CPU 发出的响应信号 HLDA 后，DMA 控制逻辑便开始负责管理 DMA 传送的全过程，包括对主存地址寄存器和字计数器的修改、识别总线地址、指定传送类型（输入或输出）以及通知设备已经被授予一个 DMA 周期（DACK）等。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(5)] \textbf{中断机构}
+\end{sourcelist}
+\begin{sourceprose}
+当字计数器溢出（全“0”）时，表示一批数据交换完毕，由“溢出信号”通过中断机构向 CPU 提出中断请求，请求 CPU 作 DMA 操作的后处理。必须注意，这里的中断与\TangSrcRef{194}{5.5 节}介绍的 I/O 中断的技术相同，但中断的目的不同，前面是为了数据的输入或输出，而这里是为了报告一批数据传送结束。它们是 I/O 系统中不同的中断事件。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(6)] \textbf{设备地址寄存器（DAR）}
+\end{sourcelist}
+\begin{sourceprose}
+DAR 存放 I/O 设备的设备码或表示设备信息存储区的寻址信息，如磁盘数据所在的区号、盘面号和柱面号。具体内容取决于设备的数据格式和地址的编址方式。
+\end{sourceprose}
+\subsection{DMA 的工作过程}\label{tang_s_5_6_3}
+\begin{sourcelist}[\arabic*.]
+\item \textbf{DMA 传送过程}
+\end{sourcelist}
+\begin{sourceprose}
+DMA 的数据传送过程分为预处理、数据传送和后处理 3 个阶段。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item \textbf{预处理}
+\end{sourcelist}
+\begin{sourceprose}
+在 DMA 接口开始工作之前，CPU 必须给它预置如下信息。
+\end{sourceprose}
+\begin{sourcebullets}
+\item 给 DMA 控制逻辑指明数据传送方向是输入（写主存）还是输出（读主存）。
+\item 向 DMA 设备地址寄存器送入设备号，并启动设备。
+\item 向 DMA 主存地址寄存器送入交换数据的主存起始地址。
+\item 对字计数器赋予交换数据的个数。
+\end{sourcebullets}
+\begin{sourceprose}
+上述工作由 CPU 执行几条输入输出指令完成，即程序的初始化阶段。这些工作完成后，CPU 继续执行原来的程序，如\TangExistingFigure{tang_f_5_48}{图 5.48}（a）所示。
+
+当 I/O 设备准备好发送的数据（输入）或上次接收的数据已经处理完毕（输出）时，它便通过 DMA 接口向 CPU 提出占用总线的申请，若有多个 DMA 同时申请，则按轻重缓急由硬件排队判
+\end{sourceprose}

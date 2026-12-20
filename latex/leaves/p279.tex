@@ -1,0 +1,45 @@
+\TangLeaf{279}
+\[ \overline{\mathrm X_0\oplus\mathrm Y_0}\to\mathrm Z_n \]
+\begin{tangpara}
+如果机器数采用补码，实现乘法和除法均用补码运算，那么，为了与补码乘法取得相同的寄存器位数，\TangLink{tang-p277-table-6-26}{表 6.26} 和 \TangLink{tang-p278-table-6-27}{表 6.27} 中的被除数（余数）可取双符号位，整个运算过程与取 1 位符号位完全相同（见\TangLink{tang-p290-example-6-34}{例 6.34} 下的\TangLink{tang-p290-table-6-31}{表 6.31}）。
+\end{tangpara}
+\TangHeading{（3）}{tang-p279-complement-division-flow}{补码加减交替法的控制流程}
+\begin{tangpara}补码加减交替法的控制流程如 \TangLink{tang-p279-fig-6-13}{图 6.13} 所示。\end{tangpara}
+\begin{tangcaptioned}{图\,6.13}{tang-p279-fig-6-13}{补码加减交替法控制流程}
+\begin{tikzpicture}[x=1.05cm,y=.86cm,>=Latex,semithick,font=\small,
+  term/.style={draw,rounded corners=7pt,minimum width=1.14cm,minimum height=.42cm},
+  proc/.style={draw,align=center,minimum width=2.16cm,minimum height=.5cm},
+  test/.style={draw,diamond,aspect=2.9,inner sep=.15em}]
+\node[term](start) at (0,6.6){开始};
+\node[proc,minimum width=2.90cm](p) at (0,5.10){$0\to\mathrm Q$\\被除数（补码）$\to\mathrm A$\\除数（补码）$\to\mathrm X$\\$n\to\mathrm C$};
+\node[test](t1) at (0,3.08){$\mathrm A_0$ 与 $\mathrm X_0$ 同号？};
+\node[proc](s) at (-2.72,2.18){$\mathrm{(A)-(X)\to A}$};
+\node[proc](a) at (2.72,2.18){$\mathrm{(A)+(X)\to A}$};
+\node[test](t2) at (0,.27){$\mathrm A_0$ 与 $\mathrm X_0$ 同号？};
+\node[proc](b) at (-2.72,-1.05){$1\to\mathrm Q_n$\\A、Q 同时左移一位\\$\mathrm{(A)-(X)\to A}$};
+\node[proc](c) at (2.72,-1.05){$0\to\mathrm Q_n$\\A、Q 同时左移一位\\$\mathrm{(A)+(X)\to A}$};
+\node[proc](d) at (0,-2.90){$\mathrm{(C)-1\to C}$};
+\node[test](z) at (0,-4.10){$\mathrm C=0$?};
+\node[proc](q) at (0,-5.35){$1\to\mathrm Q_n$};
+\node[term](end) at (0,-6.33){结束};
+\foreach \u/\v in {start/p,p/t1,q/end}{\draw[->](\u)--(\v);}
+\draw[->] (t1.west)--node[above,near start]{Y}(s.north |- t1.west)--(s.north);
+\draw[->] (t1.east)--node[above,near start]{N}(a.north |- t1.east)--(a.north);
+\draw (s.south)--(-2.72,1.50)--(2.72,1.50)--(a.south);
+\fill (0,1.50) circle (1.3pt);\draw[->] (0,1.5)--(t2.north);
+\draw[->] (t2.west)--node[above,near start]{Y}(b.north |- t2.west)--(b.north);
+\draw[->] (t2.east)--node[above,near start]{N}(c.north |- t2.east)--(c.north);
+\draw (b.south)--(-2.72,-2.05)--(2.72,-2.05)--(c.south);
+\fill (0,-2.05) circle (1.3pt);\draw[->] (0,-2.05)--(d.north);
+\draw[->] (d)--(z);
+\draw[->] (z.south)--node[right]{Y}(q.north);
+\draw[->] (z.west)--node[above,near start]{N}(-4.40,-4.10)|-(0,1.13);
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (-4.15,5.90)--(-4.15,4.32) node[midway,left=5pt]{准备};
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (-4.15,3.54)--(-4.15,1.47) node[midway,left=5pt,align=left,font=\scriptsize]{判断被除数和除\\数的符号，决定做\\加法还是做减法};
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (-4.72,1.10)--(-4.72,-4.22) node[midway,left=5pt]{相除};
+\node[anchor=east] at (-4.72,-5.35){末位恒置 1};
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}
+除法开始前，Q 寄存器被清零，准备接收商，被除数的补码在 A 中，除数的补码在 X 中，计数器 C 中存放除数的位数 $n$。除法开始后，首先根据两操作数的符号确定是做加法还是减法，加（或减）操作后，即上第一次商（商符），然后 A 和 Q 同时左移一位，再根据商值的状态决定加或减除数，这样重复 $n$ 次后，再上一次末位商“1”（恒置“1”法），即得运算结果。
+\end{tangpara}

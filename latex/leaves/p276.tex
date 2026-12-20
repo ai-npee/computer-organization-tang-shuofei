@@ -1,0 +1,47 @@
+\TangLeaf{276}
+\begin{tangcontinue}则上商）。\end{tangcontinue}
+\begin{tangpara}
+第二，如果 $\TB{x}$ 与 $\TB{y}$ 异号，商为负，则“够减”时上商“0”，“不够减”时上商“1”（按反码规则上商）。
+\end{tangpara}
+\begin{tangpara}
+结合比较规则与上商规则，便可得商值的确定方法，如 \TangLink{tang-p276-table-6-23}{表 6.23} 所示。
+\end{tangpara}
+\begin{tanggrid}{表\,6.23}{tang-p276-table-6-23}{商值的确定}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.16\linewidth}|>{\centering\arraybackslash}p{.13\linewidth}|>{\centering\arraybackslash}p{.33\linewidth}|>{\centering\arraybackslash}X}\hline
+$\TB{x}$ 与 $\TB{y}$&商&$\TB{R}$ 与 $\TB{y}$&商值\\\hline
+\multirow{2}{*}{同号}&\multirow{2}{*}{正}&同号，表示“够减”&1\\\cline{3-4}
+&&异号，表示“不够减”&0\\\hline
+\multirow{2}{*}{异号}&\multirow{2}{*}{负}&异号，表示“够减”&0\\\cline{3-4}
+&&同号，表示“不够减”&1\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangpara}进一步简化，商值可直接由 \TangLink{tang-p276-table-6-24}{表 6.24} 确定。\end{tangpara}
+\begin{tanggrid}{表\,6.24}{tang-p276-table-6-24}{简化的商值确定}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.62\linewidth}|>{\centering\arraybackslash}X}\hline
+$\TB{R}$ 与 $\TB{y}$&商值\\\hline
+同号&1\\\hline
+异号&0\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangcircled}\setcounter{enumi}{1}
+\item 在补码除法中，商符是在求商的过程中自动形成的。
+\end{tangcircled}
+\begin{tangpara}
+在小数定点除法中，被除数的绝对值必须小于除数的绝对值，否则商大于 1 而溢出。因此，当 $\TB{x}$ 与 $\TB{y}$ 同号时，$\TB{x}-\TB{y}$ 所得的余数 $\TB{R_0}$ 必与 $\TB{y}$ 异号，上商“0”，恰好与商的符号（正）一致；当 $\TB{x}$ 与 $\TB{y}$ 异号时，$\TB{x}+\TB{y}$ 所得的余数 $\TB{R_0}$ 必与 $\TB{y}$ 同号，上商“1”，这也与商的符号（负）一致。可见，商符是在求商值过程中自动形成的。
+\end{tangpara}
+\begin{tangpara}
+此外，商的符号还可用来判断商是否溢出。例如，当 $\TB{x}$ 与 $\TB{y}$ 同号时，若 $\TB{R_0}$ 与 $\TB{y}$ 同号，上商“1”，即溢出。当 $\TB{x}$ 与 $\TB{y}$ 异号时，若 $\TB{R_0}$ 与 $\TB{y}$ 异号，上商“0”，即溢出。
+\end{tangpara}
+\begin{tangpara}
+当然，对于小数补码运算，商等于“$-1$”应该是允许的，但这需要特殊处理，为简化问题，这里不予考虑。
+\end{tangpara}
+\begin{tangcircled}\setcounter{enumi}{2}
+\item 新余数 $\TB{R_{i+1}}$ 的获得方法与原码加减交替法极相似，其算法规则如下：
+\end{tangcircled}
+\begin{tangpara}当 $\TB{R_i}$ 与 $\TB{y}$ 同号时，商上“1”，新余数\end{tangpara}
+\[ \TB{R_{i+1}}=2\TB{R_i}-\TB{y}=2\TB{R_i}+\TB{-y} \]
+\begin{tangpara}当 $\TB{R_i}$ 与 $\TB{y}$ 异号时，商上“0”，新余数\end{tangpara}
+\[ \TB{R_{i+1}}=2\TB{R_i}+\TB{y} \]
+\begin{tangpara}将此算法列于 \TangLink{tang-p277-table-6-25}{表 6.25} 中。\end{tangpara}

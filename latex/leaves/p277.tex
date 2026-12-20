@@ -1,0 +1,44 @@
+\TangLeaf{277}
+\begin{tanggrid}{表\,6.25}{tang-p277-table-6-25}{新余数的算法}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.32\linewidth}|>{\centering\arraybackslash}p{.14\linewidth}|>{\centering\arraybackslash}X}\hline
+$\TB{R_i}$ 与 $\TB{y}$&商&新余数 $\TB{R_{i+1}}$\\\hline
+同号&1&$\TB{R_{i+1}}=2\TB{R_i}+\TB{-y}$\\\hline
+异号&0&$\TB{R_{i+1}}=2\TB{R_i}+\TB{y}$\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangpara}
+如果对商的精度没有特殊要求，一般可采用“末位恒置 1”法，这种方法操作简单，易于实现，而且最大误差仅为 $2^{-n}$。
+\end{tangpara}
+\begin{sourceexample}{6.26}{tang-p277-example-6-26}
+已知 $x=0.1001$，$y=0.1101$，求 $\TB{\frac{x}{y}}$。
+\end{sourceexample}
+\begin{tangwork}{解：}由 $x=0.1001$，$y=0.1101$\end{tangwork}
+\begin{tangcontinue}得\qquad $\TB{x}=0.1001$，$\TB{y}=0.1101$，$\TB{-y}=1.0011$\end{tangcontinue}
+\begin{tangpara}其运算过程如 \TangLink{tang-p277-table-6-26}{表 6.26} 所示。\end{tangpara}
+\begin{tanggrid}{表\,6.26}{tang-p277-table-6-26}{\TangLink{tang-p277-example-6-26}{例 6.26} 的运算过程}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.30\linewidth}|>{\centering\arraybackslash}p{.23\linewidth}|X}\hline
+被除数（余数）&商&\centering\arraybackslash 说\qquad 明\\\hline
+$0.1001$&$0.0000$&\\
+$+1.0011$&&$\TB{x}$ 与 $\TB{y}$ 同号，$+\TB{-y}$\\\hline
+$1.1100$&$0$&$\TB{R}$ 与 $\TB{y}$ 异号，上商“0”\\
+$1.1000$&$0$&$\leftarrow1$ 位\\
+$+0.1101$&&$+\TB{y}$\\\hline
+$0.0101$&$01$&$\TB{R}$ 与 $\TB{y}$ 同号，上商“1”\\
+$0.1010$&$01$&$\leftarrow1$ 位\\
+$+1.0011$&&$+\TB{-y}$\\\hline
+$1.1101$&$010$&$\TB{R}$ 与 $\TB{y}$ 异号，上商“0”\\
+$1.1010$&$010$&$\leftarrow1$ 位\\
+$+0.1101$&&$+\TB{y}$\\\hline
+$0.0111$&$0101$&$\TB{R}$ 与 $\TB{y}$ 同号，上商“1”\\
+$0.1110$&$0101\underline1$&$\leftarrow1$ 位，末位商恒置“1”\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangcontinue}所以\quad $\displaystyle\TB{\frac{x}{y}}=0.1011$\end{tangcontinue}
+\begin{sourceexample}{6.27}{tang-p277-example-6-27}
+已知 $x=-0.1001$，$y=+0.1101$，求 $\TB{\frac{x}{y}}$。
+\end{sourceexample}
+\begin{tangwork}{解：}由 $x=-0.1001$，$y=+0.1101$\end{tangwork}
+\begin{tangcontinue}得\qquad $\TB{x}=1.0111$，$\TB{y}=0.1101$，$\TB{-y}=1.0011$\end{tangcontinue}
+\begin{tangpara}其运算过程如 \TangLink{tang-p278-table-6-27}{表 6.27} 所示。\end{tangpara}

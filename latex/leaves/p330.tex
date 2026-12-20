@@ -1,0 +1,43 @@
+\TRLeaf{330}{319}
+\begin{TRFigure}{tang-p330-fig718}{7.18}{堆栈寻址示意图}
+\begin{tikzpicture}[x=.91cm,y=.57cm,font=\scriptsize]
+\foreach \dx/\Y/\A/\S/\U/\V/\lbl in {0/4.4/15/200/{}/X/{PUSH A 前},5.6/4.4/15/1FF/15/X/{PUSH A 后},0/0/Y/1FF/15/X/{POP A 前},5.6/0/15/200/15/X/{POP A 后}}{
+ \begin{scope}[xshift=\dx cm]
+ \TRField{.32}{\Y+2.3}{1.82}{.49}{\A}
+ \TRField{.32}{\Y+1.54}{1.82}{.49}{\S}
+ \node[anchor=east] at (.32,\Y+2.54){ACC};\node[anchor=east] at (.32,\Y+1.78){SP};
+ \draw (3.01,\Y+.28) rectangle (4.80,\Y+2.82);
+ \foreach \z in {1.36,1.81,2.28}{\draw (3.01,\Y+\z)--(4.80,\Y+\z);}
+ \node[above] at (3.9,\Y+2.82){主存};
+ \node at (3.90,\Y+2.05){\U}; \node at (3.90,\Y+1.57){\V};
+ \node[anchor=east] at (3.0,\Y+.45){栈底};
+ \node[anchor=east] at (3.0,\Y+1.60){200};
+ \def\TagFF{1FF}
+ \ifx\S\TagFF
+   \node[anchor=east] at (3.0,\Y+2.18){栈顶};\node[anchor=east] at (3.0,\Y+1.91){1FF};
+ \else \node[anchor=east] at (3.0,\Y+1.89){栈顶};\fi
+ \node at (2.1,\Y-.11){\lbl};
+ \end{scope}
+}
+\draw[ar] (6.85,7.21) to[out=62,in=108] (9.78,6.68);
+\draw[ar] (9.78,2.29) to[out=108,in=58] (6.85,2.81);
+\node at (5.15,3.63){(a) PUSH A 示意};\node at (5.15,-.76){(b) POP A 示意};
+\end{tikzpicture}
+\end{TRFigure}
+\begin{TRExample}{tang-p330-ex73}{7.3}
+一条双字长直接寻址的子程序调用指令，其第一个字为操作码和寻址特征，第二个字为地址码 5000H。假设 PC 当前值为 2000H，SP 的内容为 0100H，栈顶内容为 2746H，存储器按字节编址，而且进栈操作是先执行 \((\mathrm{SP})-\Delta\to\mathrm{SP}\)，后存入数据。试回答下列几种情况下，PC、SP 及栈顶内容各为多少？
+\begin{TRItems}
+\item CALL 指令被读取前。
+\item CALL 指令被执行后。
+\item 子程序返回后。
+\end{TRItems}
+\end{TRExample}
+\textbf{解：}(1) CALL 指令被读取前，PC=2000H，SP=0100H，栈顶内容为 2746H。
+
+(2) CALL 指令被执行后，由于存储器按字节编址，CALL 指令共占 4 个字节，故程序断点 2004H 进栈，此时 \(\mathrm{SP}=(\mathrm{SP})-2=\text{00FEH}\)，栈顶内容为 2004H，PC 被更新为子程序入口地址 5000H。
+
+(3) 子程序返回后，程序断点出栈，PC=2004H，SP 被修改为 0100H，栈顶内容为 2746H。
+
+由于当前计算机种类繁多，各类机器的寻址方式均有各自的特点，还有些机器的寻址方式可能本书并未提到，故读者在使用时需自行分析，以利于编程。
+
+从高级语言角度考虑问题，机器指令的寻址方式对用户无关紧要，但一旦采用汇编语言编程，用户只有了解并掌握机器的寻址方式，才能正确编程，否则程序将无法正常运行。如果读者

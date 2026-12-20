@@ -1,0 +1,69 @@
+\Tleaf{128}
+\begin{Tbody}{10.27}{16.0}
+\Tsub{4.3.2}{tang-p128-sec4-3-2}{Cache—主存地址映射}
+由主存地址映射到 Cache 地址称为地址映射。地址映射方式很多，有直接映射（固定的映射关系）、全相联映射（灵活性大的映射关系）、组相联映射（上述两种映射的折中）。
+\Ttopic{1.}{直接映射}
+图 \Tref{tang-p128-fig4-54}{4.54} 示出了直接映射方式主存与缓存中字块的对应关系。
+\begin{Tfigure}{4.54}{tang-p128-fig4-54}{直接映射}
+\begin{tikzpicture}[x=.191cm,y=.181cm,semithick,font=\small]
+\draw (26,33.8) rectangle (38.6,31.43)
+(26,31.43) rectangle (38.6,29.07)
+(26,23.7) rectangle (38.6,21.33);
+\draw[dashed] (31.2,29.07)--(31.2,23.7) (38.6,29.07)--(38.6,23.7);
+\foreach \y in {33.8,31.43,23.7}{\draw (31.2,\y)--++(0,-2.37);}
+\node[above] at (35,34.7){Cache};
+\node at (34.9,26.5){\(\vdots\)};
+\draw[decorate,decoration={brace,amplitude=2.4pt}] (26,34.12)--(31.2,34.12);
+\node[above,inner sep=.8pt] at (28.6,34.7){\(t\) 位};
+\foreach \y/\x in {32.61/0,30.22/1,22.5/{2^c-1}}{
+\node[anchor=east,inner sep=1pt] at (25.7,\y){\(\x\)};
+\node at (28.6,\y){标记};\node at (34.9,\y){字块 \(\x\)};}
+\foreach \i/\v in {0/{字块 0},1/{字块 1},2/{\(\vdots\)},3/{字块 \(2^c-1\)},4/{字块 \(2^c\)},5/{字块 \(2^c+1\)},6/{\(\vdots\)},7/{字块 \(2^{c+1}-1\)},8/{字块 \(2^{c+1}\)},9/{\(\vdots\)},10/{字块 \(2^m-1\)}}{
+\pgfmathsetmacro\y{34.9-2.27*\i}
+\draw (45,\y) rectangle ++(9,-2.27);
+\node[inner sep=.7pt] at (49.5,\y-1.135){\v};}
+\node[above,inner sep=1pt] at (49.5,35){主存};
+\foreach \xa/\yb in {32.61/33.77,30.22/31.495,22.5/26.955,32.61/24.685,30.22/22.415,22.5/17.875,32.61/15.605,22.5/11.065}
+{\draw (38.6,\xa)--(45,\yb);}
+\draw (23.95,15.2) rectangle (41.91,10.9)
+(29.94,15.2)--(29.94,10.9) (35.93,15.2)--(35.93,10.9);
+\foreach \x/\s/\b in {23.95/{主存字块\\标记}/t,29.94/{Cache\\字块地址}/c,35.93/{字块\\内地址}/b}{
+\node[align=center,font=\footnotesize,inner sep=.2pt] at (\x+2.995,13.05){\s};
+\node[below,inner sep=1pt] at (\x+2.995,10.85){\(\b\) 位};
+\draw[decorate,decoration={brace,amplitude=2pt}] (\x,15.31)--++(5.99,0);}
+\draw[decorate,decoration={brace,amplitude=2.4pt}] (35.93,9.34)--(23.95,9.34);
+\node[below,inner sep=1pt] at (29.94,8.75){\(m\) 位};
+\node[anchor=east,inner sep=1pt] at (23.85,13.05){主存地址};
+\draw (4.6,24.7) rectangle (17.3,19.35);
+\node at (10.95,23.10){比较器(\(t\) 位)};
+\node at (6.85,20.85){\(=\)};\node at (15.15,20.85){\(\ne\)};
+\draw (1.0,15.0)--(6.85,17.25)--(12.7,15)--(6.85,12.75)--cycle;
+\node[inner sep=0pt,font=\footnotesize] at (6.85,15){有效位=1?};
+\draw[Ta] (6.85,19.35)--(6.85,17.25);
+\draw[Ta] (6.85,12.75)--(6.85,10.4) node[pos=.4,right,inner sep=1pt]{Y};
+\draw[Ta] (15.15,19.35)--(15.15,9.2);
+\draw[Ta] (12.7,15)--(15.15,15) node[midway,above,inner sep=.6pt]{N};
+\node[below,inner sep=.5pt] at (6.85,10.35){命中};
+\node[below,inner sep=.5pt] at (15.15,9.17){不命中};
+\draw[Ta] (26.94,15.88)--(26.94,17.9)--(18.5,17.9)--(18.5,26.4)--(13.1,26.4)--(13.1,24.7);
+\draw[Ta] (32.96,15.88)--(32.96,19.23)--(19.45,19.23)--(19.45,30.22)--(24.35,30.22);
+\draw[Ta] (28.6,28.6)--(28.6,27.17)--(7.15,27.17)--(7.15,24.7);
+\node[anchor=west,align=left,inner sep=1pt,font=\footnotesize] at (2,34.55){* 假设 Cache 字块地址字段\\\quad 的内容为 00\(\cdots\)01};
+\node[inner sep=0pt,font=\footnotesize] at (24.05,31.16){*};
+\end{tikzpicture}
+\end{Tfigure}
+图中每个主存块只与一个缓存块相对应，映射关系式为
+\[ i=j\bmod C\qquad\text{或}\qquad i=j\bmod 2^c \]
+其中，\(i\) 为缓存块号，\(j\) 为主存块号，\(C\) 为缓存块数。映射结果表明每个缓存块对应若干个主存块，如表 \Tref{tang-p128-tab4-4}{4.4} 所示。
+\begin{Ttable}{4.4}{tang-p128-tab4-4}{直接映射方式主存块和缓存块的对应关系}
+\renewcommand\arraystretch{1.14}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{.20\linewidth}|>{\centering\arraybackslash}p{.77\linewidth}@{}}
+\hline 缓存块&主\enskip 存\enskip 块\\\hline
+0&\(0,C,\ldots,2^m-C\)\\\hline
+1&\(1,C+1,\ldots,2^m-C+1\)\\\hline
+\(\ldots\)&\(\ldots\)\\\hline
+\(C-1\)&\(C-1,2C-1,\ldots,2^m-1\)\\\hline
+\end{tabular}
+\end{Ttable}
+这种方式的优点是实现简单，只需利用主存地址的某些位直接判断，即可确定所需字块是否
+\end{Tbody}

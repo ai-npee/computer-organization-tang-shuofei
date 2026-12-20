@@ -1,0 +1,48 @@
+\TangLeaf{239}
+\begin{tanggrid}{表\,6.2}{tang-p239-table-6-2}{真值、补码和移码对照表}
+\renewcommand{\arraystretch}{1.08}
+\noindent\begin{tabularx}{\linewidth}{*{3}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline
+真值 $x$ & $\TB{x}$ & $\TS{x}$ & \shortstack{$\TS{x}$对应的\\十进制整数}\\\hline
+$-100000$&$100000$&$000000$&0\\
+$-11111$&$100001$&$000001$&1\\
+$-11110$&$100010$&$000010$&2\\
+$\vdots$&$\vdots$&$\vdots$&$\vdots$\\
+$-00001$&$111111$&$011111$&31\\
+$\pm00000$&$000000$&$100000$&32\\
+$+00001$&$000001$&$100001$&33\\
+$+00010$&$000010$&$100010$&34\\
+$\vdots$&$\vdots$&$\vdots$&$\vdots$\\
+$+11110$&$011110$&$111110$&62\\
+$+11111$&$011111$&$111111$&63\\\hline
+\end{tabularx}
+\end{tanggrid}
+\vspace{.85em}
+\TangHeading{\Large 6.2}{tang-p239-sec-6-2}{\Large 数的定点表示和浮点表示}
+\begin{tangpara}
+在计算机中，小数点不用专门的器件表示，而是按约定的方式标出，共有两种方法表示小数点的存在，即定点表示和浮点表示。定点表示的数称为定点数，浮点表示的数称为浮点数。
+\end{tangpara}
+\TangHeading{\large 6.2.1}{tang-p239-subsec-6-2-1}{\large 定点表示}
+\begin{tangpara}小数点固定在某一位置的数为定点数，有以下两种格式。\end{tangpara}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\foreach \u/\a in {0/.47,4.2/2.82}{
+\begin{scope}[xshift=\u cm]
+\draw (0,0) rectangle (2.82,.48);
+\draw (.47,0)--(.47,.48);
+\node at (.235,.24){$S_{\mathrm f}$};
+\node at (1.65,.24){$S_1S_2\cdots S_n$};
+\draw[decorate,decoration={brace,mirror,amplitude=1.3pt}] (0,-.03)--(.47,-.03);
+\draw[decorate,decoration={brace,mirror,amplitude=1.3pt}] (.47,-.03)--(2.82,-.03);
+\node at (.18,-.30){数符};
+\node at (1.61,-.30){数值部分};
+\draw[->] (\a,-.62) node[below]{小数点位置}--(\a,-.02);
+\end{scope}}
+\node at (3.50,.24){或};
+\end{tikzpicture}
+\end{center}
+\begin{tangpara}
+当小数点位于数符和第一数值位之间时，机器内的数为纯小数；当小数点位于数值位之后时，机器内的数为纯整数。采用定点数的机器称为定点机。数值部分的位数 $n$ 决定了定点机中数的表示范围。若机器数采用原码，小数定点机中数的表示范围是 $-(1-2^{-n})\sim(1-2^{-n})$，整数定点机中数的表示范围是 $-(2^n-1)\sim(2^n-1)$。
+\end{tangpara}
+\begin{tangpara}
+在定点机中，由于小数点的位置固定不变，故当机器处理的数不是纯小数或纯整数时，必须乘上一个比例因子，否则会产生“溢出”。
+\end{tangpara}

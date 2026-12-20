@@ -1,0 +1,72 @@
+\Tleaf{119}
+\begin{Tbody}{10.27}{15.9}
+\noindent 作类型和字节数），总线最多可寻址 320 块 RDRAM 芯片，传输率可达 1.6/GBps。它不像传统的 DRAM 采用 \(\overline{\mathrm{RAS}}\)、\(\overline{\mathrm{CAS}}\) 和 \(\overline{\mathrm{WE}}\) 信号来控制，而是采用异步的面向块的传输协议传送地址信息和数据信息。一个 RDRAM 芯片就像一个存储系统，通过一种新的互连电路 RamLink，将各个 RDRAM 芯片连接成一个环，数据通信在主存控制器的控制下进行，数据交换以包为单位。图 \Tref{tang-p119-fig4-47}{4.47} 示意了 RamLink 体系结构。
+\begin{Tfigure}{4.47}{tang-p119-fig4-47}{RamLink 体系结构}
+\begin{tikzpicture}[x=.22cm,y=.21cm,font=\small,semithick]
+\draw (3,11.6) rectangle (6.85,0);
+\node[align=center] at (4.93,5.8){主\\[-1pt]存\\[-1pt]控\\[-1pt]制\\[-1pt]器};
+\draw[Tb] (0,5.8)--(3,5.8);
+\foreach \y in {1.75,7.55}{
+\foreach \x/\i in {10.7/1,20.4/2,34.1/n}{
+\draw (\x,\y+1) rectangle ++(5.85,-2);
+\node at (\x+2.93,\y){\(\mathrm{RDRAM}_{\i}\)};}
+\draw[Ta] (6.85,\y+2.95)--(42.2,\y+2.95)--(42.2,\y)--(39.95,\y);
+\draw[Ta] (34.1,\y)--(31.6,\y);\node at (30.2,\y){\ldots};
+\draw[Ta] (28.9,\y)--(26.25,\y);
+\draw[Ta] (20.4,\y)--(16.55,\y);
+\draw[Ta] (10.7,\y)--(6.85,\y);}
+\end{tikzpicture}
+\end{Tfigure}
+\Ttopic{（3）}{带 Cache 的 DRAM（CDRAM）}
+带 Cache 的 DRAM 是在通常的 DRAM 芯片内又集成了一个小的 SRAM，又称增强型的 DRAM（EDRAM）。图 \Tref{tang-p119-fig4-48}{4.48} 是 \(1\text{ M}\times4\) 位的 CDRAM，其中 SRAM 为 \(512\times4\) 位，DRAM 排列成 \(2048\times512\times4\) 位的阵列。
+\begin{Tfigure}{4.48}{tang-p119-fig4-48}{\(1\text{ M}\times4\) 位 CDRAM 芯片结构框图}
+\begin{tikzpicture}[x=.2cm,y=.195cm,semithick,font=\small]
+\foreach \y/\t in {31/列地址锁存器,24.5/11位比较器,18/{最后读出行\\地址锁存器},11.5/行地址锁存器,5/{行地址和\\刷新控制}}{
+\draw (6.6,\y+1.9) rectangle ++(9.7,-3.8);
+\node[align=center] at (11.45,\y){\t};}
+\draw (24.6,32.9) rectangle (39.2,24.2);
+\draw (24.6,30.2)--(39.2,30.2);
+\node at (31.9,31.55){列译码器};
+\node[align=center] at (31.9,27.2){\(512\times4\) 位 SRAM\\Cache（最后读出行）};
+\draw (24.6,20.1) rectangle (39.2,17.85);
+\node at (31.9,18.97){读出放大和列写选择};
+\draw (24.6,13.5) rectangle (39.2,3.1) (28.15,13.5)--(28.15,3.1);
+\node[align=center] at (26.38,8.3){行\\[-1pt]译\\[-1pt]码\\[-1pt]器};
+\node[align=center] at (33.68,8.3){DRAM 阵列\\\(2048\times512\times4\) 位};
+\draw (43.9,32.9) rectangle (50.3,15.5);
+\node[align=center] at (47.1,24.2){I/O 控制\\和\\数据\\锁存器};
+\node[anchor=east,align=center,inner sep=1pt] at (3.7,32){列选通\\CAS};
+\draw[Ta] (3.85,32)--(6.6,32);
+\draw[Ta] (.1,20.95)--(4.4,20.95);
+\node[above,inner sep=1pt] at (1.9,20.97){地址};
+\node[below,inner sep=1pt] at (1.9,20.93){\(A_{10}\sim A_0\)};
+\draw (4.4,11.5)--(4.4,30.05);
+\foreach \y in {11.5,18,24.5,30.05}{\draw[Ta] (4.4,\y)--(6.6,\y);}
+\draw[Ta,dashed] (11.45,26.4)--(11.45,29.1);
+\draw[Ta] (11.45,19.9)--(11.45,22.6);
+\draw[Ta] (16.3,31.5)--(24.6,31.5);
+\node[above,inner sep=1pt] at (20.45,31.5){列地址};
+\node[below,inner sep=1pt] at (20.45,31.5){\(\mathrm{CA}_8\sim\mathrm{CA}_0\)};
+\draw[Ta] (16.3,12.7)--(24.6,12.7);
+\node[above,inner sep=1pt] at (21.46,12.7){行地址};
+\node[below,inner sep=1pt] at (21.46,12.7){\(\mathrm{RA}_{10}\sim\mathrm{RA}_0\)};
+\draw (16.3,6)--(18.35,6)--(18.35,30.05);
+\foreach \y in {18,24.5,30.05}{\draw[Ta] (18.35,\y)--(16.3,\y);}
+\draw[Ta] (16.3,4.15)--(24.6,4.15);
+\foreach \y/\t in {6/{行选通\\RAS},4.0/{刷新\\REF}}{
+\node[anchor=east,align=center,inner sep=1pt] at (4.45,\y){\t};
+\draw[Ta] (4.55,\y)--(6.6,\y);}
+\draw[Tb,double,double distance=2pt] (31.9,24.2)--(31.9,20.1);
+\draw[Tb,double,double distance=2pt] (31.9,17.85)--(31.9,13.5);
+\draw[Ta,double,double distance=2pt] (39.2,28.0)--(43.9,28.0)
+(43.9,18.97)--(39.2,18.97);
+\draw[Tb,double,double distance=2pt] (50.3,24.2)--(56.5,24.2);
+\node[above] at (53.4,24.2){\(D_3\sim D_0\)};
+\node[below] at (53.4,24.2){数据};
+\foreach \x/\t in {45.0/{片\\选\\中},47.15/{读\\命\\令},49.25/{写\\命\\令}}{
+\draw[Ta] (\x,12.75)--(\x,15.5);
+\node[align=center,anchor=north,inner sep=1pt] at (\x,12.6){\t};}
+\end{tikzpicture}
+\end{Tfigure}
+由图中可见，地址引脚线只有 11 根（\(A_{10}\sim A_0\)），而 \(1\text{ M}\times4\) 位的存储芯片对应 20 位地址，此 20 位地址需分时送入芯片内部。首先在行选通信号作用下，高 11 位地址经地址引脚线输入，分别保存在行地址锁存器中和最后读出行地址锁存器中。在 DRAM 的 2048 行中，此指定行地址
+\end{Tbody}

@@ -1,0 +1,36 @@
+\tangleaf{025}{14}
+\begin{tangcontinuation}
+的利用率。此外，由于指令和数据都由存储单元地址号来反映，因此，取一条指令和取一个数据的操作完全可视为是相同的，这样就可使用一套控制线路来完成两种截然不同的操作。
+\end{tangcontinuation}
+\begin{tangparagraphs}
+为了能实现按地址访问的方式，主存中还必须配置两个寄存器MAR和MDR。MAR（Memory Address Register）是存储器地址寄存器，用来存放欲访问的存储单元的地址，其位数对应存储单元的个数（如MAR为10位，则有$2^{10}=1\,024$个存储单元，记为1 K）。MDR（Memory Data Register）是存储器数据寄存器，用来存放从存储体某单元取出的代码或者准备往某存储单元存入的代码，其位数与存储字长相等。当然，要想完整地完成一个取或存操作，CPU还得给主存加以各种控制信号，如读命令、写命令和地址译码驱动信号等。随着硬件技术的发展，主存都制成大规模集成电路的芯片，而将MAR和MDR集成在CPU芯片中（参阅图 4.5）。
+
+早期计算机的存储字长一般和机器的指令字长与数据字长相等，故访问一次主存便可取一条指令或一个数据。随着计算机应用范围的不断扩大，解题精度的不断提高，往往要求指令字长是可变的，数据字长也要求可变。为了适应指令和数据字长的可变性，其长度不由存储字长来确定，而由字节的个数来表示。1个字节（Byte）被定义为由8位（bit）二进制代码组成。例如，4字节数据就是32位二进制代码；2字节构成的指令字长是16位二进制代码。当然，此时存储字长、指令字长、数据字长三者可各不相同，但它们必须是字节的整数倍。
+\end{tangparagraphs}
+\tangheading{4}{（2）}{tang-p025-arithmetic}{运算器}
+\begin{tangparagraphs}
+运算器最少包括3个寄存器（现代计算机内部往往设有通用寄存器组）和一个算术逻辑单元（ALU）。其中ACC（Accumulator）为累加器，MQ（Multiplier-Quotient Register）为乘商寄存器，X为操作数寄存器。这3个寄存器在完成不同运算时，所存放的操作数类别也各不相同。\tangEarlyXref{tang-p025-t13}{表 1.3}列出了寄存器存放不同类别操作数的情况。
+\end{tangparagraphs}
+\begin{tangEarlyTable}{tang-p025-t13}{1.3}{各寄存器所存放的各类操作数}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{c|c|c|c|c}\hline
+\begin{tikzpicture}[baseline=-.4ex,font=\small,x=.45cm,y=.41cm]
+\path[use as bounding box] (0,0) rectangle (4.15,2.3);
+\draw (.9,2.3)--(4.15,0) (0,1.2)--(4.15,0);
+\node at (3.3,1.82){运算};
+\node at (.34,1.41){操};\node at (1.19,1.10){作};\node at (2.26,.72){数};
+\node at (1.00,.34){寄存器};
+\end{tikzpicture}
+& 加法 & 减法 & 乘法 & 除法\\\hline
+ACC & 被加数及和 & 被减数及差 & 乘积高位 & 被除数及余数\\\hline
+MQ & & & 乘数及乘积低位 & 商\\\hline
+X & 加数 & 减数 & 被乘数 & 除数\\\hline
+\end{tabular}
+\end{tangEarlyTable}
+\begin{tangparagraphs}
+不同机器的运算器结构是不同的。\tangEarlyXref{tang-p024-f111}{图 1.11}所示的运算器可将运算结果从ACC送至存储器中的MDR；而存储器的操作数也可从MDR送至运算器中的ACC、MQ或X。有的机器用MDR取代X寄存器。
+
+下面简要地分析一下这种结构的运算器加、减、乘、除四则运算的操作过程。
+
+设：M表示存储器的任一地址号，$[\mathrm M]$表示对应M地址号单元中的内容；X表示X寄存器，$[\mathrm X]$表示X寄存器中的内容；ACC表示累加器，$[\mathrm{ACC}]$表示累加器中的内容；MQ表示乘商寄存
+\end{tangparagraphs}

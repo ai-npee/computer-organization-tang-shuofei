@@ -1,0 +1,39 @@
+\RecoveryTangPage{166}
+\begin{sourceprose}
+\noindent 调用中断服务程序。若出现 DMA 和 CPU 同时访问主存，CPU 总是将总线占有权让给 DMA，通常把 DMA 的这种占有称为窃取或挪用。窃取的时间一般为一个存取周期，故又把 DMA 占用的存取周期窃取周期或挪用周期。而且，在 DMA 窃取存取周期时，CPU 尚能继续作内部操作（如乘法运算）。可见，与程序查询和程序中断方式相比，DMA 方式进一步提高了 CPU 的资源利用率。
+
+\TangExistingFigure{tang_f_5_12}{图~5.12(c)} 示意了 DMA 方式的 CPU 效率。当然，采用 DMA 方式时，也需要增加必要的 DMA 接口电路。有关 DMA 方式的详细内容将在 \TangSrcRef{202}{5.6} 节讲述。
+\end{sourceprose}
+\section{I/O 设备}
+\subsection{概述}
+\begin{sourceprose}
+中央处理器和主存构成了主机，除主机外的大部分硬件设备都可称为 I/O 设备或外部设备，或外围设备，简称外设。计算机系统没有输入输出设备，就如计算机系统没有软件一样，是毫无意义的。
+
+随着计算机技术的发展，I/O 设备在计算机系统中的地位越来越重要，其成本在整个系统中所占的比重也越来越大。早期的计算机系统主机结构简单、速度慢、应用范围窄，配置的 I/O 设备种类有限，数量不多，I/O 设备价格仅占整个系统价格的几个百分点。现代的计算机系统 I/O 设备向多样化、智能化方向发展，品种繁多，性能良好，其价格往往已占到系统总价的 80\% 左右。
+
+I/O 设备的组成通常可用\FigRef{tang_f_5_13} 点画线框内的结构来描述。
+\end{sourceprose}
+\noindent\begin{minipage}[t]{.56\linewidth}
+\begin{sourceprose}
+\FigRef{tang_f_5_13} 中的设备控制器用来控制 I/O 设备的具体动作，不同的 I/O 设备完成的控制功能也不同。机、电、磁、光部件与具体的 I/O 设备有关，即 I/O 设备的具体结构大致与机、电、磁、光的工作原理有关。本节主要介绍有关设备控制器的内容，要求读者能理解 I/O 设备的工作原理。现代的 I/O 设备一般还通过接口与主机联系，至于接口的详细内容将在 \TangSrcRef{186}{5.3} 节中讲述。
+\end{sourceprose}
+\end{minipage}\hfill\begin{minipage}[t]{.415\linewidth}
+\vspace{0pt}
+\begin{recoverytangfigure}{tang_f_5_13}{I/O 设备的结构框图}
+\begin{tikzpicture}[x=.67cm,y=.73cm,font=\small,>=Latex,b/.style={draw,align=center,minimum height=1.37cm,inner sep=2pt}]
+\node[b,minimum width=.53cm](a)at(0,0){主\\机};\node[b,minimum width=.54cm](b)at(1.62,0){I/O\\接\\口};
+\node[b,minimum width=.94cm,minimum height=1.04cm](c)at(3.42,0){设备\\控制器};\node[b,minimum width=.99cm,minimum height=1.04cm](d)at(5.27,0){机、电、\\磁、光\\部件};
+\draw[<->,double,double distance=1.1pt](a)--(b);\draw[<->,double,double distance=1.1pt](b)--(c);\draw[->](c)--(d);
+\draw[dash dot](2.48,-1.28)rectangle(6.22,1.14);\node at(4.4,-.91){I/O 设备};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}
+\begin{sourceprose}
+I/O 设备大致可分为三类。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item \textbf{人机交互设备}
+\end{sourcelist}
+\begin{sourceprose}
+它是实现操作者与计算机之间互相交流信息的设备，能将人体五官可识别的信息转换成机器可识别的信息，如键盘、鼠标、手写板、扫描仪、摄像机、语音识别器等。反之，另一类是将计算机的处理结果信息转换为人们可识别的信息，如打印机、显示器、绘图仪、语音合成器等。
+\end{sourceprose}

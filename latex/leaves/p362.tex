@@ -1,0 +1,32 @@
+\TRLeaf{362}{351}
+\noindent 殊处理的流水线，表中 ADD 指令在 WB 段才将计算结果写入寄存器 $R_1$ 中，但 SUB 指令在其 ID 段就要从寄存器 $R_1$ 中读取该计算结果。同样，AND 指令、OR 指令也要受到这种相关关系的影响。对于 XOR 指令，由于其 ID 段（第\,6\,个时钟周期）在 ADD 指令的 WB 段（第\,5\,个时钟周期）之后，因此可以正常操作。
+\begin{TRTable}{tang-p362-tab85}{8.5}{未对数据相关进行特殊处理的流水线}
+\begin{tabularx}{.985\linewidth}{l|*{9}{>{\centering\arraybackslash}X}}
+\hline
+指令 & \multicolumn{9}{c}{时钟周期}\\\cline{2-10}
+ &1&2&3&4&5&6&7&8&9\\\hline
+ADD & IF&ID&EX&MEM&\TRCell{WB}&&&&\\\hline
+SUB &&IF&\TRCell{ID}&EX&MEM&WB&&&\\\hline
+AND &&&IF&\TRCell{ID}&EX&MEM&WB&&\\\hline
+OR  &&&&IF&\TRCell{ID}&EX&MEM&WB&\\\hline
+XOR &&&&&IF&\TRCell{ID}&EX&MEM&WB\\\hline
+\end{tabularx}
+\end{TRTable}
+如果采用后推法，即将相关指令延迟到所需操作数被写回到寄存器后再执行的方式，就可解决这种数据相关冲突，其流水线如\TRRef{tang-p362-tab86}{表\,8.6} 所示。显然这将要使流水线停顿\,3\,个时钟周期。
+\begin{TRTable}{tang-p362-tab86}{8.6}{对数据相关进行特殊处理的流水线}
+\setlength\tabcolsep{4pt}
+\begin{tabularx}{.985\linewidth}{l|*{12}{>{\centering\arraybackslash}X}}
+\hline
+指令 & \multicolumn{12}{c}{时钟周期}\\\cline{2-13}
+ &1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+ADD &IF&ID&EX&MEM&WB&&&&&&&\\\hline
+SUB &&IF&&&&ID&EX&MEM&WB&&&\\\hline
+AND &&&IF&&&&ID&EX&MEM&WB&&\\\hline
+OR  &&&&IF&&&&ID&EX&MEM&WB&\\\hline
+XOR &&&&&IF&&&&ID&EX&MEM&WB\\\hline
+\end{tabularx}
+\end{TRTable}
+
+另一种解决方法是采用定向技术，又称为旁路技术或相关专用通路技术。其主要思想是不必待某条指令的执行结果送回到寄存器后，再从寄存器中取出该结果，作为下一条指令的源操作数，而是直接将执行结果送到其他指令所需要的地方。上述\,5\,条指令序列中，实际上要写入 $R_1$ 的 ADD 指令在 EX 段的末尾处已形成，如果设置专用通路技术，将此时产生的结果直接送往需要它的 SUB、AND 和 OR 指令的 EX 段，就可以使流水线不发生停顿。显然，此时要对\,3\,条指令进行定向传送操作。\TRRef{tang-p363-fig816}{图\,8.16} 示出了带有旁路技术的 ALU 执行部件。图中有两个暂存器，当 AND 指令将进入 EX 段时，ADD 指令的执行结果已存入暂存器\,2，SUB 指令的执行结果已存入暂存器\,1，而暂存器\,2\,的内容（存放送往 $R_1$ 的结果）可通过旁路通道，经多路开关送到 ALU 中。这里的定向传送仅发生在 ALU 内部。
+
+根据指令间对同一寄存器读和写操作的先后次序关系，数据相关冲突可分为写后读相关

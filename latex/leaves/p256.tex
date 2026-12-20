@@ -1,0 +1,56 @@
+\TangLeaf{256}
+\begin{tangcontinue}
+求得，因此，上述讨论的结果可以直接用于原码一位乘，只需加上符号位处理即可。
+\end{tangcontinue}
+\TangHeading{（1）}{tang-p256-sign-magnitude-one-bit-rule}{原码一位乘运算规则}
+\begin{tangpara}以小数为例：\end{tangpara}
+\TangMathPref{设\qquad $\TR{x}=x_0.x_1x_2\cdots x_n$}
+\TangMathPref{\phantom{设\qquad} $\TR{y}=y_0.y_1y_2\cdots y_n$}
+\begin{tangcontinue}
+则 $\TR{x}\cdot\TR{y}=x_0\oplus y_0.\ (0.x_1x_2\cdots x_n)(0.y_1y_2\cdots y_n)$
+\end{tangcontinue}
+\begin{tangcontinue}
+式中，$0.x_1x_2\cdots x_n$ 为 $x$ 的绝对值，记作 $x^*$；$0.y_1y_2\cdots y_n$ 为 $y$ 的绝对值，记作 $y^*$。
+\end{tangcontinue}
+\begin{tangpara}原码一位乘的运算规则如下：\end{tangpara}
+\begin{tangcircled}
+\item 乘积的符号位由两原码符号位异或运算结果决定。
+\item 乘积的数值部分由两数绝对值相乘，其通式为
+\end{tangcircled}
+\begin{equation}\tag{6.9}\label{tang-p256-eq-6-9}
+\left.
+\begin{aligned}
+x^*\cdot y^*&=x^*(0.y_1y_2\cdots y_n)\\
+ &=x^*(y_1 2^{-1}+y_2 2^{-2}+\cdots+y_n2^{-n})\\
+ &=\underbrace{2^{-1}\bigl(y_1x^*+\underbrace{2^{-1}\bigl(y_2x^*+2^{-1}(\cdots+
+    \underbrace{2^{-1}(y_{n-1}x^*+\underbrace{2^{-1}(y_nx^*+\underbrace{0}_{z_0})}_{z_1})}_{z_2}
+    \cdots)\bigr)}_{z_{n-1}}\bigr)}_{z_n}
+\end{aligned}
+\quad\right\}
+\end{equation}
+\begin{tangpara}
+再令 $z_i$ 表示第 $i$ 次部分积，式（\TangLink{tang-p256-eq-6-9}{6.9}）可写成如下递推公式。
+\end{tangpara}
+\begin{equation}\tag{6.10}\label{tang-p256-eq-6-10}
+\left.
+\begin{aligned}
+z_0&=0\\
+z_1&=2^{-1}(y_n\cdot x^*+z_0)\\
+z_2&=2^{-1}(y_{n-1}\cdot x^*+z_1)\\
+&\;\vdots\\
+z_i&=2^{-1}(y_{n-i+1}\cdot x^*+z_{i-1})\\
+&\;\vdots\\
+z_n&=2^{-1}(y_1\cdot x^*+z_{n-1})
+\end{aligned}
+\ \right\}
+\end{equation}
+\begin{sourceexample}{6.17}{tang-p256-example-6-17}
+已知 $x=-0.1110,y=-0.1101$，求 $\TR{x\cdot y}$。
+\end{sourceexample}
+\begin{tangwork}{解：}因为\quad $x=-0.1110$\end{tangwork}
+\begin{tangcontinue}所以 $\TR{x}=1.1110,x^*=0.1110$（为绝对值），$x_0=1$\end{tangcontinue}
+\begin{tangpara}又因为\quad $y=-0.1101$\end{tangpara}
+\begin{tangcontinue}所以 $\TR{y}=1.1101,y^*=0.1101$（为绝对值），$y_0=1$\end{tangcontinue}
+\begin{tangpara}
+按原码一位乘运算规则，$\TR{x\cdot y}$ 的数值部分计算如\TangLink{tang-p257-table-6-9}{表 6.9} 所示。
+\end{tangpara}

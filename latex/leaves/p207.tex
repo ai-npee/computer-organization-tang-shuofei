@@ -1,0 +1,44 @@
+\RecoveryTangPage{196}
+\begin{sourceprose}
+\noindent 息可能会立即丢失。
+
+设备优先权的处理可以采用硬件方法，也可采用软件方法（详见\TangSrcRef{360}{8.4.2 节}）。硬件排队器的实现方法很多，既可在 CPU 内部设置一个统一的排队器，对所有中断源进行排队（详见\TangExistingFigure{tang_f_8_25}{图 8.25}），也可在接口电路内分别设置各个设备的排队器，\FigRef{tang_f_5_38}所示是设在各个接口电路中的排队器电路，又称为链式排队器。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_38}{链式排队器}
+\begin{tikzpicture}[x=.89cm,y=.76cm,font=\small,>=stealth]
+\foreach \n in {1,...,4}{
+\pgfmathsetmacro\s{3.17*(\n-1)}
+\begin{scope}[shift={(\s,0)}]
+\draw[dash dot,thick](0,.88)rectangle(2.74,2.49);
+\draw[thick](.94,1.20)rectangle(1.35,2.24)node[pos=.80]{1};
+\draw[thick](1.96,1.20)rectangle(2.39,2.24)node[pos=.80]{\&};
+\draw[thick](1.47,3.93)rectangle(2.43,4.40)node[midway]{\&};
+\draw[thick](1.47,4.77)rectangle(2.43,5.20)node[midway]{1};
+\draw(1.42,1.72)circle(.065)--(1.96,1.72);
+\draw(2.46,1.72)circle(.065)--(3.17,1.72);
+\draw(0,1.72)--(.94,1.72);
+\draw(1.64,1.72)--(1.64,3.93);\fill(1.64,1.72)circle(1.1pt);
+\node[left,inner sep=1pt]at(1.64,2.67){$\mathrm{INTP}'_{\n}$};
+\draw(1.65,.38)node[below]{$\overline{\mathrm{INTR}_{\n}}$}--(1.65,1.43)--(1.96,1.43);
+\draw(2.26,3.93)--(2.26,3.40)--(3.03,3.40)node[above left,inner sep=0]{$\mathrm{INTR}_{\n}$};
+\draw(1.95,4.47)circle(.065)--(1.95,4.77);
+\draw[->](1.95,5.26)circle(.065)--(1.95,5.80)node[right]{$\mathrm{INTP}_{\n}$};
+\ifnum\n=1\draw(.30,1.72)--(.30,1.25) (-.01+.30,1.25)--(.46,1.25);\fi
+\end{scope}}
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+\FigRef{tang_f_5_38}中下面的一排门电路是链式排队器的核心。每个接口中有一个反相器和一个“与非”门（如图中点画线框内所示），它们之间犹如链条一样串接在一起，故称为链式排队器。该电路中级别最高的中断源是 1 号，其次是 2 号、3 号、4 号。不论是哪个中断源（一个或多个）提出中断请求，排队器输出端 $\mathrm{INTP}_i$ 只有一个高电平。
+
+当各中断源均无中断请求时，各个 $\overline{\mathrm{INTR}_i}$ 为高电平，其 $\mathrm{INTP}'_1,\mathrm{INTP}'_2,\mathrm{INTP}'_3\cdots$ 均为高电平。一旦某个中断源提出中断请求时，就迫使比其优先级低的中断源 $\mathrm{INTP}'_i$ 变为低电平，封锁其发中断请求。例如，当 2 号和 3 号中断源同时有请求时（$\overline{\mathrm{INTR}_2}=0,\overline{\mathrm{INTR}_3}=0$），经分析可知 $\mathrm{INTP}'_1$ 和 $\mathrm{INTP}'_2$ 均为高电平，$\mathrm{INTP}'_3$ 及往后各级的 $\mathrm{INTP}'_i$ 均为低电平。各个 $\mathrm{INTP}'_i$ 再经图中上面一排两个输入头的“与非”门，便可保证排队器只有 $\mathrm{INTP}_2$ 为高电平，表示 2 号中断源排队选中。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[3.] \textbf{中断向量地址形成部件（设备编码器）}
+\end{sourcelist}
+\begin{sourceprose}
+CPU 一旦响应了 I/O 中断，就要暂停现行程序，转去执行该设备的中断服务程序。不同的设备有不同的中断服务程序，每个服务程序都有一个入口地址，CPU 必须找到这个入口地址。
+
+入口地址的寻找也可用硬件或软件的方法来完成，这里只介绍硬件向量法。所谓硬件向量法，就是通过向量地址来寻找设备的中断服务程序入口地址，而且向量地址是由硬件电路产生的，如\FigRef{tang_f_5_39}所示。
+
+中断向量地址形成部件的输入是来自排队器的输出 $\mathrm{INTP}_1,\mathrm{INTP}_2,\cdots,\mathrm{INTP}_n$，它的输出是中断向量（二进制代码表示），其位数与计算机可以处理中断源的个数有关，即一个中断源对应一个向量地址。可见，该部件实质上是一个编码器。在 I/O 接口中的编码器又称为设备编码器。
+\end{sourceprose}

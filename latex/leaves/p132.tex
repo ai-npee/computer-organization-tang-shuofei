@@ -1,0 +1,28 @@
+\Tleaf{132}
+\InputIfFileExists{figures/memory/p131-address.tex}{}{}\relax
+\begin{Tbody}{10.27}{15.94}
+（2）在全相联映射方式下，主存字块标记为 \(19-b=19-2=17\) 位，其地址格式如图 \Tref{tang-p132-fig4-58}{4.58（b）} 所示。
+
+（3）根据二路组相联的条件，一组内有 2 块，得 Cache 共分 \(1\,024/2=512=2^q\) 组，即 \(q=9\)，主存字块标记为 \(19-q-b=19-9-2=8\) 位，其地址格式如图 \Tref{tang-p132-fig4-58}{4.58（c）} 所示。
+
+（4）若主存容量改为 \(512\text{ K}\times32\) 位，即双字宽存储器，块长仍为 4 个 16 位的字，访存地址仍为字地址，则主存容量可写为 \(1\,024\text{ K}\times16\) 位，得主存地址为 20 位。由四路组相联，得 Cache 共分 \(1\,024/4=256=2^q\) 组，即 \(q=8\)。对应该条件下，主存字块标记为 \(20-8-2=10\) 位，其地址格式如图 \Tref{tang-p132-fig4-58}{4.58（d）} 所示。
+\begin{Tfigure}{4.58}{tang-p132-fig4-58}{例 4.9 主存地址格式}
+\begin{tikzpicture}[x=.218cm,y=.212cm,font=\small,semithick]
+\begin{scope}[yshift=0cm]\Taddressmap{主存字块标记/13/10,组地址/10/8,字块内地址/8/2}
+\node[below] at (15.5,-2.30){（d）四路组相联映射方式双字宽主存地址格式};\end{scope}
+\begin{scope}[yshift=2.54cm]\Taddressmap{主存字块标记/12/8,组地址/11/9,字块内地址/8/2}
+\node[below] at (15.5,-2.30){（c）二路组相联映射方式主存地址格式};\end{scope}
+\begin{scope}[yshift=5.08cm]\Taddressmap{主存字块标记/23/17,字块内地址/8/2}
+\node[below] at (15.5,-2.30){（b）全相联映射方式主存地址格式};\end{scope}
+\begin{scope}[yshift=7.62cm]\Taddressmap{主存字块标记/11.5/7,Cache 字块地址/11.5/10,字块内地址/8/2}
+\node[below] at (15.5,-2.30){（a）直接映射方式主存地址格式};\end{scope}
+\end{tikzpicture}
+\end{Tfigure}
+\begin{Texample}{4.10}{tang-p132-ex4-10}
+假设 Cache 的工作速度是主存的 5 倍，且 Cache 被访问命中的概率为 95\%，则采用 Cache 后，存储器性能提高多少？
+\end{Texample}
+\begin{Tsolution}
+设 Cache 的存取周期为 \(t\)，主存的存取周期为 \(5t\)，则系统的平均访问时间为
+\[ t_a=0.95\times t+0.05\times5t=1.5t \]
+\end{Tsolution}
+\end{Tbody}

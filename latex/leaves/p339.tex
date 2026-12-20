@@ -1,0 +1,24 @@
+\TRLeaf{339}{328}
+\noindent Pipeline Stages)，即消除流水线各段互锁的微处理器。他们把 IBM 公司对优化编译程序的研究与伯克莱大学对 VLSI 有效空间利用的思想结合在一起，最终的研究成果后来转化为 MIPS 公司 RX000 的系列产品。IBM 公司又继其 IBM801 型机、IBM RT/PC 后，于 1990 年推出了著名的 IBM RS/6000 系列产品。伯克莱大学的研究成果最后发展成 Sun 微系统公司的 RISC 芯片，称为 SPARC(Scalable Processor ARChitecture)。
+
+到目前为止，RISC 体系结构的芯片可以说已经历了 3 代：第一代以 32 位数据通路为代表，支持 Cache，软件支持较少，性能与 CISC 体系结构的产品相当，如 RISC I、MIPS、IBM801 等。第二代产品提高了集成度，增加了对多处理机系统的支持，提高了时钟频率，建立了完善的存储管理体系，软件支持系统也逐渐完善。它们已具有单指令流水线，可同时执行多条指令，每个时钟周期发出一条指令(有关流水线的概念详见\TRRef{tang-p356-sec83}{8.3 节})。例如，MIPS 公司的 R3000 处理器，时钟频率为 25 MHz 和 33 MHz，集成度达 11.5 万个晶体管，字长为 32 位。第三代 RISC 产品为 64 位微处理器，采用了巨型计算机或大型计算机的设计技术——超级流水线(Superpipelining)技术和超标量(Superscalar)技术，提高了指令级的并行处理能力，每个时钟周期发出 2 条或 3 条指令，使 RISC 处理器的整体性能更好。例如，MIPS 公司的 R4000 处理器采用 50 MHz 和 75 MHz 的外部时钟频率，内部流水时钟达 100 MHz 和 150 MHz，芯片集成度高达 110 万个晶体管，字长 64 位，并有 16 KB 的片内 Cache。它有 R4000PC、R4000SC 和 R4000MC 三种版本，对应不同的时钟频率，分别提供给台式系统、高性能服务器和多处理器环境下使用。\TRRef{tang-p339-tab74}{表\,7.4}列出了 MIPS 公司 R 系列 RISC 处理器的几项指标。
+\begin{TRTable}{tang-p339-tab74}{7.4}{MIPS 公司 R 系列 RISC 处理器比较}
+\renewcommand\arraystretch{1.1}
+\setlength\tabcolsep{5pt}
+\begin{tabularx}{.99\linewidth}{c|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}
+\toprule
+机\quad 种&R2000&R3000&R4000\\\midrule
+宣布时间&1986&1988&1991\\
+时钟频率&16.67 MHz&25/33 MHz&50/75 MHz\\
+芯片规模&10 万晶体管&11.5 万晶体管&110 万晶体管\\
+结构形式&流水线&流水线&超级流水线\\
+寄存器集&\(32\times32\) 位&\(32\times32\) 位&\(32\times64\) 位，\(16\times64\) 位\\
+片上 Cache&—&—&16 KB\\
+片外 Cache&最大 128 KB&最大 512 KB&128 KB～4 MB\\
+工艺&\(2\,\mu\mathrm m\) CMOS&\(1.2\,\mu\mathrm m\) CMOS&\(0.8\,\mu\mathrm m\) CMOS\\
+功耗&3 W&3.5 W&\\
+SPEC 分&11.2&17.6(25 MHz)&63(50 MHz)\\
+\bottomrule
+\end{tabularx}
+\end{TRTable}
+自 1983 年开始出现商品化的 RISC 机以来，比较著名的 RISC 机有 IBM 公司的 IBM RT 系列，HP 公司的精密结构计算机(HPPA)、MIPS R3000、Motorola M88000、Intel 80960、INMOS Transputer、AMD AM29000、Fairehild Clipper 等。其中，Clipper 兼顾了 RISC 和 CISC 两方面的特点，又称为类 RISC 机。在计算机工作站方面，Sun Microsystems 公司于 1987 年推出 SPARC，速度达

@@ -1,0 +1,38 @@
+\TangLeaf{259}
+\begin{tangpara}
+原码两位乘与原码一位乘一样，符号位的运算和数值部分是分开进行的，但原码两位乘是用两位乘数的状态来决定新的部分积如何形成，因此可提高运算速度。
+\end{tangpara}
+\begin{tangpara}两位乘数共有四种状态，对应这四种状态可得\TangLink{tang-p259-table-6-10}{表 6.10}。\end{tangpara}
+\begin{tanggrid}{表\,6.10}{tang-p259-table-6-10}{两位乘数所对应的新的部分积}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.22\linewidth}|X}\hline
+乘数 $y_{n-1}y_n$&\centering\arraybackslash 新的部分积\\\hline
+00&新部分积等于原部分积右移两位\\\hline
+01&新部分积等于原部分积加被乘数后右移两位\\\hline
+10&新部分积等于原部分积加 2 倍被乘数后右移两位\\\hline
+11&新部分积等于原部分积加 3 倍被乘数后右移两位\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangpara}
+表中 2 倍被乘数可通过将被乘数左移一位实现，但 3 倍被乘数的获得较难。此刻可将 3 视为 $4-1$（$11=100-1$），即把乘以 3 分两步完成，第一步先完成减 1 倍被乘数的操作，第二步完成加 4 倍被乘数的操作。而加 4 倍被乘数的操作实际上是由比“11”高的两位乘数代替完成的，可看做是在高两位乘数上加“1”。这个“1”可暂存在 $C_j$ 触发器中。机器完成 $C_j$ 置“1”，即意味着对高两位乘数加 1，也即要求高两位乘数代替本两位乘数“11”来完成加 4 倍被乘数的操作。由此可得原码两位乘的运算规则如\TangLink{tang-p259-table-6-11}{表 6.11} 所示。
+\end{tangpara}
+\begin{tanggrid}{表\,6.11}{tang-p259-table-6-11}{原码两位乘的运算规则}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.22\linewidth}|>{\centering\arraybackslash}p{.15\linewidth}|X}\hline
+乘数判断位 $y_{n-1}y_n$&标志位 $C_j$&\centering\arraybackslash 操\quad 作\quad 内\quad 容\\\hline
+00&0&$z\rightarrow2$ 位，$y^*\rightarrow2$ 位，$C_j$ 保持“0”\\\hline
+01&0&$z+x^*\rightarrow2$ 位，$y^*\rightarrow2$ 位，$C_j$ 保持“0”\\\hline
+10&0&$z+2x^*\rightarrow2$ 位，$y^*\rightarrow2$ 位，$C_j$ 保持“0”\\\hline
+11&0&$z-x^*\rightarrow2$ 位，$y^*\rightarrow2$ 位，$C_j$ 置“1”\\\hline
+00&1&$z+x^*\rightarrow2$ 位，$y^*\rightarrow2$ 位，$C_j$ 置“0”\\\hline
+01&1&$z+2x^*\rightarrow2$ 位，$y^*\rightarrow2$ 位，$C_j$ 置“0”\\\hline
+10&1&$z-x^*\rightarrow2$ 位，$y^*\rightarrow2$ 位，$C_j$ 保持“1”\\\hline
+11&1&$z\rightarrow2$ 位，$y^*\rightarrow2$ 位，$C_j$ 保持“1”\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangpara}
+表中 $z$ 表示原有部分积，$x^*$ 表示被乘数的绝对值，$y^*$ 表示乘数的绝对值，$\rightarrow2$ 表示右移两位，当进行 $-x^*$ 运算时，一般都采用加 $\TB{-x^*}$ 来实现。这样，参与原码两位乘运算的操作数是绝对值的补码，因此运算中右移两位的操作也必须按补码右移规则完成。尤其应注意的是，乘法过程中可能要加 2 倍被乘数，即 $+\TB{2x^*}$，使部分积的绝对值大于 2。为此，只有对部分积取 3 位符号位，且以最高符号位作为真正的符号位，才能保证运算过程正确无误。
+\end{tangpara}
+\begin{tangpara}
+此外，为了统一用两位乘数和一位 $C_j$ 共同配合管理全部操作，与原码一位乘不同的是，需在
+\end{tangpara}

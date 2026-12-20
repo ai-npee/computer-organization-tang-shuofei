@@ -1,0 +1,45 @@
+\TangLeaf{319}
+\begin{tangcontinue}
+段设定为独立子程序，当需要执行某子程序时，只需用子程序调用指令即可。此外，计算机系统还提供了通用子程序，如申请资源、读写文件、控制外设等。需要时均可由用户直接调用，不必重新编写。
+\end{tangcontinue}
+\begin{tangpara}
+通常调用指令包括过程调用、系统调用和子程序调用。它可实现从一个程序转移到另一个程序的操作。
+\end{tangpara}
+\begin{tangpara}
+调用指令（CALL）一般与返回指令（RETURN）配合使用。CALL 用于从当前的程序位置转至子程序的入口；RETURN 用于子程序执行完后重新返回到原程序的断点。\TangLink{tang-p319-fig7-5}{图 7.5} 示意了调用（CALL）和返回（RETURN）指令在程序执行中的流程。
+\end{tangpara}
+
+\begin{tangcaptioned}{图 7.5}{tang-p319-fig7-5}{调用和返回指令示意图}
+\begin{tikzpicture}[x=1cm,y=-1cm,font=\small,line width=.55pt,ar/.style={-{Latex[length=4pt]}}]
+\foreach \a/\b/\name in {0/2.27/主程序,2.97/6.19/子程序 SUB1,6.90/8.66/子程序 SUB2}{
+ \draw(1.05,\a)rectangle(3.40,\b)(3.95,\a)rectangle(6.27,\b);
+ \node[above]at(2.22,\a){\name};}
+\node[above]at(.47,0){地址};
+\foreach \y/\addr in {.26/2000,1.12/2100,1.43/2101,3.28/2400,3.91/2500,4.19/2501,4.95/2560,5.32/2561,7.23/2700}{\node[left]at(.93,\y){\addr};}
+\foreach \y/\str in {.48/$\vdots$,1.17/CALL SUB1,1.79/$\vdots$,3.26/$\vdots$,3.88/CALL SUB2,4.40/$\vdots$,4.92/CALL SUB2,5.43/$\vdots$,5.87/RETURN,7.51/$\vdots$,8.26/RETURN}{
+\node at(2.22,\y){\str};}
+\draw(5.12,0)--(5.12,.84);
+\draw[ar](5.12,.84)..controls(5.64,1.66)and(5.47,2.17)..(5.15,2.97);
+\draw[ar](5.15,2.97)--(5.15,3.68);
+\draw[ar](5.15,3.68)..controls(5.64,4.67)and(6.02,5.73)..(5.48,6.90);
+\draw[ar](5.48,6.90)--(5.48,8.63);
+\draw[ar](5.48,8.63)..controls(3.81,5.95)and(4.42,5.22)..(5.15,3.89);
+\draw(5.15,3.89)--(5.15,4.77);
+\draw[ar](5.15,4.77)..controls(5.56,5.31)and(5.52,6.18)..(5.18,6.90);
+\draw[ar](5.18,6.90)--(5.18,8.63);
+\draw[ar](5.18,8.63)..controls(4.05,6.45)and(4.45,5.97)..(5.14,5.10);
+\draw[ar](5.14,5.10)--(5.14,6.18);
+\draw[ar](5.14,6.18)..controls(3.88,3.94)and(4.48,2.93)..(5.11,1.00);
+\draw[ar](5.12,1.18)--(5.12,2.14); \draw(4.97,2.15)--(5.26,2.15);
+\node[below]at(2.24,8.67){（a）主存空间分配};
+\node[below]at(5.20,8.67){（b）程序执行流程};
+\end{tikzpicture}
+\end{tangcaptioned}
+
+\begin{tangpara}
+\TangLink{tang-p319-fig7-5}{图 7.5（a）}示意了主程序和子程序在主存所占空间。主程序从 2000 地址单元开始，并在 2100 处有一个调用指令，当执行到 2100 处指令时，CPU 停止下一条顺序号为 2101 的指令，而转至 2400 执行 SUB1 子程序。在 SUB1 中又有两次（2500 和 2560 处）调用子程序 SUB2。每一次都将 SUB1 挂起，而执行 SUB2。子程序末尾的 RETURN 指令可使 CPU 返回调用点。
+\end{tangpara}
+\begin{tangpara}
+\TangLink{tang-p319-fig7-5}{图 7.5（b）}示意了主程序$\to$SUB1$\to$SUB2$\to$SUB1$\to$SUB2$\to$SUB1$\to$主程序的执行流程。
+\end{tangpara}
+\begin{tangpara}需要注意以下几点。\end{tangpara}

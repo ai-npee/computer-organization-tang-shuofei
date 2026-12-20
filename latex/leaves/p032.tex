@@ -1,0 +1,38 @@
+\tangleaf{032}{21}
+\begin{tangcontinuation}
+程更加方便。这个思想几乎同时被科学家图灵（Turing）想到了。
+\end{tangcontinuation}
+\begin{tangparagraphs}
+1946年，冯·诺依曼与他的同行们在Princeton Institute进行高级研究时，设计了一台存储程序的计算机IAS，可惜因种种原因直到1952年IAS也未能问世。但IAS的总体结构从此得到了认可，并成为后来通用计算机的原型，\tangEarlyXref{tang-p032-f21}{图 2.1}就是IAS计算机的总体结构示意图。它由几部分组成：一个同时存放指令和数据的主存储器、一个二进制的算逻运算部件、一个解释存储器中的指令并能控制指令执行的程序控制部件以及由控制部件操作的I/O设备。
+\end{tangparagraphs}
+\noindent\begin{minipage}[t]{.63\linewidth}\vspace{0pt}\setlength\parindent{2em}
+20世纪50年代，美国出现了Sperry和IBM两大制造计算机的公司，后来又从Sperry公司分离出了UNIVAC子公司，他们控制着计算机市场。
+
+1947年，Eckert和Mauchly共同建立了生产商用计算机的计算机公司，他们第一个成功的产品是UNIVAC I（Universal Automatic Computer），后来Eckert-Mauchly公司成为从Sperry-Rand公司分离出来的UNIVAC子公司，并继续制造了一系列产品，如UNIVAC II及UNIVAC 1100系列产品，它们成
+\end{minipage}\hfill
+\begin{minipage}[t]{.35\linewidth}\vspace{0pt}
+\begin{tangEarlyFigure}{tang-p032-f21}{2.1}{IAS计算机结构}
+\begin{tikzpicture}[tg,font=\footnotesize]
+\node[tgbox,minimum height=2.60cm,minimum width=.93cm] (mem) at (0,0){主\\[-.4ex]存\\[-.4ex]储\\[-.4ex]器};
+\node[tgbox,minimum height=2.60cm,minimum width=.93cm] (io) at (4.27,0){I/O\\[.7ex]设\\[.7ex]备};
+\node[tgbox,minimum width=1.56cm,minimum height=.77cm] (a) at (2.14,.84){算逻部件};
+\node[tgbox,minimum width=1.56cm,minimum height=.93cm] (c) at (2.14,-.81){程序控制\\部件};
+\draw[tgline] (.465,1.0)--(1.36,1.0);\draw[tgline] (1.36,.70)--(.465,.70);
+\draw[tgline] (2.92,1.0)--(3.805,1.0);\draw[tgline] (3.805,.70)--(2.92,.70);
+\draw[tgline] (.465,-.64)--(1.36,-.64);\draw[tgline] (1.36,-.94)--(.465,-.94);
+\draw[tgline] (1.99,-.345)--(1.99,.455);\draw[tgline] (2.29,.455)--(2.29,-.345);
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\end{minipage}\par
+\begin{tangcontinuation}
+为科学和商用计算机的主流产品。同时IBM公司在1953年推出了首台存储程序的计算机701机，1955年又推出了702机，使之更适用于科学计算和商业应用，后来形成了700/7000系列，使IBM成为计算机制造商的绝对权威。
+\end{tangcontinuation}
+\begin{tangparagraphs}
+自从ENIAC问世后，人类为提高电子计算机性能的欲望从未减退过，并在20世纪50年代初，除美国外，英、法、苏联、日本、意大利等国都相继研制出本国的第一台电子计算机，我国也于1958年研制成自己的第一台电子计算机。可是在这十多年的时间里，计算机的性能并未出现奇迹般的提高，它的运算速度每秒仅在数千次至上万次左右，其体积虽然不像ENIAC那样庞大，但也占了相当大的空间，耗电量也很大。直到20世纪50年代末，计算机技术迎来了第一次大飞跃的发展机遇，其性能出现了数十倍以至几百倍的提高，这就是用晶体管替代电子管的重大变革。
+\end{tangparagraphs}
+\tangheading{3}{2.}{tang-p032-transistor}{第二代晶体管计算机}
+\begin{tangparagraphs}
+1947年在贝尔实验室成功地用半导体硅作为基片，制成了第一个晶体管，它的小体积、低耗电以及载流子高速运行的特点，使真空管望尘莫及。进入20世纪50年代后，全球出现了一场以晶体管替代电子管的革命，计算机的性能有了很大的提高。以IBM 700/7000系列为例，晶体管机7094（1964年）与电子管机701（1952年）相比，其主存容量从2 K字增加到32 K字；存储周期从30 $\mu$s下降到1.4 $\mu$s；指令操作码数从24增加到185；运算速度从每秒上万次提高到每秒50万次。7094机还采用了数据通道和多路转换器等在当时看来是最新的技术。
+
+尽管用晶体管代替电子管已经使电子计算机的面貌焕然一新，但是随着对计算机性能越来越高的追求，新的计算机所包含的晶体管个数已从一万个左右骤增到数十万个，人们需要把晶体管、电阻、电容等一个个元件都焊接到一块电路板上，再由一块块电路板通过导线连接成一台计算机。其复杂的工艺不仅严重影响制造计算机的生产效率，更严重的是，由几十万个元件产生几百万个焊点导致计算机工作的可靠性不高。
+\end{tangparagraphs}

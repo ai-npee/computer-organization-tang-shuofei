@@ -1,0 +1,48 @@
+\TangLeaf{247}
+\begin{flushright}\bfseries 续表\end{flushright}\vspace{-.6em}
+\begingroup\renewcommand{\arraystretch}{1.06}
+\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}X|c|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline
+移位操作&\multicolumn{2}{c|}{机\quad 器\quad 数}&对应的真值\\\hline
+移位前&\multirow{5}{*}{\shortstack{补\\[1ex]码}}&$1,1100110$&$-26$\\\cline{1-1}\cline{3-4}
+左移一位&&$1,1001100$&$-52$\\\cline{1-1}\cline{3-4}
+左移两位&&$1,0011000$&$-104$\\\cline{1-1}\cline{3-4}
+右移一位&&$1,1110011$&$-13$\\\cline{1-1}\cline{3-4}
+右移两位&&$1,1111001$&$-7$\\\hline
+移位前&\multirow{5}{*}{\shortstack{反\\[1ex]码}}&$1,1100101$&$-26$\\\cline{1-1}\cline{3-4}
+左移一位&&$1,1001011$&$-52$\\\cline{1-1}\cline{3-4}
+左移两位&&$1,0010111$&$-104$\\\cline{1-1}\cline{3-4}
+右移一位&&$1,1110010$&$-13$\\\cline{1-1}\cline{3-4}
+右移两位&&$1,1111001$&$-6$\\\hline
+\end{tabularx}\par\endgroup
+\smallskip
+\begin{tangpara}
+可见，对于负数，三种机器数算术移位后符号位均不变。负数的原码左移时，高位丢 1，结果出错；右移时，低位丢 1，影响精度。负数的补码左移时，高位丢 0，结果出错；右移时，低位丢 1，影响精度。负数的反码左移时，高位丢 0，结果出错；右移时，低位丢 0，影响精度。
+\end{tangpara}
+\begin{tangpara}
+\TangLink{tang-p247-fig-6-3}{图 6.3} 示意了机器中实现算术左移和右移操作的硬件框图。其中，\TangLink{tang-p247-fig-6-3}{图 6.3(a)} 为真值为正的三种机器数的移位操作；\TangLink{tang-p247-fig-6-3}{图 6.3(b)} 为负数原码的移位操作；\TangLink{tang-p247-fig-6-3}{图 6.3(c)} 为负数补码的移位操作；\TangLink{tang-p247-fig-6-3}{图 6.3(d)} 为负数反码的移位操作。
+\end{tangpara}
+\begin{tangcaptioned}{图 6.3}{tang-p247-fig-6-3}{实现算术左移和右移操作的硬件示意图}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\scriptsize]
+\foreach \x/\c/\a/\z in {0/{(a) 真值为正}/0/0,2.69/{(b) 负数原码}/0/1,5.38/{(c) 负数补码}/0/0,8.07/{(d) 负数反码}/1/0}{
+\begin{scope}[xshift=\x cm]
+\foreach \y in {0,1.14}{
+\draw (0,\y) rectangle (.43,\y+.38);
+\draw (.78,\y) rectangle (1.98,\y+.38);
+\draw[->] (0,\y+.19)--(-.24,\y+.19)--(-.24,\y-.37)--(.23,\y-.37)--(.23,\y-.025);
+}
+\draw[->] (2.26,1.01) node[below]{\a}--(2.26,1.33)--(1.99,1.33);
+\draw[->] (.78,1.33)--(.58,1.33)--(.58,.73);
+\draw[->] (1.98,.19)--(2.26,.19)--(2.26,-.32);
+\ifnum\z=1
+  \draw[->] (.58,-.27) node[below]{0}--(.58,.19)--(.77,.19);
+\else
+  \draw[->] (.43,.19)--(.77,.19);
+\fi
+\node at (1,-.68){\c};
+\end{scope}}
+\end{tikzpicture}
+\end{tangcaptioned}
+\TangHeading{3.}{tang-p247-logical-v-arithmetic}{算术移位和逻辑移位的区别}
+\begin{tangpara}
+有符号数的移位称为算术移位，无符号数的移位称为逻辑移位。逻辑移位的规则是：逻辑左移时，高位移丢，低位添 0；逻辑右移时，低位移丢，高位添 0。例如，寄存器内容为 01010011，逻辑左移为 10100110，算术左移为 00100110（最高数位“1”移丢）。又如，寄存器内容为 10110010，逻辑右移为 01011001，若将其视为补码，算术右移为 11011001。显然，两种移位的结果是不同的。上例中为了避免算术左移时最高数位丢 1，可采用带进位（$C_y$）的移位，其示意图如\TangLink{tang-p248-fig-6-4}{图 6.4} 所示。
+\end{tangpara}

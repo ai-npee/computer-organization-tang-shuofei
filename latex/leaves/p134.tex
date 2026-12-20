@@ -1,0 +1,26 @@
+\tangleaf{134}{123}
+\tangheadings{第2篇\quad 计算机系统的硬件结构}{第4章\quad 存 储 器}
+\tangheading{2}{4.3.3}{tang-p134-433}{替换策略}
+\begin{tangparagraphs}
+当新的主存块需要调入Cache并且它的可用空间位置又被占满时，需要替换掉Cache的数据，这就产生了替换策略（算法）问题。在直接映射的Cache中，由于某个主存块只与一个Cache字块有映射关系，因此替换策略很简单。而在组相联和全相联映射的Cache中，主存块可以写入Cache中若干位置，这就有一个选择替换掉哪一个Cache字块的问题，即所谓替换算法问题。理想的替换方法是把未来很少用到的或者很久才用到的数据块替换出来，但实际上很难做到。常用的替换算法有先进先出算法、近期最少使用算法和随机法。
+\end{tangparagraphs}
+\tangheading{3}{1.}{tang-p134-fifo}{先进先出（First-In-First-Out，FIFO）算法}
+\begin{tangparagraphs}
+FIFO算法选择最早调入Cache的字块进行替换，它不需要记录各字块的使用情况，比较容易实现，开销小，但没有根据访存的局部性原理，故不能提高Cache的命中率。因为最早调入的信息可能以后还要用到，或者经常要用到，如循环程序。
+\end{tangparagraphs}
+\tangheading{3}{2.}{tang-p134-lru}{近期最少使用（Least Recently Used，LRU）算法}
+\begin{tangparagraphs}
+LRU算法比较好地利用访存局部性原理，替换出近期用得最少的字块。它需要随时记录Cache中各字块的使用情况，以便确定哪个字块是近期最少使用的字块。它实际是一种推测的方法，比较复杂，一般采用简化的方法，只记录每个块最近一次使用的时间。LRU算法的平均命中率比FIFO的高。
+\end{tangparagraphs}
+\tangheading{3}{3.}{tang-p134-random}{随机法}
+\begin{tangparagraphs}
+随机法是随机地确定被替换的块，比较简单，可采用一个随机数产生器产生一个随机的被替换的块，但它也没有根据访存的局部性原理，故不能提高Cache的命中率。
+\end{tangparagraphs}
+\tangheading{1}{4.4}{tang-p134-44}{辅助存储器}
+\tangheading{2}{4.4.1}{tang-p134-441}{概述}
+\tangheading{3}{1.}{tang-p134-storage}{辅助存储器的特点}
+\begin{tangparagraphs}
+辅助存储器作为主存的后援设备又称为外部存储器，简称外存，它与主存一起组成了存储器系统的主存—辅存层次。与主存相比，辅存具有容量大、速度慢、价格低、可脱机保存信息等特点，属“非易失性”存储器。而主存具有速度快、成本高、容量小等特点，而且大多由半导体芯片构成，所存信息无法永久保存，属“易失性”存储器。
+
+目前，广泛用于计算机系统的辅助存储器有硬磁盘、软磁盘、磁带、光盘等。前三种均属磁表面存储器。
+\end{tangparagraphs}

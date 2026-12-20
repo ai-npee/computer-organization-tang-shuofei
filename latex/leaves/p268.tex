@@ -1,0 +1,45 @@
+\TangLeaf{268}
+\begin{tangpara}
+补码两位乘运算规则是根据补码一位乘的规则，把比较 $y_ny_{n+1}$ 的状态应执行的操作和比较 $y_{n-1}y_n$ 的状态应执行的操作合并成一步得出的。
+\end{tangpara}
+\begin{tangpara}
+例如，$y_{n-1}y_ny_{n+1}$ 为 011，则第一步由 $y_ny_{n+1}=11$ 得出只作右移，即 $2^{-1}\TB{z_i}$，第二步由 $y_{n-1}y_n=01$ 得出需作 $2^{-1}\{2^{-1}\TB{z_i}+\TB{x}\}$ 的操作，可改写为 $2^{-2}\{\TB{z_i}+2\TB{x}\}$，即最后结论为当 $y_{n-1}y_ny_{n+1}$ 为 011 时，完成 $2^{-2}\{\TB{z_i}+2\TB{x}\}$ 操作，同理可分析其余 7 种情况。\TangLink{tang-p268-table-6-18}{表 6.18} 列出了补码两位乘的运算规则。
+\end{tangpara}
+\begin{tanggrid}{表\,6.18}{tang-p268-table-6-18}{补码两位乘的运算规则}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.30\linewidth}|X}\hline
+\shortstack{判断位\\$y_{n-1}y_ny_{n+1}$}&\centering\arraybackslash 操 作 内 容\\\hline
+$000$&$\TB{z_{i+1}}=2^{-2}\TB{z_i}$\\\hline
+$001$&$\TB{z_{i+1}}=2^{-2}\{\TB{z_i}+\TB{x}\}$\\\hline
+$010$&$\TB{z_{i+1}}=2^{-2}\{\TB{z_i}+\TB{x}\}$\\\hline
+$011$&$\TB{z_{i+1}}=2^{-2}\{\TB{z_i}+2\TB{x}\}$\\\hline
+$100$&$\TB{z_{i+1}}=2^{-2}\{\TB{z_i}+2\TB{-x}\}$\\\hline
+$101$&$\TB{z_{i+1}}=2^{-2}\{\TB{z_i}+\TB{-x}\}$\\\hline
+$110$&$\TB{z_{i+1}}=2^{-2}\{\TB{z_i}+\TB{-x}\}$\\\hline
+$111$&$\TB{z_{i+1}}=2^{-2}\TB{z_i}$\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangpara}
+由 \TangLink{tang-p268-table-6-18}{表 6.18} 可见，操作中出现加 $2\TB{x}$ 和加 $2\TB{-x}$，故除右移两位的操作外，还有被乘数左移一位的操作；而加 $2\TB{x}$ 和加 $2\TB{-x}$ 都可能因溢出而侵占双符号位，故部分积和被乘数采用 3 位符号位。
+\end{tangpara}
+\begin{sourceexample}{6.23}{tang-p268-example-6-23}
+已知 $\TB{x}=0.0101$，$\TB{y}=1.0101$，求 $\TB{x\cdot y}$。
+\end{sourceexample}
+\begin{tangwork}{解：}
+\TangLink{tang-p268-table-6-19}{表 6.19} 列出了此例的求解过程。其中，乘数取 2 位符号位，外加 1 位附加位（初态为 0），即 $11.01010$，$\TB{-x}=1.1011$ 取 3 位符号位为 $111.1011$。
+\end{tangwork}
+\begin{tanggrid}{表\,6.19}{tang-p268-table-6-19}{\TangLink{tang-p268-example-6-23}{例 6.23} 补码两位乘求 $\TB{x\cdot y}$ 的过程}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.27\linewidth}|>{\centering\arraybackslash}p{.19\linewidth}|X}\hline
+部 分 积&乘 数&\centering\arraybackslash 说\qquad 明\\\hline
+$000.0000$&$1101\underline{010}$&\\
+$+000.0101$&&判断位为 010，加 $\TB{x}$\\\hline
+$000.0101$&&\\
+$000.0001$&$0111\underline{010}$&$\rightarrow2$ 位\\
+$+000.0101$&&判断位为 010，加 $\TB{x}$\\\hline
+$000.0110$&$01$&\\
+$000.0001$&$1001\underline{110}$&$\rightarrow2$ 位\\
+$+111.1011$&&判断位为 110，加 $\TB{-x}$\\\hline
+$111.1100$&$1001$&最后一步不移位，得 $\TB{x\cdot y}$\\\hline
+\end{tabularx}
+\end{tanggrid}

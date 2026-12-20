@@ -1,0 +1,52 @@
+\TRLeaf{342}{331}
+\begin{TRTable}{tang-p342-tab77}{7.7}{一些 RISC 机的指令条数}
+\renewcommand\arraystretch{1.14}
+\begin{tabularx}{.97\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X||>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}
+\toprule
+机器名&指令数&机器名&指令数\\\midrule
+RISC II&39&ACORN&44\\\hline
+MIPS&31&INMOS&111\\\hline
+IBM801&120&IBM RT&118\\\hline
+MIRIS&64&HPPA&140\\\hline
+PYRAMID&128&CLIPPER&101\\\hline
+RIDGE&128&SPARG&89\\\bottomrule
+\end{tabularx}
+\end{TRTable}
+下面以 RISC II 为例，着重分析其指令种类和指令格式。
+\TRUnit{2. RISC II 指令系统举例}
+\begin{TRItems}
+\item 指令种类
+\end{TRItems}
+RISC II 共有 39 条指令，分为以下 4 类。
+
+\TRCirc{1} 寄存器－寄存器操作：移位、逻辑、算术(整数)运算等 12 条。
+
+\TRCirc{2} 取/存数指令：取存字节、半字、字等 16 条。
+
+\TRCirc{3} 控制转移指令：条件转移、调用/返回等 6 条。
+
+\TRCirc{4} 其他：存取程序状态字 PSW 和程序计数器等 5 条。
+
+在 RISC II 机中，有一些常用指令未被选中，但用上述这些指令并在硬件系统的辅助下，足以实现其他一些指令的功能。例如，该机约定 \(\mathrm R_0\) 寄存器内容恒为 0，这样加法指令可替代寄存器间的传送指令，即
+
+\hspace{1em}\((R_s)+(R_0)\to R_d\)，替代了 \(R_s\to R_d\)
+
+加法指令还可替代清除寄存器指令，即
+
+\hspace{1em}\((R_0)+(R_0)\to R_d\)，替代了 \(0\to R_d\)
+
+减法指令可替代取负数指令，即
+
+\hspace{1em}\((R_0)-(R_s)\to R_d\)，替代了 \(R_d\) 寄存器内容取负
+
+此外，该机可用立即数作为一个操作数，这样当立即数取 1 时，再用加法(或减法)指令就可替代寄存器内容增 1(减 1)指令，即
+
+\hspace{1em}\((R_s)+1\to R_d\)
+
+当立即数取 \(-1\) 时，异或指令可替代求反码指令，即
+
+\hspace{1em}\(R_s\oplus(-1)\to R_d\) 替代 \(\overline{R_s}\to R_d\)
+\begin{TRItems}[2]
+\item 指令格式
+\end{TRItems}
+RISC 机的指令格式比较简单，寻址方式也比较少，如 RISC II 的指令格式有两种：短立即数格式和长立即数格式。指令字长固定为 32 位，指令字中每个字段都有固定位置，如\TRRef{tang-p343-fig723}{图\,7.23}所示。

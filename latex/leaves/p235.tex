@@ -1,0 +1,44 @@
+\TangLeaf{235}
+\begin{tangpara}
+若把模 $2^{4+1}$ 改写成 $2^5=100000=11111+00001$ 时，则式（\TangLink{tang-p234-eq-6-1}{6.1}）可写成
+\end{tangpara}
+\begin{equation}\tag{6.2}\label{tang-p235-eq-6-2}
+\TB{x}=2^5+x=11111+00001+x
+\end{equation}
+\begin{tangpara}
+又因 $x$ 是负数，若 $x$ 用 $-x_1x_2x_3x_4$ 表示，其中 $x_i\ (i=1,2,3,4)$ 不为 0 则为 1，于是式（\TangLink{tang-p235-eq-6-2}{6.2}）可写成
+\end{tangpara}
+\begin{equation}\tag{6.3}\label{tang-p235-eq-6-3}
+\begin{aligned}\TB{x}&=2^5+x=11111+00001-x_1x_2x_3x_4\\
+&=1\,\overline{x}_1\,\overline{x}_2\,\overline{x}_3\,\overline{x}_4+00001\end{aligned}
+\end{equation}
+\begin{tangpara}
+因为任一位“1”减去 $x_i$ 即为 $\overline{x}_i$，所以式（\TangLink{tang-p235-eq-6-3}{6.3}）成立。
+\end{tangpara}
+\begin{tangpara}
+由于负数 $-x_1x_2x_3x_4$ 的原码为 $1,x_1x_2x_3x_4$，因此对这个负数求补，可以看做对它的原码除符号位外，每位求反，末位加 1，简称“求反加 1”。这样，由真值通过原码求补码就可避免减法运算。同理，对于小数也有同样的结论，读者可以自行证明。
+\end{tangpara}
+\begin{tangpara}
+“由原码除符号位外，每位求反，末位加 1 求补码”这一规则同样适用于由 $\TB{x}$ 求 $\TR{x}$。而对于一个负数，若对其原码除符号位外，每位求反（简称“每位求反”），或是对其补码减去末位的 1，即得机器数的反码。
+\end{tangpara}
+\TangHeading{4.}{tang-p235-ones-complement}{反码表示法}
+\begin{tangpara}反码通常用来作为由原码求补码或者由补码求原码的中间过渡。反码的定义如下：\end{tangpara}
+\begin{tangpara}整数反码的定义为\end{tangpara}
+\[
+\TF{x}=\begin{cases}0,x&2^n>x\geqslant0\\
+(2^{n+1}-1)+x&0\geqslant x>-2^n\quad(\bmod(2^{n+1}-1))\end{cases}
+\]
+\begin{tangcontinue}式中，$x$ 为真值，$n$ 为整数的位数。\end{tangcontinue}
+\begin{tangpara}例如：\end{tangpara}
+\begin{tangpara}当 $x=+1101$ 时，\end{tangpara}
+\TangMathPref{$\TF{x}=0\underset{\uparrow}{,}1101$\quad 用逗号将符号位和数值部分隔开}
+\begin{tangpara}当 $x=-1101$ 时，\end{tangpara}
+\TangMathPref{$\TF{x}=(x^{4+1}-1)+x=11111-1101=1\underset{\uparrow}{,}0010$\quad 用逗号将符号位和数值部分隔开}
+\begin{tangpara}小数反码的定义为\end{tangpara}
+\[
+\TF{x}=\begin{cases}x&1>x\geqslant0\\
+(2-2^{-n})+x&0\geqslant x>-1\quad(\bmod(2-2^{-n}))\end{cases}
+\]
+\begin{tangcontinue}式中，$x$ 为真值，$n$ 为小数的位数。\end{tangcontinue}
+\begin{tangpara}例如：\end{tangpara}
+\begin{tangpara}当 $x=+0.0110$ 时，\end{tangpara}

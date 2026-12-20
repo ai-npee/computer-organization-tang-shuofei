@@ -1,0 +1,30 @@
+\TRLeaf{379}{368}
+\begin{TRTable}{tang-p379-tab88}{8.8}{中断处理次序与屏蔽字的关系}
+\renewcommand\arraystretch{1.10}
+\begin{tabularx}{.985\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}
+\hline
+中断源 & 原屏蔽字 & 新屏蔽字\\\hline
+A & 1\quad1\quad1\quad1 & 1\quad1\quad1\quad1\\
+B & 0\quad1\quad1\quad1 & 0\quad1\quad0\quad0\\
+C & 0\quad0\quad1\quad1 & 0\quad1\quad1\quad0\\
+D & 0\quad0\quad0\quad1 & 0\quad1\quad1\quad1\\\hline
+\end{tabularx}
+\end{TRTable}
+在同样中断请求的情况下，CPU 执行程序的轨迹发生了变化，如\TRRef{tang-p379-fig835}{图\,8.35} 所示。CPU 在运行
+\begin{TRFigure}{tang-p379-fig835}{8.35}{改变中断处理次序后 CPU 执行程序的轨迹}
+\def\TRTraceType{2}\input{figures/slice/interrupt-trace.tex}
+\end{TRFigure}
+\par\noindent\begin{minipage}[t]{.75\linewidth}
+\noindent 程序的过程中，若 A、B、C、D\,4\,个中断源同时提出请求，按照中断级别的高低，CPU 首先响应并处理 A 中断源的请求，由于 A 的屏蔽字是\,1111，屏蔽了所有的中断源，故 A 程序可以全部执行完，然后回到主程序。由于 B、C、D 的中断请求还未响应，而 B 的响应优先级高于其他，所以 CPU 响应 B 的请求，进入 B 的中断服务程序。在 B 的服务程序中，由于设置了新的屏蔽字\,0100，即 A、C、D 可打断 B，而 A 程序已执行完，C 的响应优先级又高于 D，于是 CPU 响应 C，进入 C 的服务程序。在 C 的服务程序中，由于设置了新的屏蔽字\,0110，即 A、D 可打断 C，由于 A 程序已执行完，于是 CPU 响应 D，执行 D 的服务程序。在 D 的服务程序中，屏蔽字变成\,0111，即只有 A 可打断 D，但 A 已处理结束，所以 D 可以一直做完，然后回到 C 程序。C 程序执行完后，回到 B 程序。B 程序做完后，回到主程序。至此，A、B、C、D 均处理完毕。
+
+采用了屏蔽技术后，在中断服务程序中需设置新的屏蔽字，流程如\TRRef{tang-p379-fig836}{图\,8.36} 所示。与第\,5\,章图\,5.43(b) 所示的中断服务程序相比，增加了置屏蔽字和恢复屏蔽字两部分内容。而且为了防止在恢复现场过程中又出现新的中断，在恢复现场前又增加了关中断，恢复屏蔽字之后，必须再次开中断。
+\end{minipage}\hfill\begin{minipage}[t]{.238\linewidth}\vspace{0pt}
+\begin{TRFigure}{tang-p379-fig836}{8.36}{采用屏蔽技术的中断服务程序}
+\begin{tikzpicture}[x=.79cm,y=.56cm,font=\scriptsize]
+\foreach[count=\i from 0] \n in {保护现场,置屏蔽字,开中断,中断服务,关中断,恢复现场,恢复屏蔽字,开中断,中断返回}{
+ \TRField{0}{-\i}{1.98}{.53}{\n}
+ \ifnum\i<8\draw[ar] (.99,-\i)--(.99,-\i-.47);\fi
+}
+\end{tikzpicture}
+\end{TRFigure}
+\end{minipage}\par

@@ -1,0 +1,34 @@
+\TRLeaf{327}{316}
+\noindent 的执行过程中其值是不可变的，而指令字中的 A 是可变的。在变址寻址中，变址寄存器的内容是由用户设定的，在程序执行过程中其值可变，而指令字中的 A 是不可变的。变址寻址主要用于处理数组问题，在数组处理过程中，可设定 A 为数组的首地址，不断改变变址寄存器 IX 的内容，便可很容易形成数组中任一数据的地址，特别适合编制循环程序。例如，某数组有 \(N\) 个数存放在以 \(D\) 为首地址的主存一段空间内。如果求 \(N\) 个数的平均值，则用直接寻址方式很容易完成程序的编制。\TRRef{tang-p327-tab71}{表\,7.1}列出了用直接寻址求 \(N\) 个数平均值的程序。
+\begin{TRTable}{tang-p327-tab71}{7.1}{直接寻址求 \(N\) 个数的平均值程序}
+\renewcommand\arraystretch{1.14}
+\begin{tabularx}{.96\linewidth}{@{\hspace{1.6em}}l|@{\hspace{1.7em}}X}
+\toprule 程\qquad 序 & \centering 说\qquad 明\arraybackslash\\ \midrule
+LDA D & \([D]\to\mathrm{ACC}\)\\
+ADD \(D+1\)& \([\mathrm{ACC}]+[D+1]\to\mathrm{ACC}\)\\
+ADD \(D+2\)& \([\mathrm{ACC}]+[D+2]\to\mathrm{ACC}\)\\
+\(\vdots\)&\(\vdots\)\\
+ADD \(D+(N-1)\)& \([\mathrm{ACC}]+[D+(N-1)]\to\mathrm{ACC}\)\\
+DIV \#N & \([\mathrm{ACC}]\div N\to\mathrm{ACC}\)\\
+STA ANS & \([\mathrm{ACC}]\to\mathrm{ANS}\) 单元(ANS 为主存某单元地址)\\\bottomrule
+\end{tabularx}
+\end{TRTable}
+显然，当 \(N=100\) 时，该程序用了 102 条指令，除数据外，共占用 102 个存储单元存放指令。而且随 \(N\) 的增加，程序所用的指令数也增加(共 \(N+2\) 条)。
+
+若用变址寻址，则只要改变变址寄存器的内容，而保持指令“ADD X,D”(X 为变址寄存器，D 为形式地址)不变，便可依次完成 \(N\) 个数相加。用变址寻址编制的程序如\TRRef{tang-p327-tab72}{表\,7.2} 所示。
+\begin{TRTable}{tang-p327-tab72}{7.2}{变址寻址求 \(N\) 个数的平均值程序}
+\renewcommand\arraystretch{1.14}
+\begin{tabularx}{.96\linewidth}{@{\hspace{.55em}}l|@{\hspace{.7em}}X}
+\toprule 程\qquad 序 & \centering 说\qquad 明\arraybackslash\\ \midrule
+\hspace{1em}LDA \#0 & \(0\to\mathrm{ACC}\)\\
+\hspace{1em}LDX \#0 & \(0\to X\)(X 为变址寄存器)\\
+\tikz[baseline=-.45ex,overlay,remember picture]\coordinate (mstart) at (0,0);M ADD X,D & \([\mathrm{ACC}]+[D+(X)]\to\mathrm{ACC}\)(D 为形式地址，X 为变址寄存器)\\
+\hspace{1em}INX & \([X]+1\to X\)\\
+\hspace{1em}CPX \#N & \([X]-N\)，并建立 Z 的状态，结果为“0”，Z=1；结果非“0”，Z=0\\
+\tikz[baseline=-.45ex,overlay,remember picture]\node[inner sep=0pt,coordinate](mend){};\hspace{1em}BNE M & 当 Z=1 时，按顺序执行；当 Z=0 时，转至 M\\
+\hspace{1em}DIV \#N & \([\mathrm{ACC}]\div N\to\mathrm{ACC}\)\\
+\hspace{1em}STA ANS & \([\mathrm{ACC}]\to\mathrm{ANS}\)(ANS 为主存某单元地址)\\\bottomrule
+\end{tabularx}
+\begin{tikzpicture}[remember picture,overlay]\draw[ar] (mend) -- ++(-.39,0) |- (mstart);\end{tikzpicture}
+\end{TRTable}
+该程序仅用了 8 条指令，而且随 \(N\) 的增加，指令数不变，指令所占的存储单元大大减少。

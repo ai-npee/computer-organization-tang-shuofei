@@ -1,0 +1,49 @@
+\RecoveryTangPage{169}
+\begin{recoverytangfigure}{tang_f_5_15}{带只读存储器的编码键盘原理图}
+\begin{tikzpicture}[x=.9cm,y=.82cm,>=Latex,font=\small,b/.style={draw,align=center,minimum width=1.18cm}]
+\node[b,minimum height=1.43cm](cnt)at(0,0){6 位\\计数器};\node[b,minimum height=.9cm](clock)at(0,-2.03){时钟\\发生器};
+\node[b,minimum height=1.43cm](rom)at(6.5,0){ROM\\[-.1ex]$\overline{\rm CS}$};\node[b,minimum height=1.43cm](cpu)at(8.61,0){CPU};
+\node[b,minimum width=2.83cm,minimum height=.49cm](d1)at(2.9,-1.82){译码器};
+\node[b,minimum width=2.83cm,minimum height=2.72cm](k)at(2.9,-4.22){$8\times8$ 键盘};
+\node[b,minimum width=.55cm,minimum height=2.72cm](d2)at(5.16,-4.22){译\\码\\器};
+\node[b,minimum height=.48cm](m)at(3.88,-6.55){单稳};
+\node[b,minimum height=1.34cm](int)at(5.68,-7.72){中断请求\\触发器};
+\node[b,minimum width=.55cm,minimum height=1.1cm](del)at(6.5,-3.29){延\\迟};
+\draw[->](clock)--(cnt);
+\draw[->](rom.east |- 0,.53)--(cpu.west |- 0,.53);
+\draw[<-](rom.east |- 0,-.53)--node[above]{\scriptsize$\overline{\rm RD}$}(cpu.west |- 0,-.53);
+\foreach \j/\x in {0/1.66,1/2.90,2/4.15,3/4.96,4/5.16,5/5.36}{
+\pgfmathsetmacro{\yy}{.74-.29*\j}
+\draw (cnt.east |- 0,\yy)--(rom.west |- 0,\yy);
+\fill(\x,\yy)circle[radius=.05];
+\ifnum\j<3\draw[->](\x,\yy)--(\x,-1.52);\else\draw[->](\x,\yy)--(\x,-2.54);\fi
+}
+\foreach \i in {0,...,7}{
+\draw[->]({1.55+.385*\i},-2.12)--({1.55+.385*\i},-2.56);
+\draw[->](4.82,{-2.87-.382*\i})--(4.48,{-2.87-.382*\i});}
+\draw[->](3.88,-5.88)--(m.north);\draw[->](m.south)--(3.88,-7.28)--(int.west |- 0,-7.28);
+\draw[<-](clock.south east)--(.21,-7.28)--(3.88,-7.28);
+\draw[->](int.east)-|(cpu.south);
+\draw[->](6.5,-1.7)--(del.north);\draw[->](6.5,-1.7)--(rom.south);
+\fill(6.5,-1.7)circle[radius=.055];\draw(6.5,-1.7)--(6.98,-1.7); \node[align=center,right]at(6.99,-1.7){地址\\译码\\输入};
+\draw[->](del.south)--(6.5,-8.91)--(-.22,-8.91)--(clock.south west);
+\draw[->](3.91,-8.91)|-(int.west |- 0,-8.1);\fill(3.91,-8.91)circle[radius=.05];
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+\noindent 中。CPU 的读入指令既可作为读出 ROM 内容的片选信号，而且经一段延迟后，又可用来清除中断请求触发器，并重新启动 6 位计数器开始新的扫描。
+
+采用软件判断键是否按下的方法称为非编码键盘法，这种方法利用简单的硬件和一套专用键盘编码程序来判断按键的位置，然后由 CPU 将位置码经查表程序转换成相应的编码信息。这种方法结构简单，但速度比较慢。
+
+在按键时往往会出现键的机械抖动，容易造成误动。为了防止形成误判，在键盘控制电路中专门设有硬件消抖电路，或采取软件技术，以便有效地消除因键的抖动而出现的错误。
+
+此外，为了提高传输的可靠性，可采用奇偶校验码（见附录 5C）来验证信息的准确性。
+
+随着大规模集成电路技术的发展，厂商已提供了许多种可编程键盘接口芯片，如 Intel 8279 就是可编程键盘/显示接口芯片，用户可以随意选择。近年来又出现了智能键盘，如 IBM PC 的键盘内装有 Intel 8048 单片机，用它可完成键盘扫描、键盘监测、消除重键、自动重发、扫描码的缓冲以及与主机之间的通信等任务。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[2.] \textbf{鼠标}
+\end{sourcelist}
+\begin{sourceprose}
+鼠标（Mouse）是一种手持式的定位设备，由于它拖着一根长线与接口相连，外形有点像老鼠，故取名为鼠标。常用的鼠标有两种：一种是机械式的，它的底座装有一个金属球，球在光滑表面上摩擦使球转动，球与 4 个方向的电位器接触，可测得上下左右 4 个方向的相对位移量，通过显示器便可确定欲寻求的方位。另一种是光电式鼠标，它需要与一块画满小方格的长方形金属
+\end{sourceprose}

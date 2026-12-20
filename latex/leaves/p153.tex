@@ -1,0 +1,54 @@
+% Source physical leaf 153; printed folio 142.
+\RecoveryTangPage{142}
+\begin{sourceprose}
+\noindent 的开始）、0 磁道信号（表示磁头正停在 0 号磁道上）。
+
+\FigRef{tang_f_4_76} 是 IBM PC 上的软盘控制器逻辑框图。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_4_76}{软盘控制器逻辑框图}
+\begin{tikzpicture}[x=.90cm,y=.72cm,>=Latex,font=\small,b/.style={draw,align=center,minimum height=.57cm,inner sep=2pt}]
+\node[b,minimum width=1.54cm,minimum height=6.32cm](a) at(0,-.1){NEC\\[.9ex]软\\盘\\控\\制\\器\\[1.4ex]$\mu$PD\\765};
+\node[b,minimum width=1.56cm,minimum height=.78cm](cl)at(0,5.43){时钟与\\同步控制};
+\node[b,minimum width=.94cm](h)at(-1.94,3.62){缓冲器};
+\node[b,minimum width=1.14cm,minimum height=.78cm](w)at(3.86,5.43){写预\\补偿};
+\node[b,minimum width=1.14cm,minimum height=2.38cm](d)at(3.86,2.58){数据\\分离\\电路};
+\node[b,minimum width=2.73cm,minimum height=.79cm](p)at(7.52,3.95){软盘驱动器};
+\node[b,minimum width=1.54cm,minimum height=.81cm](dco)at(0,-6.04){数字\\控制口};
+\node[b,minimum width=1.13cm,minimum height=3.53cm](dc)at(3.06,-5.99){译\\码\\器};
+\node[b,minimum width=.54cm,minimum height=.75cm](i)at(-1.22,-7.52){};
+\draw[thick](-3.08,-7.55)--(-3.08,5.45);\node[below]at(-2.75,-7.54){输入输出通道};
+\draw[->](-3.08,3.62)--(h.west);\draw[<->](h.east)--(a.west |- 0,3.62);
+\fill(-1.13,3.62)circle[radius=.055];\draw[->](-1.13,3.62)--(-1.13,-6.04)--(dco.west);
+\draw[<->](cl.south)--(a.north);\fill(0,4.72)circle[radius=.045];
+\draw[->](cl.east |-0,5.63)--(w.west |-0,5.63);
+\draw[->](a.east |-0,3.21)--node[above]{写数据}(2.42,3.21)|-(w.west |-0,5.18);
+\draw[->](cl.east |-0,5.23)--(1.92,5.23)|-(d.west |-0,3.68);
+\draw[->](w.east)--node[above]{写数据}(7.52,5.43)--(p.north);
+\draw[->](p.west)--node[above]{读数据}(4.52,3.95)--(4.52,3.5);
+\draw[->](0,4.72)--(1,4.72)|-(d.west |-0,2.77);
+\draw[->](a.east |-0,2.2)--node[above]{同步}(d.west |-0,2.2);
+\draw[<-](a.east |-0,1.68)--node[above]{数据}(d.west |-0,1.68);
+\draw[<-](a.east |-0,1.17)--node[above]{数据窗口}(d.west |-0,1.17);
+\foreach \y/\x/\s in {.32/6.35/步进,-.14/6.65/方向,-.60/6.94/写允许,-1.06/7.22/磁头选择}{
+\draw[->](a.east |-0,\y)--node[above,pos=.76,font=\scriptsize]{\s}(\x,\y)--(\x,3.55);}
+\foreach \y/\x/\u/\s in {-1.56/9.08/3.68/索引,-2.09/9.26/3.98/写保护,-2.63/9.44/4.24/0 号磁道}{
+\draw[<-](a.east |-0,\y)--node[above,pos=.55,font=\scriptsize]{\s}(\x,\y)--(\x,\u)--(p.east |-0,\u);}
+\draw[->](dco.north)--node[left]{复位}(a.south);
+\draw[->](dco.east |-0,-5.8)--(dc.west |-0,-5.8);
+\draw[->](dc.east |-0,-4.41)--node[above,pos=.13,font=\scriptsize]{A}node[above,pos=.55,font=\scriptsize]{马达允许}(8.32,-4.41)--(8.32,3.55);
+\draw[->](dc.east |-0,-6.42)--node[above,pos=.13,font=\scriptsize]{A}node[above,pos=.55,font=\scriptsize]{驱动器选择}(8.59,-6.42)--(8.59,3.55);
+\foreach \y/\s in {-4.9/B,-5.4/C,-5.9/D,-6.98/B,-7.48/C,-7.98/D}{\draw(dc.east |-0,\y)--(4.03,\y) node[right,inner sep=1pt,font=\scriptsize]{\s};}
+\draw[->](dco.east |-0,-6.32)--(1.04,-6.32)|-(i.east |-0,-7.38);
+\draw[->](.55,-4.48)--(.55,-4.96)--(1.22,-4.96)|-(i.east |-0,-7.65);
+\draw[->](i.west)--node[above]{中断}(-3.08,-7.52);
+\end{tikzpicture}
+\end{recoverytangfigure}
+\subsection{磁带存储器}
+\begin{sourcelist}[\arabic*.]
+\item \textbf{概述}
+\end{sourcelist}
+\begin{sourceprose}
+磁带存储器也属于磁表面存储器，记录原理和记录方式与磁盘存储器是相同的。但从存取方式来看，磁盘存储器属于直接存取设备，即只要知道信息所在盘面、磁道和扇区的位置，磁头便可直接找到其位置并读/写。磁带存储器必须按顺序进行存取，即磁带上的文件是按磁带头尾顺序存放的。如果某文件存在磁带尾部，而磁头当前位置在磁带首部，那么必须等待磁带走到尾部时才能读取该文件，因此磁带存取时间比磁盘长。但由于磁带容量比较大，位价也比磁盘的低，而且格式统一，便于互换，因此，磁带存储器仍然是一种用于脱机存储的后备存储器。
+
+磁带存储器由磁带和磁带机两部分组成。磁带按长度分，有 2\,400 英尺、1\,200 英尺、600 英尺
+\end{sourceprose}

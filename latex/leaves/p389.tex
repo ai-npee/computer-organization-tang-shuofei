@@ -1,0 +1,35 @@
+\TRLeaf{389}{378}
+\begin{TRFigure}{tang-p389-fig91}{9.1}{三类指令的指令周期}
+\begin{tikzpicture}[x=.82cm,y=.66cm,font=\scriptsize]
+\foreach[count=\i from 0] \nam/\countx in {非访存指令周期/2,直接访存指令周期/2,间接访存指令周期/3,转移指令周期/2,间接转移指令周期/3}{
+ \node[left] at (0,-.84*\i+.10){\nam};
+ \draw (0,-.84*\i-.14)--(0,-.84*\i+.55);
+ \draw[<->] (0,-.84*\i)--(1.94,-.84*\i)node[midway,above,inner sep=1pt]{取指周期};
+ \draw (1.94,-.84*\i-.14)--(1.94,-.84*\i+.55);
+ \ifnum\countx=3
+ \draw[<->] (1.94,-.84*\i)--(3.88,-.84*\i)node[midway,above,inner sep=1pt]{间址周期};
+ \fi
+ \draw[<->] ({1.94*(\countx-1)},-.84*\i)--(1.94*\countx,-.84*\i)node[midway,above,inner sep=1pt]{执行周期};
+ \foreach \k in {2,...,\countx}\draw (1.94*\k,-.84*\i-.14)--(1.94*\k,-.84*\i+.55);
+}
+\end{tikzpicture}
+\end{TRFigure}
+
+\TRHeading{tang-p389-sec914}{9.1.4\quad 中断周期}{2}
+在执行周期结束时刻，CPU 要查询是否有请求中断的事件发生，如果有则进入中断周期。由\,\TRRef{tang-p373-sec844}{8.4.4 节}可知，在中断周期，由中断隐指令自动完成保护断点、寻找中断服务程序入口地址以及硬件关中断的操作。假设程序断点存至主存的\,0\,地址单元，且采用硬件向量法寻找入口地址，则在中断周期需完成如下操作。
+
+\TRCirc{1}\ 将特定地址“0”送至存储器地址寄存器，记作 \TRMicro{0\to MAR}。
+
+\TRCirc{2}\ 向主存发写命令，启动存储器作写操作，记作 \TRMicro{1\to W}。
+
+\TRCirc{3}\ 将 PC 的内容（程序断点）送至 MDR，记作 \TRMicro{PC\to MDR}。
+
+\TRCirc{4}\ 将 MDR 的内容（程序断点）通过数据总线写入到 MAR（通过地址总线）所指示的主存单元（0 地址单元）中，记作 \TRMicro{MDR\to M(MAR)}。
+
+\TRCirc{5}\ 将向量地址形成部件的输出送至 PC，记作向量地址\TRMicro{\to PC}，为下一条指令的取指周期作准备。
+
+\TRCirc{6}\ 关中断，将允许中断触发器清零，记作 \TRMicro{0\to EINT}（该操作可直接由硬件线路完成，参见\TRRef{tang-p375-fig830}{图\,8.30}）。
+
+如果程序断点存入堆栈，而且进栈操作是先修改栈指针，后存入数据（参见\TRRef{tang-p330-fig718}{图\,7.18}），只需将上述\TRCirc{1}改为 \TRMicro{(SP)-1\to SP}，且 \TRMicro{SP\to MAR}。
+
+上述所有操作都是在控制单元发出的控制信号（即微操作命令）控制下完成的。

@@ -1,0 +1,47 @@
+\TangLeaf{286}
+\begin{tangcaptioned}{图\,6.15}{tang-p286-fig-6-15}{浮点补码加减运算流程}
+\begin{tikzpicture}[x=1.06cm,y=.89cm,>=Latex,semithick,font=\small,
+ term/.style={draw,rounded corners=7pt,minimum width=1.14cm,minimum height=.42cm},
+ op/.style={draw,minimum width=2.14cm,minimum height=.43cm,align=center},
+ choose/.style={draw,diamond,aspect=2.5,align=center,inner sep=.15em}]
+\node[term](a) at (0,6.8){开始};
+\node[op](b) at (0,6.0){求阶差 $\Delta j$};
+\node[op](c) at (0,5.13){保留大阶};
+\node[op](d) at (0,4.27){对阶：小阶的尾数右移 $j$ 位};
+\node[op,minimum width=3.68cm](e) at (0,3.42){尾数加（减）};
+\node[choose](f) at (0,2.20){判断尾数\\加（减）结果};
+\node[op](r1) at (-2.46,.80){右规：尾数右移一位，\\大阶加 1};
+\node[op](l1) at (2.36,.65){左规：尾数左移 $k$ 位，\\直到满足要求为止，\\大阶减 $k$};
+\node[op](l2) at (-2.46,-.33){舍入（0 舍 1 入）};
+\node[choose](l3) at (-2.46,-1.56){尾数是\\否溢出};
+\node[op](l4) at (.52,-2.41){右规：尾数右移一位，\\大阶加 1};
+\node[choose](t) at (-2.46,-4.00){阶码是\\否溢出};
+\node[op](zero) at (-4.36,-4.92){置机器 0};
+\node[op](over) at (-.23,-4.92){置溢出标志};
+\node[term](end) at (-4.36,-6.15){结束};
+\node[font=\small](interrupt) at (-.23,-6.15){溢出中断处理};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,r1/l2,l2/l3,zero/end,over/interrupt}
+ {\draw[->] (\u)--(\v);}
+\draw[->] (f.west)--node[above,near start]{全“0”}(-4.36,2.20)--(zero.north);
+\draw[->] (f.east)--node[above,near start]{规格化数}(4.5,2.20)--(4.5,-3.15)--(-2.46,-3.15);
+\draw[->] (f.218) -- node[above,sloped]{溢出}(r1.north);
+\draw[->] (f.322) -- node[above,sloped]{未溢出}(l1.north);
+\draw[->] (l1.south)--(2.36,-.56)--(4.5,-.56);
+\draw[->] (l3.east)--node[above,near start]{Y}(l4.north |- l3.east)--(l4.north);
+\draw[->] (l3.south)--node[right,near start]{N}(t.north);
+\draw[->] (l4.south)--(.52,-3.15);
+\draw[->] (t.west)--node[above]{下溢}(-4.36,-4.0);
+\draw[->] (t.east)--node[above,near start]{上溢}(over.north |- t.east)--(over.north);
+\draw[->] (t.south)--node[right,near start]{正常}(-2.46,-5.47)--(-4.36,-5.47);
+\end{tikzpicture}
+\end{tangcaptioned}
+\TangHeading{1.}{tang-p286-exponent-arithmetic}{阶码运算}
+\begin{tangpara}
+若阶码用补码运算，乘积的阶码为 $\TB{j_x}+\TB{j_y}$，商的阶码为 $\TB{j_x}-\TB{j_y}$。两个同号的阶码相加或异号的阶码相减可能产生溢出，此时应作溢出判断。
+\end{tangpara}
+\begin{tangpara}若阶码用移码运算，则\end{tangpara}
+\noindent\begin{tabular}{@{}p{.13\linewidth}ll}
+因为&$\TS{j_x}=2^n+j_x$&$-2^n\leq j_x<2^n$\quad（$n$ 为整数的位数）\\
+&$\TS{j_y}=2^n+j_y$&$-2^n\leq j_y<2^n$\quad（$n$ 为整数的位数）\\
+所以&\multicolumn{2}{@{}l}{$\TS{j_x}+\TS{j_y}=2^n+j_x+2^n+j_y$}
+\end{tabular}\par

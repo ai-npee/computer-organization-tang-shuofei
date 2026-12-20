@@ -1,0 +1,59 @@
+\TangLeaf{240}
+\TangHeading{\large 6.2.2}{tang-p240-subsec-6-2-2}{\large 浮点表示}
+\begin{tangpara}
+实际上计算机中处理的数不一定是纯小数或纯整数（如圆周率 $3.141\,6$），而且有些数据的数值范围相差很大（如电子的质量 $9\times10^{-28}\,\mathrm g$，太阳的质量 $2\times10^{33}\,\mathrm g$），它们都不能直接用定点小数或定点整数表示，但均可用浮点数表示。浮点数即小数点的位置可以浮动的数，如
+\end{tangpara}
+\[
+\begin{aligned}
+352.47&=3.5247\times10^2\\
+&=3524.7\times10^{-1}\\
+&=0.35247\times10^3
+\end{aligned}
+\]
+\begin{tangpara}显然，这里小数点的位置是变化的，但因为分别乘上了不同的 10 的方幂，故值不变。\end{tangpara}
+\begin{tangpara}通常，浮点数被表示成\end{tangpara}
+\[
+N=S\times r^j
+\]
+\begin{tangcontinue}
+式中，$S$ 为尾数（可正可负），$j$ 为阶码（可正可负），$r$ 是基数（或基值）。在计算机中，基数可取 2、4、8 或 16 等。
+\end{tangcontinue}
+\begin{tangpara}以基数 $r=2$ 为例，数 $N$ 可写成下列不同的形式：\end{tangpara}
+\[
+\begin{aligned}
+N&=11.0101\\
+&=0.110101\times2^{10}\\
+&=1.10101\times2^1\\
+&=1101.01\times2^{-10}\\
+&=0.00110101\times2^{100}\\[-2pt]
+&\quad\vdots
+\end{aligned}
+\]
+\begin{tangpara}
+为了提高数据精度以及便于浮点数的比较，在计算机中规定浮点数的尾数用纯小数形式，故上例中 $0.110101\times2^{10}$ 和 $0.00110101\times2^{100}$ 形式是可以采用的。此外，将尾数最高位为 1 的浮点数称为规格化数，即 $N=0.110101\times2^{10}$ 为浮点数的规格化形式。浮点数表示成规格化形式后，其精度最高。
+\end{tangpara}
+\TangHeading{1.}{tang-p240-floating-structure}{浮点数的表示形式}
+\begin{tangpara}
+浮点数在机器中的形式如下所示。采用这种数据格式的机器称为浮点机。
+\end{tangpara}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\draw (0,0) rectangle (5.8,.52);
+\foreach \x in {.55,2.9,3.45}{\draw (\x,0)--(\x,.52);}
+\node at (.275,.26){$j_{\mathrm f}$};
+\node at (1.73,.26){$j_1j_2\cdots j_m$};
+\node at (3.175,.26){$S_{\mathrm f}$};
+\node at (4.63,.26){$S_1S_2\cdots S_n$};
+\draw[<->] (0,.71)--(2.9,.71) node[midway,above]{$j$};
+\draw[<->] (2.9,.71)--(5.8,.71) node[midway,above]{$S$};
+\foreach \x/\y/\v in {0/.55/{阶\\符},.55/2.9/{阶码的\\数值部分},2.9/3.45/{数\\符},3.45/5.8/{尾数的\\数值部分}}{
+\draw[decorate,decoration={brace,mirror,amplitude=1.3pt}] (\x,-.04)--(\y,-.04);
+\node[align=center,anchor=north] at ({(\x+\y)/2},-.18){\v};}
+\draw[->] (2.9,-1.04)--(2.9,-.03);
+\draw[->] (3.45,-1.04)--(3.45,-.03);
+\node at (3.2,-1.23){小数点位置};
+\end{tikzpicture}
+\end{center}
+\begin{tangpara}
+浮点数由阶码 $j$ 和尾数 $S$ 两部分组成。阶码是整数，阶符和阶码的位数 $m$ 合起来反映浮点数的表示范围及小数点的实际位置；尾数是小数，其位数 $n$ 反映了浮点数的精度；尾数的符号 $S_{\mathrm f}$
+\end{tangpara}

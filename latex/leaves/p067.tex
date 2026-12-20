@@ -1,0 +1,42 @@
+\tangleaf{067}{56}
+\begin{tangEarlyFigure}{tang-p067-f312}{3.12}{VL-BUS局部总线结构}
+\begin{tikzpicture}[tg,tgdouble,tgdevice,x=.88cm,y=.83cm]
+\node[tgport] (c) at (1.26,0){CPU};
+\node[tgport] (m) at (10.75,0){主存控制器\\[-.18ex]\rule{1.62cm}{.35pt}\\[-.18ex]存储器};
+\node[tgport] (lc) at (10.75,-1.38){局部总线\\控制器};
+\node[tgport] (s) at (10.75,-2.72){SCSI II\\控制器};
+\node[tgport] (st) at (.72,-2.72){标准总线\\控制器};
+\draw[tgbi] (c.east)-- node[above]{系统总线}(m.west);
+\draw[tgbi] (st.east)--node[above,pos=.25]{VL-BUS}node[above,pos=.66]{33 MHz的32位数据通路}(s.west);
+\draw[tgone] (5.59,0)--(5.59,-1.38)--(lc.west);
+\draw (5.59,-1.38)--(5.59,-2.68);
+\draw[tgbi] (-.52,-4.44)--(3.66,-4.44) node[above,pos=.52]{ISA、EISA$\cdots$} node[below,pos=.53]{8 MHz的16位数据通路};
+\draw[tgbi] (st.south)--(.72,-4.06);
+\foreach \x/\lab in {.58/图文传真,2.66/Modem}{\node[tgport] (b) at (\x,-6.16){\lab};\draw[tgbi] (\x,-4.83)--(b.north);}
+\foreach \x/\lab in {4.75/多媒体,6.81/高速局域网,9.07/高性能图形}{\node[tgport] (v) at (\x,-4.60){\lab};\draw[tgbi] (\x,-2.75)--(v.north);}
+\node at (10.42,-4.57){$\cdots$};\node at (4.22,-6.17){$\cdots$};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+\tangEarlyXref{tang-p067-f313}{图 3.13}是PCI总线结构的示意图。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p067-f313}{3.13}{PCI总线结构}
+\begin{tikzpicture}[tg,tgdouble,tgdevice,x=.88cm,y=.83cm]
+\node[tgport] (c) at (1.43,0){CPU};\node[tgport] (m) at (10.92,0){存储器};
+\draw[tgbi] (c.east)--node[above]{系统总线}(m.west);
+\node[tgport] (br) at (5.82,-1.24){PCI桥};
+\draw[tgone] (5.82,0)--(br.north);
+\node[tgport] (st) at (.27,-2.75){标准总线\\控制器};
+\node[tgport] (s) at (11.33,-2.75){SCSI II\\控制器};
+\draw[tgbi] (st.east)--node[above,pos=.67]{PCI总线}node[above,pos=.36]{33 MHz的32位数据通路}(s.west);
+\draw (br.south)--(5.82,-2.72);
+\draw[tgbi] (-.82,-4.51)--(3.36,-4.51) node[above,pos=.63]{ISA、EISA$\cdots$} node[below,pos=.53]{8 MHz的16位数据通路};
+\draw[tgbi] (st.south)--(.27,-4.13);
+\foreach \x/\lab in {.28/图文传真,2.43/Modem}{\node[tgport] (b) at (\x,-6.18){\lab};\draw[tgbi] (\x,-4.90)--(b.north);}
+\foreach \x/\lab in {4.43/多媒体,6.50/高速局域网,8.80/高性能图形}{\node[tgport] (v) at (\x,-4.67){\lab};\draw[tgbi] (\x,-2.78)--(v.north);}
+\node at (10.18,-4.60){$\cdots$};\node at (3.87,-6.21){$\cdots$};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+由\tangEarlyXref{tang-p067-f313}{图 3.13}中可见，PCI总线是通过PCI桥路（包括PCI控制器和PCI加速器）与CPU总线相连。这种结构使CPU总线与PCI总线互相隔离，具有更高的灵活性，可以支持更多的高速运行设备；而且具有即插即用的特性。当然，挂在PCI总线上的设备都要求数据传输速率高的设备，如多媒体卡、高速局域网适配器、高性能图形卡等，与高速CPU总线是相匹配的。至于低速的FAX、Modem、打印机仍然挂在ISA、EISA总线上。
+\end{tangparagraphs}

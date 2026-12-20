@@ -1,0 +1,49 @@
+\tangpage{423}
+\begin{center}
+\phantomsection\label{tang_d_10_22}
+\begin{tikzpicture}[x=9mm,y=7.4mm,font=\small,line width=.45pt]
+\node[tangbox,minimum width=16mm,minimum height=8mm] (shift) at(4.65,9.18){移位器};
+\foreach \y/\t in {9.52/右移R,9.18/左移L,8.84/直送V}{\draw[tangsignal](3.04,\y)node[left]{\t}--(3.74,\y);}
+\draw (2.36,7.43)--(7.27,7.43)--(6.23,8.25)--(3.36,8.25)--cycle;
+\node at(4.71,7.82){ALU};
+\foreach \h/\t/\e in {8.14/$+$/3.23,7.82/$-$/2.85,7.53/M/2.48}{\draw[tangsignal](1.55,\h)node[left]{\t}--(\e,\h);}
+\draw[tangsignal](8.36,7.83)node[right]{$+1$}--(6.81,7.83);
+\draw[double,-{Latex[length=3pt]}](4.65,8.25)--(shift.south);
+\node[tangbox,minimum width=20mm,minimum height=14mm] (a)at(3.46,6.09){A 选通门\\（与或门）};
+\node[tangbox,minimum width=20mm,minimum height=14mm] (b)at(6.14,6.09){B 选通门\\（与或门）};
+\draw[double,-{Latex[length=3pt]}](a.north)--(3.46,7.43);
+\draw[double,-{Latex[length=3pt]}](b.north)--(6.14,7.43);
+\foreach \h/\t in {6.62/MDR,6.27/$\mathrm R_1$,5.92/$\mathrm R_2$,5.57/$\mathrm R_3$}{\draw[tangsignal](1.83,\h)node[left]{\t$\to$A}--(2.35,\h);}
+\foreach \h/\l/\t in {6.78/8.14/PC,6.56/7.84/$\mathrm R_1$,6.34/8.93/$\overline{\mathrm R}_1$,6.11/7.84/$\mathrm R_2$,5.89/8.93/$\overline{\mathrm R}_2$,5.67/7.84/$\mathrm R_3$,5.45/8.93/$\overline{\mathrm R}_3$}{\draw[tangsignal](\l,\h)node[right,inner sep=.15pt]{\t$\to$B}--(7.25,\h);}
+\draw[double] (3.46,5.13)--(3.46,3.75)--(4.65,3.75)--(4.65,3.45);
+\draw[double] (4.65,3.75)--(6.39,3.75)--(6.39,5.13);
+\draw[double] (5.95,3.75)--(5.95,4.12);
+\draw(5.65,4.12)--(6.25,4.12)--(5.95,4.60)--cycle;
+\draw(5.95,4.65)circle(.055) (5.95,4.71)--(5.95,5.13);
+\foreach \i/\l in {0/PC,1/$\mathrm R_1$,2/$\mathrm R_2$,3/$\mathrm R_3$}{
+\pgfmathsetmacro{\y}{3.45-.43*\i}
+\draw(3.53,\y)rectangle(6.06,\y-.43) node[midway]{\l};}
+\foreach \h/\x/\l in {3.28/1.73/$\mathrm{PC}_{\rm out}$,3.05/2.63/$\mathrm R_{\rm in}$,2.84/1.52/$\mathrm R_{\rm 1out}$,2.62/2.60/$\mathrm R_{\rm 1in}$,2.41/1.52/$\mathrm R_{\rm 2out}$,2.19/2.60/$\mathrm R_{\rm 2in}$,1.98/1.52/$\mathrm R_{\rm 3out}$,1.76/2.60/$\mathrm R_{\rm 3in}$}{\draw[tangsignal](\x,\h)node[left]{\l}--(3.53,\h);}
+\draw[double,-{Latex[length=3pt]}](shift.north)--(4.65,10.26)--(10.14,10.26)--(10.14,1.06)--(4.65,1.06)--(4.65,1.73);
+\end{tikzpicture}
+\end{center}
+
+\vspace{.9em}
+\tangappendix{PC 整机介绍}
+\smallskip
+PC 整机主要由主板、处理器、主存、芯片组，以及通过各个端口和总线插槽接入的外部设备等组成。
+
+\tangapphead{1}{1}{主板}
+主板或系统板是装在 PC 主机箱中的一块印刷电路板，其上安装了组成微型计算机的主要电路系统，并带有扩展插槽和多种接插件，用于插装各种接口卡和有关部件（如键盘、鼠标等）。主板性能的好坏直接影响整机的性能。
+
+\tangapphead{2}{1.1}{主板的主要组成部件}
+\begin{tangcircle}
+\tangcircitem CPU 插座（Socket）或插槽（Slot）。
+\tangcircitem 内存条插槽。
+\tangcircitem 连接硬盘、软盘驱动器和光盘驱动器等外部设备接口的插座。
+\tangcircitem 接插各种用途的接口卡所需的扩展插槽。
+\tangcircitem 连接鼠标、键盘、打印机和调制解调器的串并端口。
+\tangcircitem CPU 芯片、内存条、系统芯片组、BIOS（基本输入输出系统）芯片和 CMOS 芯片等。
+\tangcircitem 电源、电池、电阻和电容等。
+\tangcircitem 跳线和开关。
+\end{tangcircle}

@@ -1,0 +1,41 @@
+\tangpage{417}
+\begin{tangmicrosequence}
+$T_0$ & Ad（IR）$\to$MAR，$1\to$R &\\
+$T_1$ & Ad（CMDR）$\to$CMAR &\\
+$T_2$ & M（MAR）$\to$MDR &\\
+$T_3$ & Ad（CMDR）$\to$CMAR &\\
+$T_4$ & MDR$\to$AC &\\
+$T_5$ & Ad（CMDR）$\to$CMAR & 取指微程序入口地址$\to$CMAR
+\end{tangmicrosequence}
+9）JMP 指令
+\begin{tangmicrosequence}
+$T_0$ & Ad（IR）$\to$PC &\\
+$T_1$ & Ad（CMDR）$\to$CMAR & 取指微程序入口地址$\to$CMAR
+\end{tangmicrosequence}
+10）BAN 指令
+\begin{tangmicrosequence}
+$T_0$ & $\mathrm{A}_0\cdot$Ad（IR）$+\overline{\mathrm{A}}_0\cdot$（PC）$\to$PC &\\
+$T_1$ & Ad（CMDR）$\to$CMAR & 取指微程序入口地址$\to$CMAR
+\end{tangmicrosequence}
+上述全部微操作共 20 个，微指令共 38 条。在上述指令中，1）～5）为非访存指令；6）～8）为访存指令；9）和 10）则为转移类指令。
+
+\tangnumsub{确定微指令格式}
+
+微指令的格式包括微指令的编码方式、后续微指令的地址形成方式和微指令字长等 3 个方面。
+
+\setcounter{tangtype}{0}
+\tangtypesub{微指令的编码方式}
+
+上述微操作数不多，可采用直接编码方式，由微指令控制字段的某一位直接控制一个微操作。
+
+\tangtypesub{后续微指令地址的形成方式}
+
+根据上述分析，可采用由指令的操作码和微指令的下地址字段两种方式形成后续微指令的地址。
+
+\tangtypesub{微指令字长}
+
+微指令由操作控制字段和下地址字段两部分组成。根据直接编码方式，20 个微操作对应 20 位操作控制字段；根据 38 条微指令，对应 6 位下地址字段。这样，微指令字长至少取 26 位。
+
+仔细分析发现，在 38 条微指令中有 19 条微指令是为了控制将后续微指令的地址打入到 CMAR 的操作（其中 18 条是将微指令下地址字段 Ad（CMDR）$\to$CMAR，另一条是将指令操作码 OP（IR）$\to$微地址形成部件$\to$CMAR），因此实际上是每两个时钟周期才能取出并执行一条微指令。如果能做到每一个时钟周期取出并执行一条微指令，将大大提高微程序控制的速度。
+
+事实上如果将 CMDR 的下地址字段 Ad（CMDR）直接接到控制存储器的地址线上，并由下一个时钟周期的上升沿将该地址单元的内容（微指令）读到 CMDR 中，便能做到在一个时钟周期内读出并执行一条微指令。这就好比将 Ad（CMDR）当作 CMAR 使用。同理，也可将指令寄存器的

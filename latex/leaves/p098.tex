@@ -1,0 +1,38 @@
+\Tleaf{098}
+\begin{Tbody}{10.28}{16.1}
+\noindent 不存在停止读/写操作的死时间，但存取周期长了，整个系统速度降低了。
+\begin{Tfigure}{4.25}{tang-p098-fig4-25}{分散刷新时间分配示意图}
+\begin{tikzpicture}[x=1.06mm,y=1mm,font=\small]
+\draw (-5,21)--(24,21) (32,21)--(93,21);
+\foreach \x/\a/\b in {0/0/36,7/12/36,14/5/36,21/12/36,35/12/36,42/12/36,49/12/36,56/12/36,63/0/36,70/12/36,77/12/36,84/12/36,91/12/36}{\draw (\x,\a)--(\x,\b);}
+\foreach \x/\s in {3.5/{W/R},10.5/REF,17.5/{W/R},38.5/{W/R},45.5/REF,52.5/{W/R},59.5/REF,
+66.5/{W/R},80.5/{W/R},87.5/REF}{\node at (\x,33){\s};}
+\foreach \x/\s in {10.5/0,45.5/126,59.5/127}{\node[above,inner sep=.7pt] at (\x,21){\s};}
+\node at (28,21){\ldots};
+\Tsignalscale{0}{7}{16}{\(t_{\rm M}\)}{above}
+\Tsignalscale{7}{14}{16}{\(t_{\rm R}\)}{above}
+\Tsignalscale{0}{14}{8.1}{\(t_{\rm C}\)}{above}
+\Tsignalscale{0}{63}{1.9}{刷新间隔 128 个存取周期}{above}
+\end{tikzpicture}
+\end{Tfigure}
+\Ttopic{3）}{异步刷新}
+异步刷新是前两种方式的结合，它既可缩短“死时间”，又充分利用最大刷新间隔为 2 ms 的特点。例如，对于存取周期为 \(0.5\;\mu\mathrm{s}\)，排列成 \(128\times128\) 的存储芯片，可采取在 2 ms 内对 128 行各刷新一遍，即每隔 \(15.6\;\mu\mathrm{s}\)（\(2\,000\;\mu\mathrm{s}\div128\approx15.6\;\mu\mathrm{s}\)）刷新一行，而每行刷新的时间仍为 \(0.5\;\mu\mathrm{s}\)，如图 \Tref{tang-p098-fig4-26}{4.26} 所示。这样，刷新一行只停止一个存取周期，但对每行来说，刷新间隔时间仍为 2 ms，而“死时间”缩短为 \(0.5\;\mu\mathrm{s}\)。
+\begin{Tfigure}{4.26}{tang-p098-fig4-26}{异步刷新时间分配示意图}
+\begin{tikzpicture}[x=1.03mm,y=1mm,font=\small]
+\draw (0,16)--(30,16) (40,16)--(79,16) (89,16)--(97,16);
+\foreach \x/\a in {0/1,7/10,14/10,21/16,28/16,42/10,49/1,56/10,63/10,70/16,77/16,90/16,97/1}{\draw(\x,\a)--(\x,25);}
+\foreach \x/\s in {3.5/{W/R},10.5/{W/R},17.5/{W/R},24.5/{W/R},45.5/REF,52.5/{W/R},59.5/{W/R},66.5/{W/R},73.5/{W/R},93.5/REF}{\node at (\x,21.8){\s};}
+\foreach \x in {35.2,84}{\node at (\x,16){\ldots};}
+\foreach \x/\s in {3.5/{$t_{\rm C}$},10.5/{0.5\\\(\mu\mathrm{s}\)},45.5/{0.5\\\(\mu\mathrm{s}\)},52.5/{$t_{\rm C}$},93.5/{0.5\\\(\mu\mathrm{s}\)}}{\node[below,align=center,inner sep=.65pt] at (\x,16){\s};}
+\Tsignalscale{0}{49}{3.2}{\(15.6\;\mu\mathrm{s}\)}{above}
+\Tsignalscale{49}{97}{3.2}{\(15.6\;\mu\mathrm{s}\)}{above}
+\end{tikzpicture}
+\end{Tfigure}
+如果将动态 RAM 的刷新安排在 CPU 对指令的译码阶段，由于这个阶段 CPU 不访问存储器，所以这种方案既克服了分散刷新需独占 \(0.5\;\mu\mathrm{s}\) 用于刷新，使存取周期加长且降低系统速度的缺点，又不会出现集中刷新的访存“死区”问题，从根本上提高了整机的工作效率。
+\Ttopic{3.}{动态 RAM 与静态 RAM 的比较}
+目前，动态 RAM 的应用比静态 RAM 要广泛得多。其原因如下：
+\par\indent\Tcirc{1} 在同样大小的芯片中，动态 RAM 的集成度远高于静态 RAM，如动态 RAM 的基本单元电路为一个 MOS 管，静态 RAM 的基本单元电路可为 \(4\sim6\) 个 MOS 管。
+\par\indent\Tcirc{2} 动态 RAM 行、列地址按先后顺序输送，减少了芯片引脚，封装尺寸也减少。
+\par\indent\Tcirc{3} 动态 RAM 的功耗比静态 RAM 小。
+\par\indent\Tcirc{4} 动态 RAM 的价格比静态 RAM 的价格便宜。当采用同一档次的实现技术时，动态 RAM 的容量大约是静态 RAM 容量的 \(4\sim8\) 倍，静态 RAM 的存取周期比动态 RAM 的存取周期快 \(8\sim16\) 倍，但价格也贵 \(8\sim16\) 倍。
+\end{Tbody}

@@ -1,0 +1,50 @@
+\TangLeaf{290}
+\begin{tangpara}尾数相乘结果为 $\TB{S_x\cdot S_y}=11.10100101001010$，需左规，即\end{tangpara}
+\[
+\begin{aligned}
+&\TB{x\cdot y}=11,110;\,11.10100101001010\\
+\text{左规后}\qquad&\TB{x\cdot y}=11,101;\,11.01001010010100
+\end{aligned}
+\]
+\begin{tangcircled}\setcounter{enumi}{3}\item 舍入处理：\end{tangcircled}
+\begin{tangpara}
+尾数为负，按负数补码的舍入规则，取 1 倍字长，丢失的 7 位为 0010100，应“舍”，故最终结果为
+\end{tangpara}
+\[
+\begin{aligned}
+\TB{x\cdot y}&=11,101;\,11.0100101\\
+x\cdot y&=2^{-011}\times(-0.1011011)
+\end{aligned}
+\]
+\TangHeading{（2）}{tang-p290-mantissa-division}{浮点除法尾数运算}
+\begin{tangpara}两个浮点数的尾数相除，可按下列步骤进行。\end{tangpara}
+\begin{tangcircled}
+\item 检测被除数是否为 0，若为 0，则商为 0；再检测除数是否为 0，若为 0，则商为无穷大，另作处理。若两数均不为 0，则可进行除法运算。
+\item 两浮点数尾数相除同样可采取定点小数的任何一种除法运算来完成。对已规格化的尾数，为了防止除法结果溢出，可先比较被除数和除数的绝对值，如果被除数的绝对值大于除数的绝对值，则先将被除数右移一位，其阶码加 1，再作尾数相除。此时所得结果必然是规格化的定点小数。
+\end{tangcircled}
+\begin{sourceexample}{6.34}{tang-p290-example-6-34}
+按补码浮点运算步骤，计算 $\left[2^5\times\left(+\dfrac9{16}\right)\right]\div\left[2^3\times\left(-\dfrac{13}{16}\right)\right]$。
+\end{sourceexample}
+\begin{tangwork}{解：}令\quad $\displaystyle x=\left[2^5\times\left(+\frac9{16}\right)\right]=2^{101}\times(0.1001)$\end{tangwork}
+\TangMathPref{$\displaystyle y=\left[2^3\times\left(-\frac{13}{16}\right)\right]=2^{011}\times(-0.1101)$}
+\begin{tangcontinue}所以\quad $\TB{x}=00,101;\,00.1001$\par
+\hphantom{所以\quad}$\TB{y}=00,011;\,11.0011$，$\TB{-S_y}=00.1101$
+\end{tangcontinue}
+\begin{tangcircled}\item 阶码相减：\end{tangcircled}
+\begin{tangcontinue}
+$\TB{j_x}-\TB{j_y}=00,101-00,011=00,101+11,101=00,010$
+\end{tangcontinue}
+\begin{tangcircled}\setcounter{enumi}{1}\item 尾数相除（采用补码除法）：\end{tangcircled}
+\begin{tangpara}
+其过程如 \TangLink{tang-p290-table-6-31}{表 6.31} 所示。表中被除数（余数）采用双符号位，与采用一位符号位结果一致。
+\end{tangpara}
+\begin{tanggrid}{表\,6.31}{tang-p290-table-6-31}{\TangLink{tang-p290-example-6-34}{例 6.34} 尾数相除过程}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.30\linewidth}|>{\centering\arraybackslash}p{.19\linewidth}|X}\hline
+被除数（余数）&商&\centering\arraybackslash 说\qquad 明\\\hline
+$00.1001$&$0.0000$&\\
+$+11.0011$&&$\TB{S_x}$ 与 $\TB{S_y}$ 异号，$+\TB{S_y}$\\\hline
+$11.1100$&$1$&$\TB{R}$ 与 $\TB{S_y}$ 同号，上商“1”\\
+$11.1000$&$1$&$\leftarrow1$ 位\\
+$+00.1101$&&$+\TB{-S_y}$\\\hline
+\end{tabularx}
+\end{tanggrid}

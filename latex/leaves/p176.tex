@@ -1,0 +1,65 @@
+\RecoveryTangPage{165}
+\begin{sourceprose}
+\noindent 这两种方式 CPU 的工作效率。
+
+当然，采用程序中断方式，CPU 和 I/O 接口不仅在硬件方面需增加相应的电路，而且在软件方面还必须编制中断服务程序，这方面内容将在 \TangSrcRef{186}{5.3} 和 \TangSrcRef{194}{5.5} 节中详细讲述。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_12}{三种方式的 CPU 工作效率比较}
+\begin{tikzpicture}[x=.83cm,y=.74cm,>=Latex,font=\small]
+\newcommand\TimingBase{%
+ \node[left]at(.01,.39){CPU}; \node[left]at(.48,-.94){I/O 设备};\draw (0,.94)--(0,0);}
+\begin{scope}
+\TimingBase
+\draw (0,0)--(10.55,0);
+\draw (2.47,1.01)--(2.47,-1.2) (8.37,1.01)--(8.37,-1.2);
+\draw[<->](0,.43)--node[above,align=center]{CPU 执行\\现行程序}(2.47,.43);
+\draw[<->](2.47,.43)--node[above]{CPU 查询等待并传送 I/O 设备数据}(8.37,.43);
+\draw[<-](8.37,.43)--node[above,align=center]{CPU 执行\\现行程序}(10.46,.43);
+\draw[->](2.47,0)--node[left]{启动 I/O 设备}(2.47,-.56);
+\draw[<->](2.47,-.96)--node[above]{I/O 设备准备及传送}(8.37,-.96);
+\node at(5.27,-1.82){（a）程序查询方式};
+\end{scope}
+\begin{scope}[yshift=-3.66cm]
+\TimingBase
+\draw (0,0)--(4.95,0)--(4.95,1.42) (10.57,0)--(5.61,0)--(5.61,1.42);
+\fill (5.28,1.07)circle[radius=.06];
+\node[above]at(5.28,1.41){间断};\draw(5.28,1.07)--(5.28,1.42);
+\draw[<->](0,1.06)--node[above]{CPU 执行现行程序}(4.95,1.06);
+\draw[<-](5.61,1.06)--(6.39,1.06)node[right]{CPU 执行现行程序};
+\draw[<-](4.95,.39)--(4.31,.39)node[left]{指令执行周期结束};
+\draw[->](1.8,0)--node[left]{启动 I/O 设备}(1.8,-.54);
+\draw[->](4.63,-.9)--node[left]{中断请求}(4.63,0);
+\draw (1.8,-.74)--(1.8,-1.3) (4.63,-.74)--(4.63,-1.3) (7.1,-.74)--(7.1,-1.3);
+\draw[<->](1.8,-1.0)--node[above]{I/O 设备准备}(4.63,-1);
+\draw(4.95,0)--(4.63,-.89)--(7.1,-.89)--(5.61,0);
+\draw[<-](7.1,-1)--(7.76,-1)node[right]{I/O 设备准备};
+\draw (5.86,-1)--(5.69,-1.39);
+\node[below right,align=left]at(4.51,-1.34){CPU 处理中断服务程序，\\实现 I/O 设备与主机之间的传送};
+\node at(5.27,-2.73){（b）程序中断方式};
+\end{scope}
+\begin{scope}[yshift=-8.57cm]
+\TimingBase
+\draw (0,0)--(4.95,0)--(4.95,1.43) (10.28,0)--(5.23,0)--(5.23,1.43);
+\fill (5.09,1.06)circle[radius=.06];\fill(5.09,-1)circle[radius=.06];
+\node[above]at(5.17,1.47){一个存取周期};\draw (5.09,1.06)--(5.09,1.44);
+\draw[<->](0,1.06)--node[above]{CPU 执行现行程序}(4.95,1.06);
+\draw[<-](5.23,1.06)--(6,1.06)node[right]{CPU 执行现行程序};
+\draw[<-](4.95,.42)--(4.32,.42)node[left]{存取周期结束};
+\draw[->](1.8,0)--node[left]{启动 I/O 设备}(1.8,-.54);
+\draw[->](4.95,-1)--node[left,pos=.61]{DMA 请求}(4.95,0);
+\draw (1.8,-.74)--(1.8,-1.3) (4.95,-.74)--(4.95,-1.3) (5.23,0)--(5.23,-1.3);
+\draw[<->](1.8,-1)--node[above]{I/O 设备准备}(4.95,-1);
+\draw[<-](5.23,-1)--(6.76,-1)node[right]{I/O 设备准备};\draw(5.09,-1)--(5.09,-1.44);
+\node[right]at(4.58,-1.59){实现 I/O 设备与主存之间的传送};
+\node at(5.27,-2.35){（c）DMA 方式};
+\end{scope}
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourcelist}[\arabic*.]
+\item[3.] \textbf{DMA 方式}
+\end{sourcelist}
+\begin{sourceprose}
+虽然程序中断方式消除了程序查询方式的“踏步”现象，提高了 CPU 资源的利用率，但是 CPU 在响应中断请求后，必须停止现行程序而转入中断服务程序，并且为了完成 I/O 设备与主存交换信息，还不得不占用 CPU 内部的一些寄存器，这同样是对 CPU 资源的消耗。如果 I/O 设备能直接与主存交换信息而不占用 CPU，那么，CPU 的资源利用率显然又可进一步提高，这就出现了直接存储器存取（DMA）的方式。
+
+在 DMA 方式中，主存与 I/O 设备之间有一条数据通路，主存与 I/O 设备交换信息时，无须
+\end{sourceprose}

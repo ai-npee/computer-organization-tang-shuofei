@@ -1,0 +1,49 @@
+\RecoveryTangPage{201}
+\begin{recoverytangfigure}{tang_f_5_43}{单重中断和多重中断服务程序流程}
+\begin{tikzpicture}[x=.91cm,y=.69cm,font=\small,>=stealth,b/.style={draw,thick,minimum width=2.42cm,minimum height=6.4mm,align=center}]
+\foreach \x/\id/\caption in {0/a/单重中断,5.21/b/多重中断}{
+\begin{scope}[shift={(\x,0)}]
+\node[b](i)at(2.12,14.63){取指令};
+\node[b](a)at(2.12,13.35){执行指令};
+\draw[thick](2.12,12.48)--(3.45,11.91)--(2.12,11.33)--(.79,11.91)--cycle;
+\node at(2.12,11.91){中断否？};
+\node[b,minimum height=23mm](r)at(2.12,9.71){中断响应\\程序断点进栈\\关中断\\向量地址$\to$PC};
+\node[b](p)at(2.12,7.55){保护现场};
+\node[b](s)at(2.12,5.07){设备服务};
+\node[b](q)at(2.12,3.83){恢复现场};
+\ifx\id a
+\node[b,minimum height=10mm](u)at(2.12,2.27){开中断\\中断返回};
+\draw[->](p.south)--(s.north);
+\else
+\node[b](e)at(2.12,6.31){开中断};
+\node[b,minimum height=10mm](u)at(2.12,2.27){中断返回};
+\draw[->](p.south)--(e.north);\draw[->](e.south)--(s.north);
+\fi
+\draw[->](2.12,15.65)--(i.north);
+\draw[->](i.south)--(a.north);\draw[->](a.south)--(2.12,12.48);
+\draw[->](3.45,11.91)--(4.11,11.91)node[midway,above]{N};
+\draw[->](2.12,11.33)--(r.north)node[midway,right]{Y};
+\draw[->](r.south)--(p.north);\draw[->](s.south)--(q.north);\draw[->](q.south)--(u.north);
+\draw[->](u.south)--(2.12,1.05)--(4.11,1.05)--(4.11,15.42)--(2.12,15.42);
+\draw(.14,10.99)--(.71,10.99) (.14,8.32)--(.71,8.32) (.14,7.91)--(.71,7.91) (.14,1.56)--(.71,1.56);
+\draw[<->](.48,10.99)--(.48,8.32)node[midway,left,align=center,inner sep=1pt]{中\\断\\周\\期};
+\draw[<->](.48,7.91)--(.48,1.56)node[midway,left,align=center,inner sep=1pt]{中\\断\\服\\务\\程\\序};
+\node at(2.27,.44){(\id) \caption};
+\end{scope}}
+\end{tikzpicture}
+\end{recoverytangfigure}
+\vspace{5mm}
+\begin{recoverytangfigure}{tang_f_5_44}{主程序和服务程序抢占 CPU 的示意图}
+\begin{tikzpicture}[x=.91cm,y=.75cm,font=\small]
+\draw[thick](0,4.74)--(2.0,4.74)--(2.0,3.83)--(2.36,3.83)--(2.36,4.74)--(3.92,4.74)--(3.92,3.83)--(4.78,3.83)--(4.78,4.74)--(6.34,4.74)--(6.34,3.83)--(7.23,3.83)--(7.23,4.74)--(9.99,4.74);
+\draw[thick](2.36,1.16)--(2.36,2.10)--(3.92,2.10)--(3.92,1.16)--(4.78,1.16)--(4.78,2.10)--(6.34,2.10)--(6.34,1.16)--(7.23,1.16)--(7.23,2.10)--(9.99,2.10);
+\node[left]at(-.15,4.74){CPU};\node[left]at(-.15,1.62){I/O};
+\node[above]at(2.18,4.74){主程序};\node[below,inner sep=1pt]at(2.18,3.77){启动外设};
+\node[above]at(5.54,4.74){继续执行主程序};\node[above]at(8.57,4.74){继续执行主程序};
+\foreach \a/\b in {3.92/4.78,6.34/7.23}{
+\node[below,align=center,inner sep=1pt]at({(\a+\b)/2},3.74){服务程序\\（传送数据）};
+\node[below]at({(\a+\b)/2},1.14){传送数据};
+\draw(\a,1.76)--(\a-1.38,.38)node[below]{发中断请求};}
+\foreach \x in {3.11,5.53,8.13}{\node[above]at(\x,2.10){准备工作};}
+\end{tikzpicture}
+\end{recoverytangfigure}

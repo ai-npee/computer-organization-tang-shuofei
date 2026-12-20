@@ -1,0 +1,55 @@
+\TangLeaf{300}
+\begin{tangpara}
+由 \TangLink{tang-p298-fig-6-24}{图 6.24}、\TangLink{tang-p299-fig-6-25}{图 6.25} 和 \TangLink{tang-p299-fig-6-26}{图 6.26} 可计算出从 $d_i$、$t_i$ 及 $C_{-1}$（外来进位）形成后开始，经 $2.5t_y$ 形成 $C_2$、$C_1$、$C_0$ 和全部 $D_i$、$T_i$；再经 $2.5t_y$ 形成大组内的 4 个进位 $C_{15}$、$C_{11}$、$C_7$、$C_3$；再经过 $2.5t_y$，形成第五、六、七小组的其余进位 $C_{14}$、$C_{13}$、$C_{12}$、$C_{10}$、$C_9$、$C_8$、$C_6$、$C_5$、$C_4$。可见，按双重分组设计 $n=16$ 的进位链，最长进位时间为 $7.5t_y$，比单重分组进位链又省了 $2.5t_y$。
+\end{tangpara}
+\begin{tangpara}
+对应 \TangLink{tang-p297-fig-6-23}{图 6.23} 所示的 32 位加法器的双重分组进位链，不难理解从 $d_i$、$t_i$、$C_{-1}$ 形成后算起，经 $2.5t_y$ 产生 $C_2$、$C_1$、$C_0$ 及 $D_1\sim D_8$、$T_1\sim T_8$；再经 $2.5t_y$ 后产生 $C_{15}$、$C_{11}$、$C_7$、$C_3$；再经 $2.5t_y$ 后产生 $C_{18}\sim C_{16}$、$C_{14}\sim C_{12}$、$C_{10}\sim C_8$、$C_6\sim C_4$ 及 $C_{31}$、$C_{27}$、$C_{23}$、$C_{19}$；最后经 $2.5t_y$ 产生 $C_{30}\sim C_{28}$、$C_{26}\sim C_{24}$、$C_{22}\sim C_{20}$。由此可见，产生全部进位的最长时间为 $10t_y$。若采用单重分组进位链，仍以 4 位一组分组，则产生全部进位时间为 $20t_y$，比双重分组多一倍。显然，随着 $n$ 的增大，双重分组的优越性显得格外突出。
+\end{tangpara}
+\begin{tangpara}
+机器究竟采用哪种方案，每个小组内应包含几位，应根据运算速度指标及所选元件等诸方面因素综合考虑。
+\end{tangpara}
+\begin{tangpara}
+由上述分析可知，$D_i$ 和 $T_i$ 均是由小组进位链产生的，它们与低位进位无关。而 $D_i$ 和 $T_i$ 又是大组进位链的输入，因此，引入 $D_i$ 和 $T_i$ 可采用双重分组进位链，大大提高了运算速度。
+\end{tangpara}
+\begin{tangpara}
+\TangLink{tang-p292-alu-circuit}{6.5.1 节}介绍的 74181 芯片是 4 位 ALU 电路，其 4 位进位是同时产生的，多片 74181 级联就犹如本节介绍的单重分组跳跃进位，即组内（74181 片内）并行，组间（74181 片间）串行。74181 芯片的 $G$、$P$ 输出犹如本节介绍的 $D$、$T$。当需要进一步提高进位速度时，将 74181 与 74182 芯片配合，就可组成双重分组跳跃进位链，如 \TangLink{tang-p300-fig-6-27}{图 6.27} 所示。
+\end{tangpara}
+\begin{tangcaptioned}{图\,6.27}{tang-p300-fig-6-27}{由 74181 和 74182 组成双重分组跳跃进位链}
+\begin{tikzpicture}[x=.95cm,y=.83cm,>=Latex,font=\scriptsize,semithick]
+\draw (0,1.35) rectangle (5.18,2.37) (5.76,1.35) rectangle (10.94,2.37);
+\node at (4.62,1.88){74182};\node at (10.38,1.88){74182};
+\foreach \j/\x/\hi in {1/0/{31},2/1.42/{27},3/2.84/{23},4/4.26/{19},5/5.76/{15},6/7.18/{11},7/8.60/7,8/10.02/3}{
+ \draw (\x,.12) rectangle ++(.95,.41) node[midway]{74181};
+ \draw (\x+.29,.53)--(\x+.29,1.35) (\x+.46,.53)--(\x+.46,1.35);
+ \node[left,inner sep=.3pt] at (\x+.29,1.00){$G$};
+ \node[right,inner sep=.3pt] at (\x+.46,1.00){$P$};
+ \ifnum\j=1
+  \draw (\x+.16,2.37)--++(0,.85) node[above]{$G$};
+  \draw (\x+.62,2.37)--++(0,.85) node[above]{$P$};
+  \draw[->] (0,.325)--(-.57,.325) node[above]{$C_{\hi}$};
+ \else
+  \ifnum\j=5
+   \draw (\x+.16,2.37)--++(0,.85) node[above]{$G$};
+   \draw (\x+.62,2.37)--++(0,.85) node[above]{$P$};
+   \draw[->] (\x,.325)--(5.21,.325);
+   \node[above,inner sep=1pt] at (5.42,.64){$C_{15}$};
+  \else
+   \draw (\x-.20,2.37)--(\x-.20,3.14) node[above]{$C_{\hi}$};
+   \fill (\x-.20,2.78) circle (1.15pt);
+   \draw[->] (\x-.20,2.78)--(\x-.37,2.78)--(\x-.37,.325)--(\x-.47,.325);
+  \fi
+ \fi
+}
+\draw[->] (5.96,.325)--(5.56,.325)--(5.56,1.87)--(5.18,1.87);
+\fill (5.56,.325) circle (1.15pt);
+\draw[->] (11.90,.325) node[right]{$C_{-1}$}--(10.97,.325);
+\fill (11.30,.325) circle (1.15pt);
+\draw[->] (11.30,.325)--(11.30,1.87)--(10.94,1.87);
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}
+图中 74182 为先行进位部件，两片 74182 和 8 片 74181 组成 32 位 ALU 电路，该电路采用双重分组先行进位方案，原理与 \TangLink{tang-p297-fig-6-23}{图 6.23} 类似，不同点是 74182 还提供了大组的本地进位 $G$ 和大组的传送条件 $P$。
+\end{tangpara}
+\par\medskip\phantomsection\label{tang-p300-ch6-exercises}
+\begin{center}\Large\bfseries 思考题与习题\end{center}
+\begin{tangexercise}{6.1}{tang-p300-ex-6-1}最少用几位二进制数即可表示任一 5 位长的十进制正整数？\end{tangexercise}

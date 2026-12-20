@@ -1,0 +1,47 @@
+\TangLeaf{289}
+\begin{tangpara}下面举例说明浮点乘法运算的全过程。\end{tangpara}
+\begin{tangpara}
+设机器数阶码取 3 位（不含阶符），尾数取 7 位（不含数符），要求阶码用移码运算，尾数用补码运算，最后结果保留 1 倍字长。
+\end{tangpara}
+\begin{sourceexample}{6.33}{tang-p289-example-6-33}
+已知 $x=2^{-101}\times0.0110011$，$y=2^{011}\times(-0.1110010)$，求 $x\cdot y$。
+\end{sourceexample}
+\begin{tangwork}{解：}由 $x=2^{-101}\times0.0110011$，$y=2^{011}\times(-0.1110010)$\end{tangwork}
+\[
+\begin{aligned}
+\text{得}\qquad\qquad \TB{x}&=11,011;\,00.0110011\\
+\TB{y}&=00,011;\,11.0001110
+\end{aligned}
+\]
+\begin{tangcircled}\item 阶码运算：\end{tangcircled}
+\[
+\begin{aligned}
+\TS{j_x}&=00,011,\ \TB{j_y}=00,011\\
+\TS{j_x+j_y}&=\TS{j_x}+\TB{j_y}\\
+&=00,011+00,011\\
+&=00,110\ \text{对应真值 }-2
+\end{aligned}
+\]
+\begin{tangcircled}\setcounter{enumi}{1}\item 尾数相乘（采用 Booth 算法）：\end{tangcircled}
+\begin{tangpara}其过程如 \TangLink{tang-p289-table-6-30}{表 6.30} 所示。\end{tangpara}
+\begin{tanggrid}{表\,6.30}{tang-p289-table-6-30}{\TangLink{tang-p289-example-6-33}{例 6.33} 尾数相乘过程}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.30\linewidth}|>{\centering\arraybackslash}p{.19\linewidth}|>{\centering\arraybackslash}p{.14\linewidth}|X}\hline
+部分积&乘\quad 数&$y_{n+1}$&\centering\arraybackslash 说\qquad 明\\\hline
+$00.0000000$&$1.000111\underline0$&$\underline0$&\\
+$00.0000000$&$0100011\underline1$&$\underline0$&$\rightarrow1$ 位\\
+$+11.1001101$&&&$+\TB{-S_x}$\\\hline
+$11.1001101$&$0$&&\\
+$11.1100110$&$1010001\underline1$&$\underline1$&$\rightarrow1$ 位\\
+$11.1110011$&$0101000\underline1$&$\underline1$&$\rightarrow1$ 位\\
+$11.1111001$&$1010100\underline0$&$\underline1$&$\rightarrow1$ 位\\
+$+00.0110011$&&&$+\TB{S_x}$\\\hline
+$00.0101100$&$1010$&&\\
+$00.0010110$&$0101010\underline0$&$\underline0$&$\rightarrow1$ 位\\
+$00.0001011$&$0010101\underline0$&$\underline0$&$\rightarrow1$ 位\\
+$00.0000101$&$1001010\underline1$&$\underline0$&$\rightarrow1$ 位\\
+$+11.1001101$&&&$+\TB{-S_x}$\\\hline
+$11.1010010$&$1001010$&&\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangcircled}\setcounter{enumi}{2}\item 规格化：\end{tangcircled}

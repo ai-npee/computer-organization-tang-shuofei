@@ -1,0 +1,42 @@
+\TRLeaf{383}{372}
+\TRQ{383}{8.26}{设某机配有 A、B、C\,3\,台设备，其优先级按 $\mathrm{A}\to\mathrm{B}\to\mathrm{C}$ 降序排列，为改变中断处理次序，它们的中断屏蔽字设置如下：}
+\TRExerciseDiagram{%
+\renewcommand\arraystretch{1.20}
+\begin{tabularx}{.49\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}
+\hline
+设备 & 屏蔽字\\\hline
+A&1\,1\,1\\
+B&0\,1\,0\\
+C&0\,1\,1\\\hline
+\end{tabularx}}
+按下图所示时间轴给出的设备请求中断的时刻，画出 CPU 执行程序的轨迹。设 A、B、C 中断服务程序的执行时间均为\,20\,$\mu$s。
+\TRExerciseDiagram{%
+\begin{tikzpicture}[x=.46cm,y=.65cm,font=\scriptsize]
+\TRSmallAxis{10.64}{$t/\mu\mathrm{s}$}{2.82}{}
+\foreach \x [evaluate=\x as \n using int(10*\x)] in {0,...,9}{\TRTimeTick{\x}{\n}}
+\foreach \y/\n in {.70/C,1.38/B,2.06/A}
+ \draw (0,\y)--(-.21,\y)node[left,inner sep=1pt]{\n\,服务};
+\TRRequestAt{0}{A 请求}
+\TRRequestAt[-5]{3}{B 请求}
+\TRRequestAt[6]{4}{C 请求}
+\end{tikzpicture}}
+\TRQ{383}{8.27}{设某机有\,3\,个中断源，其优先级按 $1\to2\to3$ 降序排列。假设中断处理时间均为 $\tau$，在下图所示的时间内共发生\,5\,次中断请求，图中\TRCirc{1}表示\,1\,级中断源发出中断请求信号，其余类推，画出 CPU 执行程序的轨迹。}
+\TRExerciseDiagram{%
+\begin{tikzpicture}[x=.72cm,y=.63cm,font=\scriptsize]
+\TRSmallAxis{6.89}{$t$}{3.21}{程序}
+\TRTimeTick{0}{0}
+\TRTimeTick{1}{$\tau$}
+\foreach \x in {2,...,6}{\TRTimeTick{\x}{$\x\tau$}}
+\foreach \y/\n in {.66/3,1.38/2,2.10/1}
+ \draw (0,\y)--(-.21,\y)node[left,inner sep=1pt]{\n\,服务};
+\foreach \x/\n in {.5/1,1/2,2/3,3/2,3.5/1}{\TRRequestAt{\x}{\TRCirc{\n}}}
+\end{tikzpicture}}
+\TRQ{383}{8.28}{设某机有\,4\,个中断源\,1、2、3、4，其响应优先级按 $1\to2\to3\to4$ 降序排列，现要求将中断处理次序改为 $4\to1\to3\to2$。根据下图给出的\,4\,个中断源的请求时刻，画出 CPU 执行程序的轨迹。设每个中断源的中断服务程序时间均为\,20\,$\mu$s。}
+\TRExerciseDiagram{%
+\begin{tikzpicture}[x=.52cm,y=.63cm,font=\scriptsize]
+\TRSmallAxis{10.45}{$t/\mu\mathrm{s}$}{1.47}{程序}
+\TRTimeTick{.5}{5}
+\TRTimeTick{1.5}{15}
+\foreach \x [evaluate=\x as \n using int(10*\x)] in {1,...,9}{\TRTimeTick{\x}{\n}}
+\foreach \x/\n in {.5/2,1/4,3.5/1,6/3}{\TRRequestAt{\x}{\TRCirc{\n}}}
+\end{tikzpicture}}

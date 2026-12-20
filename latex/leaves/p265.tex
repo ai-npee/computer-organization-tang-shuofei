@@ -1,0 +1,45 @@
+\TangLeaf{265}
+\begin{tanggrid}{表\,6.15}{tang-p265-table-6-15}{$y_iy_{i+1}$ 的状态对操作的影响}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.19\linewidth}|>{\centering\arraybackslash}p{.19\linewidth}|X}\hline
+$y_iy_{i+1}$&$y_{i+1}-y_i$&\centering\arraybackslash 操\qquad 作\\\hline
+$00$&$0$&部分积右移一位\\
+$01$&$1$&部分积加 $\TB{x}$，再右移一位\\
+$10$&$-1$&部分积加 $\TB{-x}$，再右移一位\\
+$11$&$0$&部分积右移一位\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangpara}
+应该注意的是，按比较法进行补码乘法时，像补码加、减法一样，符号位也一起参加运算。
+\end{tangpara}
+\begin{sourceexample}{6.21}{tang-p265-example-6-21}
+已知 $\TB{x}=0.1101$，$\TB{y}=0.1011$，求 $\TB{x\cdot y}$。
+\end{sourceexample}
+\begin{tangwork}{解：}\TangLink{tang-p265-table-6-16}{表 6.16} 列出了 \TangLink{tang-p265-example-6-21}{例 6.21} 的求解过程。\end{tangwork}
+\begin{tanggrid}{表\,6.16}{tang-p265-table-6-16}{\TangLink{tang-p265-example-6-21}{例 6.21} 求 $\TB{x\cdot y}$ 的过程}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.24\linewidth}|>{\centering\arraybackslash}p{.14\linewidth}|>{\centering\arraybackslash}p{.15\linewidth}|X}\hline
+部 分 积&乘 数 $y_n$&附加位 $y_{n+1}$&\centering\arraybackslash 说\qquad 明\\\hline
+$00.0000$&$0101\underline1$&$\underline0$&初值 $\TB{z_0}=0$\\
+$+11.0011$&&&$y_ny_{n+1}=10$，部分积加 $\TB{-x}$\\\hline
+$11.0011$&&&\\
+$11.1001$&$1010\underline1$&$\underline1$&$\rightarrow1$ 位，得 $\TB{z_1}$\\
+$11.1100$&$1101\underline0$&$\underline1$&$y_ny_{n+1}=11$，部分积 $\rightarrow1$ 位，得 $\TB{z_2}$\\
+$+00.1101$&&&$y_ny_{n+1}=01$，部分积加 $\TB{x}$\\\hline
+$00.1001$&$11$&&\\
+$00.0100$&$1110\underline1$&$\underline0$&$\rightarrow1$ 位，得 $\TB{z_3}$\\
+$+11.0011$&&&$y_ny_{n+1}=10$，部分积加 $\TB{-x}$\\\hline
+$11.0111$&$111$&&\\
+$11.1011$&$1111\underline0$&$\underline1$&$\rightarrow1$ 位，得 $\TB{z_4}$\\
+$+00.1101$&&&$y_ny_{n+1}=01$，部分积加 $\TB{x}$\\\hline
+$00.1000$&$1111$&&最后一步不移位，得 $\TB{x\cdot y}$\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangcontinue}故\quad $\TB{x\cdot y}=0.10001111$\end{tangcontinue}
+\begin{tangpara}
+由 \TangLink{tang-p265-table-6-16}{表 6.16} 可见，与校正法（参见 \TangLink{tang-p262-table-6-13}{表 6.13} 和 \TangLink{tang-p263-table-6-14}{表 6.14}）相比，Booth 算法的部分积仍取双符号位，乘数因符号位参加运算，故多取 1 位。
+\end{tangpara}
+\begin{sourceexample}{6.22}{tang-p265-example-6-22}
+已知 $\TB{x}=1.0101$，$\TB{y}=1.0011$，求 $\TB{x\cdot y}$。
+\end{sourceexample}
+\begin{tangwork}{解：}\TangLink{tang-p266-table-6-17}{表 6.17} 列出了 \TangLink{tang-p265-example-6-22}{例 6.22} 的求解过程。\end{tangwork}

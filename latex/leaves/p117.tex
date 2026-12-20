@@ -1,0 +1,85 @@
+\Tleaf{117}
+\begin{Tbody}{10.27}{15.55}
+可见，对于低位交叉的存储器，连续读取 \(n\) 个字所需的时间 \(t_1\) 为
+
+\noindent\begin{minipage}[t]{.59\linewidth}
+\setlength\parindent{2em}
+\centering \(t_1=T+(n-1)\tau\)\par
+\raggedright
+若采用高位交叉编址，则连续读取 \(n\) 个字所需的时间 \(t_2\) 为
+\begin{center}\(t_2=nT\)\end{center}
+\begin{Texample}{4.6}{tang-p117-ex4-6}
+设有 4 个模块组成的四体存储器结构，每个体的存储字长为 32 位，存取周期为 200 ns。假设数据总线宽度为 32 位，总线传输周期为 50 ns，试求顺序存储和交叉存储的存储器带宽。
+\end{Texample}
+\begin{Tsolution}
+顺序存储（高位交叉编址）和交叉存储（低位交叉编址）连续读出 4 个字的信息量是 \(32\times4=128\) 位。
+\end{Tsolution}
+\end{minipage}\hfill
+\begin{minipage}[t]{.385\linewidth}
+\vspace{1.5mm}
+\begin{Tfigure}{4.45}{tang-p117-fig4-45}{四体低位交叉编址存储器流水线工作方式示意图}
+\begin{tikzpicture}[x=.128cm,y=.173cm,semithick,font=\footnotesize]
+\draw[Ta] (3.2,3)--(3.2,19.7);\draw[Ta] (3.2,3)--(39.2,3);
+\node at (1.55,19.4){字};\node at (5.65,19.4){体号};
+\node[below] at (36.6,3){时间};
+\foreach \x/\y/\i/\m in {8.15/5/0/0,11.38/7.12/1/1,14.61/9.24/2/2,17.84/11.36/3/3,21.07/13.48/4/0}{
+\node at (1.55,\y+1.05){\(W_{\i}\)};\node at (5.1,\y+1.05){\(M_{\m}\)};
+\ifnum\m=0 \draw[pattern=north east lines] (\x,\y) rectangle ++(12.92,2.12);
+\else \draw (\x,\y) rectangle ++(12.92,2.12); \fi
+\ifnum\i<4\draw[dashed] (\x+12.92,\y)--(\x+12.92,3);\fi}
+\draw (8.15,5)--(8.15,.05) (21.07,5)--(21.07,.05);
+\draw[Tb] (8.15,.72)--(21.07,.72) node[midway,above]{\(T\)};
+\foreach \x in {24.3,27.53,30.76}{\node[below,inner sep=.6pt] at (\x,3){\(\tau\)};}
+\end{tikzpicture}
+\end{Tfigure}
+\end{minipage}\par
+顺序存储存储器连续读出 4 个字的时间是
+\[ 200\Tunit{ns}\times4=800\Tunit{ns}=8\times10^{-7}\Tunit{s} \]
+交叉存储存储器连续读出 4 个字的时间是
+\[ 200\Tunit{ns}+50\Tunit{ns}\times(4-1)=350\Tunit{ns}=3.5\times10^{-7}\Tunit{s} \]
+顺序存储器的带宽是
+\[ 128/(8\times10^{-7})=16\times10^7\Tunit{bps} \]
+交叉存储器的带宽是
+\[ 128/(3.5\times10^{-7})=37\times10^7\Tunit{bps} \]
+多体模块存储器不仅要与 CPU 交换信息，还要与辅存、I/O 设备，乃至 I/O 处理机交换信息。因此，在某一时刻，决定主存究竟与哪个部件交换信息必须由存储器控制部件（简称存控）来承担。存控具有合理安排各部件请求访问的顺序以及控制主存读/写操作的功能。图 \Tref{tang-p117-fig4-46}{4.46} 是一个存控基本结构框图，它由排队器、控制线路、节拍发生器及标记触发器等组成。
+
+\noindent\begin{minipage}[t]{.51\linewidth}
+\setlength\parindent{2em}
+\Ttopic{（1）}{排队器}
+由于要求访存的请求源很多，而且访问都是随机的，这样有可能在同一时刻出现多个请求源请求访问同一个存储体。为了防止发生两个以上的请求源同时占用同一存储体，并防止将代码错送到另一个请求源等各种错误的发生，在存控内需设置一个排队器，由它来确定请求源的优先级别。其确定原则如下：
+
+\Tcirc{1} 对易发生代码丢失的请求源，应列为最高优先级，例如，外设信息最易丢失，故它的级别最高。
+
+\Tcirc{2} 对严重影响 CPU 工作的请求源，给予次
+\end{minipage}\hfill
+\begin{minipage}[t]{.465\linewidth}
+\vspace{2mm}
+\begin{Tfigure}{4.46}{tang-p117-fig4-46}{存控基本结构框图}
+\begin{tikzpicture}[x=.145cm,y=.157cm,semithick,font=\footnotesize]
+\draw (0,22) rectangle (16.5,18.4);
+\node at (8.25,20.2){控制线路};
+\draw (2.1,9.1) rectangle (14.75,6);
+\node at (8.43,7.55){排队器};
+\draw (22.3,23.4) rectangle (31.7,17.1);
+\node[align=center] at (27,20.25){节拍\\发生器};
+\draw (22.3,11.6) rectangle (31.7,5.2);
+\node[anchor=north west,inner sep=2pt] at (22.5,11.6){Q};
+\node[anchor=north east,inner sep=2pt] at (31.5,11.6){\(\overline Q\)};
+\node[anchor=south] at (27,5.2){\(C_{\mathrm M}\)};
+\node[anchor=west,align=center,inner sep=1pt] at (32.7,8.3){存控\\标记触发器};
+\draw[Ta] (8.43,9.1)--(8.43,18.4);
+\foreach \x in {1.75,3.8,14.75}{\draw[Ta] (\x,22)--(\x,26.6);}
+\node at (8.75,24.02){\ldots};\node at (8.4,27.5){控制信号};
+\foreach \x in {4.8,7.25,9.7,12.15}{\draw[Ta] (\x,1.42)--(\x,6);}
+\draw[decorate,decoration={brace,amplitude=2.4pt}] (12.5,1.3)--(4.45,1.3);
+\node[below] at (8.43,.48){来自各个请求源};
+\draw[Ta] (22.3,20.2)--(16.5,20.2);
+\draw[Ta] (23.85,11.6)--(23.85,17.1);
+\draw[Ta] (37.8,14.9)--(30,14.9)--(30,17.1);
+\node[anchor=west,inner sep=1pt] at (37.9,14.9){主脉冲};
+\draw[Ta] (8.43,13.4)--(17.15,13.4)--(17.15,2.25)--(23.85,2.25)--(23.85,5.2);
+\fill (8.43,13.4) circle (.37);
+\end{tikzpicture}
+\end{Tfigure}
+\end{minipage}
+\end{Tbody}

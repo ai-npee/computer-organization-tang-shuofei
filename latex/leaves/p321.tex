@@ -1,0 +1,55 @@
+\TangLeaf{321}
+\vspace*{.70em}
+\pdfbookmark[1]{7.3 寻址方式}{tang-p321-7-3-bookmark}
+\TangHeading{7.3}{tang-p321-sec7-3}{\Large 寻址方式}
+\medskip
+\begin{tangpara}
+寻址方式是指确定本条指令的数据地址以及下一条将要执行的指令地址的方法，它与硬件结构紧密相关，而且直接影响指令格式和指令功能。
+\end{tangpara}
+\begin{tangpara}
+寻址方式分为指令寻址和数据寻址两大类。
+\end{tangpara}
+
+\medskip
+\pdfbookmark[2]{7.3.1 指令寻址}{tang-p321-7-3-1-bookmark}
+\TangHeading{7.3.1}{tang-p321-sub7-3-1}{\large 指令寻址}
+\smallskip
+\begin{tangpara}
+指令寻址比较简单，它分为顺序寻址和跳跃寻址两种。
+\end{tangpara}
+\begin{tangpara}
+顺序寻址可通过程序计数器 PC 加 1，自动形成下一条指令的地址；跳跃寻址则通过转移类指令实现。\TangLink{tang-p321-fig7-6}{图 7.6} 示意了指令寻址过程。
+\end{tangpara}
+
+\begin{tangcaptioned}{图 7.6}{tang-p321-fig7-6}{指令的寻址方式示意图}
+\begin{tikzpicture}[x=.97cm,y=-.72cm,font=\small,line width=.53pt,ar/.style={-{Latex[length=3pt]}}]
+\draw(2.81,.87)rectangle(5.18,5.55);
+\draw(.43,.87)rectangle(1.60,1.43)node[midway]{PC};
+\node at(2.35,.58){指令地址};\node at(4.02,.58){指令};
+\node[right]at(5.53,.58){指令地址寻址方式};
+\foreach \i/\key/\v in {0/LDA/1000,1/ADD/1001,2/DEC/1200,3/JMP/7,4/LDA/2000,5/SUB/2001,6/INC/{},7/STA/2500,8/LDA/1100,9/{}/{}}{
+\pgfmathsetmacro{\y}{1.17+.43*\i}
+\node[left]at(2.62,\y){\i};\node[right]at(2.91,\y){\key};\node[left]at(4.82,\y){\v};}
+\foreach \i in {1,2,3,8}{\node[right]at(5.53,1.17+.43*\i){顺序寻址};}
+\node[right]at(5.53,4.18){跳跃寻址};\node at(4.00,5.11){$\vdots$};
+\draw[ar](5.19,2.48)--(5.45,2.48)--(5.45,.03)--(1.01,.03)--(1.01,.87);
+\draw[ar](2.31,1.17)--(1.60,1.17);
+\draw[ar,double](.89,1.77)to[out=142,in=116,looseness=3.2](.40,1.24);
+\node[left]at(.31,1.46){$+1$};
+\end{tikzpicture}
+\end{tangcaptioned}
+
+\begin{tangpara}
+如果程序的首地址为 0，只要先将 0 送至程序计数器 PC 中，启动机器运行后，程序便按 0，1，2，3，7，8，9，$\cdots$ 顺序执行。其中第 1、2、3 号指令地址均由 PC 自动形成。因第 3 号地址指令为“JMP 7”，故执行完第 3 号指令后，便无条件将 7 送至 PC，因此，此刻指令地址跳过 4、5、6 三条，直接执行第 7 条指令，接着又顺序执行第 8 条、第 9 条等指令。
+\end{tangpara}
+\begin{tangpara}
+关于跳跃寻址的转移地址形成方式，将在\TangLink{tang-p321-sub7-3-2}{7.3.2 节}的直接寻址和相对寻址中作介绍。
+\end{tangpara}
+
+\medskip
+\pdfbookmark[2]{7.3.2 数据寻址}{tang-p321-7-3-2-bookmark}
+\TangHeading{7.3.2}{tang-p321-sub7-3-2}{\large 数据寻址}
+\medskip
+\begin{tangpara}
+数据寻址方式种类较多；在指令字中必须设一字段来指明属于哪一种寻址方式。指令的地
+\end{tangpara}

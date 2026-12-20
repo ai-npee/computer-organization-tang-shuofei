@@ -1,0 +1,45 @@
+\TangLeaf{263}
+\begin{tanggrid}{表\,6.14}{tang-p263-table-6-14}{\TangLink{tang-p262-example-6-20}{例 6.20} 的运算过程}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.23\linewidth}|>{\centering\arraybackslash}p{.18\linewidth}|X}\hline
+部分积&乘\quad 数&\centering\arraybackslash 说\quad 明\\\hline
+$00.0000$&$010\underline{1}$&初值 $\TB{z_0}=0$\\
+$+00.1101$&&$y_4=1,+\TB{x}$\\\hline
+$00.1101$&&\\
+$00.0110$&$101\underline{0}$&$\rightarrow1$ 位，得 $\TB{z_1}$，乘数同时 $\rightarrow1$ 位\\
+$00.0011$&$010\underline{1}$&$y_3=0,\rightarrow1$ 位，得 $\TB{z_2}$\\
+$+00.1101$&&$y_2=1,+\TB{x}$\\\hline
+$01.0000$&$01$&\\
+$00.1000$&$001\underline{0}$&$\rightarrow1$ 位，得 $\TB{z_3}$，乘数同时 $\rightarrow1$ 位\\
+$00.0100$&$0001$&$y_1=0,\rightarrow1$ 位，得 $\TB{z_4}$\\
+$+11.0011$&&$+\TB{-x}$ 进行校正\\\hline
+$11.0111$&$0001$&得最后结果 $\TB{x\cdot y}$\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangcontinue}故\qquad 乘积 $\TB{x\cdot y}=1.01110001$\end{tangcontinue}
+\begin{tangpara}
+由以上两例可见，乘积的符号位在运算过程中自然形成，这是补码乘法和原码乘法的重要区别。
+\end{tangpara}
+\begin{tangpara}
+上述校正法与乘数的符号有关，虽然可将乘数和被乘数互换，使乘数保持正，不必校正，但当两数均为负时必须校正。总之，实现校正法的控制线路比较复杂。若不考虑操作数符号，用统一的规则进行运算，就可采用比较法。
+\end{tangpara}
+\TangHeading{3）}{tang-p263-multiplier-either-sign}{被乘数 $x$ 和乘数 $y$ 符号均为任意}
+\begin{tangpara}
+比较法是 Booth 夫妇首先提出来的，故又称 Booth 算法。它的运算规则可由校正法导出。
+\end{tangpara}
+\TangMathPref{设 $\TB{x}=x_0.x_1x_2\cdots x_n$}
+\TangMathPref{\phantom{设 }$\TB{y}=y_0.y_1y_2\cdots y_n$}
+\begin{tangpara}按补码乘法校正法规则，其基本算法可用一个统一的公式表示为\end{tangpara}
+\begin{equation}\tag{6.14}\label{tang-p263-eq-6-14}
+\TB{x\cdot y}=\TB{x}(0.y_1y_2\cdots y_n)-\TB{x}\cdot y_0
+\end{equation}
+\begin{tangpara}
+当 $y_0=0$ 时，表示乘数 $y$ 为正，无须校正，即
+\end{tangpara}
+\begin{equation}\tag{6.15}\label{tang-p263-eq-6-15}
+\TB{x\cdot y}=\TB{x}(0.y_1y_2\cdots y_n)
+\end{equation}
+\begin{tangpara}当 $y_0=1$ 时，表示乘数 $y$ 为负，则\end{tangpara}
+\begin{equation}\tag{6.16}\label{tang-p263-eq-6-16}
+\TB{x\cdot y}=\TB{x}(0.y_1y_2\cdots y_n)-\TB{x}
+\end{equation}

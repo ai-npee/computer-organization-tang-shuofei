@@ -1,0 +1,37 @@
+\TangLeaf{312}
+\begin{tangpara}
+对于操作码长度不固定的指令，其操作码分散在指令字的不同字段中。这种格式可有效地压缩操作码的平均长度，在字长较短的微型计算机中被广泛采用。例如 PDP-11、Intel 8086/\allowbreak 80386 等，操作码的长度是可变的。
+\end{tangpara}
+\begin{tangpara}
+操作码长度不固定会增加指令译码和分析的难度，使控制器的设计复杂。通常采用扩展操作码技术，使操作码的长度随地址数的减少而增加，不同地址数的指令可以具有不同长度的操作码，从而在满足需要的前提下，有效地缩短指令字长。\TangLink{tang-p312-fig7-2}{图 7.2} 是一种扩展操作码的安排示意图。
+\end{tangpara}
+
+\begin{tangcaptioned}{图 7.2}{tang-p312-fig7-2}{一种扩展操作码的安排示意图}
+\begin{tikzpicture}[x=1.42cm,y=-.96cm,font=\small,line width=.55pt]
+\foreach \j/\txt in {0/OP,1/$\mathrm{A}_1$,2/$\mathrm{A}_2$,3/$\mathrm{A}_3$}{
+\draw(\j,0)rectangle++(1,.56) node[midway]{\txt};}
+\foreach \j/\nb/\nr/\label in {0/4/15/三,1/8/15/二,2/12/15/一,3/16/16/零}{
+\pgfmathsetmacro{\y}{.81+2.30*\j}
+\draw (0,\y)rectangle++(4,2.02);
+\node[left]at(0,\y+1.01){\nb\ 位操作码};
+\node[right]at(4,\y+1.01){\nr\ 条\label 地址指令};
+\foreach \c in {0,...,3}{
+ \pgfmathsetmacro{\x}{\c+.5}
+ \node at(\x,\y+1.07){$\vdots$};
+ \ifnum\c<\j
+ \foreach \row in {.27,.76,1.70}{\node at(\x,\y+\row){1111};}
+ \else\ifnum\c=\j
+ \node at(\x,\y+.27){0000};\node at(\x,\y+.76){0001};
+ \ifnum\c=3\node at(\x,\y+1.70){1111};\else\node at(\x,\y+1.70){1110};\fi
+ \else
+ \foreach\row in {.27,.76,1.70}{\node at(\x,\y+\row){$\mathrm{A}_{\c}$};}
+ \fi\fi}}
+\end{tikzpicture}
+\end{tangcaptioned}
+
+\begin{tangpara}
+\TangLink{tang-p312-fig7-2}{图 7.2} 中指令字长为 16 位，其中 4 位为基本操作码字段 OP，另有 3 个 4 位长的地址字段为 $\mathrm{A}_1$、$\mathrm{A}_2$、$\mathrm{A}_3$。4 位基本操作码若全部用于三地址指令，则有 16 条。若采用扩展操作码技术，如\TangLink{tang-p312-fig7-2}{图 7.2} 所示，当操作码取 4 位时，三地址指令最多为 15 条；操作码取 8 位时，二地址指令最多为 15 条；操作码取 12 位时，一地址指令最多为 15 条；操作码取 16 位时，零地址指令为 16 条。共 61 条。可见操作码的位数随地址数的减少而增加。
+\end{tangpara}
+\begin{tangpara}
+除了这种安排以外，还有其他多种扩展方法，例如，形成 15 条三地址指令、12 条二地址指令、31 条一地址指令和 16 条零地址指令，共 74 条指令，读者可自行安排。
+\end{tangpara}

@@ -1,0 +1,47 @@
+\TangLeaf{275}
+\[ 0<|\text{除数}|\leq|\text{被除数}| \]
+\begin{tangpara}
+因为这样才能得到整数商。通常在做整数除法前，先要对这个条件进行判断，若不满足上述条件，机器发出出错信号，程序要重新设定比例因子。
+\end{tangpara}
+\begin{tangpara}
+上述讨论的小数除法完全适用于整数除法，只是整数除法的被除数位数可以是除数的两倍，且要求被除数的高 $n$ 位要比除数（$n$ 位）小，否则即为溢出。如果被除数和除数的位数都是单字长，则要在被除数前面加上一个字的 0，从而扩展成双倍字长再进行运算。
+\end{tangpara}
+\begin{tangpara}
+为了提高除法速度，可采用阵列除法器，有关内容参见附录 6B。
+\end{tangpara}
+\TangHeading{3.}{tang-p275-complement-division}{补码除法}
+\begin{tangpara}
+与补码乘法类似，也可以用补码完成除法操作。补码除法也分恢复余数法和加减交替法，后者用得较多，在此只讨论加减交替法。
+\end{tangpara}
+\TangHeading{（1）}{tang-p275-complement-nonrestoring-rules}{补码加减交替法运算规则}
+\begin{tangpara}
+补码除法的符号位和数值部分是一起参加运算的，因此在算法上不像原码除法那样直观，主要需要解决 3 个问题：① 如何确定商值；② 如何形成商符；③ 如何获得新的余数。
+\end{tangpara}
+\begin{tangcircled}
+\item 欲确定商值，必须先比较被除数和除数的大小，然后才能求得商值。
+\end{tangcircled}
+\TangHeading{•}{tang-p275-division-compare}{比较被除数（余数）和除数的大小}
+\begin{tangpara}
+补码除法的操作数均为补码，其符号又是任意的，因此要比较被除数 $\TB{x}$ 和除数 $\TB{y}$ 的大小就不能简单地用 $\TB{x}$ 减去 $\TB{y}$。实质上比较 $\TB{x}$ 和 $\TB{y}$ 的大小就是比较它们所对应的绝对值的大小。同样在求商的过程中，比较余数 $\TB{R_i}$ 与除数 $\TB{y}$ 的大小，也是比较它们所对应的绝对值的大小。这种比较的算法可归纳为以下两点。
+\end{tangpara}
+\begin{tangpara}
+第一，当被除数与除数同号时，做减法，若得到的余数与除数同号，表示“够减”，否则表示“不够减”。
+\end{tangpara}
+\begin{tangpara}
+第二，当被除数与除数异号时，做加法，若得到的余数与除数异号，表示“够减”，否则表示“不够减”。
+\end{tangpara}
+\begin{tangpara}此算法如 \TangLink{tang-p275-table-6-22}{表 6.22} 所示。\end{tangpara}
+\begin{tanggrid}{表\,6.22}{tang-p275-table-6-22}{比较算法表}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.34\linewidth}|>{\centering\arraybackslash}p{.19\linewidth}|>{\centering\arraybackslash}X}\hline
+比较 $\TB{x}$ 与 $\TB{y}$ 的符号&求余数&比较 $\TB{R_i}$ 与 $\TB{y}$ 的符号\\\hline
+同号&$\TB{x}-\TB{y}$&同号，表示“够减”\\\hline
+异号&$\TB{x}+\TB{y}$&异号，表示“够减”\\\hline
+\end{tabularx}
+\end{tanggrid}
+\TangHeading{•}{tang-p275-quotient-determination}{商值的确定}
+\begin{tangpara}
+补码除法的商也是用补码表示的，如果约定商的末位用“恒置 1”的舍入规则，那么除末位商外，其余各位的商值对正商和负商而言，上商规则是不同的。因为在负商的情况下，除末位商以外，其余任何一位的商与真值都正好相反。因此，上商的算法可归纳为以下两点。
+\end{tangpara}
+\begin{tangpara}
+第一，如果 $\TB{x}$ 与 $\TB{y}$ 同号，商为正，则“够减”时上商“1”，“不够减”时上商“0”（按原码规
+\end{tangpara}

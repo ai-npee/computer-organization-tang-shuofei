@@ -1,0 +1,38 @@
+\TangLeaf{298}
+\begin{tangpara}以第二大组为例，分析各进位的逻辑关系。\end{tangpara}
+\begin{tangpara}按式 \TangLink{tang-p296-eq-6-23}{(6.23)}，可写出第八小组的最高位进位表达式\end{tangpara}
+\[
+\begin{aligned}
+C_3&=d_3+t_3C_2=d_3+t_3d_2+t_3t_2d_1+t_3t_2t_1d_0+t_3t_2t_1t_0C_{-1}\\
+&=D_8+T_8C_{-1}
+\end{aligned}
+\]
+\begin{tangcontinue}
+式中，$D_8=d_3+t_3d_2+t_3t_2d_1+t_3t_2t_1d_0$，仅与本小组内的 $d_i$、$t_i$ 有关，不依赖外来进位 $C_{-1}$，故称 $D_8$ 为第八小组的本地进位；$T_8=t_3t_2t_1t_0$，是将低位进位 $C_{-1}$ 传到高位小组的条件，故称 $T_8$ 为第八小组的传送条件。
+\end{tangcontinue}
+\begin{tangpara}同理，可写出第五、六、七小组的最高位进位表达式：\end{tangpara}
+\begin{equation}\tag{6.24}\label{tang-p298-eq-6-24}
+\left.\begin{aligned}
+\text{第七小组 }C_7&=d_7+t_7d_6+t_7t_6d_5+t_7t_6t_5d_4+t_7t_6t_5t_4C_3\\
+ &=D_7+T_7C_3\\
+\text{第六小组 }C_{11}&=d_{11}+t_{11}d_{10}+t_{11}t_{10}d_9+t_{11}t_{10}t_9d_8+t_{11}t_{10}t_9t_8C_7\\
+ &=D_6+T_6C_7\\
+\text{第五小组 }C_{15}&=d_{15}+t_{15}d_{14}+t_{15}t_{14}d_{13}+t_{15}t_{14}t_{13}d_{12}+t_{15}t_{14}t_{13}t_{12}C_{11}\\
+ &=D_5+T_5C_{11}
+\end{aligned}\right\}
+\end{equation}
+\begin{tangcontinue}进一步展开又得\end{tangcontinue}
+\begin{equation}\tag{6.25}\label{tang-p298-eq-6-25}
+\left.\begin{aligned}
+C_3&=D_8+T_8C_{-1}\\
+C_7&=D_7+T_7C_3=D_7+T_7D_8+T_7T_8C_{-1}\\
+C_{11}&=D_6+T_6C_7=D_6+T_6D_7+T_6T_7D_8+T_6T_7T_8C_{-1}\\
+C_{15}&=D_5+T_5C_{11}=D_5+T_5D_6+T_5T_6D_7+T_5T_6T_7D_8+T_5T_6T_7T_8C_{-1}
+\end{aligned}\right\}
+\end{equation}
+\begin{tangpara}
+可见，式 \TangLink{tang-p298-eq-6-25}{(6.25)} 和式 \TangLink{tang-p296-eq-6-23}{(6.23)} 极为相似，因此，只需将 \TangLink{tang-p296-fig-6-21}{图 6.21} 中的 $d_0$、$d_1$、$d_2$、$d_3$ 改为 $D_8$、$D_7$、$D_6$、$D_5$，又将 $t_0$、$t_1$、$t_2$、$t_3$ 改为 $T_8$、$T_7$、$T_6$、$T_5$ 便可构成第二重跳跃进位链，即大组跳跃进位链，如 \TangLink{tang-p298-fig-6-24}{图 6.24} 所示。
+\end{tangpara}
+\begin{tangcaptioned}{图\,6.24}{tang-p298-fig-6-24}{双重分组跳跃进位链的大组进位线路}
+\input{figures/middle/tang-fig-6-24.tex}
+\end{tangcaptioned}

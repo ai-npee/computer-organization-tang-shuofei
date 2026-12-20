@@ -1,0 +1,33 @@
+\RecoveryTangPage{194}
+\section{程序中断方式}\label{tang_s_5_5}
+\subsection{中断的概念}\label{tang_s_5_5_1}
+\begin{sourceprose}
+计算机在执行程序的过程中，当出现异常情况或特殊请求时，计算机停止现行程序的运行，转向对这些异常情况或特殊请求的处理，处理结束后再返回到现行程序的间断处，继续执行原程序，这就是“中断”（参见\FigRef{tang_f_5_10}）。中断是现代计算机能有效合理地发挥效能和提高效率的一个十分重要的功能。通常又把实现这种功能所需的软硬件技术统称为中断技术。
+\end{sourceprose}
+\subsection{I/O 中断的产生}\label{tang_s_5_5_2}
+\begin{sourceprose}
+在 I/O 设备与主机交换信息时，由于设备本身机电特性的影响，其工作速度较低，与 CPU 无法匹配，因此，CPU 启动设备后，往往需要等待一段时间才能实现主机与 I/O 设备之间的信息交换。如果在设备准备的同时，CPU 不作无谓的等待，而继续执行现行程序，只有当 I/O 设备准备就绪向 CPU 提出请求后，再暂时中断 CPU 现行程序转入 I/O 服务程序，这便产生了 I/O 中断。
+
+\FigRef{tang_f_5_36}所示为由打印机引起的 I/O 中断时，CPU 与打印机并行工作的时间示意图。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_36}{CPU 与打印机并行工作的时间示意图}
+\begin{tikzpicture}[x=.92cm,y=.78cm,font=\small,>=stealth]
+\draw[thick](0,5.91)--(1.81,5.91)--(1.81,4.04)--(2.16,4.04)--(2.16,5.91)--(4.48,5.91)--(4.48,4.04)--(5.40,4.04)--(5.40,5.91)--(7.71,5.91)--(7.71,4.04)--(8.62,4.04)--(8.62,5.91)--(9.71,5.91);
+\draw[thick](0,.83)--(1.81,.83)--(1.81,2.70)--(4.48,2.70)--(4.48,.83)--(5.40,.83)--(5.40,2.70)--(7.71,2.70)--(7.71,.83)--(8.62,.83)--(8.62,2.70)--(9.71,2.70);
+\node[left]at(.18,5.46){CPU};\node[left]at(.18,1.12){打印机};
+\node[above]at(.92,5.91){执行主程序};\node[above]at(3.29,5.91){继续执行主程序};\node[above]at(6.58,5.91){继续执行主程序};
+\node[below,align=center]at(1.99,4.04){启动\\打印机};
+\node[below]at(1.25,.83){空闲};\node[below]at(3.05,2.70){准备};
+\foreach \a/\b in {4.48/5.40,7.71/8.62}{
+\draw[->](\a,5.73)--(\a,4.08);\draw[->](\b,4.12)--(\b,5.87);
+\node[left,align=center,inner sep=2pt]at(\a,5.00){响\\应\\中\\断};\node[right,align=center,inner sep=2pt]at(\b,5.00){中\\断\\返\\回};
+\node[below,align=center]at({(\a+\b)/2},4.04){传送\\数据};
+\draw[->](\a,2.60)--(\a,.86);\draw[->](\b,.91)--(\b,2.65);
+\node[left,align=center,inner sep=2pt]at(\a,1.66){发\\中\\断\\请\\求};
+\node[below,align=center]at({(\a+\b)/2},.83){接收\\数据};\node[below right]at(\b+.44,2.70){打印};}
+\draw[->](1.81,.92)--(1.81,2.67);
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+其实，计算机系统引入中断技术的原因不仅仅是为了适应 I/O 设备工作速度低的问题。例如，当计算机正在运行中，若出现突然掉电这种异常情况，将会导致 CPU 中的全部信息丢失。倘若能
+\end{sourceprose}

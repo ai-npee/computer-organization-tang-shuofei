@@ -1,0 +1,40 @@
+\tangleaf{024}{13}
+\begin{tangparagraphs}
+以上程序编完后，便可进入下一步上机。
+\end{tangparagraphs}
+\tangheading{3}{2.}{tang-p024-process}{计算机的工作过程}
+\begin{tangparagraphs}
+为了比较形象地了解计算机的工作过程，首先分析一个比\tangEarlyXref{tang-p021-f19}{图 1.9}更细化的计算机组成框图，如\tangEarlyXref{tang-p024-f111}{图 1.11}所示。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p024-f111}{1.11}{细化的计算机组成框图}
+\begin{tikzpicture}[tg,reg/.style={tgbox,minimum width=1.12cm,minimum height=.51cm},wire/.style={line width=.8pt,-{Triangle[open,length=4pt]}}]
+\draw (0,0) rectangle (7.29,5.34); \node at (3.90,4.99){CPU};
+\draw[dash dot] (.34,.36) rectangle (3.80,4.71); \draw[dash dot] (4.08,.36) rectangle (7.07,4.71);
+\node[reg] (acc) at (1.17,4.06){ACC}; \node[reg] (mq) at (2.93,4.06){MQ};
+\node[reg] (alu) at (1.17,2.82){ALU}; \node[reg] (x) at (1.17,1.61){X};
+\draw[wire] (1.00,3.77)--(1.00,3.11);
+\draw[wire] (1.34,3.11)--(1.34,3.77);
+\draw[wire] (x.north)--(alu.south);
+\draw[tgline] (1.73,4.17)--(2.37,4.17); \draw[tgline] (2.37,3.95)--(1.73,3.95);
+\node at (2.08,1.03){运算器};
+\node[reg,minimum height=2.09cm] (cu) at (4.85,2.92){CU};
+\node[reg] at (6.28,3.33){IR};
+\node[reg] at (6.28,2.35){PC};
+\node at (5.61,1.03){控制器};
+\draw[tgline] (4.57,3.97)--(4.57,4.72);\draw[tgline] (5.14,3.97)--(5.14,4.72); \node at (4.85,4.23){$\cdots$};
+\draw (7.55,0) rectangle (9.39,5.34);
+\node[reg,minimum height=1.78cm] at (8.47,3.83){存\\[-.4ex]储\\[-.4ex]体\\[-.4ex]M};
+\node[reg] at (8.47,2.35){MDR};\node[reg] at (8.47,1.43){MAR};
+\node at (8.47,.63){主存储器};
+\draw (9.66,0) rectangle (11.20,5.34);
+\node[align=center] at (10.43,2.67){I/O\\[.6ex]设\\[.6ex]备};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\tangheading{4}{（1）}{tang-p024-mainmemory}{主存储器}
+\begin{tangparagraphs}
+主存储器（简称主存或内存）包括存储体M、各种逻辑部件及控制电路等。存储体由许多存储单元组成，每个存储单元又包含若干个存储元件（或称存储基元、存储元），每个存储元件能寄存一位二进制代码“0”或“1”。可见，一个存储单元可存储一串二进制代码，称这串二进制代码为一个存储字，这串二进制代码的位数称为存储字长。存储字长可以是8位、16位或32位等。一个存储字可代表一个二进制数，也可代表一串字符，如存储字为0011011001111101，既可表示为由十六进制字符组成的367DH（有关十六进制数制详见附录6A），又可代表16位的二进制数，此值对应十进制数为13 949，还可代表两个ASCII码：“6”和“\}”（参见附录5A ASCII编码表）。一个存储字还可代表一条指令（参阅\tangEarlyXref{tang-p023-t12}{表 1.2}）。
+
+如果把一个存储体看做一幢大楼，那么每个存储单元可看做大楼中的每个房间，每个存储元可看做每个房间中的一张床位，床位有人相当于“1”，无人相当于“0”。床位数相当于存储字长。显然，每个房间都需要有一个房间编号，同样可以赋予每个存储单元一个编号，称为存储单元的地址号。
+
+主存的工作方式就是按存储单元的地址号来实现对存储字各位的存（写入）、取（读出）。这种存取方式称为按地址存取方式，即按地址访问存储器（简称访存）。存储器的这种工作性质对计算机的组成和操作是十分有利的。例如，人们只要事先将编好的程序按顺序存入主存各单元，当运行程序时，先给出该程序在主存的首地址，然后采用程序计数器加1的方法，自动形成下一条指令所在存储单元的地址，机器便可自动完成整个程序的操作。又如，由于数据和指令都存放在存储体内各自所占用的不同单元中，因此，当需要反复使用某个数据或某条指令时，只要指出其相应的单元地址号即可，而不必占用更多的存储单元重复存放同一个数据或同一条指令，大大提高了存储空间
+\end{tangparagraphs}

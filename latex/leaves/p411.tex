@@ -1,0 +1,44 @@
+\TRLeaf{411}{400}
+\begin{TRTickOps}
+$T_2$ & \TRMicro{R_2\to Bus\to E}\\
+\end{TRTickOps}
+\begin{TRItems}[3]
+\item 完成“STA @ mem”指令所需的微操作命令及节拍安排如下：
+\end{TRItems}
+\textbf{取指周期}
+\input{figures/slice/fetchops.tex}
+\textbf{间址周期}
+\begin{TRTickOps}
+$T_0$ & \TRMicro{Ad(IR)\to Bus\to MAR},\,\TRMicro{1\to R}\\
+$T_1$ & \TRMicro{M(MAR)\to MDR}\\
+\end{TRTickOps}
+\textbf{执行周期}
+\begin{TRTickOps}
+$T_0$ & \TRMicro{MDR\to Bus\to MAR},\,\TRMicro{1\to W}\\
+$T_1$ & \TRMicro{ACC\to Bus\to MDR}\\
+$T_2$ & \TRMicro{MDR\to M(MAR)}\\
+\end{TRTickOps}
+\begin{TRExample}{tang-p411-ex103}{10.3}
+设寄存器均为\,16\,位，实现补码 Booth 算法的运算器框图如图\,6.9 所示。其中寄存器 A、X 最高\,2\,位 $A_0$、$A_1$ 和 $X_0$、$X_1$ 为符号位，寄存器 Q 最高位 $Q_0$ 为符号位，最末位 $Q_{15}$ 为附加位。假设上条指令的运行结果存于 A（即为被乘数）中。
+\begin{TRItems}
+\item 若 CU 为组合逻辑控制，且采用中央和局部控制相结合的方法，写出完成 MUL $\alpha$（$\alpha$ 为主存地址）指令的全部微操作命令及节拍安排。
+\item 指出哪些节拍属于中央控制节拍，哪些节拍属于局部控制节拍，局部控制最多需要几拍？
+\end{TRItems}
+\textbf{解：}（1）取指阶段
+\begin{TRTickOps}
+$T_0$ & \TRMicro{PC\to MAR},\,\TRMicro{1\to R}\\
+$T_1$ & \TRMicro{M(MAR)\to MDR},\,\TRMicro{(PC)+1\to PC}\\
+$T_2$ & \TRMicro{MDR\to IR},\,\TRMicro{OP(IR)\to ID}\\
+\end{TRTickOps}
+\textbf{执行阶段}
+
+乘法开始前要将被乘数由 \TRMicro{A\to X}，并将乘数从主存 $\alpha$ 单元取出送至 Q 寄存器。因 $Q_{15}$（最末位）为附加位，还必须 \TRMicro{0\to Q_{15}}，并将 A 清零。上述这些操作可安排在中央控制节拍内完成。乘法过程的重复加操作受 Q 寄存器末两位 $Q_{14}$、$Q_{15}$ 控制，重复移位操作在两个串接的寄存器 A//Q 中完成，这两种操作可安排在局部控制节拍内完成。具体安排如下：
+\begin{TRTickOps}
+$T_0$ & \TRMicro{Ad(IR)\to MAR},\,\TRMicro{1\to R},\,\TRMicro{A\to X}\\
+$T_1$ & \TRMicro{M(MAR)\to MDR},\,\TRMicro{0\to Q_{15}},\,\TRMicro{0\to A}\\
+$T_2$ & \TRMicro{MDR\to Q_{0\sim14}}\qquad （Q 寄存器仅取\,1\,位符号位）\\
+$T_0^*$ & \TRMicro{\overline Q_{14}Q_{15}\cdot(A+X)+Q_{14}\overline Q_{15}\cdot(A+\overline X+1)+\overline Q_{14}\ \overline Q_{15}\cdot A+Q_{14}Q_{15}\cdot A\to A}\\
+$T_1^*$ & \TRMicro{L(A//Q)\to R(A//Q)}\quad （A//Q 算术右移一位）\\
+ & $\vdots$\\
+\end{TRTickOps}
+\end{TRExample}

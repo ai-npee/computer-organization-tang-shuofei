@@ -1,0 +1,51 @@
+\RecoveryTangPage{157}
+\begin{sourceprose}
+在这个阶段中，计算机系统硬件价格十分昂贵，机器运行速度不高，配置的 I/O 设备不多，主机与 I/O 设备之间交换的信息量也不大，计算机应用尚未普及。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[2.] \textbf{接口模块和 DMA 阶段}
+\end{sourcelist}
+\begin{sourceprose}
+这个阶段 I/O 设备通过接口模块与主机连接，计算机系统采用了总线结构，如\FigRef{tang_f_5_2} 所示。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_2}{I/O 设备通过接口与主机交换信息}
+\begin{tikzpicture}[>=Latex,font=\small,b/.style={draw,align=center,minimum height=.48cm}]
+\node[b,minimum height=1.61cm,minimum width=.84cm](h)at(0,-.15){主\\机};
+\draw[<->,double,double distance=1.35pt](h.east |-0,.08)--(6.23,.08)node[above left]{总线};
+\foreach \x/\i in {1.43/1,3.27/2,5.57/n}{\node[b,minimum width=.94cm](j\i)at(\x,-.81){接口};\node[b,minimum width=1.62cm](e\i)at(\x,-1.83){I/O 设备 \i};\draw[<->,double,double distance=1.3pt](\x,.05)--(j\i.north);\draw[<->,double,double distance=1.3pt](j\i)--(e\i);}
+\node at(4.44,-1.27){$\cdots$};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+通常，在接口中都设有数据通路和控制通路。数据经过接口既起到缓冲作用，又可完成串－并变换。控制通路用以传送 CPU 向 I/O 设备发出的各种控制命令，或使 CPU 接受来自 I/O 设备的反馈信号。许多接口还能满足中断请求处理的要求，使 I/O 设备与 CPU 可按并行方式工作，大大地提高了 CPU 的工作效率。采用接口技术还可以使多台 I/O 设备分时占用总线，使多台 I/O 设备互相之间也可实现并行工作方式，有利于整机工作效率的提高。
+
+虽然这个阶段实现了 CPU 和 I/O 设备并行工作，但是在主机与 I/O 设备交换信息时，CPU 要中断现行程序，即 CPU 与 I/O 设备还不能做到绝对的并行工作。
+
+为了进一步提高 CPU 的工作效率，又出现了直接存储器存取（Direct Memory Access，DMA）技术，其特点是 I/O 设备与主存之间有一条直接数据通路，I/O 设备可以与主存直接交换信息，使 CPU 在 I/O 设备与主存交换信息时能继续完成自身的工作，故资源利用率得到了进一步提高。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[3.] \textbf{具有通道结构的阶段}
+\end{sourcelist}
+\begin{sourceprose}
+在小型和微型计算机中，采用 DMA 方式可实现高速 I/O 设备与主机之间成组数据的交换，但在大中型计算机中，I/O 设备配置繁多，数据传送频繁，若仍采用 DMA 方式会出现一系列问题。
+\end{sourceprose}
+\begin{sourcelist}[\protect\TangCircle{\arabic*}]
+\item 如果每台 I/O 设备都配置专用的 DMA 接口，不仅增加了硬件成本，而且为了解决众多 DMA 接口同时访问主存的冲突问题，会使控制变得十分复杂。
+\end{sourcelist}
+\noindent\begin{minipage}[t]{.58\linewidth}
+\begin{sourcelist}[\protect\TangCircle{\arabic*}]
+\setcounter{enumi}{1}
+\item CPU 需要对众多的 DMA 接口进行管理，同样会占用 CPU 的工作时间，而且因频繁地进入周期挪用阶段，也会直接影响 CPU 的整体工作效率（详见 \TangSrcRef{202}{5.6} 节）。
+\end{sourcelist}
+\begin{sourceprose}
+因此在大中型计算机系统中，采用 I/O 通道的方式来进行数据交换。\FigRef{tang_f_5_3} 所示为具有通道结构的计算机系统。
+\end{sourceprose}
+\end{minipage}\hfill\begin{minipage}[t]{.405\linewidth}
+\vspace{0pt}
+\begin{recoverytangfigure}{tang_f_5_3}{I/O 设备通过通道与主机交换信息}
+\begin{tikzpicture}[>=Latex,font=\small,x=.82cm,b/.style={draw,minimum width=1.27cm,minimum height=.84cm}]
+\node[b](a)at(0,0){CPU};\node[b](b)at(2.46,0){主存};\node[b,minimum width=.47cm,align=center](c)at(4.44,0){通\\道};\node[b,anchor=west]at(c.east){I/O 设备};
+\draw[<->,double,double distance=1.1pt](a)--(b);\draw[<->,double,double distance=1.1pt](b)--(c);
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}

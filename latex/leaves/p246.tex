@@ -1,0 +1,41 @@
+\TangLeaf{246}
+\begin{tangcircled}
+\item 机器数为正时，不论是左移还是右移，添补代码均为 0。
+\item 由于负数的原码数值部分与真值相同，故在移位时只要使符号位不变，其空位均添 0 即可。
+\item 由于负数的反码各位除符号位外与负数的原码正好相反，故移位后所添的代码应与原码相反，即全部添 1。
+\item 分析任意负数的补码可发现，当对其由低位向高位找到第一个“1”时，在此“1”左边的各位均与对应的反码相同，而在此“1”右边的各位（包括此“1”在内）均与对应的原码相同。故负数的补码左移时，因空位出现在低位，则添补的代码与原码相同，即添 0；右移时因空位出现在高位，则添补的代码应与反码相同，即添 1。
+\end{tangcircled}
+\begin{sourceexample}{6.7}{tang-p246-example-6-7}
+设机器数字长为 8 位（含 1 位符号位），若 $A=\pm26$，写出三种机器数左、右移一位和两位后的表示形式及对应的真值，并分析结果的正确性。
+\end{sourceexample}
+\begin{tangwork}{解：}（1）$A=+26=(+11010)_{\text{二}}$\end{tangwork}
+\begin{tangpara}则 $\TR{A}=\TB{A}=\TF{A}=0,0011010$\end{tangpara}
+\begin{tangpara}移位结果如\TangLink{tang-p246-table-6-5}{表 6.5} 所示。\end{tangpara}
+\begin{tanggrid}{表\,6.5}{tang-p246-table-6-5}{对 $A=+26$ 移位后的结果}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}\hline
+\multirow{2}{*}{移位操作}&机\quad 器\quad 数&\multirow{2}{*}{对应的真值}\\\cline{2-2}
+&$\TR{A}=\TB{A}=\TF{A}$&\\\hline
+移位前&$0,0011010$&$+26$\\\hline
+左移一位&$0,0110100$&$+52$\\\hline
+左移两位&$0,1101000$&$+104$\\\hline
+右移一位&$0,0001101$&$+13$\\\hline
+右移两位&$0,0000110$&$+6$\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangpara}
+可见，对于正数，三种机器数移位后符号位均不变，左移时最高数位丢 1，结果出错；右移时最低数位丢 1，影响精度。
+\end{tangpara}
+\begin{tangpara}（2）$A=-26=(-11010)_{\text{二}}$\end{tangpara}
+\begin{tangpara}三种机器数移位结果如\TangLink{tang-p246-table-6-6}{表 6.6} 所示。\end{tangpara}
+\begin{tanggrid}{表\,6.6}{tang-p246-table-6-6}{对 $A=-26$ 移位后的结果}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}X|c|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}\hline
+移位操作&\multicolumn{2}{c|}{机\quad 器\quad 数}&对应的真值\\\hline
+移位前&\multirow{5}{*}{\shortstack{原\\[1ex]码}}&$1,0011010$&$-26$\\\cline{1-1}\cline{3-4}
+左移一位&&$1,0110100$&$-52$\\\cline{1-1}\cline{3-4}
+左移两位&&$1,1101000$&$-104$\\\cline{1-1}\cline{3-4}
+右移一位&&$1,0001101$&$-13$\\\cline{1-1}\cline{3-4}
+右移两位&&$1,0000110$&$-6$\\\hline
+\end{tabularx}
+\end{tanggrid}

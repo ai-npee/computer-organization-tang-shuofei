@@ -1,0 +1,72 @@
+\RecoveryTangPage{209}
+\begingroup
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\[
+(4\text{ KB})/(2\text{ MBps})=0.002\text{ s}
+\]
+\begin{sourceprose}
+如果磁盘不断进行传输，每秒所需 DMA 辅助操作的时钟周期数为
+\[
+(1\,000+500)/0.002=750\,000
+\]
+故 DMA 辅助操作占用 CPU 的时间比率为
+\[
+[750\,000/(50\times10^6)]\times100\%=1.5\%
+\]
+\end{sourceprose}
+\endgroup
+\begin{sourcelist}[\arabic*.]
+\item[2.] \textbf{DMA 接口与系统的连接方式}
+\end{sourcelist}
+\begin{sourceprose}
+DMA 接口与系统的连接方式有两种，如\FigRef{tang_f_5_49}所示。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_49}{DMA 接口与系统的连接方式}
+\begin{tikzpicture}[x=.89cm,y=.72cm,font=\small,>=stealth,b/.style={draw,thick,minimum width=1.47cm,minimum height=12mm,align=center}]
+\begin{scope}[shift={(.15,7.38)}]
+\node[b,minimum width=1.09cm](m)at(.49,1.95){主存};
+\node[b](cpu)at(2.28,1.95){CPU};
+\node[b](a)at(4.14,1.95){DMA\\接口 1};
+\node[b](b)at(5.99,1.95){DMA\\接口 2};
+\node[b](c)at(8.77,1.95){DMA\\接口 $n$};
+\node at(7.36,1.95){$\cdots$};
+\draw(.23,2.78)--(.23,4.32)--(9.17,4.32)--(9.17,2.78);\node[above left,inner sep=1pt]at(9.18,4.32){数据线};
+\draw(.76,2.78)--(.76,3.78)--(8.77,3.78)--(8.77,2.78);\node[above left,inner sep=1pt]at(8.77,3.78){地址线};\node[above right,inner sep=1pt]at(.76,3.78){I/O 总线};
+\foreach \x in {2.66,4.52,6.37}{\draw(\x,2.78)--(\x,4.32);\fill(\x,4.32)circle(1.2pt);}
+\foreach \x in {2.27,4.14,5.99}{\draw(\x,2.78)--(\x,3.78);\fill(\x,3.78)circle(1.2pt);}
+\draw[->](8.35,2.78)--(8.35,3.23)--(1.86,3.23)--(1.86,2.78);\node[above left,inner sep=1pt]at(8.36,3.23){DMA 请求};
+\draw[->](3.73,2.78)--(3.73,3.23) (5.58,2.78)--(5.58,3.23);
+\draw[->](1.86,1.12)--(1.86,.62)--(3.62,.62)--(3.62,1.12);
+\draw[->](4.17,1.12)--(4.17,.62)--(5.74,.62)--(5.74,1.12);
+\draw[->](6.30,1.12)--(6.30,.62)--(8.26,.62)--(8.26,1.12);
+\draw(8.81,1.12)--(8.81,.62)--(9.45,.62);
+\foreach \x in {3.62,5.74,8.26}{\draw[dashed](\x,1.12)arc(180:0:.275 and .31);}
+\node[below right,inner sep=0]at(1.86,.60){DMA 响应};
+\node at(4.81,-.17){(a) 具有公共请求线的 DMA 请求};
+\end{scope}
+\begin{scope}[shift={(-.35,.60)}]
+\draw[thick](0,.15)rectangle(1.09,6.22)node[midway]{CPU};
+\foreach \x/\s in {3.62/{DMA\\接口 1},5.95/{DMA\\接口 2},8.29/{DMA\\接口 3},10.63/主存}{
+\node[b,minimum width=1.63cm](u)at(\x,.75){\s};}
+\draw(1.09,5.75)--(11.11,5.75)--(11.11,1.41)node[pos=.0,above left]{};
+\node[above left,inner sep=1pt]at(11.13,5.75){数据线};
+\draw(1.09,5.19)--(10.22,5.19)--(10.22,1.41);
+\node[above left,inner sep=1pt]at(10.22,5.19){地址线};\node[above right,inner sep=1pt]at(1.09,5.19){I/O 总线};
+\foreach \x in {4.09,6.42,8.76}{\draw(\x,1.41)--(\x,5.75);\fill(\x,5.75)circle(1.1pt);}
+\foreach \x in {3.75,6.08,8.42}{\draw(\x,1.41)--(\x,5.19);\fill(\x,5.19)circle(1.1pt);}
+\foreach \x/\a/\b/\n in {3.43/2.40/1.84/1,5.78/3.55/2.99/2,8.12/4.62/4.05/3}{
+\draw[->](\x,1.41)--(\x,\a)--(1.09,\a)node[above right,inner sep=1pt]{DMA 请求 \n};
+\draw[->](1.09,\b)node[above right,inner sep=1pt]{DMA 响应 \n}--(\x-.39,\b)--(\x-.39,1.41);}
+\node at(5.66,-.57){(b) 独立的 DMA 请求};
+\end{scope}
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+\FigRef{tang_f_5_49}（a）为具有公共请求线的 DMA 请求方式，若干个 DMA 接口通过一条公用的 DMA 请求线向 CPU 申请总线控制权。CPU 发出响应信号，用链式查询方式通过 DMA 接口，首先选中的设备获得总线控制权，即可占用总线与主存传送信息。
+
+\FigRef{tang_f_5_49}（b）是独立的 DMA 请求方式，每一个 DMA 接口各有一对独立的 DMA 请求线和 DMA 响应线，它由 CPU 的优先级判别机构裁决首先响应哪个请求，并在响应线上发出响应信号，被获得响应信号的 DMA 接口便可控制总线与主存传送数据。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[3.] \textbf{DMA 小结}
+\end{sourcelist}

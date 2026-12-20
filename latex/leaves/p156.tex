@@ -1,0 +1,55 @@
+% Source physical leaf 156, printed folio 145.
+\RecoveryTangPage{145}
+\begin{sourcelist}[\protect\TangCircle{\arabic*}]
+\setcounter{enumi}{1}
+\item 模 2 乘是按模 2 和求部分积之和。
+\item 模 2 除是按模 2 减求部分余数。每求一位商应使部分余数减少一位。上商的原则是：当部分余数的首位为 1 时，上商 1；当部分余数的首位为 0 时，上商 0。当部分余数的位数小于除数的位数时，该余数即为最后余数。
+\end{sourcelist}
+\begin{sourceprose}
+\TangCircle{2}和\TangCircle{3}的实例如下：
+\end{sourceprose}
+\begin{center}
+\begin{tikzpicture}[x=.7cm,y=.53cm,>=Latex,font=\small]
+\foreach \x/\y/\txt in {0/4/1010,0/3/101,0/2/1010,-.25/1/0000,-.47/0/1010,0/-1/100010}{\node[anchor=east]at(\x,\y){\txt};}
+\node[left]at(-1.13,3){$\times$};\draw(-1.54,2.53)--(.05,2.53) (-1.67,-.47)--(.05,-.47);
+\node at(-.78,-2.78){\TangCircle{2}};
+\foreach \x/\y/\txt in {5.3/6/101,5.3/5/10000,4.77/4/101,5.05/3/010,5.05/2/000,5.3/1/100,5.3/0/101,5.3/-1/01}{\node[anchor=east]at(\x,\y){\txt};}
+\node[left]at(3.89,5){101};\draw(3.84,4.73)to[out=55,in=-90](4.02,5.38)--(5.25,5.38);
+\draw(3.99,3.5)--(5.33,3.5) (3.99,1.5)--(5.33,1.5) (3.99,-.5)--(5.33,-.5);
+\draw[<-](5.38,6)--(6.02,6)node[right]{商};\draw[<-](5.38,-1)--(6.02,-1)node[right]{余数};
+\node at(5.09,-2.78){\TangCircle{3}};
+\end{tikzpicture}
+\end{center}
+\begin{sourcelist}[\arabic*.]
+\item \textbf{CRC 码的编码方法}
+\end{sourcelist}
+\begin{sourceprose}
+设待编的信息码组为 $D_{n-1}D_{n-2}\cdots D_2D_1D_0$，共 $n$ 位，它可用多项式 $M(x)$ 表示：
+\[
+M(x)=D_{n-1}x^{n-1}+D_{n-2}x^{n-2}+\cdots+D_1x^1+D_0x^0
+\]
+将信息码组左移 $k$ 位，得 $M(x)\cdot x^k$，即成 $n+k$ 位信息码组：
+\[
+D_{n-1+k}D_{n-2+k}\cdots D_{2+k}D_{1+k}D_{0+k}\,\underbrace{0000\cdots0}_{k\text{位}}
+\]
+空出的 $k$ 位用来拼接 $k$ 位校验位。
+
+CRC 码就是用多项式 $M(x)\cdot x^k$ 除以生成多项式 $G(x)$（即产生校验码的多项式），所得余数作为校验位。为了得到 $k$ 位余数（校验位），$G(x)$ 必须是 $k+1$ 位。
+
+设所得余数为 $R(x)$，商为 $Q(x)$，则有
+\[
+M(X)\cdot x^k=Q(x)\cdot G(x)+R(x)
+\]
+将余数拼接在左移了 $k$ 位后的信息位后面，就构成了这个有效信息的 CRC 码。这个 CRC 码用多项式表示为
+\begin{align*}
+M(x)\cdot x^k+R(x)&=[Q(x)\cdot G(x)+R(x)]+R(x)\\
+&=[Q(x)\cdot G(x)]+[R(x)+R(x)]\\
+&=Q(x)\cdot G(x)\qquad\text{（模 2 和）}
+\end{align*}
+因此，所得 CRC 码是一个可被生成多项式 $G(x)$ 除尽的数码。如果 CRC 码在传输过程中不出错，其余数必为 0；如果传输过程中出错，则余数不为 0，再由该余数指出哪一位出错，即可纠正。
+\end{sourceprose}
+\begin{sourceexample}{4.15}{tang_ex_4_15}
+已知有效信息为 1100，试用生成多项式 $G(x)=1011$ 将其编成 CRC 码。
+
+\textbf{解：}有效信息 $M(x)=1100=x^3+x^2$ \qquad $(n=4)$
+\end{sourceexample}

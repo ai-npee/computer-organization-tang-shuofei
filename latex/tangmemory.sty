@@ -1,0 +1,33 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tangmemory}[2026/12/19 Tang Shuo-fei memory segment]
+\RequirePackage{booksemantic,geometry,fancyhdr,multirow,listings}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns,shapes.geometric}
+
+\hypersetup{hidelinks,pdfauthor={唐朔飞},pdftitle={计算机组成原理（第2版）}}
+\newcommand\TangMemoryEvenHead{第\,2\,篇\quad 计算机系统的硬件结构}
+\newcommand\TangMemoryOddHead{第\,4\,章\quad 存储器}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[CE]{\bfseries\TangMemoryEvenHead}\fancyhead[CO]{\bfseries\TangMemoryOddHead}
+\fancyhead[LE,RO]{\bfseries\thepage}\renewcommand\headrulewidth{.35pt}
+\newif\ifTangFirst\TangFirsttrue
+\newcommand\Tleaf[1]{\ifTangFirst\global\TangFirstfalse\else\clearpage\fi
+ \setcounter{page}{\numexpr#1-11\relax}\phantomsection\label{tang-p#1-leaf}}
+\newcommand\Tmain[2]{\par\medskip\phantomsection\label{#1}\pdfbookmark[1]{#2}{outline-#1}\noindent{\Large\sffamily\bfseries #2}\par\medskip\nobreak}
+\newcommand\Tsub[3]{\par\medskip\phantomsection\label{#2}\pdfbookmark[2]{#1 #3}{outline-#2}\noindent{\large\sffamily\bfseries #1\enskip #3}\par\smallskip\nobreak}
+\newcommand\Ttopic[2]{\par\indent\textbf{#1\enskip #2}\par\nobreak}
+\newcommand\Tref[2]{\ifcsname r@#1\endcsname\sourcelink{#1}{#2}\else#2\fi}
+\newcommand\Tunit[1]{\,\mathrm{#1}}
+\newenvironment{Tbody}[2]{\par\begingroup\fontsize{#1bp}{#2bp}\selectfont\setlength\parskip{0pt}\setlength\parindent{2em}
+ \emergencystretch=1em\relax}{\par\endgroup}
+\NewDocumentEnvironment{Tfigure}{m m m}{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\phantomsection\label{#2}\def\TFcap{\small\bfseries 图~#1\quad #3}}{\par\smallskip\TFcap\end{minipage}\par\smallskip}
+\NewDocumentEnvironment{Ttable}{m m m}{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\phantomsection\label{#2}{\small\bfseries 表~#1\quad #3}\par\smallskip}{\end{minipage}\par\smallskip}
+\NewDocumentEnvironment{Tlist}{O{1}}{\begin{enumerate}[label=（\arabic*）,leftmargin=0pt,itemindent=2em,labelsep=0pt,start=#1,nosep]}{\end{enumerate}}
+\NewDocumentEnvironment{Texample}{m m}{\par\phantomsection\label{#2}\indent\textbf{例 #1}\quad\ignorespaces}{\par}
+\newenvironment{Tsolution}{\par\indent\textbf{解：}\ignorespaces}{\par}
+\NewDocumentEnvironment{Texercise}{m}{\par\indent\textbf{#1}\quad\ignorespaces}{\par}
+\newcommand\Tcirc[1]{\ifcase#1\or①\or②\or③\or④\or⑤\or⑥\or⑦\or⑧\or⑨\or⑩\fi}
+\newcommand\Tnote[1]{{\sffamily〔#1〕}}
+\tikzset{Tc/.style={draw,inner sep=2pt,align=center},Ta/.style={-{Latex[length=3.5pt]}},Tb/.style={{Latex[length=3.5pt]}-{Latex[length=3.5pt]}}}
+\InputIfFileExists{figures/memory/p088-transistors.tex}{}{}\relax
+\InputIfFileExists{figures/memory/p090-timing.tex}{}{}\relax
+\InputIfFileExists{figures/memory/p100-prom.tex}{}{}\relax

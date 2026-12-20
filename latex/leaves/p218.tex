@@ -1,0 +1,53 @@
+\RecoveryTangPage{207}
+\begin{sourceprose}
+\noindent 优逻辑决定优先等。待 I/O 设备得到主存总线的控制权后，数据的传送便由该 DMA 接口进行管理。
+\end{sourceprose}
+\begin{sourcelist}[(\arabic*)]
+\item[(2)] \textbf{数据传送}
+\end{sourcelist}
+\begin{sourceprose}
+DMA 方式是以数据块为单位传送的，以周期挪用的 DMA 方式为例，\linebreak 其数据传送的流程如\FigRef{tang_f_5_48}（b）所示。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_48}{DMA 传送过程示意图}
+\begin{tikzpicture}[x=.89cm,y=.72cm,font=\small,>=stealth]
+\node at(2.33,9.49){CPU};
+\draw[thick](.12,6.83)rectangle(4.55,9.26);
+\node[anchor=west,align=left,font=\footnotesize,inner sep=1pt]at(.34,8.03){预处理：\\主存起始地址$\to$DMA\\设备地址$\to$DMA\\传送数据个数$\to$DMA\\启动设备};
+\draw[thick](.12,4.80)rectangle(4.55,6.27);
+\node[anchor=west,align=left,font=\footnotesize,inner sep=1pt]at(.34,5.54){数据传送：\\继续执行主程序\\同时完成一批数据的传送};
+\draw[thick](.12,2.77)rectangle(4.55,4.24);
+\node[anchor=west,align=left,font=\footnotesize,inner sep=1pt]at(.34,3.54){后处理：\\中断服务程序\\做 DMA 结束处理};
+\draw[thick](.12,1.57)rectangle(4.55,2.20)node[midway]{继续执行主程序};
+\foreach \a/\b in {6.83/6.27,4.80/4.24,2.77/2.20}{\draw[->](2.33,\a)--(2.33,\b);}
+\node at(2.33,.03){(a) DMA 传送过程};
+\draw[thick](7.58,9.01)--(9.39,8.01)--(7.58,7.01)--(5.77,8.01)--cycle;
+\node at(7.58,8.01){允许传送？};
+\draw[thick](5.52,4.59)rectangle(9.83,6.57);
+\node[anchor=west,align=left,font=\footnotesize,inner sep=1pt]at(5.76,5.58){主存地址送总线\\数据送 I/O 设备（或主存）\\修改主存地址\\修改字计数器};
+\draw[thick](7.58,4.07)--(9.39,3.07)--(7.58,2.07)--(5.77,3.07)--cycle;
+\node[align=center]at(7.58,3.07){数据块\\传送结束？};
+\draw[thick](6.18,1.57)rectangle(8.99,.57)node[midway,align=center]{向 CPU 申请\\程序中断};
+\draw[->](7.58,9.68)node[above]{DMA 请求}--(7.58,9.01);
+\draw[->](7.58,7.01)--(7.58,6.57)node[midway,right]{Y};
+\draw[->](7.58,4.59)--(7.58,4.07);
+\draw[->](7.58,2.07)--(7.58,1.57)node[midway,right]{Y};
+\draw[->](5.77,3.07)--(5.06,3.07)node[midway,above]{N}--(5.06,9.43)--(7.58,9.43);
+\draw[->](5.77,8.01)--(5.06,8.01)node[midway,above]{N};
+\node at(7.58,.03){(b) 数据传送阶段的细化};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+结合\FigRef{tang_f_5_47}，以数据输入为例，具体操作如下。
+\end{sourceprose}
+\begin{sourcelist}[\TangCircle{\arabic*}]
+\item 当设备准备好一个字时，发出选通信号，将该字读到 DMA 的数据缓冲寄存器（BR）中，表示数据缓冲寄存器“满”（如果 I/O 设备是面向字符的，则一次读入一个字节，组装成一个字）。
+\item 与此同时设备向 DMA 接口发请求（DREQ）。
+\item DMA 接口向 CPU 申请总线控制权（HRQ）。
+\item CPU 发回 HLDA 信号，表示允许将总线控制权交给 DMA 接口。
+\item 将 DMA 主存地址寄存器中的主存地址送地址总线，并命令存储器写。
+\item 通知设备已被授予一个 DMA 周期（DACK），并为交换下一个字做准备。
+\item 将 DMA 数据缓冲寄存器的内容送数据总线。
+\item 主存将数据总线上的信息写至地址总线指定的存储单元中。
+\item 修改主存地址和字计数值。
+\item 判断数据块是否传送结束，若未结束，则继续传送；若已结束，（字计数器溢出），则向 CPU
+\end{sourcelist}

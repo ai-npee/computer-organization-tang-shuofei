@@ -1,0 +1,45 @@
+\RecoveryTangPage{187}
+\begin{sourceprose}
+\noindent 到速度匹配。
+\end{sourceprose}
+\begin{sourcelist}[\TangCircle{\arabic*}]
+\item[\TangCircle{3}] 有些 I/O 设备可能串行传送数据，而 CPU 一般为并行传送，通过接口可实现数据串-并格式的转换。
+\item[\TangCircle{4}] I/O 设备的输入输出电平可能与 CPU 的输入输出电平不同，通过接口可实现电平转换。
+\item[\TangCircle{5}] CPU 启动 I/O 设备工作，要向 I/O 设备发各种控制信号，通过接口可传送控制命令。
+\item[\TangCircle{6}] I/O 设备需将其工作状态（如“忙”、“就绪”、“错误”、“中断请求”等）及时向 CPU 报告，通过接口可监视设备的工作状态，并可保存状态信息，供 CPU 查询。
+\end{sourcelist}
+\begin{sourceprose}
+值得注意的是，接口（Interface）和端口（Port）是两个不同的概念。端口是指接口电路中的一些寄存器，这些寄存器分别用来存放数据信息、控制信息和状态信息，相应的端口分别称为数据端口、控制端口和状态端口。若干个端口加上相应的控制逻辑才能组成接口。CPU 通过输入指令，从端口读入信息，通过输出指令，可将信息写入到端口中。
+\end{sourceprose}
+\subsection{接口的功能和组成}\label{tang_s_5_3_2}
+\begin{sourcelist}[\arabic*.]
+\item \textbf{总线连接方式的 I/O 接口电路}
+\end{sourcelist}
+\begin{sourceprose}
+\FigRef{tang_f_5_28}所示为总线结构的计算机，每一台 I/O 设备都是通过 I/O 接口挂到系统总线上的。图中的 I/O 总线包括数据线、设备选择线、命令线和状态线。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_28}{I/O 总线和接口部件}
+\begin{tikzpicture}[x=.91cm,y=.72cm,font=\small,>=stealth]
+\draw[thick](0,7.90)--(8.32,7.90) (0,7.69)--(8.32,7.69);
+\node[above left]at(8.15,7.90){I/O 总线};
+\draw[double,<->,thick,double distance=1.6pt](.69,7.69)--(.69,.57);
+\draw[double,->,thick,double distance=1.6pt](4.96,.64)--(4.96,7.68);
+\draw[double,->,thick,double distance=1.6pt](6.04,7.66)--(6.04,.75);
+\draw[double,->,thick,double distance=1.6pt](7.24,7.66)--(7.24,.75);
+\foreach \x/\txt in {.25/{数\\据\\线},5.35/{状\\态\\线},6.42/{命\\令\\线},7.64/{设\\备\\选\\择\\线}}{\node[below,align=center,inner sep=0]at(\x,7.38){\txt};}
+\foreach \base in {5.52,2.16}{
+\draw[fill=white,thick](1.93,\base)rectangle(4.03,\base+.91)node[midway]{I/O 接口};
+\draw[fill=white,thick](1.93,\base-1.64)rectangle(4.03,\base-.74)node[midway]{I/O 设备};
+\draw[<->](2.98,\base)--(2.98,\base-.74);
+\draw[double,<->,thick,double distance=1.5pt](.73,\base+.455)--(1.93,\base+.455);
+\draw[double,->,thick,double distance=1.35pt](2.97,\base+.91)--(2.97,\base+1.49)--(4.95,\base+1.49);
+\draw[double,->,thick,double distance=1.35pt](6.00,\base+.66)--(4.07,\base+.66);
+\draw[double,->,thick,double distance=1.35pt](7.20,\base+.21)--(4.07,\base+.21);}
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourcelist}[(\arabic*)]
+\item \textbf{数据线}
+\end{sourcelist}
+\begin{sourceprose}
+数据线是 I/O 设备与主机之间数据代码的传送线，其根数一般等于存储字长的位数或字符的位数，它通常是双向的，也可以是单向的。若采用单向数据总线，则必须用两组才能实现数据
+\end{sourceprose}

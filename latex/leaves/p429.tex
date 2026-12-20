@@ -1,0 +1,54 @@
+\tangpage{418}
+\noindent 操作码字段 OP（IR）经微地址形成部件形成的后续微指令的地址，直接送到控制存储器的地址线上。这两路地址可通过一个多路选择器，根据需要任选一路；如\tangfref{tang_f_10_16}{10.16} 所示。
+
+综上所述，在省去了 19 条微指令的同时也省去了两个微操作（微指令下地址字段 Ad（CMDR）$\to$CMAR 和指令操作码 OP（IR）$\to$微地址形成部件$\to$CMAR）。这样，10 条机器指令共对应 $20-2=18$ 个微操作和 $38-19=19$ 条微指令。为了便于扩充，操作控制字段取 24 位，下地址字段取 6 位，其微指令格式如\tangfref{tang_f_10_17}{10.17} 所示。
+\par\noindent\begin{minipage}[b]{.53\linewidth}
+\begin{tangfigure}{tang_f_10_16}{省去了 CMAR 的控制存储器}
+\begin{tikzpicture}[x=9mm,y=.82cm,font=\small]
+\draw (4.62,6.03)rectangle(7.11,6.48) (5.56,6.03)--(5.56,6.48);
+\node[left] at (4.63,6.25){IR}; \node at (5.10,6.25){OP};
+\node[tangbox,minimum width=16.5mm] (enc) at (5.52,5.11) {微地址\\形成部件};
+\node[tangbox,minimum width=16.5mm,minimum height=7mm] (mux) at (5.52,3.62) {多路选择};
+\draw (0.72,2.36)rectangle(4.29,2.88) (2.92,2.36)--(2.92,2.88);
+\node[left] at (.73,2.62){CMDR}; \node at (3.60,2.62){下地址};
+\foreach \x in {.94,1.28,2.72}{\draw[tangsignal](\x,2.88)--(\x,3.45);}
+\node at (1.95,3.04){$\cdots$};\node at (1.99,3.74){控制信号};
+\node[tangbox,minimum width=32.2mm,minimum height=7.1mm] (mem) at (2.51,1.43){控制存储器};
+\draw[double,-{Latex[length=3pt]}](5.10,6.03)--(5.10,5.53);
+\draw[double,-{Latex[length=3pt]}](enc)--(mux);
+\draw[double,-{Latex[length=3pt]}](3.77,2.88)--(3.77,3.62)--(mux.west);
+\draw[double,-{Latex[length=3pt]}](mux.south)--(5.52,.60)--(2.51,.60)--(mem.south);
+\draw[double,-{Latex[length=3pt]}](mem.north)--(2.51,2.36);
+\node at (4.78,.89){地址线};
+\end{tikzpicture}
+\end{tangfigure}
+\end{minipage}\hfill\begin{minipage}[b]{.45\linewidth}
+\begin{tangfigure}{tang_f_10_17}{对应 10 条机器指令的微指令格式}
+\begin{tikzpicture}[x=9mm,y=8mm,font=\small]
+\draw (0,.80)rectangle(5.70,1.34) (4.03,.80)--(4.03,1.34);
+\node[anchor=west] at(.14,1.06){0\,1\,2};\node at(2.04,1.06){$\cdots$};
+\node at(3.66,1.06){23};\node at(4.85,1.06){24 $\cdots$ 29};
+\foreach \x in {0,4.03,5.70}{\draw (\x,.04)--(\x,.72);}
+\draw[<->] (0,.22)--node[above]{操作控制}(4.03,.22);
+\draw[<->] (4.03,.22)--node[above]{下地址}(5.70,.22);
+\end{tikzpicture}
+\end{tangfigure}
+\end{minipage}\par
+\noindent\hspace*{2em}\begin{tabular}{@{}l@{\qquad}r@{\ }l@{\qquad}l@{}}
+其中，& 第 0 位 & 表示控制 & PC$\to$MAR 微操作\\
+      & 第 1 位 & 表示控制 & $1\to$R 微操作\\
+      & 第 2 位 & 表示控制 & M（MAR）$\to$MDR\\
+      & 第 3 位 & 表示控制 & （PC）$+1\to$PC\\
+      & 第 4 位 & 表示控制 & MDR$\to$IR\\
+      & 第 5 位 & 表示控制 & $0\to$AC\\
+      & 第 6 位 & 表示控制 & $\overline{\mathrm{AC}}\to$AC\\
+      & 第 7 位 & 表示控制 & L（AC）$\to$R（AC），$\mathrm{AC}_{0}\to\mathrm{AC}_{0}$\\
+      & 第 8 位 & 表示控制 & R（AC）$\to$L（AC），$\mathrm{AC}_{0}\to\mathrm{AC}_{n}$\\
+      & 第 9 位 & 表示控制 & $0\to$G\\
+      & 第 10 位 & 表示控制 & Ad（IR）$\to$MAR\\
+      & 第 11 位 & 表示控制 & （MDR）$+$（AC）$\to$AC\\
+      & 第 12 位 & 表示控制 & $1\to$W\\
+      & 第 13 位 & 表示控制 & AC$\to$MDR\\
+      & 第 14 位 & 表示控制 & MDR$\to$M（MAR）\\
+      & 第 15 位 & 表示控制 & MDR$\to$AC
+\end{tabular}

@@ -1,0 +1,51 @@
+\TangLeaf{313}
+\phantomsection\label{tang-p313-example7-1}
+\begin{tangwork}{例 7.1}
+假设指令字长为 16 位，操作数的地址码为 6 位，指令有零地址、一地址、二地址三种格式。
+\end{tangwork}
+\begin{tangpara}
+（1）设操作码固定，若零地址指令有 $P$ 种，一地址指令有 $Q$ 种，则二地址指令最多有几种？
+\end{tangpara}
+\begin{tangpara}
+（2）采用扩展操作码技术，若二地址指令有 $X$ 种，零地址指令有 $Y$ 种，则一地址指令最多有几种？
+\end{tangpara}
+\begin{tangpara}
+\textbf{解：}（1）根据操作数地址码为 6 位，则二地址指令中操作码的位数为 $16-6-6=4$。这 4 位操作码可有 $2^4=16$ 种操作。由于操作码固定，则除去了零地址指令 $P$ 种，一地址指令 $Q$ 种，剩下二地址指令最多有 $16-P-Q$ 种。
+\end{tangpara}
+\begin{tangpara}
+（2）采用扩展操作码技术，操作码位数可变，则二地址、一地址和零地址的操作码长度分别为 4 位、10 位和 16 位。可见二地址指令操作码每减少一种，就可多构成 $2^6$ 种一地址指令操作码；一地址指令操作码每减少一种，就可多构成 $2^6$ 种零地址指令操作码。
+\end{tangpara}
+\begin{tangpara}
+因二地址指令有 $X$ 种，则一地址指令最多有 $(2^4-X)\times2^6$ 种。设一地址指令有 $M$ 种，则零地址指令最多有 $[(2^4-X)\times2^6-M]\times2^6$ 种。
+\end{tangpara}
+\begin{tangpara}
+根据题中给出零地址指令有 $Y$ 种，即
+\end{tangpara}
+\[
+Y=[(2^4-X)\times2^6-M]\times2^6
+\]
+\begin{tangcontinue}则一地址指令\end{tangcontinue}
+\[
+M=(2^4-X)\times2^6-Y\times2^{-6}
+\]
+\begin{tangpara}
+在设计操作码不固定的指令系统时，应尽量考虑安排指令使用频度（即指令在程序中出现的概率）高的指令占用短的操作码，对使用频度低的指令可占用较长的操作码，这样可以缩短经常使用的指令的译码时间。当然，考虑操作码长度时也应考虑地址码的要求。
+\end{tangpara}
+
+\begin{tangpara}\textbf{2. 地址码}\end{tangpara}
+\begin{tangpara}
+地址码用来指出该指令的源操作数的地址（一个或两个）、结果的地址以及下一条指令的地址。这里的“地址”可以是主存的地址，也可以是寄存器的地址，甚至可以是 I/O 设备的地址。
+\end{tangpara}
+\begin{tangpara}下面以主存地址为例，分析指令的地址码字段。\end{tangpara}
+\begin{tangpara}（1）四地址指令\end{tangpara}
+\begin{tangpara}这种指令的地址字段有 4 个，其格式如下：\end{tangpara}
+\TangInstrFormat{OP,$\mathrm{A}_1$,$\mathrm{A}_2$,$\mathrm{A}_3$,$\mathrm{A}_4$}
+\begin{tangcontinue}
+其中，OP 为操作码；$\mathrm{A}_1$ 为第一操作数地址；$\mathrm{A}_2$ 为第二操作数地址；$\mathrm{A}_3$ 为结果地址；$\mathrm{A}_4$ 为下一条指令的地址。
+\end{tangcontinue}
+\begin{tangpara}
+该指令完成 $(\mathrm{A}_1)\text{OP}(\mathrm{A}_2)\to\mathrm{A}_3$ 的操作。这种指令直观易懂，后续指令地址可以任意填写，可直接寻址的地址范围与地址字段的位数有关。如果指令字长为 32 位，操作码占 8 位，4 个地址字段各占 6 位，则指令操作数的直接寻址范围为 $2^6=64$。如果地址字段均指示主存的地址，则完成一条四地址指令，共需访问 4 次存储器（取指令一次，取两个操作数两次，存放结果一次）。
+\end{tangpara}
+\begin{tangpara}
+因为程序中大多数指令是按顺序执行的，而程序计数器 PC 既能存放当前欲执行指令的地
+\end{tangpara}

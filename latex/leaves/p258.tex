@@ -1,0 +1,48 @@
+\TangLeaf{258}
+\begin{tangpara}
+图中 A、X、Q 均为 $n+1$ 位的寄存器，其中 X 存放被乘数的原码，Q 存放乘数的原码。移位和加控制电路受末位乘数 $\mathrm Q_n$ 的控制（当 $\mathrm Q_n=1$ 时，A 和 X 内容相加后，A、Q 右移一位；当 $\mathrm Q_n=0$ 时，只作 A、Q 右移一位的操作）。计数器 C 用于控制逐位相乘的次数。S 存放乘积的符号。$\mathrm G_{\mathrm M}$ 为乘法标记。
+\end{tangpara}
+\TangHeading{（3）}{tang-p258-s-mult-control}{原码一位乘控制流程}
+\begin{tangpara}原码一位乘控制流程如\TangLink{tang-p258-fig-6-8}{图 6.8} 所示。\end{tangpara}
+\begin{tangpara}
+乘法运算前，A 寄存器被清零，作为初始部分积，被乘数原码在 X 中，乘数原码在 Q 中，计数器 C 中存放乘数的位数 $n$。乘法开始后，首先通过异或运算，求出乘积的符号并存于 S，接着将被乘数和乘数从原码形式变为绝对值。然后根据 $\mathrm Q_n$ 的状态决定部分积是否加上被乘数，再逻辑右移一位，重复 $n$ 次，即得运算结果。
+\end{tangpara}
+\begin{tangcaptioned}{图 6.8}{tang-p258-fig-6-8}{原码一位乘控制流程}
+\begin{tikzpicture}[x=1cm,y=.84cm,>=Latex,font=\small,
+    box/.style={draw,align=center,minimum width=2.93cm,minimum height=.55cm}]
+\node[draw,rounded corners=3mm,minimum width=1.19cm,minimum height=.50cm] (start) at (0,10.1){开始};
+\node[box,minimum height=1.73cm] (prep) at (0,8.67){$0\rightarrow\mathrm A$\\被乘数（原码）$\rightarrow$X\\乘数（原码）$\rightarrow$Q\\$n\rightarrow\mathrm C$};
+\node[box] (sgn) at (0,7.12){$\mathrm X_0\oplus\mathrm Q_0\rightarrow\mathrm S$};
+\node[box] (abs) at (0,6.20){$0\rightarrow\mathrm X_0,\ 0\rightarrow\mathrm Q_0$};
+\node[box] (add) at (0,4.00){$(\mathrm A)+(\mathrm X)\rightarrow\mathrm A$};
+\node[box,minimum width=3.68cm] (shift) at (0,3.03){A、Q 同时逻辑右移一位};
+\node[box] (count) at (0,2.15){$(\mathrm C)-1\rightarrow\mathrm C$};
+\node[draw,rounded corners=3mm,minimum width=1.19cm,minimum height=.50cm] (end) at (0,.02){结束};
+\foreach \y/\s in {5.12/{$\mathrm Q_n=1$？},1.08/{$\mathrm C=0$？}}{
+\draw (0,\y+.43)--(.90,\y)--(0,\y-.43)--(-.90,\y)--cycle;
+\node at (0,\y){\s};}
+\draw[->] (start.south)--(prep.north);
+\draw[->] (prep.south)--(sgn.north);
+\draw[->] (sgn.south)--(abs.north);
+\draw[->] (abs.south)--(0,5.55);
+\draw[->] (0,4.69)--(add.north) node[pos=.56,right]{Y};
+\draw[->] (add.south)--(shift.north);
+\draw[->] (shift.south)--(count.north);
+\draw[->] (count.south)--(0,1.51);
+\draw[->] (0,.65)--(end.north) node[pos=.52,right]{Y};
+\draw[->] (.9,5.12)--(2.46,5.12)--(2.46,3.63)--(.03,3.63);
+\node[above] at (1.10,5.12){N};
+\draw[->] (.9,1.08)--(3.27,1.08)--(3.27,5.85)--(.05,5.85);
+\node[above] at (1.10,1.08){N};
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (-1.67,9.47)--(-1.67,7.85);
+\node[left] at (-1.99,8.67){准备};
+\node[left] at (-1.56,7.12){求积符};\node[left] at (-1.56,6.20){变为绝对值};
+\draw[decorate,decoration={brace,mirror,amplitude=5pt}] (-2.05,5.55)--(-2.05,.65);
+\node[left] at (-2.38,3.1){相乘};
+\end{tikzpicture}
+\end{tangcaptioned}
+\begin{tangpara}
+上述讨论的运算规则同样可用于整数原码。为了区别于小数乘法，书写上可将\TangLink{tang-p257-table-6-9}{表 6.9} 中的“.”改为“,”。
+\end{tangpara}
+\begin{tangpara}为了提高乘法速度，可采用原码两位乘。\end{tangpara}
+\TangHeading{（4）}{tang-p258-two-bit-raw}{原码两位乘}

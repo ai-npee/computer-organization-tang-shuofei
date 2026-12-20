@@ -1,0 +1,40 @@
+\tangpage{412}
+\begin{tangcircle}\setcounter{tangclist}{1}
+\tangcircitem 水平型微指令执行一条机器指令所需的微指令数目少，因此速度比垂直型微指令的速度快。
+\tangcircitem 水平型微指令用较短的微程序结构换取较长的微指令结构，垂直型微指令正相反，它以较长的微程序结构换取较短的微指令结构。
+\tangcircitem 水平型微指令与机器指令差别较大，垂直型微指令与机器指令相似。
+\end{tangcircle}
+\begin{tangexample}
+某微程序控制器中，采用水平型直接控制（编码）方式的微指令格式，后续微指令地址由微指令的下地址字段给出。已知机器共有 28 个微命令、6 个互斥的可判定的外部条件，控制存储器的容量为 \(512\times40\) 位。试设计其微指令格式，并说明理由。
+
+\textbf{解：}水平型微指令由操作控制字段、判别测试字段和下地址字段三部分构成。因为微指令采用直接控制（编码）方式，所以其操作控制字段的位数等于微命令数，为 28 位。又由于后续微指令地址由下地址字段给出，故其下地址字段的位数可根据控制存储器的容量（\(512\times40\) 位）定为 9 位。当微程序出现分支时，后续微指令地址的形成取决于状态条件，6 个互斥的可判定外部条件，可以编码成 3 位状态位。非分支时的后续微指令地址由微指令的下地址字段直接给出。微指令的格式如\tangfref{tang_f_10_12}{10.12} 所示。
+\begin{tangfigure}{tang_f_10_12}{\tangxref{tang_ex_10_5}{例 10.5} 微指令格式}
+\begin{tikzpicture}[x=.81cm,y=.70cm,font=\small]
+\draw(0,0)rectangle(10.8,.75) (6.11,0)--(6.11,.75) (7.50,0)--(7.50,.75);
+\foreach \x/\s/\n in {3.05/操作控制/28,6.80/判断/3,9.15/下地址/9}{
+ \node at(\x,.37){\s};\node[below]at(\x,0){\n\ 位};
+}
+\end{tikzpicture}
+\end{tangfigure}
+\end{tangexample}
+\medskip
+\begin{tangexample}
+某机共有 52 个微操作控制信号，构成 5 个相斥类的微命令组，各组分别包含 5、8、2、15、22 个微命令。已知可判定的外部条件有两个，微指令字长 28 位。
+\begin{tangsubquestions}
+\item 按水平型微指令格式设计微指令，要求微指令的下地址字段直接给出后续微指令地址。
+\item 指出控制存储器的容量。
+\end{tangsubquestions}
+\textbf{解：}（1）根据 5 个相斥类的微命令组，各组分别包含 5、8、2、15、22 个微命令，考虑到每组必须增加一种不发命令的情况，条件测试字段应包含一种不转移的情况，则 5 个控制字段分别需给出 6、9、3、16、23 种状态，对应 3、4、2、4、5 位（共 18 位），条件测试字段取 2 位。根据微指令字长为 28 位，则下地址字段取 \(28-18-2=8\) 位，其微指令格式如\tangfref{tang_f_10_13}{10.13} 所示。
+\begin{tangfigure}{tang_f_10_13}{\tangxref{tang_ex_10_6}{例 10.6} 微指令格式}
+\begin{tikzpicture}[x=.445cm,y=.80cm,font=\small]
+\draw(0,0)rectangle(28,1.00);
+\foreach \x in {3,7,9,13,18,20}{\draw(\x,0)--(\x,1.00);}
+\foreach \x/\num/\bits/\lbl in {1.5/5/3/微命令,5/8/4/微命令,8/2/2/微命令,11/15/4/微命令,15.5/22/5/微命令,19/2/2/判定条件}{
+ \node[above,align=center,inner sep=1pt]at(\x,1.02){\num\ 个\\\lbl};
+ \node[below]at(\x,0){\bits\ 位};
+}
+\node[align=center]at(19,.5){条件\\[-2pt]测试};
+\node at(24,.5){下地址};\node[below]at(24,0){8 位};
+\end{tikzpicture}
+\end{tangfigure}
+\end{tangexample}

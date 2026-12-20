@@ -1,0 +1,16 @@
+\TRLeaf{355}{344}
+\noindent 特点读者在控制单元的设计中可进一步体会。
+
+\TRHeading{tang-p355-sec822}{8.2.2\quad 指令周期的数据流}{2}
+为了便于分析指令周期中的数据流，假设 CPU 中有存储器地址寄存器 MAR、存储器数据寄存器 MDR、程序计数器 PC 和指令寄存器 IR。
+\TRUnit{1.\ 取指周期的数据流}
+\begin{TRFigure}{tang-p355-fig810}{8.10}{取指周期数据流}
+\def\TRFlowKind{1}\input{figures/slice/cycleflow.tex}
+\end{TRFigure}
+
+\TRRef{tang-p355-fig810}{图\,8.10} 所示的是取指周期的数据流。PC 中存放现行指令的地址，该地址送到 MAR 并送至地址总线，然后由控制部件 CU 向存储器发读命令，使对应 MAR 所指单元的内容（指令）经数据总线送至 MDR，再送至 IR，并且 CU 控制 PC 内容加\,1，形成下一条指令的地址。
+\TRUnit{2.\ 间址周期的数据流}
+间址周期的数据流如\TRRef{tang-p355-fig811}{图\,8.11} 所示。一旦取指周期结束，CU 便检查 IR 中的内容，以确定其
+\begin{TRFigure}{tang-p355-fig811}{8.11}{间址周期数据流}
+\def\TRFlowKind{2}\input{figures/slice/cycleflow.tex}
+\end{TRFigure}

@@ -1,0 +1,37 @@
+\TRLeaf{413}{402}
+\begin{TRTable}{tang-p413-tab101}{10.1}{操作时间表}
+\setlength\tabcolsep{1.85pt}
+\renewcommand\arraystretch{1.34}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}m{4.30em}|c|>{\centering\arraybackslash}m{3.4em}|>{\centering\arraybackslash}X|*{10}{c|}}
+\hline
+\shortstack{工作周\\期标记} & 节拍 & 状态条件 & 微操作命令信号 & CLA & COM & SHR & CSL & STP & ADD & STA & LDA & JMP & BAN\\\hline
+\multirow{8}{*}{\shortstack{FE\\（取指）}} & \multirow{2}{*}{$T_0$} & \multirow{6}{*}{} & \TRMicro{PC\to MAR} &1&1&1&1&1&1&1&1&1&1\\\cline{4-14}
+ & & & \TRMicro{1\to R} &1&1&1&1&1&1&1&1&1&1\\\cline{2-2}\cline{4-14}
+ & \multirow{2}{*}{$T_1$} & & \TRMicro{M(MAR)\to MDR} &1&1&1&1&1&1&1&1&1&1\\\cline{4-14}
+ & & & \TRMicro{(PC)+1\to PC} &1&1&1&1&1&1&1&1&1&1\\\cline{2-2}\cline{4-14}
+ & \multirow{4}{*}{$T_2$} & & \TRMicro{MDR\to IR} &1&1&1&1&1&1&1&1&1&1\\\cline{4-14}
+ & & & \TRMicro{OP(IR)\to ID} &1&1&1&1&1&1&1&1&1&1\\\cline{3-14}
+ & & $I$ & \TRMicro{1\to IND} &&&&&&1&1&1&1&1\\\cline{3-14}
+ & & $\overline I$ & \TRMicro{1\to EX} &1&1&1&1&1&1&1&1&1&1\\\hline
+\multirow{5}{*}{\shortstack{IND\\（间接\\寻址）}} & \multirow{2}{*}{$T_0$} & & \TRMicro{Ad(IR)\to MAR} &&&&&&1&1&1&1&1\\\cline{4-14}
+ & & & \TRMicro{1\to R} &&&&&&1&1&1&1&1\\\cline{2-14}
+ & $T_1$ & & \TRMicro{M(MAR)\to MDR} &&&&&&1&1&1&1&1\\\cline{2-14}
+ & \multirow{2}{*}{$T_2$} & & \TRMicro{MDR\to Ad(IR)} &&&&&&1&1&1&1&1\\\cline{3-14}
+ & & $\overline{\mathrm{IND}}$ & \TRMicro{1\to EX} &&&&&&1&1&1&1&1\\\hline
+\multirow{15}{*}{\shortstack{EX\\（执行）}} & \multirow{3}{*}{$T_0$} & & \TRMicro{Ad(IR)\to MAR} &&&&&&1&1&1&&\\\cline{4-14}
+ & & & \TRMicro{1\to R} &&&&&&1&&1&&\\\cline{4-14}
+ & & & \TRMicro{1\to W} &&&&&&&1&&&\\\cline{2-14}
+ & \multirow{2}{*}{$T_1$} & & \TRMicro{M(MAR)\to MDR} &&&&&&1&&1&&\\\cline{4-14}
+ & & & \TRMicro{AC\to MDR} &&&&&&&1&&&\\\cline{2-14}
+ & \multirow{10}{*}{$T_2$} & & \TRMicro{(AC)+(MDR)\to AC} &&&&&&1&&&&\\\cline{4-14}
+ & & & \TRMicro{MDR\to M(MAR)} &&&&&&&1&&&\\\cline{4-14}
+ & & & \TRMicro{MDR\to AC} &&&&&&&&1&&\\\cline{4-14}
+ & & & \TRMicro{0\to AC} &1&&&&&&&&&\\\cline{4-14}
+ & & & \TRMicro{\overline{AC}\to AC} &&1&&&&&&&&\\\cline{4-14}
+ & & & \TRMicro{L(AC)\to R(AC)}，\TRMicro{AC_0}不变 &&&1&&&&&&&\\\cline{4-14}
+ & & & $\rho^{-1}(\mathrm{AC})$ &&&&1&&&&&&\\\cline{4-14}
+ & & & \TRMicro{Ad(IR)\to PC} &&&&&&&&&1&\\\cline{3-14}
+ & & $A_0$ & \TRMicro{Ad(IR)\to PC} &&&&&&&&&&1\\\cline{3-14}
+ & & & \TRMicro{0\to G} &&&&&1&&&&&\\\hline
+\end{tabularx}
+\end{TRTable}

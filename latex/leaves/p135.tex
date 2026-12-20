@@ -1,0 +1,32 @@
+\tangleaf{135}{124}
+\begin{tangparagraphs}
+磁表面存储器是在不同形状（如盘状、带状等）的载体上涂有磁性材料层，工作时，靠载磁体高速运动，由磁头在磁层上进行读/写操作，信息被记录在磁层上，这些信息的轨迹就是磁道。磁盘的磁道是一个个同心圆，如\tangEarlyXref{tang-p135-f460}{图 4.60（a）}所示，磁带的磁道是沿磁带长度方向的直线，如\tangEarlyXref{tang-p135-f460}{图 4.60（b）}所示。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p135-f460}{4.60}{磁盘和磁带的磁道示意图}
+\begin{tikzpicture}[tg,x=.91cm,y=.91cm]
+\foreach \r in {.20,.50,.80,1.41}{\draw[thick] (0,0) circle[radius=\r cm];}
+\draw (1.84,1.37)--(.25,.51) (1.84,1.37)--(.66,.52); \node[right] at (1.84,1.37){磁道};
+\node at (0,-2.17){（a）磁盘中的磁道};
+\draw[thick] (2.85,.46)--(6.18,.46)..controls (6.52,.08) and (5.96,-.31)..(6.18,-.72)--(2.85,-.72)..controls (2.53,-.32) and (3.15,.09)..(2.85,.46);
+\foreach \y in {.19,-.07,-.33,-.59}{\draw[thick] (3.20,\y)--(5.96,\y);}
+\draw (5.19,1.18)--(4.20,.19) (5.19,1.18)--(4.94,-.07);\node[above] at (5.19,1.18){磁道};
+\node at (4.53,-2.17){（b）磁带中的磁道};
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\tangheading{3}{2.}{tang-p135-specifications}{磁表面存储器的主要技术指标}
+\tangheading{4}{（1）}{tang-p135-density}{记录密度}
+\begin{tangparagraphs}
+记录密度通常是指单位长度内所存储的二进制信息量。磁盘存储器用道密度和位密度表示；磁带存储器则用位密度表示。磁盘沿半径方向单位长度的磁道数为道密度，单位是tpi（Track Per Inch，道每英寸）或tpm（道每毫米）。为了避免干扰，磁道与磁道之间需保持一定距离，相邻两条磁道中心线之间的距离称为道距，因此道密度$D_t$等于道距$P$的倒数，即
+\[D_t=\frac1P\]
+单位长度磁道能记录二进制信息的位数，称为位密度或线密度，单位是bpi（Bits Per Inch，位每英寸）或bpm（位每毫米）。磁带存储器主要用位密度来衡量，常用的磁带有800 bpi、1 600 bpi、6 250 bpi等。对于磁盘，位密度$D_b$可按下式计算：
+\[D_b=\frac{f_t}{\pi d_{\min}}\]
+\noindent 其中，$f_t$为每道总位数，$d_{\min}$为同心圆中的最小直径。
+
+在磁盘各磁道上所记录的信息量是相同的，而位密度不同，一般泛指磁盘位密度时，是指最内圈磁道上的位密度（最大位密度）。
+\end{tangparagraphs}
+\tangheading{4}{（2）}{tang-p135-capacity}{存储容量}
+\begin{tangparagraphs}
+存储容量是指外存所能存储的二进制信息总数量，一般以位或字节为单位。以磁盘存储器为例，存储容量可按下式计算：
+\[C=n\times k\times s\]
+\noindent 其中，$C$为存储总容量，$n$为存放信息的盘面数，$k$为每个盘面的磁道数，$s$为每条磁道上记录的二
+\end{tangparagraphs}

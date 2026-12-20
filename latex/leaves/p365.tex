@@ -1,0 +1,41 @@
+\TRLeaf{365}{354}
+\TRUnit{2.\ 加速比（Speedup Ratio）}
+流水线的加速比是指 $m$ 段流水线的速度与等功能的非流水线的速度之比。如果流水线各段时间均为 $\Delta t$，则完成 $n$ 条指令在 $m$ 段流水线上共需 $T=m\cdot\Delta t+(n-1)\Delta t$ 时间。而在等效的非流水线上所需时间为 $T'=nm\Delta t$。故加速比 $S_p$ 为
+\[
+ S_p=\frac{nm\Delta t}{m\Delta t+(n-1)\Delta t}=\frac{nm}{m+n-1}=\frac{m}{1+(m-1)/n}
+\]
+可以看出，在 $n\gg m$ 时，$S_p$ 接近于 $m$，即当流水线各段时间相等时，其最大加速比等于流水线的段数。
+\TRUnit{3.\ 效率（Efficiency）}
+效率是指流水线中各功能段的利用率。由于流水线有建立时间和排空时间，因此各功能段的设备不可能一直处于工作状态，总有一段空闲时间。\TRRef{tang-p365-fig818}{图\,8.18} 是\,4\,段（$m=4$）流水线的时空图，各段时间相等，均为 $\Delta t$。图中 $mn\Delta t$ 是流水线各段处于工作时间的时空区，而流水线中各段总的时空区是 $m(m+n-1)\Delta t$。通常用流水线各段处于工作时间的时空区与流水线中各段总的时空区之比来衡量流水线的效率。用公式表示为
+\[
+ E=\frac{mn\Delta t}{m(m+n-1)\Delta t}=\frac{n}{m+n-1}=\frac{S_p}{m}=T_p\Delta t
+\]
+\begin{TRFigure}{tang-p365-fig818}{8.18}{各段时间相等的流水线时空图}
+\begin{tikzpicture}[font=\scriptsize,x=.51cm,y=.73cm]
+\draw[ar] (0,0)--(14.8,0) node[below left]{$T_{\text{时间}}$};
+\draw[ar] (0,0)--(0,4.65) node[left]{$S_{\text{空间}}$};
+\node[left,align=center] at (0,3.97){空间\\（段号）};
+\draw[dashed] (0,2.8)--(13,2.8)--(13,0);
+\foreach \y [evaluate=\y as \i using int(\y+1)] in {0,...,3}{
+ \node[left] at (0,.70*\y+.36){$S_{\i}$};
+ \foreach[count=\j from 0] \n in {1,2,3,4,5,$\cdots$,$\cdots$,$\cdots$,$n-1$,$n$}{
+  \TRField{\y+\j}{.70*\y}{1}{.70}{\n}
+ }
+}
+\draw (0,-.03)--(0,-.83) (4,-.03)--(4,-.83) (13,-.03)--(13,-.83);
+\draw[<->] (0,-.56)--(4,-.56) node[midway,above]{$m\Delta t$};
+\draw[<->] (4,-.56)--(13,-.56) node[midway,above]{$(n-1)\Delta t$};
+\end{tikzpicture}
+\end{TRFigure}
+
+\begin{TRExample}{tang-p365-ex81}{8.1}
+假设指令流水线分取指（IF）、译码（ID）、执行（EX）、回写（WR）4\,个过程段，共有\,10\,条指令连续输入此流水线。
+\begin{TRItems}
+\item 画出指令周期流程。
+\item 画出非流水线时空图。
+\item 画出流水线时空图。
+\item 假设时钟周期为\,100\,ns，求流水线的实际吞吐率。
+\item 求该流水处理器的加速比。
+\end{TRItems}
+\textbf{解：}（1）指令周期包括 IF、ID、EX、WR 这\,4\,个子过程，\TRRef{tang-p366-fig819}{图\,8.19(a)} 为指令周期流程图。
+\end{TRExample}

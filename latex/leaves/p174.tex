@@ -1,0 +1,44 @@
+\RecoveryTangPage{163}
+\begin{sourceprose}
+\noindent 若查得 I/O 设备准备就绪，就将数据从 I/O 接口送至 CPU，再由 CPU 送至主存。这样一个字一个字地传送，直至这个数据块的数据全部传送结束，CPU 又重新回到原现行程序。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_9}{程序查询方式流程}
+\begin{tikzpicture}[x=.85cm,y=.64cm,>=Latex,font=\small,b/.style={draw,align=center,minimum width=2.54cm,minimum height=.85cm},d/.style={draw,diamond,shape aspect=2.48,align=center,inner sep=1.5pt,text width=1.15cm}]
+\node[b](a)at(0,0){CPU 向 I/O 设备\\发读指令};\node[b](b)at(0,-2.26){CPU 读 I/O\\设备状态};\node[d](c)at(0,-4.53){检查状态，\\已准备就绪?};\node[b](d)at(0,-6.83){从 I/O 接口中读\\一个字到 CPU};\node[b](e)at(0,-8.95){从 CPU 向主存\\写入一个字};\node[d,minimum width=2.74cm,minimum height=1.22cm](f)at(0,-11.17){完成否?};
+\foreach \a/\b in {a/b,b/c,d/e,e/f}{\draw[->](\a)--(\b);}
+\draw[->] (c)--node[right]{Y}(d);
+\draw[->] (c.east)--(2.12,-4.53)node[right]{出错};
+\draw[->] (c.west)--node[above,pos=.16]{N}(-3.79,-4.53)|-(0,-1.18);
+\draw[->] (f.west)--node[above,pos=.14]{N}(-4.59,-11.17)|-(0,1.49);
+\draw[->] (0,1.73)--(a.north);\node[right]at(0,1.49){现行程序};
+\draw[->] (f.south)--node[right]{Y}(0,-13.12);\node[below]at(0,-13.12){现行程序};
+\node[right]at(1.91,0){CPU$\to$I/O 设备};\node[right]at(1.91,-2.26){I/O 设备$\to$CPU};\node[right]at(1.91,-6.83){I/O 设备$\to$CPU};\node[right]at(1.91,-8.95){CPU$\to$主存};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+由这个查询过程可见，只要一启动 I/O 设备，CPU 便不断查询 I/O 设备的准备情况，从而终止了原程序的执行。CPU 在反复查询过程中，犹如就地“踏步”。另一方面，I/O 设备准备就绪
+\end{sourceprose}
+\noindent\begin{minipage}[t]{.632\linewidth}
+\begin{sourceprose}
+\noindent 后，CPU 要一个字一个字地从 I/O 设备取出，经 CPU 送至主存，此刻 CPU 也不能执行原程序，可见这种方式使 CPU 和 I/O 设备处于串行工作状态，CPU 的工作效率不高。
+\end{sourceprose}
+\begin{sourcelist}[\arabic*.]
+\item[2.] \textbf{程序中断方式}
+\end{sourcelist}
+\begin{sourceprose}
+倘若 CPU 在启动 I/O 设备后，不查询设备是否已准备就绪，继续执行自身程序，只是当 I/O 设备准备就绪并向 CPU 发出中断请求后才予以响应，这将大大提高 CPU 的工作效率。\FigRef{tang_f_5_10} 示意了这种方式。
+
+由图中可见，CPU 启动 I/O 设备后仍继续执行原程序，在第 $K$ 条指令执行结束后，CPU 响应了 I/O 设备的请求，中
+\end{sourceprose}
+\end{minipage}\hfill\begin{minipage}[t]{.34\linewidth}
+\vspace{0pt}
+\begin{recoverytangfigure}{tang_f_5_10}{程序中断方式示意图}
+\begin{tikzpicture}[x=.71cm,y=.68cm,font=\small]
+\draw (0,0)rectangle(2.11,4.56) (3.31,0)rectangle(5.24,4.56);
+\foreach \y in {3.8,3.25,2.7,2.16,1.62}{\draw(0,\y)--(2.11,\y);}
+\draw(2.11,2.42)--(3.31,4.56) (2.11,2.12)--(3.31,0);
+\node at(1.06,4.18){原程序};\node at(1.06,3.52){启动 I/O 设备};\node at(1.06,3.01){\Large$\vdots$};\node at(1.06,.87){\Large$\vdots$};
+\node[left]at(0,2.44){$K$};\node[left]at(0,1.9){$K+1$};\node[align=center]at(4.28,2.3){中\\断\\服\\务\\程\\序};
+\end{tikzpicture}
+\end{recoverytangfigure}
+\end{minipage}

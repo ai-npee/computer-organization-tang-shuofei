@@ -1,0 +1,40 @@
+\TangLeaf{318}
+\begin{tangpara}\textbf{2. 算术逻辑操作}\end{tangpara}
+\begin{tangpara}
+这类操作可实现算术运算（加、减、乘、除、增 1、减 1、取负数即求补）和逻辑运算（与、或、非、异或）。对于低档机而言，一般算术运算只支持最基本的二进制加减、比较、求补等，高档机还能支持浮点运算和十进制运算。
+\end{tangpara}
+\begin{tangpara}
+有些机器还具有位操作功能，如位测试（测试指定位的值）、位清除（清除指定位）、位求反（对指定位求反）等。
+\end{tangpara}
+\begin{tangpara}\textbf{3. 移位}\end{tangpara}
+\begin{tangpara}
+移位可分为算术移位、逻辑移位和循环移位三种。算术移位和逻辑移位分别可实现对有符号数和无符号数乘以 $2^n$（左移）或整除以 $2^n$（右移）的运算，并且移位操作所需时间远比乘除操作执行时间短，因此，移位操作经常被用来代替简单的乘法和除法运算。
+\end{tangpara}
+\begin{tangpara}\textbf{4. 转移}\end{tangpara}
+\begin{tangpara}
+在多数情况下，计算机是按顺序执行程序的每条指令的，但有时需要改变这种顺序，此刻可采用转移类指令来完成。转移指令按其转移特征又可分为无条件转移、条件转移、跳转、过程调用与返回、陷阱（Trap）等几种。
+\end{tangpara}
+\begin{tangpara}（1）无条件转移\end{tangpara}
+\begin{tangpara}
+无条件转移不受任何条件约束，可直接把程序转移到下一条需执行指令的地址。例如“JMP X”，其功能是将指令地址无条件转至 X。
+\end{tangpara}
+\begin{tangpara}（2）条件转移\end{tangpara}
+\begin{tangpara}
+条件转移是根据当前指令的执行结果来决定是否需要转移。若条件满足，则转移；若条件不满足，则继续按顺序执行。一般机器都能提供一些条件码，这些条件码是某些操作的结果。例如：零标志位（Z），结果为 0，$Z=1$；负标志位（N），结果为负，$N=1$；溢出标志位（V），结果有溢出，$V=1$；进位标志位（C），最高位有进位，$C=1$；奇偶标志位（P），结果呈偶数，$P=1$ 等。
+\end{tangpara}
+\begin{tangpara}
+例如，指令“BRO X”表示若结果（有符号数）溢出（$V=1$），则指令跳转至 X。例如，指令“BRC Y”表示若最高位有进位（$C=1$），则指令跳转至 Y。
+\end{tangpara}
+\begin{tangpara}
+还有一种条件转移指令，SKP（Skip），它暗示其下一条指令将被跳过，从而隐含了转移地址是 SKP 后的第二条指令。例如：
+\end{tangpara}
+\par\noindent\hspace*{4em}\begin{tabular}{@{}l@{\quad}l@{}}
+200 &\\ $\vdots$ &\\ 205 & SKP DZ\\ 206 &\\ 207 &
+\end{tabular}\par
+\begin{tangpara}
+这里“SKP DZ”表示若设备的完成触发器 D 为零，则执行完 205 条指令后，立即跳至第 207 条指令，再顺序执行。
+\end{tangpara}
+\begin{tangpara}（3）调用与返回\end{tangpara}
+\begin{tangpara}
+在编写程序时，有些具有特定功能的程序段会被反复使用。为避免重复编写，可将这些程序
+\end{tangpara}

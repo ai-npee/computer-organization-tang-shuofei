@@ -1,0 +1,48 @@
+\TangLeaf{262}
+\begin{equation}\tag{6.13}\label{tang-p262-eq-6-13}
+\left.
+\begin{aligned}
+\TB{z_0}&=0\\
+\TB{z_1}&=2^{-1}(y_n\TB{x}+\TB{z_0})\\
+\TB{z_2}&=2^{-1}(y_{n-1}\TB{x}+\TB{z_1})\\
+&\;\vdots\\
+\TB{z_i}&=2^{-1}(y_{n-i+1}\TB{x}+\TB{z_{i-1}})\\
+&\;\vdots\\
+\TB{z_n}&=2^{-1}(y_1\TB{x}+\TB{z_{n-1}})\\
+\TB{x\cdot y}&=\TB{z_n}+\TB{-x}
+\end{aligned}
+\right\}
+\end{equation}
+\begin{tangpara}
+比较式（\TangLink{tang-p262-eq-6-13}{6.13}）与式（\TangLink{tang-p261-eq-6-11}{6.11}）可见，乘数为负的补码乘法与乘数为正时类似，只需最后加上一项校正项 $\TB{-x}$ 即可。
+\end{tangpara}
+\begin{sourceexample}{6.19}{tang-p262-example-6-19}
+已知 $\TB{x}=1.0101,\TB{y}=0.1101$，求 $\TB{x\cdot y}$。
+\end{sourceexample}
+\begin{tangwork}{解：}
+因为乘数 $y>0$，所以按原码一位乘的算法运算，只是在相加和移位时按补码规则进行，如\TangLink{tang-p262-table-6-13}{表 6.13} 所示。考虑到运算时可能出现绝对值大于 1 的情况（但此刻并不是溢出），故部分积和被乘数取双符号位。
+\end{tangwork}
+\begin{tanggrid}{表\,6.13}{tang-p262-table-6-13}{\TangLink{tang-p262-example-6-19}{例 6.19} 的运算过程}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.24\linewidth}|>{\centering\arraybackslash}p{.19\linewidth}|X}\hline
+部分积&乘数&\centering\arraybackslash 说\quad 明\\\hline
+$00.0000$&$110\underline{1}$&初值 $\TB{z_0}=0$\\
+$+11.0101$&&$y_4=1,+\TB{x}$\\\hline
+$11.0101$&&\\
+$11.1010$&$111\underline{0}$&$\rightarrow1$ 位，得 $\TB{z_1}$，乘数同时 $\rightarrow1$ 位\\
+$11.1101$&$011\underline{1}$&$y_3=0,\rightarrow1$ 位，得 $\TB{z_2}$，乘数同时 $\rightarrow1$ 位\\
+$+11.0101$&&$y_2=1,+\TB{x}$\\\hline
+$11.0010$&$01$&\\
+$11.1001$&$001\underline{1}$&$\rightarrow1$ 位，得 $\TB{z_3}$，乘数同时 $\rightarrow1$ 位\\
+$+11.0101$&&$y_1=1,+\TB{x}$\\\hline
+$10.1110$&$001$&\\
+$11.0111$&$0001$&$\rightarrow1$ 位，得 $\TB{z_4}$\\\hline
+\end{tabularx}
+\end{tanggrid}
+\begin{tangcontinue}故\qquad 乘积 $\TB{x\cdot y}=1.01110001$\end{tangcontinue}
+\begin{sourceexample}{6.20}{tang-p262-example-6-20}
+已知 $\TB{x}=0.1101,\TB{y}=1.0101$，求 $\TB{x\cdot y}$。
+\end{sourceexample}
+\begin{tangwork}{解：}
+因为乘数 $y<0$，故先不考虑符号位，按原码相乘，最后再加上 $\TB{-x}$，如\TangLink{tang-p263-table-6-14}{表 6.14} 所示。
+\end{tangwork}

@@ -1,0 +1,78 @@
+\Tleaf{110}
+\begin{Tbody}{10.27}{15.9}
+\begin{center}
+\begin{tikzpicture}[x=.355cm,y=.466cm,font=\small]
+\foreach \x/\v in {0/{A_{19}},1.4/{\cdots},3/{A_{16}},4.25/{A_{15}},5.6/{\cdots},7/{A_{12}},8.25/{A_{11}},9.5/{\cdots},11/{A_8},12.25/{A_7},13.5/{\cdots},15/{A_4},16.25/{A_3},17.5/{\cdots},19/{A_0}}
+{\node[inner sep=1pt] at (\x,1){\(\v\)};}
+\foreach \y in {0,-2}{\foreach \x in {0,...,19}{\node at (\x,\y){\ifnum\x=3 0\else\ifnum\y=0 1\else\ifnum\x<3 1\else 0\fi\fi\fi};}}
+\node at (.2,-1){\ldots};
+\draw[decorate,decoration={brace,amplitude=3pt}] (19.45,.12)--(19.45,-2.12);
+\node[right,align=left,inner sep=4pt] at (19.52,-1){\(64\text{ K}\times8\) 位 RAM，\\其中 1 片 \(32\text{ K}\times8\) 位（奇）\\\hspace{2em}1 片 \(32\text{ K}\times8\) 位（偶）};
+\end{tikzpicture}
+\end{center}
+该题的难点在于片选逻辑。由于 CPU 按字访问还是按字节访问受 BHE 和 \(A_0\) 的控制，因此可用 BHE 和 \(A_0\) 分别控制 138 译码器的输入端 B 和 A，而 \(A_{15}\sim A_1\) 与存储芯片的地址线相连，余下的 \(A_{16}\) 接 138 的输入端 C。\(A_{19}\)、\(A_{18}\)、\(A_{17}\) 作为与门的输入端，与门输出接至 138 译码器的 \(G_1\) 端，\(\overline G_{2A}\) 和 \(\overline G_{2B}\) 与 \(\mathrm{IO}/\overline{\mathrm M}\) 相连，以确保 138 正常工作。具体连接图如图 \Tref{tang-p110-fig4-40}{4.40} 所示。
+
+图中译码器输出 \(\overline Y_4\) 有效时，同时选择 \(\mathrm{ROM}_1\) 和 \(\mathrm{ROM}_2\)，CPU 以字形式访问；\(\overline Y_5\) 有效时选择 \(\mathrm{ROM}_1\)（奇体），\(\overline Y_6\) 有效时选择 \(\mathrm{ROM}_2\)（偶体），CPU 以字节形式访问。同理，译码器输出 \(\overline Y_0\) 控制 CPU 可按字形式访问 \(\mathrm{RAM}_1\) 和 \(\mathrm{RAM}_2\)。\(\overline Y_1\) 和 \(\overline Y_2\) 分别按字节访问 \(\mathrm{RAM}_1\)（奇体）和 \(\mathrm{RAM}_2\)（偶体）。CPU 的读命令 \(\overline{\mathrm{RD}}\) 直接和 ROM、RAM 的 \(\overline{\mathrm{OE}}\)（允许输出端）相连，CPU 的写命令 \(\overline{\mathrm{WR}}\) 直接和 RAM 芯片的 \(\overline{\mathrm{WE}}\)（允许写输入端）相连。ROM 芯片的 \(\overline{\mathrm{PGM}}\) 端低电平时可编程，接高电平 \(V_{\mathrm{CC}}\) 时可按只读方式工作，\(\overline{\mathrm{CE}}\) 为片信号，分别与不同的译码输出端相连。
+\begin{Tfigure}{4.40}{tang-p110-fig4-40}{例 4.3 CPU 与存储芯片的连接图}
+\begin{tikzpicture}[x=.12cm,y=.116cm,font=\footnotesize,semithick]
+\draw (0,79) rectangle (7,6);
+\node at (3.5,42.6){CPU};
+\foreach \y/\l in {76.5/{\mathrm{IO}/\overline{\mathrm M}},74/{A_{19}},71.7/{A_{18}},69.4/{A_{17}},62/{A_{16}},59.5/{\mathrm{BHE}},57/{A_0},50/{A_{15}},45.5/{A_1},25.8/{D_{15}},21/{D_8},18.5/{D_7},13.7/{D_0},11.3/{\overline{\mathrm{RD}}},8.8/{\overline{\mathrm{WR}}}}
+{\node[anchor=east,inner sep=1pt] at (6.9,\y){\(\l\)};}
+\draw (7,76.5)--(14.4,76.5)--(14.4,66.9)--(16.6,66.9) (14.4,69.4)--(16.6,69.4);
+\fill (14.4,69.4) circle (.4);
+\draw (10.1,75.2) rectangle (12.4,68);
+\node at (11.2,71.7){\&};
+\foreach \y in {74,71.7,69.4}{\draw (7,\y)--(10.1,\y);}
+\draw (12.4,71.7)--(17,71.7) (17,73.95) rectangle (27,54.6);
+\foreach \y in {62,59.5,57}{\draw (7,\y)--(17,\y);}
+\foreach \y in {69.4,66.9}{\draw[fill=white] (16.6,\y) circle (.4);}
+\foreach \y/\l in {71.7/{G_1},69.4/{\overline G_{2A}},66.9/{\overline G_{2B}},62/C,59.5/B,57/A}
+{\node[anchor=west,inner sep=1pt] at (17.05,\y){\(\l\)};}
+\foreach \y/\b in {71.7/6,69.4/5,66.9/4,62/2,59.5/1,57/0}{
+\draw[fill=white] (27.4,\y) circle (.4);
+\node[anchor=east,inner sep=1pt] at (26.9,\y){\(\overline Y_{\b}\)};}
+\draw (27.8,71.7)--(55,71.7)--(55,55.55)
+(27.8,69.4)--(36,69.4)--(36,55.55)
+(27.8,66.9)--(52.5,66.9)--(52.5,55.55)
+(33.5,66.9)--(33.5,55.55)
+(27.8,62)--(90.5,62)--(90.5,55.55)
+(27.8,59.5)--(73.4,59.5)--(73.4,55.55)
+(27.8,57)--(88,57)--(88,55.55)
+(70.9,57)--(70.9,55.55);
+\fill (33.5,66.9) circle (.42) (70.9,57) circle (.42);
+\foreach \x in {34.75,53.75,72.15,89.25}{
+\draw (\x-2.55,55.15) rectangle ++(5.10,-2.55);
+\node at (\x,53.87){\(\ge 1\)};
+\foreach \s in {-1.25,1.25}{\draw[fill=white] (\x+\s,55.55) circle (.4);}
+\draw[fill=white] (\x,52.2) circle (.4);}
+\foreach \y in {50,45.5,25.8,21,18.5,13.7,11.3,8.8}{\draw (7,\y)--({(\y==11.3)?73.9:91.8},\y);}
+\foreach \y in {47.7,23.4,16.1}{\node at (13.3,\y){\(\vdots\)};}
+\foreach \x/\a/\g/\hi/\lo in {23/1/34.75/25.8/21,42/2/53.75/18.5/13.7,61/1/72.15/25.8/21,80/2/89.25/18.5/13.7}{
+\draw (\x,39.15) rectangle ++(8.5,-7.5);
+\draw (\x+2.1,50)--(\x+2.1,39.15) (\x+6.05,45.5)--(\x+6.05,39.15)
+(\x+2.1,31.65)--(\x+2.1,\hi) (\x+6.05,31.65)--(\x+6.05,\lo);
+\fill (\x+2.1,50) circle (.4) (\x+6.05,45.5) circle (.4)
+(\x+2.1,\hi) circle (.4) (\x+6.05,\lo) circle (.4);
+\draw (\g,51.8)--(\g,38)--(\x+8.9,38);
+\draw[fill=white] (\x+8.9,38) circle (.4) (\x-.4,32.95) circle (.4);
+\draw (\x-.8,32.95)--(\x-4,32.95)--(\x-4,11.3);
+\fill (\x-4,11.3) circle (.4);
+\node[anchor=east,inner sep=1pt] at (\x+8.4,37.65){\(\overline{\mathrm{CE}}\)};
+\node[anchor=west,inner sep=1pt] at (\x+.0,32.65){\(\overline{\mathrm{OE}}\)};
+\ifnum\x<60
+\node[anchor=east,inner sep=1pt] at (\x+8.4,34.55){\(\mathrm{ROM}_{\a}\)};
+\node[anchor=west,inner sep=1pt] at (\x+.0,37.85){\(\overline{\mathrm{PGM}}\)};
+\draw[fill=white] (\x-.4,37.95) circle (.4);
+\draw (\x-.8,37.95)--(\x-4,37.95)--(\x-4,43.0);
+\node[anchor=west,inner sep=1pt] at (\x-3.9,42.6){\(V_{\mathrm{CC}}\)};
+\else
+\node[anchor=west,inner sep=1pt] at (\x+.45,36.15){\(\mathrm{RAM}_{\a}\)};
+\node[anchor=east,inner sep=1pt] at (\x+8.4,32.65){\(\overline{\mathrm{WE}}\)};
+\draw[fill=white] (\x+8.9,32.95) circle (.4);
+\draw (\x+9.3,32.95)--(\x+12.4,32.95)--(\x+12.4,8.8);
+\ifnum\x=61\fill (\x+12.4,8.8) circle (.4);\fi
+\fi}
+\end{tikzpicture}
+\end{Tfigure}
+\end{Tbody}

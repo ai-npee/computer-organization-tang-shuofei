@@ -1,0 +1,29 @@
+\tangleaf{148}{137}
+\begin{tangEarlyExample}{tang-p148-ex414}{4.14}
+对于一个由6个盘面组成的磁盘存储器，若某个文件长度超过一个磁道的容量，应将它记录在同一个存储面上，还是记录在同一个柱面上？
+\end{tangEarlyExample}
+\begin{tangEarlySolution}
+如果文件长度超过一个磁道的容量，应将它记录在同一柱面上，因为不需要重新找道，寻址时间减少，数据读/写速度快。
+\end{tangEarlySolution}
+\tangheading{4}{（2）}{tang-p148-variable}{不定长记录格式}
+\begin{tangparagraphs}
+在实践应用中，信息常以文件形式存入磁盘。若文件长度不是定长记录块的整数倍时，往往造成记录块的浪费。不定长记录格式可根据需要来决定记录块的长度。例如，IBM 2311、2314等磁盘驱动器采用不定长记录格式，\tangEarlyXref{tang-p148-f473}{图 4.73}是IBM 2311盘不定长度磁道记录格式的示意图。
+\end{tangparagraphs}
+\begin{tangEarlyFigure}{tang-p148-f473}{4.73}{IBM 2311盘不定长度磁道记录格式的示意图}
+\begin{tikzpicture}[tg,x=.61cm,y=.71cm,font=\footnotesize]
+\node[left,align=center] at (0,1.17){磁道\\格式};
+\foreach \a/\b/\name/\tag in {0/1.00/ID/{起始\\标志},1/2.02/{$\mathrm G_1$}/间隙,2.02/4.03/HA/磁道地址块,4.03/5.05/{$\mathrm G_2$}/间隙,5.05/7.50/{$\mathrm R_0$}/磁道标识块,7.50/8.55/{$\mathrm G_3$}/间隙,8.55/9.81/{$\mathrm R_1$}/数据块,9.81/10.85/{$\mathrm G_2$}/间隙,10.85/12.75/{$\cdots$}/{},12.75/13.90/{$\mathrm R_n$}/数据块}{
+\draw[thick] (\a,.78) rectangle (\b,1.55);\node at ({(\a+\b)/2},1.16){\name};
+\node[align=center,below,inner sep=1pt] at ({(\a+\b)/2},.77){\tag};}
+\draw[dashed] (8.55,.78)--(0,-1.23) (9.81,.78)--(14.12,-1.23);
+\node[left] at (0,-1.6){数据块};
+\foreach \a/\b/\name/\tag in {0/1.04/标志/F,1.04/2.24/柱面号/{C C},2.24/3.37/磁头号/{C C},3.37/4.37/块号/R,4.37/5.37/键长/KL,5.37/7.15/数据长度/{DL DL},7.15/8.15/校验/{C C},8.15/8.90/{$\mathrm G_2$}/{},8.90/10.06/关键字/Key,10.06/11.28/校验/{C C},11.28/11.98/{$\mathrm G_2$}/{},11.98/12.96/数据/D,12.96/14.12/校验/{C C}}{
+\draw[thick] (\a,-2) rectangle (\b,-1.23);
+\node[align=center,font=\scriptsize,inner sep=0pt] at ({(\a+\b)/2},-1.61){\name\\[-.18ex]\tag};}
+\foreach \a/\b/\name in {0/8.15/计数区,8.90/11.28/关键字区,11.98/14.12/数据区}{
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (\a,-2.06)--node[below=.28cm]{\name}(\b,-2.06);}
+\end{tikzpicture}
+\end{tangEarlyFigure}
+\begin{tangparagraphs}
+图中ID是起始标志，又称索引标志，表示磁道的起点。间隙$\mathrm G_1$是一段空白区，占36～72个字节长度，其作用是使连续的磁道分成不同的区，以利于磁盘控制器与磁盘机之间的同步和定位。磁道地址块HA又称为标识地址或专用地址，占7个字节，用来表明4部分的状况：磁道是否完好、柱面逻辑地址号、磁头逻辑地址号和校验码。间隙$\mathrm G_2$占18～38个字节长度。$\mathrm R_0$是磁道标识块，用来说明本磁道的状况，不作为用户数据区。间隙$\mathrm G_3$包含一个以专用字符表示的地址标志，指明后面都是数据记录块。数据记录块$\mathrm R_1$由计数区、关键字区和数据区3段组成，这3段都有循环校验码。一般要求一个记录限于同一磁道内，若设有专门的磁道溢出手段，则允许继续记录到同一柱面的另一磁道内。数据区长度不定，实际长度由计数区的DL给定，通常为1～64 KB。从主存调出数据时，常常带有奇偶校验位，在写入磁盘时，则由磁盘控制器删去奇偶校验位，并在数据区结束时加上循环校验位。当从磁盘读出数据时，需进行一次校验操作，并恢复原来的奇偶校验位。可见，在磁盘数据区中，数据是串行的，字节之间没有间隙，字节后面没有校验位。
+\end{tangparagraphs}

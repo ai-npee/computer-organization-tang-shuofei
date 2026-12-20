@@ -1,0 +1,49 @@
+\tangpage{416}
+\noindent 对应一条微指令。该微指令的下地址字段应直接给出取指微程序的入口地址，而且由下一个 $T$ 的上升沿将地址打入到 CMAR 内。这样，对应 CLA 指令执行阶段的微指令有两条：
+\begin{tangmicrosequence}
+$T_0$ & $0\to$AC &\\
+$T_1$ & Ad（CMDR）$\to$CMAR & 取指微程序入口地址$\to$CMAR
+\end{tangmicrosequence}
+同理可得其余 4 条非访存指令对应的微操作。
+
+2）COM 指令
+\begin{tangmicrosequence}
+$T_0$ & $\overline{\mathrm{AC}}\to$AC &\\
+$T_1$ & Ad（CMDR）$\to$CMAR & 取指微程序入口地址$\to$CMAR
+\end{tangmicrosequence}
+3）SHR 指令
+\begin{tangmicrosequence}
+$T_0$ & L（AC）$\to$R（AC），$\mathrm{AC}_{0}\to\mathrm{AC}_{0}$ &\\
+$T_1$ & Ad（CMDR）$\to$CMAR & 取指微程序入口地址$\to$CMAR
+\end{tangmicrosequence}
+4）CSL 指令
+\begin{tangmicrosequence}
+$T_0$ & R（AC）$\to$L（AC），$\mathrm{AC}_{0}\to\mathrm{AC}_{n}$ & （即 $\rho^{-1}$（AC））\\
+$T_1$ & Ad（CMDR）$\to$CMAR & 取指微程序入口地址$\to$CMAR
+\end{tangmicrosequence}
+5）STP 指令
+\begin{tangmicrosequence}
+$T_0$ & $0\to$G &\\
+$T_1$ & Ad（CMDR）$\to$CMAR & 取指微程序入口地址$\to$CMAR
+\end{tangmicrosequence}
+这里由于安排了 Ad（CMDR）$\to$CMAR，使再次启动机器时，可直接用已存入 CMAR 中的取指微程序的入口地址。
+
+6）ADD 指令
+\begin{tangmicrosequence}
+$T_0$ & Ad（IR）$\to$MAR，$1\to$R &\\
+$T_1$ & Ad（CMDR）$\to$CMAR &\\
+$T_2$ & M（MAR）$\to$MDR &\\
+$T_3$ & Ad（CMDR）$\to$CMAR &\\
+$T_4$ & （AC）$+$（MDR）$\to$AC &\\
+$T_5$ & Ad（CMDR）$\to$CMAR & 取指微程序入口地址$\to$CMAR
+\end{tangmicrosequence}
+7）STA 指令
+\begin{tangmicrosequence}
+$T_0$ & Ad（IR）$\to$MAR，$1\to$W &\\
+$T_1$ & Ad（CMDR）$\to$CMAR &\\
+$T_2$ & AC$\to$MDR &\\
+$T_3$ & Ad（CMDR）$\to$CMAR &\\
+$T_4$ & MDR$\to$M（MAR） &\\
+$T_5$ & Ad（CMDR）$\to$CMAR & 取指微程序入口地址$\to$CMAR
+\end{tangmicrosequence}
+8）LDA 指令

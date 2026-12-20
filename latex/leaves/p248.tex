@@ -1,0 +1,49 @@
+\TangLeaf{248}
+\begin{tangcontinue}算术左移时，符号位移至 $C_y$，最高数位就可避免移丢。\end{tangcontinue}
+\begin{tangcaptioned}{图 6.4}{tang-p248-fig-6-4}{用带进位的移位实现算术左移}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\foreach \y/\c/\s/\t in {.95/{$C_y$}/{0\ 1\ 0\ 1\ 0\ 0\ 1\ 1}/移位前,0/0/{1\ 0\ 1\ 0\ 0\ 1\ 1\ 0}/算术移位后}{
+\node[draw,minimum width=.58cm,minimum height=.58cm] at (0,\y){\c};
+\node[draw,minimum width=3.95cm,minimum height=.58cm] at (2.70,\y){$\s$};
+\node[anchor=west] at (4.80,\y){\t};
+}
+\draw[->] (.72,.95)--(.30,.95);
+\end{tikzpicture}
+\end{tangcaptioned}
+\vspace{.75em}
+\TangHeading{\large 6.3.2}{tang-p248-subsec-6-3-2}{\large 加法与减法运算}
+\begin{tangpara}
+加减法运算是计算机中最基本的运算，因减法运算可看做被减数加上一个减数的负值，即 $A-B=A+(-B)$，故在此将机器中的减法运算和加法运算合在一起讨论。现代计算机中都采用补码作加减法运算。
+\end{tangpara}
+\TangHeading{1.}{tang-p248-twos-add-sub-basic}{补码加减运算的基本公式}
+\begin{tangpara}补码加法的基本公式如下：\end{tangpara}
+\TangMathPref{整数\qquad $\TB{A}+\TB{B}=\TB{A+B}\pmod{2^{n+1}}$}
+\TangMathPref{小数\qquad $\TB{A}+\TB{B}=\TB{A+B}\pmod{2}$}
+\begin{tangpara}
+即补码表示的两个数在进行加法运算时，可以把符号位与数值位同等处理，只要结果不超出机器能表示的数值范围，运算后的结果按 $2^{n+1}$ 取模（对于整数）或按 2 取模（对于小数），就能得到本次加法的运算结果。
+\end{tangpara}
+\begin{tangpara}读者可根据补码定义，按两个操作数的四种正负组合情况加以证明。\end{tangpara}
+\begin{tangpara}对于减法，因 $A-B=A+(-B)$\end{tangpara}
+\begin{tangcontinue}则 $\TB{A-B}=\TB{A+(-B)}$\end{tangcontinue}
+\begin{tangpara}由补码加法基本公式可得\end{tangpara}
+\TangMathPref{整数\qquad $\TB{A-B}=\TB{A}+\TB{-B}\pmod{2^{n+1}}$}
+\TangMathPref{小数\qquad $\TB{A-B}=\TB{A}+\TB{-B}\pmod{2}$}
+\begin{tangpara}
+因此，若机器数采用补码，当求 $A-B$ 时，只需先求 $\TB{-B}$（称 $\TB{-B}$ 为“求补”后的减数），就可按补码加法规则进行运算。而 $\TB{-B}$ 由 $\TB{B}$ 连同符号位在内，每位取反，末位加 1 而得。
+\end{tangpara}
+\begin{sourceexample}{6.8}{tang-p248-example-6-8}
+已知 $A=0.1011,B=-0.0101$，求 $\TB{A+B}$。
+\end{sourceexample}
+\begin{tangwork}{解：}因为\quad $A=0.1011,B=-0.0101$\end{tangwork}
+\begin{tangcontinue}所以\qquad $\TB{A}=0.1011,\TB{B}=1.1011$\end{tangcontinue}
+\begin{tangcontinue}则\qquad $\TB{A}+\TB{B}=0.1011$\end{tangcontinue}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\node[anchor=east] at (0,.36){$+1.1011$};
+\draw (-2.05,.14)--(0,.14);
+\node[anchor=east] at (0,-.14){$0.0110$};
+\node[draw,inner sep=1.2pt] at (-1.76,-.14){1};
+\node[anchor=west] at (0,-.14){$=\TB{A+B}$};
+\draw[->] (-1.76,-.36)--(-1.76,-.71)--(-2.21,-.71) node[left]{丢掉};
+\end{tikzpicture}
+\end{center}

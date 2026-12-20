@@ -1,0 +1,48 @@
+\TangLeaf{287}
+\begin{tangcontinue}
+\hspace*{.27\linewidth}$\begin{aligned}&=2^n+[2^n+(j_x+j_y)]\\&=2^n+\TS{j_x+j_y}\end{aligned}$
+\end{tangcontinue}
+\begin{tangpara}
+可见，直接用移码求阶码和时，最高位多加了一个 $2^n$，要得到移码形式的结果，必须减去 $2^n$。
+\end{tangpara}
+\begin{tangpara}
+由于同一个真值的移码和补码数值部分完全相同，而符号位正好相反，即
+\end{tangpara}
+\[\TB{j_y}=2^{n+1}+j_y\qquad(\bmod\,2^{n+1})\]
+\begin{tangpara}因此，如果求阶码和可用下式完成\end{tangpara}
+\[
+\begin{aligned}
+\TS{j_x}+\TB{j_y}&=2^n+j_x+2^{n+1}+j_y\\
+ &=2^{n+1}+[2^n+(j_x+j_y)]\\
+ &=\TS{j_x+j_y}\;(\bmod\,2^{n+1})
+\end{aligned}
+\]
+\begin{tangpara}则直接可得移码形式。\end{tangpara}
+\begin{tangpara}同理，当做除法运算时，商的阶码可用下式完成\end{tangpara}
+\[\TS{j_x}+\TB{-j_y}=\TS{j_x-j_y}\]
+\begin{tangpara}
+可见进行移码加减运算时，只需将移码表示的加数或减数的符号位取反（即变为补码），然后进行运算，就可得阶和（或阶差）的移码。
+\end{tangpara}
+\begin{tangpara}
+阶码采用移码表示后又如何判断溢出呢？如果在原有移码符号位的前面（即高位）再增加 1 位符号位，并规定该位恒用“0”表示，便能方便地进行溢出判断。溢出的条件是运算结果移码的最高符号位为 1。此时若低位符号位为 0，表示上溢；低位符号位为 1，表示下溢。如果运算结果移码的最高符号位为 0，即表明没有溢出。此时若低位符号位为 1，表明结果为正；低位符号位为 0，表示结果为负。
+\end{tangpara}
+\begin{tangpara}例如，若阶码取 3 位（不含符号位），则对应的真值范围是 $-8\sim+7$。\end{tangpara}
+\begin{tangpara}当 $j_x=+101$，$j_y=+100$ 时，则有\end{tangpara}
+\TangMathPref{$\TS{j_x}=01,101$；$\TB{j_y}=00,100$}
+\noindent\begin{tabular}{@{}l@{\qquad}l@{\quad}l}
+故&$\TS{j_x+j_y}=\TS{j_x}+\TB{j_y}=01,101+00,100=10,001$&结果上溢\\
+&$\TS{j_x-j_y}=\TS{j_x}+\TB{-j_y}=01,101+11,100=01,001$&结果为 $+1$
+\end{tabular}\par
+\begin{tangpara}当 $j_x=-101$，$j_y=-100$ 时，则有\end{tangpara}
+\TangMathPref{$\TS{j_x}=00,011$，$\TB{j_y}=11,100$}
+\noindent\begin{tabular}{@{}l@{\qquad}l@{\quad}l}
+故&$\TS{j_x+j_y}=\TS{j_x}+\TB{j_y}=00,011+11,100=11,111$&结果下溢\\
+&$\TS{j_x-j_y}=\TS{j_x}+\TB{-j_y}=00,011+00,100=00,111$&结果为 $-1$
+\end{tabular}\par
+\TangHeading{2.}{tang-p287-mantissa-arithmetic}{尾数运算}
+\TangHeading{（1）}{tang-p287-mantissa-mult}{浮点乘法尾数运算}
+\begin{tangpara}两个浮点数的尾数相乘，可按下列步骤进行。\end{tangpara}
+\begin{tangcircled}
+\item 检测两个尾数中是否有一个为 0，若有一个为 0，乘积必为 0，不再作其他操作；如果两尾数均不为 0，则可进行乘法运算。
+\item 两个浮点数的尾数相乘可以采用定点小数的任何一种乘法运算来完成。相乘结果可能
+\end{tangcircled}

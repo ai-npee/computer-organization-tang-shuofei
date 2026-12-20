@@ -1,0 +1,33 @@
+\RecoveryTangPage{164}
+\begin{sourceprose}
+\noindent 断了现行程序，转至中断服务程序，待处理完后又返回到原程序断点处，继续从第 $K+1$ 条指令往下执行。由于这种方式使原程序中断了运行，故称为程序中断方式。
+
+\FigRef{tang_f_5_11} 示意了采用程序中断方式从 I/O 设备读数据块到主存的程序流程。
+\end{sourceprose}
+\begin{recoverytangfigure}{tang_f_5_11}{程序中断方式流程}
+\begin{tikzpicture}[x=.84cm,y=.65cm,>=Latex,font=\small,b/.style={draw,align=center,minimum width=2.48cm,minimum height=.8cm},d/.style={draw,diamond,shape aspect=2.55,align=center,inner sep=1pt,text width=1.18cm}]
+\node[b](a)at(0,0){CPU 向 I/O 设备\\发读指令};
+\node[b,dashed](b)at(0,-2.58){CPU 做其他事情};
+\node[b](c)at(0,-5.44){CPU 读 I/O\\设备的状态};
+\node[d](d)at(0,-7.71){检查状态，\\没有错误?};
+\node[b](e)at(0,-10.03){从 I/O 接口中\\读一个字到 CPU};
+\node[b](f)at(0,-12.23){从 CPU 向主存\\写入一个字};
+\node[d,minimum width=2.77cm,minimum height=1.25cm](g)at(0,-14.57){完成否?};
+\node[b,minimum width=1.97cm,minimum height=.61cm](q)at(4.1,-2.15){I/O 设备工作};
+\node[b,minimum width=1.97cm,minimum height=.61cm](r)at(4.1,-3.91){准备就绪};
+\draw[->](0,1.88)--(a);\draw[->](a)--(b);
+\draw[->,dashed](a.east)--(2.08,0)node[right]{CPU$\to$I/O 设备};
+\draw[->](q)--(r);\draw[->,dashed](r.south)|-node[pos=.7,above]{中断请求}(c.east);
+\node[right]at(2.06,-5.86){I/O 设备$\to$CPU};
+\draw[->](c)--(d);\draw[->](d)--node[right]{Y}(e);\draw[->](e)--(f);\draw[->](f)--(g);
+\draw[->](d.east)--node[above]{N}(2.07,-7.71)node[right]{出错};
+\node[right]at(2.06,-10.03){I/O 设备$\to$CPU};\node[right]at(2.06,-12.23){CPU$\to$主存};
+\draw[->](g.west)--node[above,pos=.22]{N}(-2.95,-14.57)|-(0,1.54);
+\draw[->](g.south)--node[right]{Y}(0,-16.54);
+\end{tikzpicture}
+\end{recoverytangfigure}
+\begin{sourceprose}
+由图中可见，CPU 向 I/O 设备发读指令后，仍在处理其他事情（如继续在算题），当 I/O 设备向 CPU 发出请求后，CPU 才从 I/O 接口读一个字经 CPU 送至主存（这是通过执行中断服务程序完成的）。如果 I/O 设备的一批数据（一个数据块的全部数据）尚未传送结束时，CPU 再次启动 I/O 设备，命令 I/O 设备再做准备，一旦又接收到 I/O 设备中断请求时，CPU 重复上述中断服务过程，这样周而复始，直至一批数据传送完毕。
+
+显然，程序中断方式在 I/O 设备进行准备时，CPU 不必时时查询 I/O 设备的准备情况，不出现“踏步”现象，即 CPU 执行程序与 I/O 设备做准备是同时进行的，这种方式和 CPU 与 I/O 设备是串行工作的程序查询方式相比，CPU 的资源得到了充分的利用。\TangExistingFigure{tang_f_5_12}{图~5.12(a)、(b)} 分别示意了
+\end{sourceprose}

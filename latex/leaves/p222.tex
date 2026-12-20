@@ -1,0 +1,55 @@
+\tangpage{211}
+\noindent 个与它连接的设备都设置了一套寄存器，分别存放各自的传送参数。\tangfref{tang_f_5_51}{5.51}（a）和（b）分别是链式多路型 DMA 接口和独立请求多路型 DMA 接口的逻辑框图。这类接口特别适合于同时为多个数据传输率不十分高的设备服务。
+
+\begin{tangfigure}{tang_f_5_51}{多路型 DMA 接口的逻辑框图}
+\begin{tikzpicture}[x=1cm,y=.91cm,font=\small,line width=.55pt]
+\foreach \shift/\part/\name in {0/a/链式多路型DMA接口,-3.05/b/独立请求多路型DMA接口} {
+\begin{scope}[shift={(0,\shift)}]
+ \draw[tangbus] (0,0)--(8.1,0);
+ \node[tangbox,minimum width=.8cm,minimum height=1.19cm] (mem) at (.55,-1.16){主存};
+ \node[tangbox,minimum width=.8cm,minimum height=1.19cm] (cpu) at (1.87,-1.16){CPU};
+ \node[tangbox,minimum width=1.2cm,minimum height=1.19cm] (dma) at (3.42,-1.16){DMA\\接口};
+ \foreach \x/\n in {4.94/1,6.17/2,7.4/3}{
+ \node[tangbox,minimum width=.78cm,minimum height=.69cm,anchor=north] (d\n) at (\x,-.51){设备};
+ \draw[tangbus] (\x,-.04)--(d\n.north);}
+ \node at (6.8,-.92){\(\cdots\)};
+ \foreach \x/\n in {.55/mem,1.87/cpu,3.42/dma}{\draw[tangbus] (\x,-.04)--(\n.north);}
+ \draw[tangsignal] (2.81,-.87)--(2.28,-.87);
+ \draw[tangsignal] (2.28,-1.26)--(2.81,-1.26);
+ \ifx\part a
+ \draw (4.01,-1.61)--(8.1,-1.61);
+ \draw[tangsignal] (8.1,-1.84)--(4.01,-1.84);
+ \foreach \x in {4.94,6.17,7.4}{
+ \draw[tangsignal] ({\x-.23},-1.61)--({\x-.23},-1.24);
+ \draw[dashed] ({\x-.23},-1.24) arc[start angle=180,end angle=0,radius=.23];
+ \draw ({\x+.23},-1.24)--({\x+.23},-1.84);
+ \fill ({\x+.23},-1.84) circle[radius=.045];}
+ \else
+ \foreach \x/\yy in {4.94/-1.49,6.17/-1.66,7.4/-1.83}{
+ \draw[{Latex[length=2.8pt]}-{Latex[length=2.8pt]}] (4.04,\yy)--(\x,\yy)--(\x,-1.23);}
+ \fi
+ \node at (4.06,-2.22){(\part)\quad \name};
+\end{scope}}
+\end{tikzpicture}
+\end{tangfigure}
+
+\tangfref{tang_f_5_52}{5.52}是多路型 DMA 接口工作原理示意图。图中磁盘、磁带、打印机同时工作。磁盘、磁带、打印机分别每隔 \micsec{30}、\micsec{45}、\micsec{150} 向 DMA 接口发 DMA 请求，磁盘的优先级高于磁带，磁带的优先级高于打印机。
+
+\begin{tangfigure}{tang_f_5_52}{多路型 DMA 接口工作原理示意图}
+\begin{tikzpicture}[x=1cm,y=.92cm,font=\small,line width=.62pt]
+\foreach \yy/\label/\reqs in {0/磁盘/{1.35,3.5,5.65,7.8},-1/磁带/{1.35,4.58,7.8},-2/打印机/{.54}}{
+ \node[anchor=east] at (-.1,\yy){\label};
+ \draw[tangsignal] (0,\yy)--(9.02,\yy) node[below left]{\(t\)};
+ \foreach \x in \reqs {\draw (\x,\yy)--(\x,{\yy+.31}) node[above]{DMA 请求};}}
+ \draw[{Latex[length=2.1pt]}-{Latex[length=2.1pt]}] (1.35,.13)--(3.5,.13) node[midway,above]{\micsec{30}};
+ \draw[{Latex[length=2.1pt]}-{Latex[length=2.1pt]}] (1.35,-.87)--(4.58,-.87) node[midway,above]{\micsec{45}};
+ \foreach \y/\t/\pulses in {-3/为打印机服务/{.60/1},-4/为磁盘服务/{1.33/2,3.50/4,5.63/6,7.78/7},-5/为磁带服务/{1.84/3,4.56/5,8.28/8}}{
+ \node[anchor=east,text width=1.1cm,align=center] at (-.1,\y){\t};
+ \draw (0,\y)--(9.01,\y);
+ \foreach \x/\n in \pulses {
+  \draw[fill=white] (\x,\y)--(\x,{\y+.41})--({\x+.49},{\y+.41})--({\x+.49},\y);
+  \node at ({\x+.24},{\y+.20}){\(T_{\n}\)};}}
+ \draw[tangsignal] (.21,-2.43)--(.60,-2.43);
+ \draw[tangsignal] (1.9,-2.43) node[above left]{\micsec{5}}--(1.09,-2.43);
+\end{tikzpicture}
+\end{tangfigure}

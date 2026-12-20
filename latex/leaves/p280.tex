@@ -1,0 +1,39 @@
+\TangLeaf{280}
+\begin{tangpara}补充说明几点：\end{tangpara}
+\begin{tangcircled}
+\item 图中未画出补码除法溢出判断的内容。
+\item 按流程图所示，多做一次加（或减）法，其实在末位恒置“1”前，只需移位而不必做加（或减）法。
+\item 与原码除法一样，图中均未指出对 0 进行检测。实际上在除法运算前，先检测被除数和除数是否为 0。若被除数为 0，结果即为 0；若除数为 0，结果为无穷大。这两种情况都无须继续做除法运算。
+\item 为了节省时间，上商和移位操作可以同时进行。
+\end{tangcircled}
+\begin{tangpara}
+以上介绍了计算机定点四则运算方法，根据这些运算规则，可以设计乘法器和除法器。有些机器的乘、除法可用编程来实现。分析上述运算方法对理解机器内部的操作过程和编制乘、除法运算的标准程序都是很有用的。
+\end{tangpara}
+\bigskip
+\TangHeading{6.4}{tang-p280-floating-arithmetic}{\Large 浮点四则运算}
+\bigskip
+\begin{tangpara}从 \TangLink{tang-p239-sec-6-2}{6.2 节}浮点数的讨论可知，机器中任何一个浮点数都可写成\end{tangpara}
+\[x=S_x\cdot r^{j_x}\]
+\begin{tangcontinue}
+的形式。其中，$S_x$ 为浮点数的尾数，一般为绝对值小于 1 的规格化数（补码表示时允许为 $-1$），机器中可用原码或补码表示；$j_x$ 为浮点数的阶码，一般为整数，机器中大多用补码或移码表示；$r$ 为浮点数的基数，常用 2、4、8 或 16 表示。以下以基数为 2 进行讨论。
+\end{tangcontinue}
+\bigskip
+\TangHeading{6.4.1}{tang-p280-float-add-subtract}{\large 浮点加减运算}
+\medskip
+\begin{tangpara}设两个浮点数\end{tangpara}
+\[
+\begin{aligned}
+x&=S_x\cdot r^{j_x}\\
+y&=S_y\cdot r^{j_y}
+\end{aligned}
+\]
+\begin{tangpara}
+由于浮点数尾数的小数点均固定在第一数值位前，所以尾数的加减运算规则与定点数的完全相同。但由于其阶码的大小又直接反映尾数有效值小数点的实际位置，因此当两浮点数阶码不等时，因两尾数小数点的实际位置不一样，尾数部分无法直接进行加减运算。为此，浮点数加减运算必须按以下几步进行。
+\end{tangpara}
+\begin{tangcircled}
+\item 对阶，使两数的小数点位置对齐。
+\item 尾数求和，将对阶后的两尾数按定点加减运算规则求和（差）。
+\item 规格化，为增加有效数字的位数，提高运算精度，必须将求和（差）后的尾数规格化。
+\item 舍入，为提高精度，要考虑尾数右移时丢失的数值位。
+\item 溢出判断，即判断结果是否溢出。
+\end{tangcircled}

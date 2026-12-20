@@ -1,0 +1,55 @@
+\tangpage{405}
+\begin{tangfigure}{tang_f_10_5}{微程序控制单元的基本组成}
+\begin{tikzpicture}[x=.92cm,y=.75cm,font=\small]
+ \draw[dash dot](0,0)rectangle(8.2,7.63);
+ \draw (5.82,7.94)rectangle(7.58,8.63) (6.54,7.94)--(6.54,8.63);
+ \node at(6.18,8.29){OP};\node[right]at(7.58,8.29){IR};
+ \node[tangbox,minimum width=1.59cm,minimum height=.83cm](form)at(6.71,6.66){微地址\\形成部件};
+ \node[tangbox,minimum width=1.59cm,minimum height=.81cm](seq)at(6.71,4.73){顺序逻辑};
+ \node[tangbox,minimum width=1.59cm,minimum height=.52cm](cmar)at(6.71,3.03){CMAR};
+ \node[tangbox,minimum width=1.59cm,minimum height=.54cm](dec)at(6.71,1.61){地址译码};
+ \node[tangbox,minimum width=2.12cm,minimum height=.82cm](cs)at(2.78,1.81){控制存储器};
+ \draw(1.60,3.08)rectangle(3.98,3.84) (2.69,3.08)--(2.69,3.84);
+ \node[left]at(1.60,3.47){CMDR};\node at(3.34,3.47){下地址};
+ \draw[double,-{Latex[length=3.4pt]}](6.18,7.94)--(6.18,7.22);
+ \foreach \a/\b in {form/seq,seq/cmar,cmar/dec}{\draw[double,-{Latex[length=3.4pt]}](\a)--(\b);}
+ \draw[double,-{Latex[length=3.4pt]}] (dec.south)--(6.71,.55)--(2.78,.55)--(cs.south);
+ \draw[double,-{Latex[length=3.4pt]}] (cs.north)--(2.78,3.08);
+ \draw[double,-{Latex[length=3.4pt]}] (3.31,3.84)--(3.31,4.73)--(seq.west);
+ \draw[double,-{Latex[length=3.4pt]}] (2.16,3.84)--(2.16,8.03)node[above]{至 CPU 内部和系统总线的控制信号};
+ \draw[tangsignal](8.75,4.99)node[right]{标志}--(7.58,4.99);
+ \draw[tangsignal](8.75,4.39)node[right]{CLK}--(7.58,4.39);
+\end{tikzpicture}
+\end{tangfigure}
+\medskip
+\noindent 存器相连）、微指令的下地址字段以及外来的标志有关。有关微指令序列地址的形成将在 \tangxref{tang_s_10_2_4}{10.2.4} 节中介绍。\par
+\noindent\begin{minipage}[t]{.555\linewidth}
+\vspace{0pt}
+微指令的基本格式如\tangfref{tang_f_10_6}{10.6} 所示，共分两个字段，一个为操作控制字段，该字段发出各种控制信号；另一个为顺序控制字段，它可指出下条微指令的地址（简称下地址），以控制微指令序列的执行顺序。
+\tangnumsub{工作原理}
+假设有一个用户程序如下所示，它存于以 2000H 为首地址的主存空间内。
+\end{minipage}\hfill
+\begin{minipage}[t]{.424\linewidth}
+\vspace{0pt}
+\begin{tangfigure}{tang_f_10_6}{微指令的基本格式}
+\begin{tikzpicture}[x=.98cm,y=.72cm,font=\small]
+\draw (0,0)rectangle(6.20,.66) (3.67,0)--(3.67,.66);
+\foreach \x in {0,3.67,6.2}{\draw(\x,-.16)--(\x,-.83);}
+\draw[{Latex[length=3pt]}-{Latex[length=3pt]}](0,-.65)--(3.67,-.65)node[midway,above,inner sep=1pt]{操作控制};
+\draw[{Latex[length=3pt]}-{Latex[length=3pt]}](3.67,-.65)--(6.2,-.65)node[midway,above,inner sep=1pt]{顺序控制};
+\end{tikzpicture}
+\end{tangfigure}
+\end{minipage}\par
+\noindent\hspace*{4em}\begin{tabular}{@{}l@{}}
+LDA X\\ADD Y\\STA Z\\STP
+\end{tabular}\par
+下面结合\tangfref{tang_f_10_4}{10.4} 和\tangfref{tang_f_10_5}{10.5}，分析运行上述程序时微程序控制单元的工作原理。
+
+首先将用户程序的首地址送至 PC，然后进入取指阶段。
+\setcounter{tangtype}{0}
+\tangtypesub{取指阶段}
+\begin{tangcircle}
+\tangcircitem 将取指周期微程序首地址 \(\mathrm M\to\mathrm{CMAR}\)。
+\tangcircitem 取微指令。
+\end{tangcircle}
+将对应控存 M 地址单元中的第一条微指令读到控存数据寄存器中，记作 \(\mathrm{CM(CMAR)}\to\mathrm{CMDR}\)。
