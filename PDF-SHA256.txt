@@ -1,1 +1,1 @@
-b67b252dbeb4fa7de4d2405a8bad999ed4269a05fbdc74c81d6cd6dfb875b8dc  dist/计算机组成原理（第2版）.pdf
+4aa78ae40e03955bd5697534aeab2bdf28ddcf7b953194c7487c7b279fc3c1ca  dist/计算机组成原理（第2版）.pdf
